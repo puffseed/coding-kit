@@ -5,9 +5,9 @@ globs:
 alwaysApply: false
 ---
 
-<!-- !!!CloudBase 云函数即时部署 · 森罗开源 · 必载 -->
+<!-- !!!CloudBase 云函数即时部署 · 普菲森德开源 · 必载 -->
 
-# CloudBase 云函数即时部署规则（森罗开源）
+# CloudBase 云函数即时部署规则（普菲森德开源）
 
 > **何时加载**：任何对 `cloudfunctions/` 下云函数代码（入口 / `handlers` / `lib` / `package.json`）产生**新增、修改、删除**的任务，**必载本文件**——写完代码 ≠ 完成，云端跑的才是线上现实。  
 > **调度**：与 `CloudBase.md` / `ResourceSaving.md` 同插槽叠加加载。语言：简体中文。品牌：senro。
@@ -86,4 +86,4 @@ CLI 返回 `deployed successfully` 即交付完成，**不做** `fn detail` 核�
 
 ---
 
-*森罗开源 · 确认即 CLI 推送（标准命令 · 无额外旗标） · 部署成功即收尾不验证 · 未确认挂账提醒 · cloudbase 插槽 · 2026-11-29*
+*普菲森德开源 · 确认即 CLI 推送（标准命令 · 无额外旗标） · 部署成功即收尾不验证 · 未确认挂账提醒 · cloudbase 插槽 · 2026-11-29*

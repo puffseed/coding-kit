@@ -8,7 +8,7 @@
  *   · 中性色与文本色取 Apple 官网灰度（#1D1D1F / #6E6E73 / #F5F5F7）
  *   · 材质类 Token（glass / separator）用于页头、卡片、弹窗的半透明玻璃质感
  * - 外观：本文件仅维护基础双外观——浅色（:root）与深色（[data-theme='dark']）；
- *   特色主题（森林 / 森罗开源AI生态 / 蝉鸣 / 枫叶 / 冰雪等浅色系）已独立到同目录
+ *   特色主题（森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪等浅色系）已独立到同目录
  *   AppearanceVariable.css 统一维护，便于外观业务后续拓展（新增主题只追加该文件）
  * - 切换方式：utils/appearance.ts 在 <html> 写入 data-theme；特色主题由「全部主题」弹窗写入
  * - 圆角 / 阴影 / 字体栈 / 动效等「系统维度」Token 见 SystemVariable.css

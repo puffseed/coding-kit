@@ -14,9 +14,9 @@ globs:
 alwaysApply: false
 ---
 
-<!-- !!!API Key 密钥业务 · 森罗开源 · 按需加载 -->
+<!-- !!!API Key 密钥业务 · 普菲森德开源 · 按需加载 -->
 
-# API Key 密钥业务规范（森罗开源）
+# API Key 密钥业务规范（普菲森德开源）
 
 > **定位**：本文件是 **API Key 密钥业务** 的唯一规则入口，**同一套规范覆盖两种落地形态**（项目立项时二选一，或按产品线拆分标明）。  
 > **何时加载**：涉及 Key 的录入、存储、激活、调用、清除时加载。  
@@ -156,4 +156,4 @@ components/.../ApiKeyForm.vue   # 录入 UI（不直接操作 storage）
 
 ---
 
-*森罗开源 · API Key · CloudBase 与纯端侧浏览器持久化 · ai-integration 插槽 · 2026-11-29*
+*普菲森德开源 · API Key · CloudBase 与纯端侧浏览器持久化 · ai-integration 插槽 · 2026-11-29*

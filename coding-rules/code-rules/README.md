@@ -4,7 +4,7 @@
 > **适用对象**：独立开发者 / 企业级 FDE。  
 > **不做范围**：后端语言（Java / Go / Rust / C++ / C#）、容器编排、React / Next 等非 Vue 生态内容。  
 > **兼容**：`Vanilla.md` 仅用于静态预览页 / 无框架碎片，**不是**本插槽主交付。  
-> **协作语言**：简体中文。品牌：**森罗开源 / senro / coding-ui**。  
+> **协作语言**：简体中文。品牌：**普菲森德开源 / senro / coding-ui**。  
 > **冲突**：以目标业务仓库已定稿实现为准。
 
 ---
@@ -81,4 +81,4 @@ cloudfunctions/      # CloudBase 云函数（命中再载 cloudbase 插槽）
 
 ---
 
-*森罗开源 · code-rules 插槽 · Vue3+TS+SCSS / Nuxt · 2026-12-09*
+*普菲森德开源 · code-rules 插槽 · Vue3+TS+SCSS / Nuxt · 2026-12-09*

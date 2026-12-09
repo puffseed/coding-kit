@@ -10,9 +10,9 @@ globs:
 alwaysApply: false
 ---
 
-<!-- !!!界面设计规范 · 森罗开源 -->
+<!-- !!!界面设计规范 · 普菲森德开源 -->
 
-# 界面设计规范（森罗开源）
+# 界面设计规范（普菲森德开源）
 
 > **何时加载**：仅 **UI / 布局 / 主题 / 响应式** 任务；纯逻辑 API 任务**不加载**本文件。  
 > **Token**：改具体色值 / 间距时只读 `../ui-variables/` 相关文件或 `VariableRegistry.md` 对应表，禁止整目录灌入。  
@@ -187,4 +187,4 @@ ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectR
 
 ---
 
-*森罗开源 · code-rules 插槽 · 与 ../ui-variables/、../PreView/ 配套 · 2026-11-29*
+*普菲森德开源 · code-rules 插槽 · 与 ../ui-variables/、../PreView/ 配套 · 2026-11-29*

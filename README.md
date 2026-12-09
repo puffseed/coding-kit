@@ -1,4 +1,4 @@
-# coding-kit · 森罗开源三件套 + 编码入口
+# coding-kit · 普菲森德开源三件套 + 编码入口
 
 > **专属定位**：**Vue 3 + TypeScript + SCSS** · **Nuxt.js** · **腾讯云 CloudBase** 定制的 AI 编码规则与组件资产库。  
 > 不做 React / Next 等非 Vue 生态主规范。
@@ -12,7 +12,7 @@
 | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`） |
 | `AGENTS.md` | 编码入口与按需加载调度表 |
 
-协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 森罗开源。
+协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 普菲森德开源。
 
 ---
 

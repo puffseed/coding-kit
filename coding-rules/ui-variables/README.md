@@ -1,6 +1,6 @@
 # 插槽二 · 前端界面变量（ui-variables）
 
-本插槽是 **森罗开源** 前端 **设计 Token 唯一维护处**（**Apple 风格**）。业务组件只引用 `var(--*)`，不复制色板。  
+本插槽是 **普菲森德开源** 前端 **设计 Token 唯一维护处**（**Apple 风格**）。业务组件只引用 `var(--*)`，不复制色板。  
 **按需加载**：改主题色 → `VariableRegistry.md` §二；改间距 / 字号 / 圆角 / 阴影 / 动效曲线 → §一；**新增外观特色主题** → §三 + `AppearanceVariable.css`；**禁止**一次读入本目录全部 CSS 文件。PreView HTML 勿喂给 AI。  
 协作语言：简体中文。
 
@@ -12,7 +12,7 @@
 |------|------|------|
 | **`VariableRegistry.md`** | **权威源**：系统变量（尺寸 / 布局 / 图标 / 字阶+行高 / 字体栈 / 边框 / 圆角 / 阴影 / 动效）+ 主题变量（标准色 / 功能色 / 辅助色 / 表面色 / 文本色 / 玻璃材质等）的表格定义；另含外观主题 / 动画 / 重置的登记目录 | **先改这里** |
 | **`ThemeVariable.css`** | 主题色 · 功能色 · 辅助色 · 表面色 · 文本色 · 玻璃材质 · 聚焦环 · 滚动条，**仅基础双外观**：浅色（:root）+ 深色（`[data-theme='dark']`） | 由权威表同步（`npm run sync:vars`），深色块手工维护 |
-| **`AppearanceVariable.css`** | **外观特色主题**（森林 / 森罗开源AI生态 / 蝉鸣 / 枫叶 / 冰雪等浅色系 `[data-theme='...']` Token 块；继承 :root 浅色底座，仅覆盖外观相关 Token） | 外观拓展时手工改；新增主题见 `VariableRegistry.md` §三 |
+| **`AppearanceVariable.css`** | **外观特色主题**（森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪等浅色系 `[data-theme='...']` Token 块；继承 :root 浅色底座，仅覆盖外观相关 Token） | 外观拓展时手工改；新增主题见 `VariableRegistry.md` §三 |
 | **`SystemVariable.css`** | 间距 · 布局 · 图标 · 字阶+行高 · 字体栈 · 边框 · 边框线 · 圆角 · 阴影 · 动效曲线 | 由权威表同步 |
 | **`ProjectReset.css`** | 浏览器重置与 `html`/`body` 基础样式 | 仅全局 reset 需求时手工改（不走表格） |
 | **`Animation.css`** | 全局动画工具类（淡入 / 滑入 / pulse / spin / 骨架屏等）；AI 编码优先复用，不重复造 `@keyframes` | UI / 动效需求时手工改；登记见 `VariableRegistry.md` §四 |
@@ -168,4 +168,4 @@ A：Token **色值与尺寸以本插槽（VariableRegistry → CSS）为准**；
 
 ---
 
-*森罗开源 · ui-variables 插槽 · 2026-11-29*
+*普菲森德开源 · ui-variables 插槽 · 2026-11-29*

@@ -1,4 +1,4 @@
-# 森罗开源 · coding-tools（AI 编码工具手册）
+# 普菲森德开源 · coding-tools（AI 编码工具手册）
 
 > **定位**：面向 **Vue 3 + TypeScript + SCSS · Nuxt.js**（及同生态 Web/Electron）的**开源工具速查库**，与 **腾讯云 CloudBase** 业务仓配套使用。  
 > 供 Agent 在命中具体技术场景时**按需打开单份手册**，避免凭记忆选错库或通读依赖文档。  
@@ -218,4 +218,4 @@
 
 ---
 
-*森罗开源 · senro · coding-tools · 三件套之一 · Vue3/TS 工具手册 · 按需加载 · 2026-12-09*
+*普菲森德开源 · senro · coding-tools · 三件套之一 · Vue3/TS 工具手册 · 按需加载 · 2026-12-09*

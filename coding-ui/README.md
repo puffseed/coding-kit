@@ -1,6 +1,6 @@
-# coding-ui · 森罗开源可复用 UI 组件库
+# coding-ui · 普菲森德开源可复用 UI 组件库
 
-> **森罗开源 coding-ui**：**Vue 3 + TypeScript + SCSS / Nuxt.js** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）。  
+> **普菲森德开源 coding-ui**：**Vue 3 + TypeScript + SCSS / Nuxt.js** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）。  
 > **按需加载**：选用组件 → 本 README 速查即可；**改组件实现** → 再载 `COMPONENTS.md` + DESIGN / Token。调度见 `AGENTS.md`。  
 > **规则**：`coding-rules/code-rules/Components.md` · **总入口**：`AGENTS.md` · **视觉 / Token**：`coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`  
 > **云协同**：可与腾讯云 CloudBase 业务仓同仓使用；组件本身不绑定云 SDK。  
@@ -8,7 +8,7 @@
 
 ---
 
-## 在森罗开源生态中的位置
+## 在普菲森德开源生态中的位置
 
 | 层级 | 说明 |
 |------|------|
@@ -184,7 +184,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `SenroDialog` | 通用弹窗（模态对话框统一基座）。页头（标题 + 关闭小图标）+ 内容区（超高内部滚动）+ 页脚（footer 插槽或缺省 取消/确定）；`v-model` 显隐，Teleport 挂 body；默认仅关闭 / 取消 / Esc 可关（点遮罩需显式 `maskClosable`），打开锁页面滚动；`zIndex` 对齐全站弹层档位（前台 1000 / 后台 3100 / 叠层 3200）；遮罩 dim / blur 双风格、glass 毛玻璃卡片 |
-| `SenroAppearanceThemeDialog` | **全部主题选择弹窗**（`Others/Appearances/` 外观业务）。八档主题（浅色 / 深色 / 自动 / 森林 / 森罗开源 / 蝉鸣 / 枫叶 / 冰雪）卡片选择，圆形扩散切换动效 + 温馨文案驻留；配套 `useAppearance`（`initFromStorage` 启动恢复 / `setMode` 切换 / `calibrate` auto 校准）与 `configureAppearance`（自定义 localStorage 存储键）；⚠️ 须与 coding-rules/ui-variables 五件套一同引入（特色主题 Token 在 AppearanceVariable.css） |
+| `SenroAppearanceThemeDialog` | **全部主题选择弹窗**（`Others/Appearances/` 外观业务）。八档主题（浅色 / 深色 / 自动 / 森林 / 普菲森德开源 / 蝉鸣 / 枫叶 / 冰雪）卡片选择，圆形扩散切换动效 + 温馨文案驻留；配套 `useAppearance`（`initFromStorage` 启动恢复 / `setMode` 切换 / `calibrate` auto 校准）与 `configureAppearance`（自定义 localStorage 存储键）；⚠️ 须与 coding-rules/ui-variables 五件套一同引入（特色主题 Token 在 AppearanceVariable.css） |
 | `SenroDrawer` | 通用抽屉（侧滑 / 底滑）。`placement`：left 从左往右 / right 从右往左 / top 从上往下 / bottom 从下往上；页头 + 内容区 + footer 插槽；`v-model` 显隐，Teleport 挂 body；`size` 控宽/高；`zIndex` 对齐全站弹层档位 |
 | `SenroCoverCurtain` | 封面幕布。壁纸 + 标题 + 进入；`syncFooter` + `useCoverCurtainVisible` 藏页脚（跨项目可关） |
 | `SenroCaptchaDialog` + `SenroSlideCaptcha` | 滑块验证码；`remoteWallpaper` / `wallpaperUrl` 可关远程底图或自定义图 |

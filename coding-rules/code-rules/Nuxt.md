@@ -1,5 +1,5 @@
 ---
-description: 森罗开源 · Nuxt.js 编码规范（SSR / SEO / 环境变量）
+description: 普菲森德开源 · Nuxt.js 编码规范（SSR / SEO / 环境变量）
 globs:
   - "**/nuxt.config.*"
   - "app/**/*.vue"
@@ -8,9 +8,9 @@ globs:
 alwaysApply: false
 ---
 
-<!-- !!!Nuxt 编码规范 · 森罗开源 -->
+<!-- !!!Nuxt 编码规范 · 普菲森德开源 -->
 
-# Nuxt.js 编码规范（森罗开源）
+# Nuxt.js 编码规范（普菲森德开源）
 
 > **何时加载**：仓库含 `nuxt.config.*`、`pages/` 或 `app/` 时加载——**本规则库前端主栈之一**（覆盖 `Vue3.md` 的通用约定仍适用）。  
 > **配套**：`QualityBaseline.md` · `Design.md` · `../ui-variables/` · `Components.md`；命中云能力再叠 `../cloudbase/`。  
@@ -97,4 +97,4 @@ css: [
 
 ---
 
-*森罗开源 · code-rules 插槽 · Nuxt 主栈 · 2026-12-09*
+*普菲森德开源 · code-rules 插槽 · Nuxt 主栈 · 2026-12-09*

@@ -1,14 +1,14 @@
 ---
-description: 森罗开源 · Vue 3 + TypeScript + SCSS 编码规范
+description: 普菲森德开源 · Vue 3 + TypeScript + SCSS 编码规范
 globs:
   - "**/*.vue"
   - "**/*.ts"
 alwaysApply: false
 ---
 
-<!-- !!!Vue3 编码规范 · 森罗开源 -->
+<!-- !!!Vue3 编码规范 · 普菲森德开源 -->
 
-# Vue 3 · TypeScript · SCSS 编码规范（森罗开源）
+# Vue 3 · TypeScript · SCSS 编码规范（普菲森德开源）
 
 > **何时加载**：仓库含 `*.vue` / `<script setup lang="ts">`（非 Nuxt）时加载——**本规则库前端主栈之一**。Nuxt 项目加载 `Nuxt.md`（本文件通用约定仍适用）。  
 > **配套**：`QualityBaseline.md` · `Design.md` · `../ui-variables/` · `Components.md`（coding-ui 接入标准）；命中云能力再叠 `../cloudbase/`。  
@@ -77,4 +77,4 @@ const emit = defineEmits<{ change: [value: string] }>()
 
 ---
 
-*森罗开源 · code-rules 插槽 · Vue3+TS+SCSS 主栈 · 2026-12-09*
+*普菲森德开源 · code-rules 插槽 · Vue3+TS+SCSS 主栈 · 2026-12-09*

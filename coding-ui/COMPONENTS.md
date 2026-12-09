@@ -1,7 +1,7 @@
 # coding-ui · 组件库规则（COMPONENTS.md）
 
 > **何时加载**：仅 **新增 / 修改 coding-ui 可复用组件** 时加载本文件。业务页「选用已有组件」优先只读 `README.md` 速查表。  
-> **定位**：森罗开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3 + TypeScript + SCSS / Nuxt.js**。  
+> **定位**：普菲森德开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3 + TypeScript + SCSS / Nuxt.js**。  
 > **调度**：`AGENTS.md` 场景表。配套：`README.md` · `coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`（按需）。  
 > **语言**：简体中文 · **品牌**：senro / coding-ui
 
@@ -11,7 +11,7 @@
 
 | 判定 | 落点 |
 |------|------|
-| **可复用型 UI**（森罗开源生态内 Vue 3 / Nuxt 3 可拷贝复用） | `coding-ui/<分类>/`（本库） |
+| **可复用型 UI**（普菲森德开源生态内 Vue 3 / Nuxt 3 可拷贝复用） | `coding-ui/<分类>/`（本库） |
 | **单页面 / 单业务模块专属**（如 PortfolioCover、ToolsCover） | `components/<业务域>/` |
 | **纯业务数据渲染**（绑定业务 json 结构的视图） | `components/<业务域>/` |
 
@@ -80,7 +80,7 @@
 4. **动效**：过渡用 `--dur-fast` / `--dur-base` + `--ease-apple`；入场复用全局 `anim` 工具类；`@keyframes` 用 `senro-` 前缀命名；复杂动效需响应 `prefers-reduced-motion`
 5. **浮层规范**：任何弹层（下拉 / 气泡 / 弹窗 / 预览）必须 `Teleport to="body"` + `fixed` 定位 + 主动计算视口边界（参照 SenroTooltip / SenroSelect / SenroCard 描述浮层）；层级档位：SenroTooltip/下拉 `200~1400`，弹窗类参照 SenroDialog
 6. **外观业务约定（2026-11）**：
-   - 基础双外观（浅 / 深）Token 维护在 `ThemeVariable.css`；特色主题（森林 / 森罗开源AI生态 / 蝉鸣 / 枫叶 / 冰雪）维护在 `AppearanceVariable.css`——组件一律不感知具体主题，只引用 Token
+   - 基础双外观（浅 / 深）Token 维护在 `ThemeVariable.css`；特色主题（森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪）维护在 `AppearanceVariable.css`——组件一律不感知具体主题，只引用 Token
    - **遮罩层**统一走 `--overlay`（弹窗全屏遮罩）/ `--overlay-thin`（毛玻璃轻遮罩），禁止各自字面量
    - **主色光晕 / 发光**用 `color-mix(in srgb, var(--primary…) N%, transparent)` 生成，随主题联动，禁止写死品牌蓝 `rgba`
    - 功能固定色（验证码 canvas 风景、取色器色板、代码高亮语法色、时钟 / 机器人拟物、沉浸式查看器黑底白 UI 等「组件内容实体」）允许固定，但须注释说明刻意不随主题
@@ -119,4 +119,4 @@
 
 ---
 
-*森罗开源 coding-ui · 与 AGENTS.md / coding-rules 配套 · 2026-11-18*
+*普菲森德开源 coding-ui · 与 AGENTS.md / coding-rules 配套 · 2026-11-18*

@@ -8,9 +8,9 @@ globs:
 alwaysApply: false
 ---
 
-<!-- !!!CloudBase · 森罗开源 · 按需加载 -->
+<!-- !!!CloudBase · 普菲森德开源 · 按需加载 -->
 
-# 腾讯云 CloudBase 编码规范（森罗开源）
+# 腾讯云 CloudBase 编码规范（普菲森德开源）
 
 > **何时加载**：涉及 CloudBase **接入 / 云函数 / 文档型数据库 / PostgreSQL / 云存储 / 身份认证** 时加载本文件。纯前端 UI、与云无关的业务逻辑**不加载**。  
 > **资源点约束**：凡涉及数据库调用 / 实时订阅 / 云函数规模 / 存储存取的设计决策，须叠加同目录 [`ResourceSaving.md`](./ResourceSaving.md)（套餐资源点年度额度有限，节省优先）。  
@@ -135,4 +135,4 @@ tcb env list && tcb env use <envId>
 
 ---
 
-*权威接入步骤随时以 https://docs.cloudbase.net/skill.md 为准 · 森罗开源 · cloudbase 插槽 · 2026-11-29*
+*权威接入步骤随时以 https://docs.cloudbase.net/skill.md 为准 · 普菲森德开源 · cloudbase 插槽 · 2026-11-29*

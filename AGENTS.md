@@ -2,9 +2,9 @@
 
 > **Language / 语言**：简体中文（本文件为唯一入口）
 
-# 森罗开源 · AI 编码规则入口
+# 普菲森德开源 · AI 编码规则入口
 
-本文件是 **森罗开源（senro）** 生态 AI 编码的**唯一入口与加载调度表**。
+本文件是 **普菲森德开源（senro）** 生态 AI 编码的**唯一入口与加载调度表**。
 
 > **专属定位（本规则库定制范围）**  
 > - **前端主栈**：**Vue 3 + TypeScript + SCSS**（`<script setup lang="ts">` · `<style lang="scss" scoped>`）  
@@ -23,7 +23,7 @@
 > - **运行时接入**：`coding-ui/index.ts` 插件装载时**自动引入** `coding-rules/ui-variables` 五件套样式（含外观特色主题 `AppearanceVariable.css`）；Vue 3 业务仓 `main.ts` 仅需 `app.use(codingUI)`；Nuxt 可用插件 / `css` 数组等效接入。  
 > - **按需加载**：`coding-tools` 属三件套资产（随仓携带），但 Agent **仅在命中工具场景**时读其 README/单份 md，未命中时**禁止**通读灌入上下文。
 
-协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 森罗开源。  
+协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 普菲森德开源。  
 **Git 提交说明 / 右侧润色提交说明：必须简体中文**（见 `.cursor/rules/git-commit-zh.mdc`）。
 
 ---
@@ -127,4 +127,4 @@
 
 ---
 
-*森罗开源 · senro · Vue3+TS+SCSS / Nuxt / CloudBase 专属 · 按需加载优先 · 2026-12-09*
+*普菲森德开源 · senro · Vue3+TS+SCSS / Nuxt / CloudBase 专属 · 按需加载优先 · 2026-12-09*

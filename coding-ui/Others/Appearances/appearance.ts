@@ -41,7 +41,7 @@ export const APPEARANCE_THEME_LABELS: Record<AppearanceMode, string> = {
   light: '浅色',
   dark: '深色',
   forest: '森林',
-  'senro-ai': '森罗开源',
+  'senro-ai': '普菲森德开源',
   cicada: '蝉鸣',
   maple: '枫叶',
   ice: '冰雪',
