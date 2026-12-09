@@ -1,10 +1,11 @@
 # 森罗开源 · coding-tools（AI 编码工具手册）
 
-> **定位**：面向 **Vue 3 + TypeScript**（及同生态 Web/Electron）的**开源工具速查库**。  
+> **定位**：面向 **Vue 3 + TypeScript + SCSS · Nuxt.js**（及同生态 Web/Electron）的**开源工具速查库**，与 **腾讯云 CloudBase** 业务仓配套使用。  
 > 供 Agent 在命中具体技术场景时**按需打开单份手册**，避免凭记忆选错库或通读依赖文档。  
-> **不是**业务依赖清单：收录 ≠ 本仓已安装；引入前先看「何时使用 / 何时不用」，并与 `coding-ui` / 现有工具对齐。
+> **不是**业务依赖清单：收录 ≠ 本仓已安装；引入前先看「何时使用 / 何时不用」，并与 `coding-ui` / 现有工具对齐。  
+> **不做**：React / 非 Vue 生态工具主推。
 
-协作语言：`zh-CN`。调度入口：根目录 [`AGENTS.md`](../AGENTS.md)。
+协作语言：`zh-CN`。调度入口：根目录 [`AGENTS.md`](../AGENTS.md)（Vue3+TS+SCSS / Nuxt / CloudBase 专属）。
 
 ---
 

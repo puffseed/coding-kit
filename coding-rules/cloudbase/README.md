@@ -1,7 +1,8 @@
 # 插槽三 · 腾讯云 CloudBase 生态（cloudbase）
 
-> **定位**：本插槽是 **腾讯云 CloudBase（云开发）** 的 AI 编码规则层——云函数、文档型数据库（NoSQL）、PostgreSQL 数据库、云存储、身份认证的编码约定，以及资源点节省与云函数部署确认。
-> **何时加载**：任务命中 CloudBase（`cloudfunctions/**`、`cloudbaserc.*`、云 SDK 调用、云数据库 / 云存储 / Auth）时叠加；纯前端 UI 任务**不加载**。
+> **定位**：本插槽是 **腾讯云 CloudBase（云开发）** 的 AI 编码规则层——云函数、文档型数据库（NoSQL）、PostgreSQL 数据库、云存储、身份认证的编码约定，以及资源点节省与云函数部署确认。  
+> **生态搭配**：与本规则库前端主栈 **Vue 3 + TypeScript + SCSS / Nuxt.js** 协同使用（前端调用约定见 `../code-rules/Vue3.md` · `Nuxt.md`）。  
+> **何时加载**：任务命中 CloudBase（`cloudfunctions/**`、`cloudbaserc.*`、云 SDK 调用、云数据库 / 云存储 / Auth）时叠加；纯前端 UI 任务**不加载**。  
 > **协作语言**：简体中文。品牌：senro。
 
 ---

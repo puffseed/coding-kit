@@ -12,8 +12,9 @@ alwaysApply: false
 
 # Nuxt.js 编码规范（森罗开源）
 
-> **何时加载**：仓库含 `nuxt.config.*`、`pages/` 或 `app/` 时加载（覆盖 `Vue3.md` 的通用约定仍适用）。  
-> **配套**：`QualityBaseline.md` · `Design.md` · `../ui-variables/` · `Components.md`。  
+> **何时加载**：仓库含 `nuxt.config.*`、`pages/` 或 `app/` 时加载——**本规则库前端主栈之一**（覆盖 `Vue3.md` 的通用约定仍适用）。  
+> **配套**：`QualityBaseline.md` · `Design.md` · `../ui-variables/` · `Components.md`；命中云能力再叠 `../cloudbase/`。  
+> **语言 / 类型 / 样式**：TypeScript + SCSS 优先（`nuxt.config.ts`、`<script setup lang="ts">`、`<style lang="scss" scoped>`、`vue-tsc`）。  
 > **冲突**：以目标业务仓库已定稿实现为准。语言：简体中文。品牌：senro。
 
 ---
@@ -77,14 +78,23 @@ css: [
 
 ---
 
-## 7. 自检清单
+## 7. 与 CloudBase（Nuxt 侧）
 
-- [ ] SSR / 客户端边界正确（浏览器 API 有 `<ClientOnly>` / `onMounted` 守卫）
-- [ ] SEO meta 已注入；环境变量前缀合规
-- [ ] 自动导入与显式 import 风格与仓库一致
-- [ ] 全局 CSS 引入顺序：Theme → Appearance → System → Reset → Animation → 应用
-- [ ] 路由变更已同步预渲染 / 部署策略
+- 浏览器专用 CloudBase SDK / 登录态：仅客户端插件或 `<ClientOnly>` / `onMounted` 路径初始化，避免 SSR 误触。
+- 服务端可调用的能力放 `server/`（或经云函数代理）；密钥进 `runtimeConfig.private`，**永不** `NUXT_PUBLIC_*`。
+- 资源点、禁 watch、云函数部署确认以 `../cloudbase/` 为准（命中时必载）。
 
 ---
 
-*森罗开源 · code-rules 插槽 · 2026-11-29*
+## 8. 自检清单
+
+- [ ] SSR / 客户端边界正确（浏览器 API 有 `<ClientOnly>` / `onMounted` 守卫）
+- [ ] SEO meta 已注入；环境变量前缀合规；typecheck 通过
+- [ ] 自动导入与显式 import 风格与仓库一致
+- [ ] 全局 CSS 引入顺序：Theme → Appearance → System → Reset → Animation → 应用
+- [ ] 路由变更已同步预渲染 / 部署策略
+- [ ] 命中 CloudBase 时已叠 cloudbase 插槽；SDK 未在 SSR 顶层裸初始化
+
+---
+
+*森罗开源 · code-rules 插槽 · Nuxt 主栈 · 2026-12-09*

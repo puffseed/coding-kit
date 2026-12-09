@@ -9,7 +9,8 @@ alwaysApply: true
 # AI 编码行为准则（森罗开源）
 
 > **何时加载**：任意**改代码**任务开始前必读（体积小，可全文加载）。纯问答可不加载。  
-> 与 `QualityBaseline.md`、技术栈文件（`Vanilla.md` / `Vue3.md` / `Nuxt.md` **仅加载当前仓库命中的一个**）、`../ui-variables/`（命中 UI Token 时）、`../cloudbase/`（命中腾讯云 CloudBase 时）按场景叠加使用。  
+> **本库专属主栈**：Vue 3 + TypeScript + SCSS · Nuxt.js · 腾讯云 CloudBase。  
+> 与 `QualityBaseline.md`、技术栈文件（**优先** `Vue3.md` / `Nuxt.md`；`Vanilla.md` 仅静态兼容；**仅加载当前仓库命中的一个**）、`../ui-variables/`（命中 UI Token 时）、`../cloudbase/`（命中腾讯云 CloudBase 时）按场景叠加使用。  
 > **协作语言**：简体中文。**权衡**：谨慎优于速度；简单任务自行判断。品牌：senro。
 
 ---
@@ -24,7 +25,7 @@ alwaysApply: true
 - 如果存在多种解读方式，逐一列出——不要默默选择。
 - 如果有更简单的方案，说出来。在必要时提出质疑。
 - 如果有不清晰的地方，停下来。指出哪里让人困惑。然后提问。
-- 先识别技术栈（原生 / Vue 3 / Nuxt）再动手。
+- 先识别技术栈（默认 Vue 3 + TS 或 Nuxt；CloudBase 是否命中；仅静态碎片才用 Vanilla）再动手。
 
 ## 2. 简洁优先
 

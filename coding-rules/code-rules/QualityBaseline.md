@@ -9,7 +9,7 @@ alwaysApply: false
 # 代码规范 · 质量 · 可维护性基线（森罗开源）
 
 > **何时加载**：编写 / 修改**业务代码**时加载；纯问答、纯打开 PreView、只改文案且无逻辑时**可不加载**。  
-> **适用范围**：原生（HTML / CSS / JavaScript）· Vue 3 · Nuxt.js 项目；与命中的技术栈文件（`Vanilla.md` / `Vue3.md` / `Nuxt.md`）同时生效。  
+> **适用范围**：**Vue 3 + TypeScript + SCSS · Nuxt.js**（主栈）；静态无框架碎片可叠 `Vanilla.md`。与命中的技术栈文件（`Vue3.md` / `Nuxt.md` / 兼容 `Vanilla.md`）同时生效。  
 > **冲突**：以目标业务仓库已定稿配置为准。注释仅关键处（见 `CodeConduct.md` §5）。语言：简体中文。
 
 ---
@@ -36,8 +36,8 @@ alwaysApply: false
 
 | 技术 | 格式化 | Lint / 静态检查 | 类型 / 其它 |
 |------|--------|-----------------|------------|
-| TS / Vue 3 / Nuxt | Prettier | ESLint（+ `eslint-plugin-vue` 等） | `tsc` / `vue-tsc` |
-| 原生 HTML / CSS / JS | Prettier | ESLint（若有） / Stylelint（若有） | — |
+| **Vue 3 + TS / Nuxt（主栈）** | Prettier | ESLint（+ `eslint-plugin-vue` 等） | `vue-tsc` / `tsc`（**必跑**） |
+| 静态 HTML / CSS / JS（兼容） | Prettier | ESLint（若有） / Stylelint（若有） | — |
 
 ### 1.3 目录结构统一（模块分层）
 

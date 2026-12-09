@@ -1,8 +1,9 @@
 # coding-ui · 森罗开源可复用 UI 组件库
 
-> **森罗开源 coding-ui**：Vue 3 / Nuxt 3 可复用 UI（`<script setup>` + TypeScript + SCSS scoped）。  
+> **森罗开源 coding-ui**：**Vue 3 + TypeScript + SCSS / Nuxt.js** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）。  
 > **按需加载**：选用组件 → 本 README 速查即可；**改组件实现** → 再载 `COMPONENTS.md` + DESIGN / Token。调度见 `AGENTS.md`。  
 > **规则**：`coding-rules/code-rules/Components.md` · **总入口**：`AGENTS.md` · **视觉 / Token**：`coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`  
+> **云协同**：可与腾讯云 CloudBase 业务仓同仓使用；组件本身不绑定云 SDK。  
 > **语言**：简体中文。
 
 ---
@@ -11,9 +12,9 @@
 
 | 层级 | 说明 |
 |------|------|
-| `AGENTS.md` | 生态 AI 编码入口与技术栈识别 |
+| `AGENTS.md` | Vue3+TS+SCSS / Nuxt / CloudBase 专属入口与按需加载调度 |
 | `coding-rules/` | 插槽可拔插规则库：代码规则 / 界面变量 / CloudBase / AI 接入 |
-| **`coding-ui/`（本库）** | 可复用 UI；不写死业务路由与站点品牌 |
+| **`coding-ui/`（本库）** | Vue 3 / Nuxt + SCSS 可复用 UI；不写死业务路由与站点品牌 |
 | 业务仓 `components/` | 单业务域专属视图 |
 
 ---

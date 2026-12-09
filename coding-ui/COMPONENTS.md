@@ -1,8 +1,8 @@
 # coding-ui · 组件库规则（COMPONENTS.md）
 
 > **何时加载**：仅 **新增 / 修改 coding-ui 可复用组件** 时加载本文件。业务页「选用已有组件」优先只读 `README.md` 速查表。  
-> **定位**：森罗开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）。  
-> **调度**：`AGENTS.md` 场景表。配套：`README.md` · `DESIGN.md` · `WebVariable/`（按需）。  
+> **定位**：森罗开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3 + TypeScript + SCSS / Nuxt.js**。  
+> **调度**：`AGENTS.md` 场景表。配套：`README.md` · `coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`（按需）。  
 > **语言**：简体中文 · **品牌**：senro / coding-ui
 
 ---
@@ -21,7 +21,7 @@
 2. **品牌 / 路由 / 二维码等由调用方注入**：props、`configure*`、或业务仓 `plugins` 注入
 3. **业务逻辑单文件自包含**：组件专属逻辑（剪贴板 / 农历 / 验证码底图 / 字体加载 / 组合式 / 状态机）一律内联进组件 SFC——纯函数与实例态放 `<script setup>`，模块级单例与对外组合式 API 放普通 `<script>` 块具名导出（如 SenroFeedbackToast.vue 导出 useFeedbackToast）；不设独立 .ts 文件暴露在目录下，复制单个组件即开箱即用。例外：`Others/Appearances/`（外观业务：组件 + 逻辑 + 统一出口 index.ts 成套维护）
 4. **行为型组件只提供能力**：打开窗口、关标签、幕布计数等；站点规则在业务仓配置
-5. **Token 依赖 WebVariable**：目标项目需引入同等 CSS 变量（或提供兼容 Token）
+5. **Token 依赖 ui-variables**：目标项目需引入 `coding-rules/ui-variables` 五件套（或经 `coding-ui` 根插件自动引入）
 
 **新增组件流程**：优先封装进 coding-ui → 由使用者指定分类目录 → 按本规则编写 → 同步更新 `coding-ui/README.md` 组件速查表。
 

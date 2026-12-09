@@ -17,7 +17,7 @@ alwaysApply: false
 > **何时加载**：仅 **UI / 布局 / 主题 / 响应式** 任务；纯逻辑 API 任务**不加载**本文件。  
 > **Token**：改具体色值 / 间距时只读 `../ui-variables/` 相关文件或 `VariableRegistry.md` 对应表，禁止整目录灌入。  
 > **PreView**：浏览器打开验收，禁止把 HTML 全文喂给 AI。  
-> **适用范围**：原生 / Vue 3 / Nuxt.js（TS + SCSS 优先）。  
+> **适用范围**：**Vue 3 + TypeScript + SCSS / Nuxt.js**（主栈，`<style lang="scss" scoped>`）；静态预览页可参考同套 Token。  
 > **调度**：根目录 `AGENTS.md` 场景表。品牌：senro / coding-ui。语言：简体中文。
 
 ---
@@ -54,7 +54,7 @@ pages/ 或 views/          # 页面级样式（仅对应页面内）
 
 | 技术栈 | 全局 CSS 引入方式 | 组件样式隔离 |
 |--------|------------------|-------------|
-| 原生 HTML/CSS/JS | `<link>` 于 `index.html` | BEM / 页面级 `<style>` |
+| 静态 HTML/CSS/JS（兼容） | `<link>` 于 `index.html` | BEM / 页面级 `<style>` |
 | Vue 3 | 入口 `main.ts` 中 `import` | `<style scoped>` / SCSS scoped |
 | Nuxt.js | `app.vue` `<style>` 或 `nuxt.config.ts` 的 `css` 数组（SSR 端正确注入） | `<style scoped>` / 布局模块内 |
 
