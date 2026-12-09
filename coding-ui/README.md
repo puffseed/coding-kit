@@ -1,0 +1,233 @@
+# coding-ui · 森罗开源可复用 UI 组件库
+
+> **森罗开源 coding-ui**：Vue 3 / Nuxt 3 可复用 UI（`<script setup>` + TypeScript + SCSS scoped）。  
+> **按需加载**：选用组件 → 本 README 速查即可；**改组件实现** → 再载 `COMPONENTS.md` + DESIGN / Token。调度见 `AGENTS.md`。  
+> **规则**：`coding-rules/code-rules/Components.md` · **总入口**：`AGENTS.md` · **视觉 / Token**：`coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`  
+> **语言**：简体中文。
+
+---
+
+## 在森罗开源生态中的位置
+
+| 层级 | 说明 |
+|------|------|
+| `AGENTS.md` | 生态 AI 编码入口与技术栈识别 |
+| `coding-rules/` | 插槽可拔插规则库：代码规则 / 界面变量 / CloudBase / AI 接入 |
+| **`coding-ui/`（本库）** | 可复用 UI；不写死业务路由与站点品牌 |
+| 业务仓 `components/` | 单业务域专属视图 |
+
+---
+
+## 快速上手
+
+### 本仓（Nuxt 自动导入）
+
+组件经 `nuxt.config.ts` 自动导入（`pathPrefix: false`），模板内**直接用文件名调用**：
+
+```vue
+<template>
+  <SenroButton type="primary" round size="large" @click="handleEnter">进入作品集</SenroButton>
+  <SenroSectionTitle title="基本信息" />
+  <SenroInput v-model="keyword" size="small" placeholder="搜索" clearable />
+  <SenroCard title="项目一" :cover-image="cover" card-description="简介" @action="openDetail" />
+  <SenroLoading :site-name="pageSet.header.title" />
+  <SenroSiteIntro :logo="pageSet.header.logo" :site-name="pageSet.header.title" slogan="一人公司 · AI 与设计" />
+</template>
+```
+
+本站业务注入示例见 `plugins/coding-ui.client.ts`（SenroBrowserWindow 路由）与 `app.vue`（SenroSiteIntro / SenroLoading / 幕布页脚）。
+
+### 迁到其他项目
+
+1. 拷贝三件套 `coding-rules/` + `coding-tools/` + `coding-ui/`（**缺一不可**）+ 编码入口 `AGENTS.md`
+2. `main.ts` 三行接入根入口（组件注册 + ui-variables 五件套样式 + 外观初始化一步完成）：
+
+   ```ts
+   import codingUI from '@/coding-ui'
+
+   app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
+   ```
+
+3. 品牌 / 文案 / 二维码等全部经 **props** 传入，勿改组件内默认业务
+4. 另开窗口关标签：业务仓调用 `configureBrowserWindow({ routes })`
+5. 封面幕布藏页脚：应用根使用 `useCoverCurtainVisible()`
+6. Toast：根节点挂载 `<SenroFeedbackToast />`，业务调用 `useFeedbackToast().notify`
+
+类型引用：
+
+```ts
+import type { SenroButtonSize, SenroTagType } from '@/coding-ui/Basics/SenroButton.vue'
+import { configureBrowserWindow, openBrowserWindow } from '@/coding-ui/Datas/SenroBrowserWindow.vue'
+import { useFeedbackToast } from '@/coding-ui/Notices/SenroFeedbackToast.vue'
+import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组合式）
+```
+
+---
+
+## 目录结构
+
+```
+coding-ui/
+├── index.ts         ★ 根入口（Vue 插件：app.use 一步完成组件注册 + 五件套样式 + 外观初始化）
+├── Basics/          基础元素（按钮 · 标题 · 图标原子件）
+├── ConceptualEle/   概念元素（可配置 IP 装饰）
+├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · SenroCodeBlock · SenroBrowserWindow）
+├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
+├── Forms/           表单录入（一切带 v-model 的输入型组件）
+├── Navigations/     导航类（SenroTabbar · SenroQuickSwitch · SenroBreadcrumb · SenroSidebarMenu · SenroNavMenu）
+├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 SenroFeedbackToast.vue）
+├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 SenroFilePreview）
+│   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
+├── LargeModel/      大模型对话（回答加载 · 提问条 · Markdown 编辑器）
+├── Animation/       过渡动画件（全屏模糊扫过等，行为型 play API）
+├── COMPONENTS.md    ★ 组件库规则（唯一规则入口）
+└── README.md        本文件
+```
+
+---
+
+## 组件速查表
+
+### Basics · 基础元素
+
+| 组件 | 说明 |
+|------|------|
+| `SenroButton` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/32/24）· round/circle/block/loading |
+| `SenroCategory` | 分类选择器。chip 胶囊 / segmented 分段两种形态，带计数徽标；segmented 选中态为 Pearl 玻璃质感主题色滑块（对齐 SenroButton 圆角主要按钮） |
+| `SenroFilter` | 筛选。漏斗小图标 + 下拉单选，`v-model` 绑定筛选值（空串 = 全部） |
+| `SenroSectionTitle` | 全局标题。四级（L1 24px / L2 20px / L3 16px / L4 14px）· 变体（bar/accent/icon/line/ears）· 副标题与元信息 |
+| `SenroCopyIcon` | 复制图标。库内 clipboard + 可选 SenroFeedbackToast（`notify` prop） |
+| `SenroDeleteIcon` / `SenroRemoveIcon` / `SenroCloseIcon` | 删除 / 移除 / 关闭图标原子件 |
+| `SenroHelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · SenroTooltip 提示） |
+| `SenroRefreshIcon` | 刷新图标按钮（环形箭头 · SenroTooltip；方形描边钮对齐 SenroFilter，图形默认 16px） |
+| `SenroEyedropper` | 吸管取色图标（size=命中区，图形 54% 内缩对齐 SenroCloseIcon；`@pick` 回抛 hex） |
+| `SenroClickPop` | 核心价值观点击彩蛋件 |
+
+### Forms · 表单录入
+
+| 组件 | 说明 |
+|------|------|
+| `SenroInput` | 输入框。单行 / 密码 / 文本域 / 原生类型透传 · 清空 / 字数统计 / 前后缀插槽 |
+| `SenroTextarea` | 多行文本域 |
+| `SenroSelect` | 选择器。自绘下拉（Teleport 到 body）· 分组 / 键盘导航 / 清空；`placement="top"` 向上展开（贴近视口底部防遮挡） |
+| `SenroSearch` | 搜索框。折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
+| `SenroSlider` | 滑块。进度填充轨道 + 圆形拇指，三档尺寸 |
+| `SenroCounter` | 计数器。`[-] 输入 [+]` 步进器，min/max/step 钳制 |
+| `SenroColorPicker` | 颜色选择器（目录 `Forms/SenroColorPicker/`，色值类型 `colors.types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
+| `SenroDatetime` | 日期时间选择 |
+| `SenroImageUpload` | 图片上传。dropzone / button / inline（预览+移除+上传）三形态；体积超限内置提示 |
+| `SenroSwitch` | 开关。46×24 滑轨；`type="default"` Pearl 质感 ✕/✓ 图标滑块（缺省）/ `type="exquisite"` 精美样式（success 绿实色胶囊 + 纯白圆点滑块 + 左侧状态圆点，圆点与开关左右间距 12px）；基础用法 / 禁用状态 |
+| `SenroFilesUpload` | 文件上传（涂鸦文件袋）。点击 / 拖拽录入 + 回显（类型徽标 / 体积 / 移除）；音频·字体·图片·文档·视频常用格式；maxCount / maxSizeMB 校验，error 事件抛文案 |
+
+### Datas · 数据展示
+
+| 组件 | 说明 |
+|------|------|
+| `SenroCard` | 封面媒体卡片。16:9 封面（骨架屏 + 三级兜底链）+ 悬浮遮罩操作 + 描述浮层；`@action` 由业务接管 |
+| `SenroTag` | 标签。五语义色 × light/dark/plain 效果 × 三尺寸，可关闭 |
+| `SenroPagination` | 分页。总数 + 页码 + 每页档位（内置 small SenroSelect） |
+| `SenroProgressBar` | 进度条。`label-inside` 内嵌白底描边标签块（左侧标签 + 填充条占余宽，标签列样式收编组件）；外置 `showText` 模式保持兼容；`color` / `stroke-width` 自定义，`ariaLabel` 无障碍 |
+| `SenroStatCard` | 统计卡片。顶部指标色描边 + 渐染底 + 38px 图标底座；默认直驱主题主色族 Token（`--primary` / `--primary-bg` / `--primary-border`，随外观换肤联动），`accent` / `tint` 可注入色值或 Token 链覆盖（如语义色 `var(--warning)`）；插槽 `#icon` / `#label` / `#value` / `#hint` 拔插 |
+| `SenroTable` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（SenroEmpty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
+| `SenroLayoutSwitch` | 布局切换。表格 / 卡片小图标组 + SenroTooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
+| `SenroEmpty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
+| `SenroLazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
+| `SenroBrowserWindow` | 浏览器窗口（可复用）。`<SenroBrowserWindow to>` 另开标签；业务仓 `configureBrowserWindow({ routes })` 注入返回关标签路径。API：`openBrowserWindow` / `closeBrowserWindow` / `isBrowserWindowRoute` / `handleBrowserWindowBack` |
+| `SenroCodeBlock` | 语雀风格代码块。悬停展开标题栏；底边中点可隐藏标题栏专显代码；语言 / 风格 / 更多悬停浮层；行号 + contenteditable；`maxHeightPx` 可封顶滚动；`v-model` 正文 |
+| `SenroCornerRibbon` | 卡片角标，两态：`basic` 基础角标（默认，贴角扁平标签）/ `ribbon` 立体绶带（45° 折角投影 + 呼吸发光可关）；`color` / `corner`；绶带尺寸以 `--cr-size`（缺省 68px）等比缩放 |
+| `SenroMarquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
+
+### SenroFilePreview · 文件预览
+
+| 组件 | 说明 |
+|------|------|
+| `SenroFilePreview` | 统一入口。按 `type` / 扩展名分发 PDF、Word 或 PPT；不支持类型走 SenroEmpty 缺省 |
+| `SenroPdfPreview` | PDF 内嵌预览（浏览器原生 iframe）。工具栏新窗口 / 下载；默认高度 `clamp(360px, 70dvh, 800px)`，平板 / 移动工具栏自适应 |
+| `SenroWordPreview` | Word / PPT / Excel 内嵌预览（Office Online embed）。**src 须公网 HTTPS**；工具栏新窗口 / 下载；三端响应式同 SenroPdfPreview |
+| `SenroImageViewer` | 图片查看器（全屏灯箱：上下张 / 比例裁剪 / 旋转 / 缩放 / 导出下载） |
+| `SenroMediaPreview` | 音频 / 视频预览（原生 audio / video，移动端手势与全屏原生支持）；失败缺省 + 新窗口兜底 |
+| `SenroFontPreview` | 字体预览（FontFace；默认中英文 pangram，可用 `sampleLines` 注入品牌样张）；失败缺省 |
+| `SenroTextPreview` | 文本预览（txt / csv / rtf 等宽换行展示；上限 2MB） |
+| `SenroMarkdownPreview` | Markdown 渲染预览（md-editor-v3 MdPreview，github 主题，深浅色跟随站点外观；上限 5MB） |
+| `SenroHtmlPreview` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载，页内交互 / 锚点 / 重载可用；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
+
+```vue
+<ClientOnly>
+  <SenroFilePreview src="https://cdn.example.com/resume.docx" title="个人简历" @error="notify" />
+</ClientOnly>
+```
+
+### Navigations · 导航
+
+| 组件 | 说明 |
+|------|------|
+| `SenroTabbar` | 底部标签栏。胶囊玻璃条 + 图标上 / 文字下，fixed 底部居中可调 zIndex；选中经 `@change` 交业务接管；桌面端（≥1025px）自动隐藏 |
+| `SenroQuickSwitch` | 快捷切换选择器。点击展开 / 收起 + Teleport 下拉面板（fixed 定位、滚动跟随；点击外部 / Esc 关闭）；支持 featured 突出项（强调色 + 徽标）与 `#icon` 作用域插槽 |
+| `SenroBreadcrumb` | 面包屑。模块名称 / 菜单名称（current 加粗强调，缺省仅模块名）；`divided` 前置竖线；默认插槽追加扩展内容 |
+| `SenroSidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 SenroNavMenu 组合 |
+| `SenroNavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + SenroTooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
+
+### Notices · 反馈提示
+
+| 组件 | 说明 |
+|------|------|
+| `SenroTooltip` | 气泡提示（Teleport + fixed；12 向定位：上/下/左/右 × 左中右或上中下；视口边界自适应） |
+| `SenroFeedbackToast` | 全局操作反馈吐司（useFeedbackToast composable 驱动；组合式内联于组件普通 script 块导出） |
+| `SenroLoading` | 全屏加载（目录 `Notices/SenroLoading/`）。`siteName` 由业务注入；时效函数 `resolveSenroLoadingTiming` 经根入口 / 目录 barrel 导出 |
+| `SenroSegmented` | 分段切换（轻量视图切换） |
+| `SenroMessageAlert` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
+| `SenroNoticeBoard` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 手动关闭，艺术色经组件 Token 接入外观换肤） |
+
+### Others · 组合交互件
+
+| 组件 | 说明 |
+|------|------|
+| `SenroDialog` | 通用弹窗（模态对话框统一基座）。页头（标题 + 关闭小图标）+ 内容区（超高内部滚动）+ 页脚（footer 插槽或缺省 取消/确定）；`v-model` 显隐，Teleport 挂 body；默认仅关闭 / 取消 / Esc 可关（点遮罩需显式 `maskClosable`），打开锁页面滚动；`zIndex` 对齐全站弹层档位（前台 1000 / 后台 3100 / 叠层 3200）；遮罩 dim / blur 双风格、glass 毛玻璃卡片 |
+| `SenroAppearanceThemeDialog` | **全部主题选择弹窗**（`Others/Appearances/` 外观业务）。八档主题（浅色 / 深色 / 自动 / 森林 / 森罗开源 / 蝉鸣 / 枫叶 / 冰雪）卡片选择，圆形扩散切换动效 + 温馨文案驻留；配套 `useAppearance`（`initFromStorage` 启动恢复 / `setMode` 切换 / `calibrate` auto 校准）与 `configureAppearance`（自定义 localStorage 存储键）；⚠️ 须与 coding-rules/ui-variables 五件套一同引入（特色主题 Token 在 AppearanceVariable.css） |
+| `SenroDrawer` | 通用抽屉（侧滑 / 底滑）。`placement`：left 从左往右 / right 从右往左 / top 从上往下 / bottom 从下往上；页头 + 内容区 + footer 插槽；`v-model` 显隐，Teleport 挂 body；`size` 控宽/高；`zIndex` 对齐全站弹层档位 |
+| `SenroCoverCurtain` | 封面幕布。壁纸 + 标题 + 进入；`syncFooter` + `useCoverCurtainVisible` 藏页脚（跨项目可关） |
+| `SenroCaptchaDialog` + `SenroSlideCaptcha` | 滑块验证码；`remoteWallpaper` / `wallpaperUrl` 可关远程底图或自定义图 |
+| `SenroDeleteConfirm` | 删除确认气泡 |
+| `SenroBackToTop` | 返回顶部 |
+| `SenroSiteIntro` | 进站开场。`logo` / `siteName` / `slogan` / `skip` / `routeName` / `skipRouteNames` 由业务注入（不强制 vue-router） |
+| `SenroSkillItem` | 软件技能图标项（图标三档尺寸 + SenroTooltip 全名） |
+| `SenroQrOverlay` | 二维码弹窗。自建 Teleport 壳；`src` / `tip` 由业务传入 |
+| `SenroClock` | 模拟时钟。刻度表盘 + 时 / 分 / 秒三针，JS 每秒走时；`size` 控制直径 |
+| `SenroKeyboard` | Mac 键盘概念元素（六行键位数据驱动渲染；`pressedCodes` 外部键位联动高亮） |
+
+### Animation · 过渡动画
+
+| 组件 | 说明 |
+|------|------|
+| `SenroBlurWipe` | 全屏模糊扫过。垂直磨砂帘横向扫过（`backdrop-filter` + mask 羽化）；`play('ltr'\|'rtl')` 触发左→右 / 右→左；默认约 1.7s，`duration` / `blur` / `bandWidth` / `zIndex` 可配；`@start` / `@end`；`prefers-reduced-motion` 降级短促淡雾 |
+
+### ConceptualEle · 概念元素
+
+| 组件 | 说明 |
+|------|------|
+| `SenroRobot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
+
+### LargeModel · 大模型对话
+
+| 组件 | 说明 |
+|------|------|
+| `SenroAnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
+| `SenroAiPromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `SenroEditor` | Markdown 编辑器（md-editor-v3）。编辑 / 只读预览；`#toolbar-extra` / `#ai` / `#footer` 预留 AI 拓展；保存 / 插图经事件交业务 |
+
+---
+
+## 尺寸体系
+
+| 档位 | 高度 | 字号 |
+|------|------|------|
+| `large` | 36px | 输入 14px · 占位 12px |
+| `default` | 32px | 输入 14px · 占位 12px |
+| `small` | 24px | **12px（强制）** |
+
+## 新增组件流程
+
+1. 判定边界：跨业务通用 → coding-ui；单业务专属 → `components/<业务域>/`
+2. 由使用者指定分类目录（Basics / Forms / Datas / SenroFilePreview / Notices / Others / Navigations / ConceptualEle / LargeModel / Animation）
+3. 按 `COMPONENTS.md` 规则编写（文档头 + Token 样式 + senro- 前缀 + 无障碍）
+4. 全局搜重名 → 注册即生效（自动导入）→ **同步更新本文件速查表**
