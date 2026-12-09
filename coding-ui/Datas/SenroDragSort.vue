@@ -60,6 +60,13 @@ const props = withDefaults(
     handleTitle?: string
     /** 落点校验（返回 false 则不可落在该目标上） */
     canDrop?: DragSortCanDrop | null
+    /**
+     * 落点方位轴向：
+     * - xy（默认）：四边最近侧（适合网格 / 横纵混排）
+     * - y：仅按垂直中点判 top/bottom（纵向列表，避免贴左右缘时误判 left/right）
+     * - x：仅按水平中点判 left/right
+     */
+    axis?: 'xy' | 'y' | 'x'
   }>(),
   {
     mode: 'armed',
@@ -68,6 +75,7 @@ const props = withDefaults(
     itemKey: '',
     handleTitle: '拖拽排序',
     canDrop: null,
+    axis: 'xy',
   },
 )
 
@@ -108,6 +116,14 @@ function resolveDropEdge(event: DragEvent, el: HTMLElement): DragSortDropEdge {
   const rect = el.getBoundingClientRect()
   const x = event.clientX - rect.left
   const y = event.clientY - rect.top
+  // 纵向列表：只按垂直中点判定，避免宽卡片贴左右缘时误判为 left/right
+  if (props.axis === 'y') {
+    return y < rect.height / 2 ? 'top' : 'bottom'
+  }
+  // 横向列表：只按水平中点判定
+  if (props.axis === 'x') {
+    return x < rect.width / 2 ? 'left' : 'right'
+  }
   const toLeft = Math.max(0, x)
   const toRight = Math.max(0, rect.width - x)
   const toTop = Math.max(0, y)
