@@ -63,11 +63,11 @@
   --header-bg: rgba(233, 246, 236, 0.82);
   --footer-bg: #edf5ec;
 
-  /*! 公告板海报艺术色（SenroNoticeBoard 组件 Token）：板面苔绿 + 林间深绿调 */
+  /*! 公告板海报艺术色（NoticeBoard 组件 Token）：板面苔绿 + 林间深绿调 */
   --senro-notice-face: #58b383;
   --senro-notice-face-deep: #123c26;
 
-  /*! 滚动屏走字色（SenroMarquee 组件 Token）：苔绿 LED 发光字 */
+  /*! 滚动屏走字色（Marquee 组件 Token）：苔绿 LED 发光字 */
   --senro-marquee-text: #8fe6b0;
   --senro-marquee-glow: rgba(88, 179, 131, 0.55);
 }
@@ -126,11 +126,11 @@
   --header-bg: rgba(233, 242, 255, 0.82);
   --footer-bg: #eaf2fe;
 
-  /*! 公告板海报艺术色（SenroNoticeBoard 组件 Token）：板面算力蓝 + 深海蓝调 */
+  /*! 公告板海报艺术色（NoticeBoard 组件 Token）：板面算力蓝 + 深海蓝调 */
   --senro-notice-face: #5cb0f2;
   --senro-notice-face-deep: #0a2f52;
 
-  /*! 滚动屏走字色（SenroMarquee 组件 Token）：算力蓝 LED 发光字 */
+  /*! 滚动屏走字色（Marquee 组件 Token）：算力蓝 LED 发光字 */
   --senro-marquee-text: #74c4ff;
   --senro-marquee-glow: rgba(24, 144, 255, 0.5);
 }
@@ -184,11 +184,11 @@
   --header-bg: rgba(244, 250, 232, 0.82);
   --footer-bg: #f1f7e6;
 
-  /*! 公告板海报艺术色（SenroNoticeBoard 组件 Token）：板面竹青 + 枝叶深绿调 */
+  /*! 公告板海报艺术色（NoticeBoard 组件 Token）：板面竹青 + 枝叶深绿调 */
   --senro-notice-face: #94c455;
   --senro-notice-face-deep: #31460c;
 
-  /*! 滚动屏走字色（SenroMarquee 组件 Token）：竹青 LED 发光字 */
+  /*! 滚动屏走字色（Marquee 组件 Token）：竹青 LED 发光字 */
   --senro-marquee-text: #cdf37e;
   --senro-marquee-glow: rgba(160, 217, 17, 0.5);
 }
@@ -242,11 +242,11 @@
   --header-bg: rgba(251, 240, 232, 0.82);
   --footer-bg: #f8efe7;
 
-  /*! 公告板海报艺术色（SenroNoticeBoard 组件 Token）：板面枫橙 + 深秋赭调 */
+  /*! 公告板海报艺术色（NoticeBoard 组件 Token）：板面枫橙 + 深秋赭调 */
   --senro-notice-face: #ee9163;
   --senro-notice-face-deep: #541f0c;
 
-  /*! 滚动屏走字色（SenroMarquee 组件 Token）：暖橙 LED 发光字 */
+  /*! 滚动屏走字色（Marquee 组件 Token）：暖橙 LED 发光字 */
   --senro-marquee-text: #ffb27f;
   --senro-marquee-glow: rgba(232, 104, 58, 0.5);
 }
@@ -300,11 +300,11 @@
   --header-bg: rgba(236, 244, 250, 0.82);
   --footer-bg: #ecf3f9;
 
-  /*! 公告板海报艺术色（SenroNoticeBoard 组件 Token）：板面冰川蓝 + 深渊蓝调 */
+  /*! 公告板海报艺术色（NoticeBoard 组件 Token）：板面冰川蓝 + 深渊蓝调 */
   --senro-notice-face: #74b5df;
   --senro-notice-face-deep: #0f3450;
 
-  /*! 滚动屏走字色（SenroMarquee 组件 Token）：冰蓝 LED 发光字 */
+  /*! 滚动屏走字色（Marquee 组件 Token）：冰蓝 LED 发光字 */
   --senro-marquee-text: #93d6f8;
   --senro-marquee-glow: rgba(79, 159, 214, 0.5);
 }

@@ -26,63 +26,63 @@ import '../coding-rules/ui-variables/ProjectReset.css'
 import '../coding-rules/ui-variables/Animation.css'
 
 /* ===== 全局组件（app.component 注册集） ===== */
-import SenroButton from './Basics/SenroButton.vue'
-import SenroCloseIcon from './Basics/SenroCloseIcon.vue'
-import SenroSectionTitle from './Basics/SenroSectionTitle.vue'
-import SenroGrid from './Basics/SenroGrid.vue'
-import SenroInput from './Forms/SenroInput.vue'
-import SenroSearch from './Forms/SenroSearch.vue'
-import SenroSelect from './Forms/SenroSelect.vue'
-import SenroFilesUpload from './Forms/SenroFilesUpload.vue'
-import SenroCheckbox from './Forms/SenroCheckbox.vue'
-import SenroDatetime from './Forms/SenroDatetime.vue'
-import SenroRadio from './Forms/SenroRadio.vue'
-import SenroTooltip from './Notices/SenroTooltip.vue'
-import SenroFeedbackToast from './Notices/SenroFeedbackToast.vue'
-import SenroMessageAlert from './Notices/SenroMessageAlert.vue'
-import SenroSegmented from './Notices/SenroSegmented.vue'
-import SenroConfirmBox from './Notices/SenroConfirmBox.vue'
-import SenroDialog from './Others/SenroDialog.vue'
-import SenroDrawer from './Others/SenroDrawer.vue'
-import SenroEmpty from './Datas/SenroEmpty.vue'
-import SenroTag from './Datas/SenroTag.vue'
-import SenroCornerRibbon from './Datas/SenroCornerRibbon.vue'
-import SenroStatCard from './Datas/SenroStatCard.vue'
-import SenroActionBar from './Datas/SenroActionBar.vue'
-import SenroDragSort from './Datas/SenroDragSort.vue'
-import SenroMarquee from './Datas/SenroMarquee.vue'
-import SenroAiPromptBar from './LargeModel/SenroAiPromptBar.vue'
-import SenroAnswerLoading from './LargeModel/SenroAnswerLoading.vue'
+import Button from './Basics/Button.vue'
+import CloseIcon from './Basics/CloseIcon.vue'
+import SectionTitle from './Basics/SectionTitle.vue'
+import Grid from './Basics/Grid.vue'
+import Input from './Forms/Input.vue'
+import Search from './Forms/Search.vue'
+import Select from './Forms/Select.vue'
+import FilesUpload from './Forms/FilesUpload.vue'
+import Checkbox from './Forms/Checkbox.vue'
+import Datetime from './Forms/Datetime.vue'
+import Radio from './Forms/Radio.vue'
+import Tooltip from './Notices/Tooltip.vue'
+import FeedbackToast from './Notices/FeedbackToast.vue'
+import MessageAlert from './Notices/MessageAlert.vue'
+import Segmented from './Notices/Segmented.vue'
+import ConfirmBox from './Notices/ConfirmBox.vue'
+import Dialog from './Others/Dialog.vue'
+import Drawer from './Others/Drawer.vue'
+import Empty from './Datas/Empty.vue'
+import Tag from './Datas/Tag.vue'
+import CornerRibbon from './Datas/CornerRibbon.vue'
+import StatCard from './Datas/StatCard.vue'
+import ActionBar from './Datas/ActionBar.vue'
+import DragSort from './Datas/DragSort.vue'
+import Marquee from './Datas/Marquee.vue'
+import AiPromptBar from './LargeModel/AiPromptBar.vue'
+import AnswerLoading from './LargeModel/AnswerLoading.vue'
 
 /** 全局注册的组件表（键 = 组件名，值 = 组件定义；与各 .vue 的 defineOptions name 一致） */
 const components = {
-  SenroButton,
-  SenroCloseIcon,
-  SenroSectionTitle,
-  SenroGrid,
-  SenroInput,
-  SenroSearch,
-  SenroSelect,
-  SenroFilesUpload,
-  SenroCheckbox,
-  SenroDatetime,
-  SenroRadio,
-  SenroTooltip,
-  SenroFeedbackToast,
-  SenroMessageAlert,
-  SenroSegmented,
-  SenroConfirmBox,
-  SenroDialog,
-  SenroDrawer,
-  SenroEmpty,
-  SenroTag,
-  SenroCornerRibbon,
-  SenroStatCard,
-  SenroActionBar,
-  SenroDragSort,
-  SenroMarquee,
-  SenroAiPromptBar,
-  SenroAnswerLoading,
+  Button,
+  CloseIcon,
+  SectionTitle,
+  Grid,
+  Input,
+  Search,
+  Select,
+  FilesUpload,
+  Checkbox,
+  Datetime,
+  Radio,
+  Tooltip,
+  FeedbackToast,
+  MessageAlert,
+  Segmented,
+  ConfirmBox,
+  Dialog,
+  Drawer,
+  Empty,
+  Tag,
+  CornerRibbon,
+  StatCard,
+  ActionBar,
+  DragSort,
+  Marquee,
+  AiPromptBar,
+  AnswerLoading,
 } as const
 
 export interface CodingUIPluginOptions {
@@ -114,17 +114,17 @@ export default codingUI
 /* ===== 业务侧按需引用（组合式与类型） ===== */
 export { configureAppearance, useAppearance }
 export type { Appearance, AppearanceMode } from './Others/Appearances'
-export { useFeedbackToast } from './Notices/SenroFeedbackToast.vue'
-export { useCoverCurtainVisible } from './Others/SenroCoverCurtain.vue'
+export { useFeedbackToast } from './Notices/FeedbackToast.vue'
+export { useCoverCurtainVisible } from './Others/CoverCurtain.vue'
 export {
-  resolveSenroLoadingTiming,
-  SENRO_LOADING_DRAW_DELAY_MS,
-  SENRO_LOADING_TARGET_MS,
-} from './Notices/SenroLoading'
-export type { SenroLoadingTiming } from './Notices/SenroLoading'
+  resolveLoadingTiming,
+  LOADING_DRAW_DELAY_MS,
+  LOADING_TARGET_MS,
+} from './Notices/Loading'
+export type { LoadingTiming } from './Notices/Loading'
 export type {
   ColorGroupStop,
   ColorSolidValue,
   ColorGradientValue,
   ColorGroupValue,
-} from './Forms/SenroColorPicker'
+} from './Forms/ColorPicker'

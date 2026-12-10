@@ -77,7 +77,7 @@
 | 组件库规则 | `coding-ui/COMPONENTS.md` | 改可复用组件 |
 | 组件速查 | `coding-ui/README.md` | 选用已有组件 |
 | **根入口（插件接入）** | `coding-ui/index.ts`（Vue 插件 install：组件注册 + 五件套样式 + 外观初始化；选项 `appearanceStorageKey` / `appearanceAutoCalibrate`） | 业务仓接入 / 调整全局注册清单 |
-| **外观业务（弹窗 + 共享状态）** | `coding-ui/Others/Appearances/`（index.ts 出口 / appearance.ts 登记 / useAppearance.ts / SenroAppearanceThemeDialog.vue） | 外观接入 / 新增主题 / 存储键配置 |
+| **外观业务（弹窗 + 共享状态）** | `coding-ui/Others/Appearances/`（index.ts 出口 / appearance.ts 登记 / useAppearance.ts / AppearanceThemeDialog.vue） | 外观接入 / 新增主题 / 存储键配置 |
 | 官方 CloudBase Skill | https://docs.cloudbase.net/skill.md | 安装 Plugin·MCP·CLI、登录选环境（按需打开） |
 | **开源工具手册（三件套）** | `coding-tools/README.md` + 各分类下单工具 md | 随仓携带；仅场景命中时按需打开（动画/Anime/GSAP 等或 p5/D3/ECharts/Tiptap…）；动画分类见 `coding-tools/animation/` |
 
@@ -100,7 +100,7 @@
 
 ## 极简共性（免重复加载时可直接用）
 
-- **前端（Vue3 / Nuxt）**：TypeScript 优先；`<script setup lang="ts">`；样式默认 `<style lang="scss" scoped>` + ui-variables Token（`--fs-*` 必配 `--lh-*`）；业务 `handle*`；**新增弹窗正文必须自带四边齐备的内边距包裹层**（SenroDialog 仅提供头部/底部内边距，正文区默认贴边；上下边距严禁写 0、底部必须与页脚留距——详见 `code-rules/Components.md` SenroDialog 条）；**注释默认不写**，仅安全 / 权限、非直观业务规则、兼容 workaround、技术债四类关键处（`CodeConduct.md` §5），`senro：` 前缀仅顺带使用  
+- **前端（Vue3 / Nuxt）**：TypeScript 优先；`<script setup lang="ts">`；样式默认 `<style lang="scss" scoped>` + ui-variables Token（`--fs-*` 必配 `--lh-*`）；业务 `handle*`；**新增弹窗正文必须自带四边齐备的内边距包裹层**（Dialog 仅提供头部/底部内边距，正文区默认贴边；上下边距严禁写 0、底部必须与页脚留距——详见 `code-rules/Components.md` Dialog 条）；**注释默认不写**，仅安全 / 权限、非直观业务规则、兼容 workaround、技术债四类关键处（`CodeConduct.md` §5），`senro：` 前缀仅顺带使用  
 - **Nuxt**：浏览器 API 放客户端边界（`onMounted` / `<ClientOnly>`）；密钥永不进 `NUXT_PUBLIC_*`  
 - **接口**：统一信封 / 错误码；写操作幂等；密钥不进仓库  
 - **CloudBase**：先定国内/国际站；禁默认 `tcb deploy`、禁编造 envId；文档库整包更新用 `_.set`；PG 经 JSON 行通道注意布尔 / 大整数序列化出口归一化；删文件走清理链路；前端调用与 Vue3 / Nuxt 生命周期对齐（SSR 勿在服务端初始化仅浏览器 SDK）  

@@ -19,7 +19,7 @@
 
 1. **不写死站点业务**：禁止 `@/config`、`@/api`、业务路由（如 `/admin`）、站点品牌文案作为组件必选依赖
 2. **品牌 / 路由 / 二维码等由调用方注入**：props、`configure*`、或业务仓 `plugins` 注入
-3. **业务逻辑单文件自包含**：组件专属逻辑（剪贴板 / 农历 / 验证码底图 / 字体加载 / 组合式 / 状态机）一律内联进组件 SFC——纯函数与实例态放 `<script setup>`，模块级单例与对外组合式 API 放普通 `<script>` 块具名导出（如 SenroFeedbackToast.vue 导出 useFeedbackToast）；不设独立 .ts 文件暴露在目录下，复制单个组件即开箱即用。例外：`Others/Appearances/`（外观业务：组件 + 逻辑 + 统一出口 index.ts 成套维护）
+3. **业务逻辑单文件自包含**：组件专属逻辑（剪贴板 / 农历 / 验证码底图 / 字体加载 / 组合式 / 状态机）一律内联进组件 SFC——纯函数与实例态放 `<script setup>`，模块级单例与对外组合式 API 放普通 `<script>` 块具名导出（如 FeedbackToast.vue 导出 useFeedbackToast）；不设独立 .ts 文件暴露在目录下，复制单个组件即开箱即用。例外：`Others/Appearances/`（外观业务：组件 + 逻辑 + 统一出口 index.ts 成套维护）
 4. **行为型组件只提供能力**：打开窗口、关标签、幕布计数等；站点规则在业务仓配置
 5. **Token 依赖 ui-variables**：目标项目需引入 `coding-rules/ui-variables` 五件套（或经 `coding-ui` 根插件自动引入）
 
@@ -31,18 +31,18 @@
 
 | 目录 | 职责 | 组件 |
 |------|------|------|
-| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | SenroButton · SenroCategory · SenroFilter · SenroSectionTitle · SenroCloseIcon · SenroCopyIcon · SenroDeleteIcon · SenroRemoveIcon · SenroHelpIcon · SenroRefreshIcon · SenroEyedropper · SenroClickPop |
-| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | SenroInput · SenroTextarea · SenroSelect · SenroSearch · SenroSlider · SenroCounter · SenroColorPicker · SenroDatetime · SenroImageUpload · SenroSwitch · SenroFilesUpload |
-| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | SenroCard · SenroTag · SenroCornerRibbon · SenroPagination · SenroProgressBar · SenroStatCard · SenroTable · SenroLayoutSwitch · SenroEmpty · SenroLazyLoad · SenroDragSort · SenroMarkdownEditor · SenroCodeBlock · SenroActionBar · SenroBrowserWindow · SenroMarquee |
-| `Navigations/` | 导航类：底部标签栏、快捷切换选择器、分类下拉、面包屑、侧栏菜单、分组手风琴导航菜单 | SenroTabbar · SenroQuickSwitch · SenroNavDropdown · SenroBreadcrumb · SenroSidebarMenu · SenroNavMenu |
-| `Notices/` | 反馈提示：浮层提示、加载、轻切换 | SenroTooltip · SenroFeedbackToast（内联导出 useFeedbackToast） · **SenroLoading/**（组件 + senroLoadingTiming，同 Appearances 子目录模式） · SenroSegmented · SenroMessageAlert · SenroNoticeBoard · SenroConfirmBox |
-| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观业务等复杂组件 | SenroDialog · SenroDrawer · SenroCoverCurtain（内联幕布计数） · SenroCaptchaDialog · SenroSlideCaptcha（`remoteWallpaper` / `wallpaperUrl`） · SenroDeleteConfirm · SenroBackToTop · SenroSiteIntro（`skip` / `routeName`，弱化 vue-router） · SenroSkillItem · SenroQrOverlay · SenroClock · SenroKeyboard · SenroVisitNotice · Others/Appearances（SenroAppearanceThemeDialog · useAppearance · appearance） |
-| `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览（网页 · 平板 · 移动） | SenroFilePreview · SenroPdfPreview · SenroWordPreview · SenroImageViewer · SenroMediaPreview · SenroFontPreview（`sampleLines` 可注入样张） · SenroTextPreview · SenroMarkdownPreview · SenroHtmlPreview |
-| `ConceptualEle/` | 概念元素：**可选**品牌 IP 装饰件（不承载表单/数据语义；跨项目可不引入） | SenroRobot |
-| `Forms/SenroColorPicker/` | 取色器 + 色值类型同目录 | `SenroColorPicker.vue` · `colors.types.ts` · `index.ts`（`ColorGroupValue` 等；根入口再导出） |
-| `Forms/SenroColorGroup/` | 方块/渐变面板（供 ColorPicker） | `SenroColorGroup.vue` · `index.ts`（类型从 ColorPicker 目录引用） |
-| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | SenroAnswerLoading · SenroAiPromptBar · SenroEditor |
-| `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | SenroBlurWipe |
+| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Category · Filter · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · RemoveIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
+| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | Input · Textarea · Select · Search · Slider · Counter · ColorPicker · Datetime · ImageUpload · Switch · FilesUpload |
+| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerRibbon · Pagination · ProgressBar · StatCard · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee |
+| `Navigations/` | 导航类：底部标签栏、快捷切换选择器、分类下拉、面包屑、侧栏菜单、分组手风琴导航菜单 | Tabbar · QuickSwitch · NavDropdown · Breadcrumb · SidebarMenu · NavMenu |
+| `Notices/` | 反馈提示：浮层提示、加载、轻切换 | Tooltip · FeedbackToast（内联导出 useFeedbackToast） · **Loading/**（组件 + loadingTiming，同 Appearances 子目录模式） · Segmented · MessageAlert · NoticeBoard · ConfirmBox |
+| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观业务等复杂组件 | Dialog · Drawer · CoverCurtain（内联幕布计数） · CaptchaDialog · SlideCaptcha（`remoteWallpaper` / `wallpaperUrl`） · DeleteConfirm · BackToTop · SiteIntro（`skip` / `routeName`，弱化 vue-router） · SkillItem · QrOverlay · Clock · Keyboard · VisitNotice · Others/Appearances（AppearanceThemeDialog · useAppearance · appearance） |
+| `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览（网页 · 平板 · 移动） | FilePreview · PdfPreview · WordPreview · ImageViewer · MediaPreview · FontPreview（`sampleLines` 可注入样张） · TextPreview · MarkdownPreview · HtmlPreview |
+| `ConceptualEle/` | 概念元素：**可选**品牌 IP 装饰件（不承载表单/数据语义；跨项目可不引入） | Robot |
+| `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `colors.types.ts` · `index.ts`（`ColorGroupValue` 等；根入口再导出） |
+| `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `index.ts`（类型从 ColorPicker 目录引用） |
+| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | AnswerLoading · AiPromptBar · Editor |
+| `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe |
 
 归类原则：**按职责归类，不按使用页面归类**。一个组件只属于一个目录；拿不准时归 `Others/` 并在使用者确认后调整。
 
@@ -50,9 +50,9 @@
 
 ## 3. 命名规范
 
-- **文件名**：`PascalCase.vue`，通用语义名（`SenroButton.vue`、`SenroCard.vue`），禁带业务前缀（✗ `PortfolioButton.vue`）
-- **组件名（自动导入名）**：`coding-ui` 在 `nuxt.config.ts` 中以 `pathPrefix: false` 注册 → 模板内**直接用文件名**调用（`<SenroButton>`、`<SenroCard>`、`<SenroSectionTitle>`），无需 import；文件名即全局命名空间，**新增前必须先全局搜重名**
-- **类型导出**：对外类型统一 `Senro` 前缀（`SenroButtonSize`、`SenroTagType`），并在 `<script setup>` 顶层 `export type`
+- **文件名**：`PascalCase.vue`，通用语义名（`Button.vue`、`Card.vue`），禁带业务前缀（✗ `PortfolioButton.vue`）
+- **组件名（自动导入名）**：`coding-ui` 在 `nuxt.config.ts` 中以 `pathPrefix: false` 注册 → 模板内**直接用文件名**调用（`<Button>`、`<Card>`、`<SectionTitle>`），无需 import；文件名即全局命名空间，**新增前必须先全局搜重名**
+- **类型导出**：对外类型与组件同名语义（`ButtonSize`、`TagType`），**不加**品牌前缀；在 `<script setup>` 顶层 `export type`
 - **样式类**：`senro-` 前缀 + BEM：块 `senro-button`、元素 `senro-button__text`、修饰 `senro-button--primary`；同一组件内禁出现第二前缀
 - **事件**：业务语义事件用具名词（`change` / `enter` / `clear` / `close` / `action` / `detail`），动作回调函数 `handle` 前缀
 
@@ -78,7 +78,7 @@
 2. **1:1 作用域**：样式写在本组件 `<style lang="scss" scoped>` 内，全局 Token / reset / 动画只在 ui-variables 维护，组件内不重复定义
 3. **深色外观**：只用语义 Token（`--title` / `--surface`…），**禁止自行覆盖主题 Token**；`[data-theme='dark']` 适配由 Token 层自动完成，组件不需要写深色分支
 4. **动效**：过渡用 `--dur-fast` / `--dur-base` + `--ease-apple`；入场复用全局 `anim` 工具类；`@keyframes` 用 `senro-` 前缀命名；复杂动效需响应 `prefers-reduced-motion`
-5. **浮层规范**：任何弹层（下拉 / 气泡 / 弹窗 / 预览）必须 `Teleport to="body"` + `fixed` 定位 + 主动计算视口边界（参照 SenroTooltip / SenroSelect / SenroCard 描述浮层）；层级档位：SenroTooltip/下拉 `200~1400`，弹窗类参照 SenroDialog
+5. **浮层规范**：任何弹层（下拉 / 气泡 / 弹窗 / 预览）必须 `Teleport to="body"` + `fixed` 定位 + 主动计算视口边界（参照 Tooltip / Select / Card 描述浮层）；层级档位：Tooltip/下拉 `200~1400`，弹窗类参照 Dialog
 6. **外观业务约定（2026-11）**：
    - 基础双外观（浅 / 深）Token 维护在 `ThemeVariable.css`；特色主题（森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪）维护在 `AppearanceVariable.css`——组件一律不感知具体主题，只引用 Token
    - **遮罩层**统一走 `--overlay`（弹窗全屏遮罩）/ `--overlay-thin`（毛玻璃轻遮罩），禁止各自字面量
@@ -91,10 +91,10 @@
 ## 6. 组件编写规范（强制）
 
 1. **文档头**：每个 `.vue` 顶部必须有 `<!-- 业务说明 -->` 块：职责、能力清单、约定，附 **使用示例**（含必填 props 与事件）
-2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SenroSelectOption`）
-3. **v-model**：输入型组件用 `defineModel` / `update:modelValue` + `change` 事件组合（参照 SenroInput / SenroSelect / SenroSlider）；行为型组件用显式事件（如 SenroCard 的 `@action`）
+2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）
+3. **v-model**：输入型组件用 `defineModel` / `update:modelValue` + `change` 事件组合（参照 Input / Select / Slider）；行为型组件用显式事件（如 Card 的 `@action`）
 4. **副作用**：`window` / `document` 访问必须在 `onMounted` 之后（SSR 安全），监听器在 `onBeforeUnmount` / 浮层关闭时成对移除
-5. **无障碍**：可交互元素提供 `aria-label`、`:focus-visible` 焦点环（`outline: 2px solid var(--primary)`）、键盘可达（Enter/Space/方向键参照 SenroSelect / SenroDeleteConfirm）
+5. **无障碍**：可交互元素提供 `aria-label`、`:focus-visible` 焦点环（`outline: 2px solid var(--primary)`）、键盘可达（Enter/Space/方向键参照 Select / DeleteConfirm）
 6. **图标**：内联 SVG（`currentColor` 描边、`aria-hidden="true"`）或 iconfont 类；独立图标封装为 `*Icon.vue` 原子件放 `Basics/`
 7. **禁止事项**：✗ 业务文案 / 业务路由 / 业务数据结构写死为必选依赖 ✗ 从 `@/config`·`@/api`·业务 `components/` 硬导入 ✗ 在组件内请求业务接口
 8. **库内组合**：允许相对 / `@/coding-ui/...` 引用同库组件与 utils（Nuxt 亦可依赖 pathPrefix 自动导入）；跨库禁止倒依赖业务仓
@@ -103,10 +103,10 @@
 
 ## 7. 使用规则（业务侧）
 
-1. **直接调用**：模板内写全局名即可（`<SenroButton type="primary" round size="large">`），无需 import；如需类型引用：`import type { SenroButtonSize } from '@/coding-ui/Basics/SenroButton.vue'`
-2. **业务接管行为**：展示型组件（如 SenroCard）只派发语义事件（`@action`），跳转 / 弹窗等业务行为由调用方决定，禁止组件内写死路由
-3. **样式覆盖**：优先用 props / CSS 变量（如 SenroSearch 的 `--senro-search-expand`）；确需穿透时用 `:deep()` 并注释原因，禁止全局污染
-4. **间距与布局**：组件不自带外边距（Block 间距由父级布局负责）；确需内置节奏的（如 SenroSectionTitle 的 `spacing`）以 props 开关暴露
+1. **直接调用**：模板内写全局名即可（`<Button type="primary" round size="large">`），无需 import；如需类型引用：`import type { ButtonSize } from '@/coding-ui/Basics/Button.vue'`
+2. **业务接管行为**：展示型组件（如 Card）只派发语义事件（`@action`），跳转 / 弹窗等业务行为由调用方决定，禁止组件内写死路由
+3. **样式覆盖**：优先用 props / CSS 变量（如 Search 的 `--senro-search-expand`）；确需穿透时用 `:deep()` 并注释原因，禁止全局污染
+4. **间距与布局**：组件不自带外边距（Block 间距由父级布局负责）；确需内置节奏的（如 SectionTitle 的 `spacing`）以 props 开关暴露
 
 ---
 

@@ -21,7 +21,7 @@ npm i reka-ui
 ## Agent 要点
 
 1. Headless：只买行为与 a11y，样式走 `coding-rules/ui-variables`。
-2. 与 SenroDialog 等并存时统一焦点与 z-index 层叠约定。
+2. 与 Dialog 等并存时统一焦点与 z-index 层叠约定。
 3. 包名若迁移以 npm 当前名为准。
 
 ## 官方
