@@ -3,14 +3,15 @@
   - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（点击前往密钥管理）、
     右侧附件（SenroButton secondary + circle 圆形）+ 发送（SenroButton primary + round 圆角胶囊）
   - 模型徽章经 fetchAiActive('text') 探测生效厂商（未接入时展示引导态）
+  - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
 defineOptions({ name: 'SenroAiPromptBar' })
 
-import { computed, onMounted, ref, watch } from 'vue'
-import { fetchAiActive } from '~/utils/aiProviders'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { AI_ACTIVE_CHANGED_EVENT, fetchAiActive } from '~/utils/aiProviders'
 
 const props = withDefaults(
   defineProps<{
@@ -129,11 +130,28 @@ const providerName = ref('')
 const model = ref('')
 const aiReady = ref(false)
 
-onMounted(async () => {
+async function refreshActive() {
   const active = await fetchAiActive('text')
   providerName.value = active.providerName
   model.value = active.model
   aiReady.value = active.ready
+}
+
+function onAiActiveChanged() {
+  void refreshActive()
+}
+
+onMounted(() => {
+  void refreshActive()
+  if (typeof window !== 'undefined') {
+    window.addEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
+  }
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
+  }
 })
 
 /** 徽章文案：生效厂商 + 模型名（模型名过长截短，对齐 im「DS 快速」紧凑形态） */
@@ -196,12 +214,13 @@ function onImageChange(event: Event) {
           type="secondary"
           size="small"
           circle
-          aria-label="添加附件"
+          :aria-label="attachTitle || '添加附件'"
           :disabled="loading"
           @click="pickImage"
         >
           <template #icon>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
+            <!-- 上传箭头：稿件 / 附件统一用上传语义小图标（发送按钮左侧） -->
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg>
           </template>
         </SenroButton>
       </SenroTooltip>

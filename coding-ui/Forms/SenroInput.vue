@@ -354,6 +354,12 @@ defineExpose({ focus, control: controlRef })
     font-size: var(--fs-12);
     line-height: var(--lh-20);
   }
+
+  /* Edge / IE：隐藏原生密码可见切换与清除钮，避免与组件后缀眼睛图标叠成双眼睛 */
+  &::-ms-reveal,
+  &::-ms-clear {
+    display: none;
+  }
 }
 
 /* 移动端：输入字号提升到 16px，避免 iOS Safari 聚焦 <16px 输入框时强制缩放页面；占位仍保持 12px */
