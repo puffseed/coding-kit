@@ -116,9 +116,11 @@ const progressRatio = computed(() => {
         </span>
         <span v-if="direction === 'vertical' && index < safeItems.length - 1" class="senro-steps__vline" aria-hidden="true" />
       </div>
-      <div class="senro-steps__main">
-        <div class="senro-steps__title">{{ item.title }}</div>
-        <div v-if="!simple && item.description" class="senro-steps__desc">{{ item.description }}</div>
+      <div class="senro-steps__body">
+        <div class="senro-steps__main">
+          <div class="senro-steps__title">{{ item.title }}</div>
+          <div v-if="!simple && item.description" class="senro-steps__desc">{{ item.description }}</div>
+        </div>
         <div v-if="!simple" class="senro-steps__status">
           {{
             resolveStatus(index, item) === 'finish'
@@ -141,12 +143,15 @@ const progressRatio = computed(() => {
   width: 100%;
 
   /* 节点直径：与 &__node 宽高一致，供轨道垂直居中 */
-  --senro-steps-node: 1.5em;
+  --senro-steps-node: 24px;
   --senro-steps-track-h: 8px;
+
+  /* 横式状态行预估高度（徽标行高 + 与节点间距），供轨道底对齐 */
+  --senro-steps-status-block: calc(var(--size-12, 12px) + 22px);
 
   &--horizontal {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: space-between;
     gap: var(--size-8, 8px);
     padding-top: 0;
@@ -162,13 +167,20 @@ const progressRatio = computed(() => {
     position: absolute;
     left: 12px;
     right: 12px;
-    /* 与节点垂直居中：节点中心 − 轨道半高 */
-    top: calc(var(--senro-steps-node) / 2 - var(--senro-steps-track-h) / 2);
+    /* 横式：标题在上、节点居中、状态在下 → 轨道相对底部状态块对齐节点 */
+    top: auto;
+    bottom: calc(
+      var(--senro-steps-status-block) + var(--senro-steps-node) / 2 - var(--senro-steps-track-h) / 2
+    );
     height: var(--senro-steps-track-h);
     border-radius: 999px;
     background: var(--border, #535353);
     z-index: 0;
     overflow: hidden;
+  }
+
+  &--simple &__track {
+    bottom: calc(var(--senro-steps-node) / 2 - var(--senro-steps-track-h) / 2);
   }
 
   &__bar {
@@ -190,9 +202,38 @@ const progressRatio = computed(() => {
     min-width: 0;
   }
 
+  /* 横式：标题区 | 节点 | 状态 —— 1fr 顶对齐，节点与状态贴底同一基线 */
+  &--horizontal &__item {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    grid-template-areas:
+      'main'
+      'head'
+      'status';
+    justify-items: center;
+  }
+
+  &--horizontal &__body {
+    display: contents;
+  }
+
+  &--horizontal &__main {
+    grid-area: main;
+    align-self: start;
+    margin-bottom: var(--size-12, 12px);
+  }
+
+  &--horizontal &__head {
+    grid-area: head;
+  }
+
+  &--horizontal &__status {
+    grid-area: status;
+    margin-top: var(--size-12, 12px);
+  }
+
   &--vertical &__item {
     flex-direction: row;
-    /* 图2：左侧节点列拉满行高，节点在列内垂直居中对齐右侧内容 */
     align-items: stretch;
     text-align: left;
     margin-bottom: var(--size-32, 32px);
@@ -217,6 +258,23 @@ const progressRatio = computed(() => {
   &--vertical &__head {
     justify-content: center;
     align-self: stretch;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &--vertical &__body {
+    /* 竖式：标题/描述在左，状态标签在右（同一行） */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-8, 8px) var(--size-12, 12px);
+    margin-left: var(--size-12, 12px);
+    padding-bottom: var(--size-4, 4px);
+    flex: 1;
+    min-width: 0;
   }
 
   &__node {
@@ -253,17 +311,16 @@ const progressRatio = computed(() => {
   }
 
   &__main {
-    /* 图1：节点/轨道下方与文案拉开合适间距 */
-    margin-top: var(--size-16, 16px);
     min-width: 0;
   }
 
+  /* 竖式：标题与描述左右排布 */
   &--vertical &__main {
-    margin-top: 0;
-    margin-left: var(--size-12, 12px);
-    /* 节点居中后，文案块底部再留一点呼吸间距 */
-    padding-bottom: var(--size-4, 4px);
-    flex: 1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--size-8, 8px);
   }
 
   &__title {
@@ -279,14 +336,23 @@ const progressRatio = computed(() => {
     color: var(--muted);
   }
 
+  &--vertical &__desc {
+    margin-top: 0;
+  }
+
   &__status {
     display: inline-block;
-    margin-top: 4px;
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 12px;
+    line-height: 18px;
     background: var(--surface-muted, #f1f5f9);
     color: var(--muted);
+  }
+
+  &--vertical &__status {
+    margin-top: 0;
+    flex-shrink: 0;
   }
 
   .is-finish &__node,
