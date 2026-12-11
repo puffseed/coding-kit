@@ -94,6 +94,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Button` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/32/24）· round/circle/block/loading |
+| `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `Category` | 分类选择器。chip 胶囊 / segmented 分段两种形态，带计数徽标；segmented 选中态为 Pearl 玻璃质感主题色滑块（对齐 Button 圆角主要按钮） |
 | `Filter` | 筛选。漏斗小图标 + 下拉单选，`v-model` 绑定筛选值（空串 = 全部） |
 | `SectionTitle` | 全局标题。四级（L1 24px / L2 20px / L3 16px / L4 14px）· 变体（bar/accent/icon/line/ears）· 副标题与元信息 |
@@ -119,6 +120,9 @@ coding-ui/
 | `ImageUpload` | 图片上传。dropzone / button / inline（预览+移除+上传）三形态；体积超限内置提示 |
 | `Switch` | 开关。46×24 滑轨；`type="default"` Pearl 质感 ✕/✓ 图标滑块（缺省）/ `type="exquisite"` 精美样式（success 绿实色胶囊 + 纯白圆点滑块 + 左侧状态圆点，圆点与开关左右间距 12px）；基础用法 / 禁用状态 |
 | `FilesUpload` | 文件上传（涂鸦文件袋）。点击 / 拖拽录入 + 回显（类型徽标 / 体积 / 移除）；音频·字体·图片·文档·视频常用格式；maxCount / maxSizeMB 校验，error 事件抛文案 |
+| `Rate` | 评分。星标悬停预览 · 半星 · 区分/不区分颜色 · 辅助文字 texts · 只读/禁用 |
+| `Transfer` | 穿梭框。左右互传 · 全选 · `filterable` 搜索过滤 · 单项禁用；`v-model` 为右侧 key 数组 |
+| `Form` / `FormItem` | 表单容器 + 表单项。典型/行内 · 标签右对齐/顶部对齐 · rules 校验（含自定义 validator、数字类型）· 尺寸 · `validate` / `clearValidate` |
 
 ### Datas · 数据展示
 
@@ -137,6 +141,9 @@ coding-ui/
 | `CodeBlock` | 语雀风格代码块。悬停展开标题栏；底边中点可隐藏标题栏专显代码；语言 / 风格 / 更多悬停浮层；行号 + contenteditable；`maxHeightPx` 可封顶滚动；`v-model` 正文 |
 | `CornerRibbon` | 卡片角标，两态：`basic` 基础角标（默认，贴角扁平标签）/ `ribbon` 立体绶带（45° 折角投影 + 呼吸发光可关）；`color` / `corner`；绶带尺寸以 `--cr-size`（缺省 68px）等比缩放 |
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
+| `Tree` | 树形控件。展开折叠 · 复选（`show-checkbox`）· 默认展开/勾选 · 节点禁用；递归分支见 `TreeBranch.vue` |
+| `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
+| `Avatar` | 头像。circle/square · 尺寸三档或数字 · 图片/字符/图标 · 图片失败 fallback · `fit`（object-fit） |
 
 ### FilePreview · 文件预览
 
@@ -167,6 +174,8 @@ coding-ui/
 | `Breadcrumb` | 面包屑。模块名称 / 菜单名称（current 加粗强调，缺省仅模块名）；`divided` 前置竖线；默认插槽追加扩展内容 |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
+| `Tabs` | 标签页。滑块指示器跟手 · 尺寸三档 · 禁用项；`v-model` 绑定 name，`#panel` 渲染内容 |
+| `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### Notices · 反馈提示
 
@@ -195,6 +204,10 @@ coding-ui/
 | `QrOverlay` | 二维码弹窗。自建 Teleport 壳；`src` / `tip` 由业务传入 |
 | `Clock` | 模拟时钟。刻度表盘 + 时 / 分 / 秒三针，JS 每秒走时；`size` 控制直径 |
 | `Keyboard` | Mac 键盘概念元素（六行键位数据驱动渲染；`pressedCodes` 外部键位联动高亮） |
+| `Timeline` | 时间线。按时间戳排列 activity · completed/active/pending · 自定义节点色/尺寸/图标 · 时间戳侧旁或置顶 |
+| `Divider` | 分割线。水平/垂直 · 线上文案与左/中/右对齐 |
+| `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日 |
+| `Image` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
 
 ### Animation · 过渡动画
 

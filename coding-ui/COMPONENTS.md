@@ -31,12 +31,12 @@
 
 | 目录 | 职责 | 组件 |
 |------|------|------|
-| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Category · Filter · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · RemoveIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
-| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | Input · Textarea · Select · Search · Slider · Counter · ColorPicker · Datetime · ImageUpload · Switch · FilesUpload |
-| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerRibbon · Pagination · ProgressBar · StatCard · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee |
-| `Navigations/` | 导航类：底部标签栏、快捷切换选择器、分类下拉、面包屑、侧栏菜单、分组手风琴导航菜单 | Tabbar · QuickSwitch · NavDropdown · Breadcrumb · SidebarMenu · NavMenu |
+| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Link · Category · Filter · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · RemoveIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
+| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | Input · Textarea · Select · Search · Slider · Counter · ColorPicker · Datetime · ImageUpload · Switch · FilesUpload · Rate · Transfer · Form · FormItem |
+| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerRibbon · Pagination · ProgressBar · StatCard · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee · Tree · Badge · Avatar |
+| `Navigations/` | 导航类：底部标签栏、快捷切换、分类下拉、面包屑、侧栏菜单、分组导航、标签页、步骤条 | Tabbar · QuickSwitch · NavDropdown · Breadcrumb · SidebarMenu · NavMenu · Tabs · Steps |
 | `Notices/` | 反馈提示：浮层提示、加载、轻切换 | Tooltip · FeedbackToast（内联导出 useFeedbackToast） · **Loading/**（组件 + loadingTiming，同 Appearances 子目录模式） · Segmented · MessageAlert · NoticeBoard · ConfirmBox |
-| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观业务等复杂组件 | Dialog · Drawer · CoverCurtain（内联幕布计数） · CaptchaDialog · SlideCaptcha（`remoteWallpaper` / `wallpaperUrl`） · DeleteConfirm · BackToTop · SiteIntro（`skip` / `routeName`，弱化 vue-router） · SkillItem · QrOverlay · Clock · Keyboard · VisitNotice · Others/Appearances（AppearanceThemeDialog · useAppearance · appearance） |
+| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | Dialog · Drawer · CoverCurtain · CaptchaDialog · SlideCaptcha · DeleteConfirm · BackToTop · SiteIntro · SkillItem · QrOverlay · Clock · Keyboard · VisitNotice · Timeline · Divider · Calendar · Image · Others/Appearances |
 | `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览（网页 · 平板 · 移动） | FilePreview · PdfPreview · WordPreview · ImageViewer · MediaPreview · FontPreview（`sampleLines` 可注入样张） · TextPreview · MarkdownPreview · HtmlPreview |
 | `ConceptualEle/` | 概念元素：**可选**品牌 IP 装饰件（不承载表单/数据语义；跨项目可不引入） | Robot |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `colors.types.ts` · `index.ts`（`ColorGroupValue` 等；根入口再导出） |
