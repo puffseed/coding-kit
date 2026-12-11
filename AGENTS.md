@@ -100,7 +100,7 @@
 
 ## 极简共性（免重复加载时可直接用）
 
-- **前端（Vue3 / Nuxt）**：TypeScript 优先；`<script setup lang="ts">`；样式默认 `<style lang="scss" scoped>` + ui-variables Token（`--fs-*` 必配 `--lh-*`）；业务 `handle*`；**新增弹窗正文必须自带四边齐备的内边距包裹层**（Dialog 仅提供头部/底部内边距，正文区默认贴边；上下边距严禁写 0、底部必须与页脚留距——详见 `code-rules/Components.md` Dialog 条）；**注释默认不写**，仅安全 / 权限、非直观业务规则、兼容 workaround、技术债四类关键处（`CodeConduct.md` §5），`senro：` 前缀仅顺带使用  
+- **前端（Vue3 / Nuxt）**：TypeScript 优先；`<script setup lang="ts">`；样式默认 `<style lang="scss" scoped>` + ui-variables Token（`--fs-*` 必配 `--lh-*`）；业务 `handle*`；**Dialog 正文区默认四边 `padding: 16px`**（业务勿再叠同值边距；需贴边时显式 `padding: 0`——详见 `code-rules/Components.md` Dialog 条）；**注释默认不写**，仅安全 / 权限、非直观业务规则、兼容 workaround、技术债四类关键处（`CodeConduct.md` §5），`senro：` 前缀仅顺带使用  
 - **Nuxt**：浏览器 API 放客户端边界（`onMounted` / `<ClientOnly>`）；密钥永不进 `NUXT_PUBLIC_*`  
 - **接口**：统一信封 / 错误码；写操作幂等；密钥不进仓库  
 - **CloudBase**：先定国内/国际站；禁默认 `tcb deploy`、禁编造 envId；文档库整包更新用 `_.set`；PG 经 JSON 行通道注意布尔 / 大整数序列化出口归一化；删文件走清理链路；前端调用与 Vue3 / Nuxt 生命周期对齐（SSR 勿在服务端初始化仅浏览器 SDK）  

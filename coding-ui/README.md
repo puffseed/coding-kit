@@ -206,7 +206,7 @@ coding-ui/
 | `Keyboard` | Mac 键盘概念元素（六行键位数据驱动渲染；`pressedCodes` 外部键位联动高亮） |
 | `Timeline` | 时间线。按时间戳排列 activity · completed/active/pending · 自定义节点色/尺寸/图标 · 时间戳侧旁或置顶 |
 | `Divider` | 分割线。水平/垂直 · 线上文案与左/中/右对齐 |
-| `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日 |
+| `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日；艺术色经组件 Token 接入外观换肤 |
 | `Image` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
 
 ### Animation · 过渡动画
