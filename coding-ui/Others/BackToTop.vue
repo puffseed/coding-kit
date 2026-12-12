@@ -1,7 +1,7 @@
 <!--
   业务说明：返回顶部组件
   - 页面滚动超过 300px 时显示（传入 target 时监听指定滚动容器）
-  - 复用全局 Button 组件圆形按钮（circle + primary，Pearl 玻璃质感）
+  - 复用全局 Button 组件圆角胶囊（round + primary，Pearl 玻璃质感；纯图标 1:1）
   - 图标 / 「置顶」文字二选一渲染（悬停切换，触屏端文字常显），
     确保按钮内任意时刻只有一个 flex 子项，图标恒居圆心（不依赖 display:none 级联）
   - 固定定位在右下角，点击后平滑滚动到页面顶部
@@ -84,10 +84,10 @@ onUnmounted(() => {
 <template>
   <Teleport to="body">
     <Transition name="fade">
-      <!-- 返回顶部：按钮组件圆形按钮（Pearl 质感），图标与文字二选一渲染保证居中 -->
+      <!-- 返回顶部：按钮组件圆角胶囊（Pearl 质感），图标与文字二选一渲染保证居中 -->
       <Button
         v-if="visible"
-        circle
+        round
         type="primary"
         class="back-to-top"
         :style="right ? { right } : undefined"
@@ -118,7 +118,7 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss" scoped>
-/* 定位；按钮本体样式（正圆、玻璃光影、悬停、按压）全部由 Button 组件提供 */
+/* 定位；按钮本体样式（胶囊、玻璃光影、悬停、按压）全部由 Button 组件提供 */
 .back-to-top {
   position: fixed;
   right: var(--size-12);

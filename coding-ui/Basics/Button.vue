@@ -9,9 +9,10 @@
     光影结构：纯色底 + 三层内嵌光影 + 顶部椭圆光斑（::before）+ 渐变光泽（::after）
     + 文字底部渐隐（mask-image），悬停光斑上移 / 光泽下沉淡化 / 文字上浮，按下整体下沉
   - type="secondary"：浅底 + 细描边 + 深色文字，悬停浅灰底
-  - 约定：loading 与 disabled 时拦截 click 并阻止原生提交；尺寸三档（large 36px / default 32px / small 24px）；
-    round 圆角胶囊 / rounded 圆角按钮 / circle 圆形：circle 与 rounded 恒为 1:1；round 纯图标时同样 1:1（small=24×24 / default=32×32 / large=36×36），带文案仍为横向胶囊；
-    rounded 布局同 circle，圆角 --radius-sm（8px）；样式统一走站点 Token
+  - 约定：loading 与 disabled 时拦截 click 并阻止原生提交；尺寸三档（large 36px / default 30px / small 24px），
+    圆角统一 --radius-pill；
+    round 圆角胶囊 / rounded 圆角按钮：rounded 恒为 1:1；round 纯图标时同样 1:1（small=24×24 / default=30×30 / large=36×36），带文案仍为横向胶囊；
+    rounded 圆角 --radius-sm（8px）；样式统一走站点 Token
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Button' })
@@ -20,7 +21,7 @@ import { computed, useSlots } from 'vue'
 
 /** 按钮类型：primary 主题色（默认）/ success 成功 / info 信息 / warning 警告 / danger 危险 / secondary 次要 */
 export type ButtonType = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'secondary'
-/** 尺寸档位：large 36px / default 32px / small 24px */
+/** 尺寸档位：large 36px / default 30px / small 24px */
 export type ButtonSize = 'large' | 'default' | 'small'
 
 const props = withDefaults(
@@ -31,10 +32,8 @@ const props = withDefaults(
     size?: ButtonSize
     /** 圆角胶囊（纯图标时 1:1；强调态通常搭配 type=primary 玻璃质感；带文案时为横向胶囊） */
     round?: boolean
-    /** 圆角按钮（布局同 circle 恒 1:1；圆角 --radius-sm / 8px） */
+    /** 圆角按钮（布局恒 1:1；圆角 --radius-sm / 8px） */
     rounded?: boolean
-    /** 圆形按钮（宽随高 1:1） */
-    circle?: boolean
     /** 禁用 */
     disabled?: boolean
     /** 加载中 */
@@ -49,7 +48,6 @@ const props = withDefaults(
     size: 'default',
     round: false,
     rounded: false,
-    circle: false,
     disabled: false,
     loading: false,
     block: false,
@@ -67,9 +65,9 @@ const slots = useSlots()
 /** 是否为禁用态 */
 const isDisabled = computed(() => props.disabled || props.loading)
 
-/** 纯图标方钮：circle / rounded 恒为 1:1；圆角胶囊在无文案时同样 1:1（small=24×24） */
+/** 纯图标方钮：rounded 恒为 1:1；圆角胶囊在无文案时同样 1:1（small=24×24） */
 const isIconSquare = computed(
-  () => props.circle || props.rounded || (props.round && !slots.default),
+  () => props.rounded || (props.round && !slots.default),
 )
 
 /** 派发点击 */
@@ -92,7 +90,6 @@ function onClick(event: MouseEvent) {
       {
         'senro-button--round': round,
         'senro-button--rounded': rounded,
-        'senro-button--circle': circle,
         'senro-button--icon-square': isIconSquare,
         'senro-button--block': block,
         'senro-button--loading': loading,
@@ -107,7 +104,7 @@ function onClick(event: MouseEvent) {
     <span v-if="$slots.icon && !loading" class="senro-button__icon" aria-hidden="true">
       <slot name="icon" />
     </span>
-    <!-- 仅在提供默认插槽时渲染文案节点，避免空 span 挤偏纯图标圆形按钮的居中 -->
+    <!-- 仅在提供默认插槽时渲染文案节点，避免空 span 挤偏纯图标按钮的居中 -->
     <span v-if="$slots.default" class="senro-button__text">
       <slot />
     </span>
@@ -120,10 +117,10 @@ function onClick(event: MouseEvent) {
   align-items: center;
   justify-content: center;
   gap: var(--size-6);
-  height: var(--size-32);
+  height: var(--size-30);
   padding: 0 var(--size-16);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-family: inherit;
   font-size: var(--fs-12);
   line-height: var(--lh-20);
@@ -148,7 +145,13 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 尺寸：large 36px / default 32px（基线）/ small 24px ===== */
+/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px；圆角统一胶囊 ===== */
+.senro-button--default,
+.senro-button--large,
+.senro-button--small {
+  border-radius: var(--radius-pill);
+}
+
 .senro-button--large {
   height: var(--size-36);
   padding: 0 var(--size-20);
@@ -161,13 +164,12 @@ function onClick(event: MouseEvent) {
   padding: 0 var(--size-10);
   font-size: var(--fs-12);
   line-height: var(--lh-20);
-  border-radius: var(--radius-xs);
 }
 
-/* 移动端：提升触控目标（small 24→32、large 36→40），改善触屏点击精度 */
+/* 移动端：提升触控目标（small 24→30、large 36→40），改善触屏点击精度 */
 @media (max-width: 640px) {
   .senro-button--small {
-    height: var(--size-32);
+    height: var(--size-30);
     padding: 0 var(--size-12);
   }
 
@@ -330,29 +332,18 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 胶囊 / 圆角方钮 / 圆形 / 通栏 ===== */
+/* ===== 胶囊 / 圆角方钮 / 通栏 ===== */
 .senro-button--round {
   border-radius: var(--radius-pill);
 }
 
-/* 纯图标 + 圆角胶囊：1:1 时 pill 会看成正圆，改为 --size-10（10px）圆角 */
-.senro-button--round.senro-button--icon-square {
-  border-radius: var(--size-10);
-}
-
-/* 圆角按钮：布局同圆形（1:1），圆角 8px */
+/* 圆角按钮：布局 1:1，圆角 8px */
 .senro-button--rounded {
   border-radius: var(--radius-sm);
 }
 
-/* 圆形：始终正圆；圆角胶囊纯图标 / 圆角按钮：同样 1:1（避免左右 padding 拉成椭圆） */
-.senro-button--circle {
-  border-radius: 50%;
-}
-
-/* 圆形 / 圆角方钮 · 次要悬停：外观色底 + 细边框（--border-fine + 外观色） */
-.senro-button--secondary.senro-button--circle,
-.senro-button--secondary.senro-button--rounded {
+/* 1:1 方钮 · 次要悬停：外观色底 + 细边框（--border-fine + 外观色） */
+.senro-button--secondary.senro-button--icon-square {
   &:hover:not(.senro-button--disabled),
   &:active:not(.senro-button--disabled) {
     border: var(--border-fine) solid var(--primary);
@@ -362,11 +353,11 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* 1:1 方钮（circle / rounded，或 round 且无文案）：default=32 / large=36 / small=24 */
+/* 1:1 方钮（rounded，或 round 且无文案）：default=30 / large=36 / small=24 */
 .senro-button--icon-square {
-  width: var(--size-32);
-  min-width: var(--size-32);
-  max-width: var(--size-32);
+  width: var(--size-30);
+  min-width: var(--size-30);
+  max-width: var(--size-30);
   padding: 0;
   box-sizing: border-box;
   aspect-ratio: 1 / 1;

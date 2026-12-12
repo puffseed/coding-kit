@@ -13,7 +13,7 @@ alwaysApply: false
 # 原生 HTML5 / CSS / CSS3 / JavaScript 编码规范（普菲森德开源）
 
 > **地位**：**兼容层，非本规则库主栈**。主栈为 Vue 3 + TypeScript + SCSS / Nuxt.js。  
-> **何时加载**：仅仓库无框架信号（`index.html` + 原生 JS）、`PreView` 静态页或明确的无框架碎片任务时加载。Vue / Nuxt 业务**禁止**默认加载本文件。  
+> **何时加载**：仅仓库无框架信号（`index.html` + 原生 JS）或明确的无框架碎片任务时加载。Vue / Nuxt 业务**禁止**默认加载本文件。  
 > **配套**：`QualityBaseline.md`（通用基线）· `Design.md`（视觉与 Token 用法）· `../ui-variables/`（Token 权威源）。  
 > **冲突**：以目标业务仓库已定稿实现为准。语言：简体中文。品牌：senro。
 

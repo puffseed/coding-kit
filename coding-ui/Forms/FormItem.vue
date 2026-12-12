@@ -255,7 +255,7 @@ defineExpose({ validate: runValidate, clearValidate })
     padding-right: var(--size-12, 12px);
     color: var(--title);
     font-size: inherit;
-    line-height: var(--size-32, 32px);
+    line-height: var(--size-30, 30px);
     box-sizing: border-box;
   }
 

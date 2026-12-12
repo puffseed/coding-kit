@@ -65,7 +65,7 @@ app.use(codingUI, {
   → 打开 AGENTS.md，对照「场景 → 最小加载矩阵」
   → 只读「必载」列里的文件（通常 1～4 个）
   → 写代码 / 改 UI
-  → 未命中的插槽、PreView HTML、整本 coding-tools 一律不读
+  → 未命中的插槽、整本 coding-tools 一律不读
 ```
 
 **最常见起步组合**：
@@ -100,7 +100,6 @@ app.use(codingUI, {
 | 界面变量 | `ui-variables/` | 改色、间距、字号、动效、外观 |
 | CloudBase | `cloudbase/` | 云函数 / 文档库 / PG / 存储 / Auth |
 | 接入 AI | `ai-integration/` | API Key 录入与调用 |
-| 预览 | `PreView/` | **只在浏览器打开验收**，勿喂给 AI |
 
 #### `coding-ui/`
 
@@ -128,7 +127,7 @@ app.use(codingUI, {
 3. 样式只用 Token：`var(--*)`；`--fs-*` 配 `--lh-*`。  
 4. 弹窗正文自带四边内边距（见 `Components.md` SenroDialog）。  
 5. 若接 CloudBase：调用收敛到 `api/` / composable；SDK 勿在 SSR 顶层裸初始化。  
-6. 深浅色：浏览器打开 `coding-rules/PreView/*.html` 验收。
+6. 深浅色：运行时切换外观（`coding-ui` Appearances）验收。
 
 ---
 

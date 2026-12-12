@@ -5,7 +5,7 @@
     · 展开：聚焦或已有内容 → 约 0.36s 仅根节点 width 展开为完整主色胶囊（避免内部双重布局动画卡顿），
       白色文字 / 半透明白 placeholder，图标白色浮于左侧
   - 交互保留：悬停输入框 → 图标旋转 360°（0.2s）；悬停光斑上浮 / 光泽淡出（按钮悬停同构）；cursor: none
-  - 能力：v-model、可清空、尺寸三档（large 36px / default 32px / small 24px）、回车搜索、禁用
+  - 能力：v-model、可清空、尺寸三档（large 36px / default 30px / small 24px）、回车搜索、禁用
   - 外观接入：主色走 --primary / --primary-hover（随浅 / 深外观与五特色主题联动）
   - 约定：展开宽度可用 CSS 变量 --senro-search-expand 覆盖（如 100% 随容器）
 
@@ -17,7 +17,7 @@ defineOptions({ name: 'Search' })
 
 import { computed, ref } from 'vue'
 
-/** 搜索框尺寸：large 36px / default 32px / small 24px */
+/** 搜索框尺寸：large 36px / default 30px / small 24px */
 export type SearchSize = 'large' | 'default' | 'small'
 
 const props = withDefaults(
@@ -189,8 +189,8 @@ function clear() {
 
 <style lang="scss" scoped>
 .senro-search {
-  /* 尺寸变量（default：32px） */
-  --senro-box: var(--size-32);
+  /* 尺寸变量（default：30px） */
+  --senro-box: var(--size-30);
   --senro-expand: 290px;
   --senro-radius: var(--radius-sm);
   --senro-fs: var(--fs-14);
@@ -382,7 +382,7 @@ function clear() {
   }
 }
 
-/* ===== 尺寸：large 36px / default 32px（基线）/ small 24px ===== */
+/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
 .senro-search--large {
   --senro-box: var(--size-36);
   --senro-expand: 320px;

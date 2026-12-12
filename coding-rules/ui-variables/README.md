@@ -1,7 +1,7 @@
 # 插槽二 · 前端界面变量（ui-variables）
 
 本插槽是 **普菲森德开源** 前端 **设计 Token 唯一维护处**（**Apple 风格**）。业务组件只引用 `var(--*)`，不复制色板。  
-**按需加载**：改主题色 → `VariableRegistry.md` §二；改间距 / 字号 / 圆角 / 阴影 / 动效曲线 → §一；**新增外观特色主题** → §三 + `AppearanceVariable.css`；**禁止**一次读入本目录全部 CSS 文件。PreView HTML 勿喂给 AI。  
+**按需加载**：改主题色 → `VariableRegistry.md` §二；改间距 / 字号 / 圆角 / 阴影 / 动效曲线 → §一；**新增外观特色主题** → §三 + `AppearanceVariable.css`；**禁止**一次读入本目录全部 CSS 文件。  
 协作语言：简体中文。
 
 ---
@@ -23,10 +23,7 @@
 ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectReset.css → Animation.css → 应用级 CSS
 ```
 
-视觉验收（浏览器打开，勿把 HTML 全文喂给 AI）：
-
-- `../PreView/LightDesignSpec.html`
-- `../PreView/DarkDesignSpec.html`
+视觉验收：运行时切换浅色 / 深色与特色外观（`coding-ui` Appearances），或打开帮助「视觉组件」预览；勿通读 Token CSS 全文。
 
 ---
 
@@ -38,7 +35,7 @@ ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectR
 npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / SystemVariable.css 的 :root 变量值
 （或对 AI 说：「根据 VariableRegistry.md 同步 ui-variables 变量文件」）
         ↓
-打开 PreView 刷新验收
+运行时切换浅 / 深色与特色外观验收
 ```
 
 - **自动同步脚本**：仓库根 `scripts/sync-ui-variables.mjs`（`npm run sync:vars`）；`npm run sync:vars -- --check` 仅检测漂移不写入（可挂 pre-commit）。
@@ -81,7 +78,7 @@ npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / System
 我们团队要统一品牌色。请先把 @VariableRegistry.md §二「标准色」与相关功能色改成：
 - 主色 --primary: #______
 - hover / active / bg / border 按主色生成合理梯度（或使用我给出的完整色值表）
-然后同步 ThemeVariable.css，并提醒我打开 PreView 验收。
+然后同步 ThemeVariable.css，并提醒我运行时切换浅 / 深色外观验收。
 不要改系统间距与字号，除非我另附尺寸表。
 ```
 
@@ -103,7 +100,7 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 3. 变量名尽量保持与现有 --primary / --size-* / --fs-* 兼容，便于业务少改代码；
    若必须新增变量，在表中补行并说明用途；
 4. 不要在业务组件里硬编码色值；
-5. 同步完成后给出：变更摘要 + PreView 验收路径 + 业务侧是否需要改引用。
+5. 同步完成后给出：变更摘要 + 运行时外观验收提示 + 业务侧是否需要改引用。
 ```
 
 ### 3.5 扩展套件（不改核心表，追加风格）
@@ -120,7 +117,7 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 
 ### 路径 A：改权威表（推荐 · 团队统一规范）
 
-1. 编辑 `VariableRegistry.md` 色值与尺寸 → 2. `npm run sync:vars` 同步 CSS → 3. PreView 验收 → 4. 业务仓继续引用同一变量名。
+1. 编辑 `VariableRegistry.md` 色值与尺寸 → 2. `npm run sync:vars` 同步 CSS → 3. 运行时切换外观验收 → 4. 业务仓继续引用同一变量名。
 
 ### 路径 B：扩展 CSS 拔插
 
@@ -140,7 +137,7 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 - [ ] `VariableRegistry.md` 与 CSS **数值一致**（`npm run sync:vars -- --check` 通过）
 - [ ] 变量名未无故破坏性重命名
 - [ ] 深色块 / 外观主题块未被浅色值误覆盖；`ProjectReset.css` 未被误改（除非有意）
-- [ ] 浏览器打开浅色 / 深色 PreView，主色、文本、间距、阴影正常
+- [ ] 运行时切换浅色 / 深色与特色外观，主色、文本、间距、阴影正常
 - [ ] 业务组件仍使用 `var(--token)`，无新增硬编码色板；**无档位外重复 px**（`--size-*` 档位外的值需为一次性布局值并注释）
 - [ ] 若有扩展套件，入口引入顺序正确
 
@@ -164,8 +161,8 @@ A：Token **色值与尺寸以本插槽（VariableRegistry → CSS）为准**；
 
 ## 7. 一句话原则
 
-> **表是权威，CSS 是产物；先改 `VariableRegistry.md`，再 `npm run sync:vars` 同步，最后用 PreView 验收。**
+> **表是权威，CSS 是产物；先改 `VariableRegistry.md`，再 `npm run sync:vars` 同步，最后用运行时外观验收。**
 
 ---
 
-*普菲森德开源 · ui-variables 插槽 · 2026-11-29*
+*普菲森德开源 · ui-variables 插槽 · 2026-12-12*

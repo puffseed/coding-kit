@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【输入框】组件
   - 业务参考 Element Plus Input：单行输入 / 文本域 / 密码三种形态
-  - 能力：清空按钮（默认开启）、字数统计、前后缀插槽、禁用 / 只读、三档尺寸（large 36px / default 32px / small 24px）、原生表单属性透传
+  - 能力：清空按钮（默认开启）、字数统计、前后缀插槽、禁用 / 只读、三档尺寸（large 36px / default 30px / small 24px）、原生表单属性透传
   - 约定：v-model 双向绑定；回车触发 enter；清空触发 clear；样式统一走站点 Token
 -->
 <script setup lang="ts">
@@ -316,7 +316,7 @@ defineExpose({ focus, control: controlRef })
   gap: var(--size-6);
   width: 100%;
   min-width: 0;
-  height: var(--size-32);
+  height: var(--size-30);
   padding: 0 var(--size-12);
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
@@ -435,7 +435,7 @@ defineExpose({ focus, control: controlRef })
   line-height: var(--lh-20);
 }
 
-/* ===== 尺寸：large 36px / default 32px（基线）/ small 24px ===== */
+/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
 .senro-input--large {
   height: var(--size-36);
 

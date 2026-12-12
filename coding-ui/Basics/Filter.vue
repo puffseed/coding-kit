@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【筛选】组件（漏斗小图标 + 下拉单选）
   - 用途：工具栏紧凑筛选（如作品管理按分类过滤）
-  - 形态：方形图标钮 + 玻璃下拉列表；选中非空值时图标保持激活态
+  - 形态：方形图标钮（默认 30×30）+ 玻璃下拉列表；选中非空值时图标保持激活态
   - 交互：点击开合；点选项回写 v-model 并收起；点击外部 / Esc 收起
   - 下拉浮层 Teleport 至 body 并以 fixed 定位（按触发钮 getBoundingClientRect 实时计算，
     滚动 / 缩放跟随重算）——规避玻璃卡片（backdrop-filter 层叠上下文）等把下拉
@@ -215,7 +215,10 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--size-6);
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);

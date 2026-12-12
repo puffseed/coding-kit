@@ -167,7 +167,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateIndicator))
     position: relative;
     z-index: 1;
     min-width: 88px;
-    height: var(--size-32, 28px);
+    height: var(--size-30, 30px);
     padding: 0 var(--size-12, 12px);
     border: 0;
     background: transparent;

@@ -12,6 +12,7 @@
 
   ========== 使用示例 ==========
   <HtmlPreview src="https://cdn.example.com/page.html" title="活动页" />
+  <HtmlPreview :html="inlineHtml" base-url="https://cdn.example.com/pages/" title="内联预览" />
   <ClientOnly>
     <HtmlPreview :src="fileUrl" height="60dvh" @error="notify" />
   </ClientOnly>
@@ -26,14 +27,24 @@ const MAX_BYTES = 5 * 1024 * 1024
 
 const props = withDefaults(
   defineProps<{
-    /** 文件地址（须可跨域拉取） */
-    src: string
+    /** 文件地址（须可跨域拉取；与 html 二选一，html 优先） */
+    src?: string
+    /** 内联 HTML 原文（已有正文时跳过 fetch，如帮助文档资产预览） */
+    html?: string
+    /**
+     * 相对资源解析基址（目录或以 / 结尾的 URL）
+     * - 缺省：取 src 所在目录；再缺省取当前页地址
+     */
+    baseUrl?: string
     /** 标题 */
     title?: string
     /** 预览区高度（CSS 值） */
     height?: string
   }>(),
   {
+    src: '',
+    html: '',
+    baseUrl: '',
     title: '',
     height: '',
   },
@@ -46,11 +57,43 @@ const emit = defineEmits<{
   error: [message: string]
 }>()
 
+const hasInlineHtml = computed(() => Boolean(props.html?.trim()))
 const hasSrc = computed(() => Boolean(props.src?.trim()))
+const hasInput = computed(() => hasInlineHtml.value || hasSrc.value)
 
 const resolvedTitle = computed(() => props.title || '网页预览')
 
 const boxHeight = computed(() => props.height || 'clamp(320px, 56dvh, 680px)')
+
+/** 相对路径解析基址（绝对 URL 且以 / 结尾，供 new URL 当目录用） */
+function resolveBaseDir(): string {
+  const origin = window.location.href
+  const explicit = props.baseUrl?.trim()
+  if (explicit) {
+    const withSlash = explicit.endsWith('/') ? explicit : `${explicit}/`
+    try {
+      return new URL(withSlash, origin).href
+    } catch {
+      return withSlash
+    }
+  }
+  const src = props.src?.trim()
+  if (src) {
+    try {
+      const abs = new URL(src, origin)
+      abs.hash = ''
+      abs.search = ''
+      const path = abs.pathname
+      const cut = path.lastIndexOf('/')
+      abs.pathname = cut >= 0 ? path.slice(0, cut + 1) : '/'
+      return abs.href
+    } catch {
+      const cut = src.lastIndexOf('/')
+      return cut >= 0 ? src.slice(0, cut + 1) : src
+    }
+  }
+  return `${origin.replace(/[#?].*$/, '').replace(/[^/]*$/, '')}`
+}
 
 type LoadStatus = 'loading' | 'ok' | 'fail'
 
@@ -74,7 +117,10 @@ try{var jar={};Object.defineProperty(document,'cookie',{get:function(){return Ob
  *  页内 location.href='#id' 翻页依赖 Blob 地址上的锚点跳转，<base> 方案会把锚点解析成跨文档导航） */
 function absolutizeUrl(u: string, baseDir: string): string {
   const t = u.trim()
-  if (!t || t.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(t) || t.startsWith('//')) return u
+  /* 站内绝对路径、锚点、协议 URL 原样保留（避免 blob 帧内被错误改写） */
+  if (!t || t.startsWith('#') || t.startsWith('/') || /^[a-z][a-z0-9+.-]*:/i.test(t) || t.startsWith('//')) {
+    return u
+  }
   try {
     return new URL(t, baseDir).href
   } catch {
@@ -87,7 +133,7 @@ function absolutizeUrl(u: string, baseDir: string): string {
  *  ① <head> 首位注入兼容垫片（先于页内脚本执行）
  *  ② 真实资源属性与 CSS url() 的相对地址 → 绝对地址（基于原文件目录） */
 function processDocument(raw: string): string {
-  const baseDir = props.src.slice(0, props.src.lastIndexOf('/') + 1)
+  const baseDir = resolveBaseDir()
   const doc = new DOMParser().parseFromString(raw, 'text/html')
 
   const head = doc.head || doc.documentElement
@@ -142,6 +188,30 @@ async function commitFrame() {
   if (status.value === 'ok') buildFrame()
 }
 
+/** 使用内联 HTML 直接渲染（跳过 fetch） */
+function applyInlineHtml() {
+  const body = props.html.trim()
+  status.value = 'loading'
+  releaseBlob()
+  frameUrl.value = ''
+  if (!body) {
+    status.value = 'fail'
+    html.value = ''
+    emit('error', '未提供 HTML 内容')
+    return
+  }
+  if (body.length > MAX_BYTES) {
+    status.value = 'fail'
+    html.value = ''
+    emit('error', '文件过大')
+    return
+  }
+  html.value = body
+  status.value = 'ok'
+  emit('load')
+  void commitFrame()
+}
+
 async function fetchHtml() {
   if (!hasSrc.value) {
     status.value = 'fail'
@@ -171,17 +241,25 @@ async function fetchHtml() {
   }
 }
 
+function loadPreview() {
+  if (hasInlineHtml.value) {
+    applyInlineHtml()
+    return
+  }
+  void fetchHtml()
+}
+
 watch(
-  () => props.src,
+  () => [props.src, props.html, props.baseUrl] as const,
   () => {
-    void fetchHtml()
+    loadPreview()
   },
   { immediate: true },
 )
 
 /** 失败兜底：经 Blob URL 新窗口在线打开（浏览器直接渲染页面，不触发下载） */
 function openInNewTab() {
-  if (!hasSrc.value || !html.value) return
+  if (!html.value) return
   const blobUrl = URL.createObjectURL(new Blob([processDocument(html.value)], { type: 'text/html;charset=utf-8' }))
   window.open(blobUrl, '_blank', 'noopener')
   // puffseed：Blob URL 在新窗口完成加载后即失效可回收，延迟释放避免新窗口尚未读取
@@ -213,7 +291,7 @@ onBeforeUnmount(releaseBlob)
     <!-- 失败 / 无地址缺省（兜底为 Blob URL 在线打开，不下载） -->
     <div v-else class="senro-html-preview__fallback" role="status">
       <Empty compact description="网页加载失败（地址无效、跨域受限或文件过大）" />
-      <button v-if="html" type="button" class="senro-html-preview__retry" @click="openInNewTab">在新窗口打开</button>
+      <button v-if="html && hasInput" type="button" class="senro-html-preview__retry" @click="openInNewTab">在新窗口打开</button>
     </div>
   </div>
 </template>

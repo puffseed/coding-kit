@@ -16,8 +16,8 @@ alwaysApply: false
 
 > **何时加载**：仅 **UI / 布局 / 主题 / 响应式** 任务；纯逻辑 API 任务**不加载**本文件。  
 > **Token**：改具体色值 / 间距时只读 `../ui-variables/` 相关文件或 `VariableRegistry.md` 对应表，禁止整目录灌入。  
-> **PreView**：浏览器打开验收，禁止把 HTML 全文喂给 AI。  
-> **适用范围**：**Vue 3 + TypeScript + SCSS / Nuxt.js**（主栈，`<style lang="scss" scoped>`）；静态预览页可参考同套 Token。  
+> **视觉验收**：运行时切换外观（`coding-ui` Appearances）或打开帮助「视觉组件」预览；禁止通读 Token CSS 全文。  
+> **适用范围**：**Vue 3 + TypeScript + SCSS / Nuxt.js**（主栈，`<style lang="scss" scoped>`）；静态无框架碎片可参考同套 Token。  
 > **调度**：根目录 `AGENTS.md` 场景表。品牌：senro / coding-ui。语言：简体中文。
 
 ---
@@ -31,7 +31,7 @@ alwaysApply: false
 | Token 原则 | 禁止在业务组件硬编码主题色；一律引用 CSS 变量 |
 | 样式隔离 | 组件样式在组件内 · 页面样式在页面内 · 全局 Token 在 `../ui-variables/` |
 
-各仓库的具体色值、布局尺寸以 **Token 源码** 与 **预览 HTML** 为准，勿在规范中机械复制裸色值。
+各仓库的具体色值、布局尺寸以 **Token 源码**（`VariableRegistry.md` → CSS）与运行时外观为准，勿在规范中机械复制裸色值。
 
 ---
 
@@ -95,10 +95,10 @@ ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectR
 
 | 资源 | 说明 |
 |------|------|
-| `../PreView/LightDesignSpec.html` | 浅色模式 Token 与组件预览 |
-| `../PreView/DarkDesignSpec.html` | 深色模式 Token 与组件预览 |
+| `coding-ui` Appearances | 运行时切换浅色 / 深色 / 特色外观，验收 Token 与组件渲染 |
+| 帮助「视觉组件」 | 业务仓内组件实览（表单 / 按钮等） |
 
-预览页通过 `<link>` 引入 Token CSS，色板区展示十六进制速查，组件区按变量渲染。**仅浏览器打开验收，禁止全文喂给 AI。**
+验收以运行时与组件预览为准；**禁止**为验收目的把整份 Token CSS 或大段色板灌入 AI 上下文。
 
 ---
 
@@ -187,4 +187,4 @@ ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectR
 
 ---
 
-*普菲森德开源 · code-rules 插槽 · 与 ../ui-variables/、../PreView/ 配套 · 2026-11-29*
+*普菲森德开源 · code-rules 插槽 · 与 ../ui-variables/ 配套 · 2026-12-12*

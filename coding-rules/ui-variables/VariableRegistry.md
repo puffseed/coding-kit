@@ -25,7 +25,7 @@ alwaysApply: false
    · 自动：npm run sync:vars（脚本读本表 → 覆盖 CSS :root 变量值）
    · 或对 AI 说：「根据 VariableRegistry.md 同步 ui-variables 变量文件」
         ↓
-③ 浏览器打开 ../PreView/LightDesignSpec.html · DarkDesignSpec.html 验收
+③ 运行时切换浅色 / 深色与特色外观验收（coding-ui Appearances）
 ```
 
 **同步脚本规则**（`scripts/sync-ui-variables.mjs`，`npm run sync:vars`）：
@@ -64,10 +64,10 @@ alwaysApply: false
 |列间距|14px|--size-14|
 |栏目间距|16px|--size-16|
 |内容边距|20px|--size-20|
-|模块间距|24px|--size-24|
-|标语间距、按钮高度、图标尺寸|30px|--size-30|
-|按钮、输入框、选择器、图标按钮等高度|32px|--size-32|
-|弹窗内控件高度（按钮 / 输入框加高档）|36px|--size-36|
+|模块间距、控件 small 档高度|24px|--size-24|
+|标语间距、控件 default 档高度（按钮 / 输入框 / 选择器等）|30px|--size-30|
+|次级间距刻度|32px|--size-32|
+|控件 large 档高度（按钮 / 输入框加高档）|36px|--size-36|
 |区块间距|40px|--size-40|
 |单元间距|48px|--size-48|
 
@@ -352,7 +352,7 @@ alwaysApply: false
 
 1. 在 `AppearanceVariable.css` 追加 `[data-theme='<key>'] { ... }` 块（继承浅色底座，仅覆盖外观相关 Token）；
 2. 同步外观切换逻辑（外观清单常量 + `<html data-theme>` 写入，如仓库 `utils/appearance.ts`）与后端白名单（若有云端外观配置）；
-3. 「全部主题」选择弹窗补卡片；PreView 验收。
+3. 「全部主题」选择弹窗补卡片；运行时切换外观验收。
 
 > 新增外观相关的基础 Token（如新的玻璃材质档位）时，先在 §2 登记并在 `ThemeVariable.css` `:root` 补浅色值、`[data-theme='dark']` 补深色值，再在主题块按需覆盖。
 
@@ -386,7 +386,7 @@ alwaysApply: false
 - [ ] 变量名未无故破坏性重命名
 - [ ] 深色块 / 外观主题块未被浅色值误覆盖
 - [ ] `ProjectReset.css` / `Animation.css` 改动有明确动机
-- [ ] 浏览器打开浅色 / 深色 PreView 验收正常；特色外观切换正常
+- [ ] 运行时浅色 / 深色与特色外观切换验收正常
 - [ ] 业务组件仍使用 `var(--token)`；无档位外重复 px（一次性布局值需注释）
 
 ---

@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【文字提示】组件
   - 业务参考 Element Plus Tooltip：悬停 / 点击 / 聚焦触发，12 向定位 + 箭头
-  - 方位（与图示一致）：
+  - 方位（与图示一致；左/右族的上·下按气泡视觉落点：上=偏上、下=偏下）：
       上左 top-left / 上边 top / 上右 top-right
       下左 bottom-left / 下边 bottom / 下右 bottom-right
       左上 left-top / 左边 left / 左下 left-bottom
@@ -189,21 +189,23 @@ function resolveAnchorStyle(
     case 'bottom-right':
       return { top: rect.bottom + gap, left: rect.right, transform: 'translate(-100%, 0)' }
 
-    /* ===== 左 ===== */
+    /* ===== 左 =====
+       左上：气泡偏上（底边贴触发底）/ 左下：气泡偏下（顶边贴触发顶） */
     case 'left':
       return { top: cy, left: rect.left - gap, transform: 'translate(-100%, -50%)' }
     case 'left-top':
-      return { top: rect.top, left: rect.left - gap, transform: 'translate(-100%, 0)' }
-    case 'left-bottom':
       return { top: rect.bottom, left: rect.left - gap, transform: 'translate(-100%, -100%)' }
+    case 'left-bottom':
+      return { top: rect.top, left: rect.left - gap, transform: 'translate(-100%, 0)' }
 
-    /* ===== 右 ===== */
+    /* ===== 右 =====
+       右上：气泡偏上（底边贴触发底）/ 右下：气泡偏下（顶边贴触发顶） */
     case 'right':
       return { top: cy, left: rect.right + gap, transform: 'translate(0, -50%)' }
     case 'right-top':
-      return { top: rect.top, left: rect.right + gap, transform: 'translate(0, 0)' }
-    case 'right-bottom':
       return { top: rect.bottom, left: rect.right + gap, transform: 'translate(0, -100%)' }
+    case 'right-bottom':
+      return { top: rect.top, left: rect.right + gap, transform: 'translate(0, 0)' }
   }
 }
 
@@ -575,11 +577,11 @@ onBeforeUnmount(() => {
 }
 
 .senro-tooltip__popup--left-top .senro-tooltip__arrow {
-  top: var(--size-14);
+  bottom: var(--size-14);
 }
 
 .senro-tooltip__popup--left-bottom .senro-tooltip__arrow {
-  bottom: var(--size-14);
+  top: var(--size-14);
 }
 
 /* 右族：箭头朝左 */
@@ -599,11 +601,11 @@ onBeforeUnmount(() => {
 }
 
 .senro-tooltip__popup--right-top .senro-tooltip__arrow {
-  top: var(--size-14);
+  bottom: var(--size-14);
 }
 
 .senro-tooltip__popup--right-bottom .senro-tooltip__arrow {
-  bottom: var(--size-14);
+  top: var(--size-14);
 }
 
 @keyframes senro-tooltip-fade {

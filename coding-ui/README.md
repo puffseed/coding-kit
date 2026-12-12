@@ -93,11 +93,11 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Button` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/32/24）· round/circle/block/loading |
+| `Button` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/30/24）· 圆角 --radius-pill · round/rounded/block/loading |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `Category` | 分类选择器。chip 胶囊 / segmented 分段两种形态，带计数徽标；segmented 选中态为 Pearl 玻璃质感主题色滑块（对齐 Button 圆角主要按钮） |
-| `Filter` | 筛选。漏斗小图标 + 下拉单选，`v-model` 绑定筛选值（空串 = 全部） |
-| `SectionTitle` | 全局标题。四级（L1 24px / L2 20px / L3 16px / L4 14px）· 变体（bar/accent/icon/line/ears）· 副标题与元信息 |
+| `Filter` | 筛选。漏斗小图标 + 下拉单选，默认触发钮 30×30；`v-model` 绑定筛选值（空串 = 全部） |
+| `SectionTitle` | 全局标题。变体三态（bar 16px / ears 16px / underline 20px）· 副标题 |
 | `CopyIcon` | 复制图标。库内 clipboard + 可选 FeedbackToast（`notify` prop） |
 | `DeleteIcon` / `RemoveIcon` / `CloseIcon` | 删除 / 移除 / 关闭图标原子件 |
 | `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip 提示） |
@@ -138,7 +138,7 @@ coding-ui/
 | `Empty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
 | `BrowserWindow` | 浏览器窗口（可复用）。`<BrowserWindow to>` 另开标签；业务仓 `configureBrowserWindow({ routes })` 注入返回关标签路径。API：`openBrowserWindow` / `closeBrowserWindow` / `isBrowserWindowRoute` / `handleBrowserWindowBack` |
-| `CodeBlock` | 语雀风格代码块。悬停展开标题栏；底边中点可隐藏标题栏专显代码；语言 / 风格 / 更多悬停浮层；行号 + contenteditable；`maxHeightPx` 可封顶滚动；`v-model` 正文 |
+| `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
 | `CornerRibbon` | 卡片角标，两态：`basic` 基础角标（默认，贴角扁平标签）/ `ribbon` 立体绶带（45° 折角投影 + 呼吸发光可关）；`color` / `corner`；绶带尺寸以 `--cr-size`（缺省 68px）等比缩放 |
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
 | `Tree` | 树形控件。展开折叠 · 复选（`show-checkbox`）· 默认展开/勾选 · 节点禁用；递归分支见 `TreeBranch.vue` |
@@ -235,9 +235,9 @@ coding-ui/
 
 | 档位 | 高度 | 字号 |
 |------|------|------|
-| `large` | 36px | 输入 14px · 占位 12px |
-| `default` | 32px | 输入 14px · 占位 12px |
-| `small` | 24px | **12px（强制）** |
+| `large` | 36px（`--size-36`） | 输入 14px · 占位 12px |
+| `default` | 30px（`--size-30`） | 输入 14px · 占位 12px |
+| `small` | 24px（`--size-24`） | **12px（强制）** |
 
 ## 新增组件流程
 

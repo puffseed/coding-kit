@@ -350,7 +350,7 @@ watch(
   gap: var(--size-8);
   width: 100%;
   min-width: 0;
-  height: var(--size-32);
+  height: var(--size-30);
   padding: 0 var(--size-12);
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
@@ -437,7 +437,7 @@ watch(
   transform: rotate(180deg);
 }
 
-/* ===== 尺寸：large 36px / default 32px（基线）/ small 24px ===== */
+/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
 .senro-select--large .senro-select__trigger {
   height: var(--size-36);
 

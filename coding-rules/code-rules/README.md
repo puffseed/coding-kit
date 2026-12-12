@@ -17,7 +17,7 @@
 | [`QualityBaseline.md`](./QualityBaseline.md) | 规范 / 质量 / 可维护性基线 | 编写 / 修改业务代码 |
 | [`Vue3.md`](./Vue3.md) | **主栈** Vue 3 + TypeScript + SCSS | 仓库含 `*.vue` / `<script setup lang="ts">`（非 Nuxt） |
 | [`Nuxt.md`](./Nuxt.md) | **主栈** Nuxt.js（SSR / SEO / 环境变量） | 仓库含 `nuxt.config.*` |
-| [`Vanilla.md`](./Vanilla.md) | 静态预览 / 无框架碎片（兼容） | 仅无框架信号或 PreView 类任务 |
+| [`Vanilla.md`](./Vanilla.md) | 静态无框架碎片（兼容） | 仅无框架信号或明确的静态碎片任务 |
 | [`Design.md`](./Design.md) | 界面设计规范（布局 / 样式 / 主题 / 响应式） | UI / 布局 / 主题 / 响应式任务 |
 | [`Components.md`](./Components.md) | coding-ui 组件接入标准 | 选用 / 接入可复用组件 |
 

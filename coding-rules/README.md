@@ -17,7 +17,6 @@
 | **二 · 前端界面变量** | [`ui-variables/`](./ui-variables/README.md) | 主题变量 / 外观特色主题 / 系统变量 / 项目重置 / 动画 Token；**权威维护源 `VariableRegistry.md`（改表 → `npm run sync:vars` 一次同步全部变量文件）** | 改色值 / 间距 / 字号 / 动效 / 外观时 |
 | **三 · 腾讯云 CloudBase 生态** | [`cloudbase/`](./cloudbase/README.md) | 云函数 / 文档型数据库 / PostgreSQL / 云存储 / 身份认证 + 资源点节省 + 云函数部署确认 | 任务命中 CloudBase 时叠加（与 Vue3 / Nuxt 前端协同） |
 | **四 · 接入AI** | [`ai-integration/`](./ai-integration/README.md) | API Key 密钥业务规范（A · CloudBase 托管 / B · 纯端侧浏览器持久化） | 涉及 Key 录入、存储、激活、调用、清除时 |
-| 预览资产 | `PreView/` | Token 与组件视觉预览（浅 / 深色 HTML） | **仅浏览器打开验收**，禁止喂给 AI |
 
 **拔插方式**：
 

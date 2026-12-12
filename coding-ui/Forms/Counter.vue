@@ -29,7 +29,7 @@ const props = withDefaults(
     unit?: string
     /** 禁用 */
     disabled?: boolean
-    /** 尺寸：large 36px / default 32px / small 24px */
+    /** 尺寸：large 36px / default 30px / small 24px */
     size?: 'large' | 'default' | 'small'
     /** 占位提示 */
     placeholder?: string
@@ -202,7 +202,7 @@ watch(
 .senro-counter {
   display: inline-flex;
   align-items: stretch;
-  height: var(--size-32);
+  height: var(--size-30);
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);

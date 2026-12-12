@@ -119,8 +119,8 @@ function handleClose(event: MouseEvent) {
   align-items: center;
   gap: var(--size-4);
   max-width: 100%;
-  height: var(--size-24);
-  padding: 0 var(--size-8);
+  height: var(--size-30);
+  padding: 0 var(--size-10);
   border: var(--border-1) solid var(--senro-tag-border);
   border-radius: var(--radius-sm);
   background: var(--senro-tag-bg);
@@ -212,17 +212,17 @@ function handleClose(event: MouseEvent) {
   border-color: transparent;
 }
 
-/* ===== 尺寸 ===== */
+/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
 .senro-tag--large {
-  height: var(--size-30);
+  height: var(--size-36);
   padding: 0 var(--size-12);
   font-size: var(--fs-14);
   line-height: var(--lh-22);
 }
 
 .senro-tag--small {
-  height: var(--size-20);
-  padding: 0 var(--size-6);
+  height: var(--size-24);
+  padding: 0 var(--size-8);
   font-size: var(--fs-12);
   line-height: var(--lh-20);
 }

@@ -125,7 +125,7 @@ const ariaLabel = computed(() =>
   object-fit: contain;
 }
 
-/* ===== 图标尺寸档位：small 24px / default 32px / large 36px（与按钮尺寸体系对齐） ===== */
+/* ===== 图标尺寸档位：small 24px / default 30px / large 36px（与按钮尺寸体系对齐） ===== */
 .senro-skill-item--small .senro-skill-item__icon {
   width: var(--size-24);
   height: var(--size-24);
@@ -138,8 +138,8 @@ const ariaLabel = computed(() =>
 }
 
 .senro-skill-item--default .senro-skill-item__icon {
-  width: var(--size-32);
-  height: var(--size-32);
+  width: var(--size-30);
+  height: var(--size-30);
 }
 
 .senro-skill-item--large .senro-skill-item__icon {

@@ -19,7 +19,8 @@ import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast.vue'
 
 /** 复制文本到剪贴板，返回是否成功（Clipboard API 优先需 HTTPS / localhost，不可用时降级隐藏 textarea + execCommand） */
 async function copyToClipboard(text: string): Promise<boolean> {
-  if (!import.meta.client || !text) return false
+  /* Vite / Electron 无 Nuxt 的 import.meta.client；以 DOM 可用性判断客户端 */
+  if (typeof document === 'undefined' || !text) return false
 
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) {

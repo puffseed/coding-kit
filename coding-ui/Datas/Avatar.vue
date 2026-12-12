@@ -24,7 +24,7 @@ const props = withDefaults(
     src?: string
     /** 形状 */
     shape?: AvatarShape
-    /** 尺寸：large 36 / default 32 / small 24，或数字 px */
+    /** 尺寸：large 36 / default 30 / small 24，或数字 px */
     size?: AvatarSize
     /** 图片适应方式 */
     fit?: 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
@@ -58,7 +58,7 @@ const sizePx = computed(() => {
   if (typeof props.size === 'number') return props.size
   if (props.size === 'large') return 36
   if (props.size === 'small') return 24
-  return 32
+  return 30
 })
 
 const showImage = computed(() => !!props.src && !imgError.value)

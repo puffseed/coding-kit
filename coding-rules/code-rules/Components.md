@@ -54,7 +54,7 @@
 | `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 主操作 primary、次操作 secondary、危险 danger；Pearl 质感随主题；禁用态解释见悬停提示标准 |
 | `Category` | 分类 / 模式切换（chip 胶囊或分段） | 带计数徽标；`v-model` 绑定选中值；segmented 选中态滑块 = Button 圆角主要按钮同款 Pearl 质感（主题色底 + 内嵌光影 + 顶部光斑/光泽，白字），颜色走 `--primary` 随外观联动 |
 | `Filter` | 列表筛选（漏斗 + 下拉单选） | 空串 = 全部；与搜索关键词叠加过滤 |
-| `SectionTitle` | 区块标题（四级 L1–L4 + 变体） | 标题文字是 prop（非原生 title） |
+| `SectionTitle` | 区块标题（变体仅 bar / ears / underline） | 标题文字是 prop（非原生 title） |
 | `CopyIcon` | 一键复制场景 | 库内 clipboard；可选 `notify` 抛 Toast |
 | `DeleteIcon` / `RemoveIcon` / `CloseIcon` | 删除 / 移除 / 关闭图标原子件 | 必须传 `label`（无障碍）；`CloseIcon` 默认不弹悬停气泡（关闭叉号语义自明，label 仅作 aria-label），个别场景确需气泡可显式传 `tooltip` 并配 `tooltip-z-index` 高于所在遮罩层级 |
 | `HelpIcon` | 字段 / 标题旁的帮助提示 | 内置 Tooltip，传文案即可 |
@@ -94,7 +94,7 @@
 | `LazyLoad` | 大列表懒加载 | 首批建议约一屏；触底续载参数见组件文档头 |
 | `ActionBar` | 批量操作吸底栏（默认批量删除；`#actions` 自定义操作 + 有内容才显示竖线） | `title` 是 prop（非原生 title） |
 | `BrowserWindow` | 另开窗口页 | 业务仓先 `configureBrowserWindow({ routes })` |
-| `CodeBlock` | 代码 / JSON 展示与编辑 | `maxHeightPx` 封顶滚动 |
+| `CodeBlock` | 代码 / JSON 展示与编辑（`Datas/CodeBlock/`） | `mode=edit\|preview`；预览标题只读、不可切语言、无「更多」；`maxRows=0` 随内容撑满 |
 | `DragSort` | 拖拽排序（armed / gate 模式） | 排序确认后落库由业务接管 |
 | `CategoryManage` | 分类管理弹窗骨架 | 新增分类管理弹窗优先复用 |
 | `MarkdownEditor` | Markdown 编辑 | — |
