@@ -60,7 +60,7 @@ function onClick(event: MouseEvent) {
   <button
     type="button"
     class="senro-close-icon"
-    :class="[`senro-close-icon--${size}`, { 'senro-close-icon--disabled': disabled }]"
+    :class="{ 'senro-close-icon--small': size === 'small' }"
     :aria-label="label"
     :disabled="disabled"
     @click="onClick"
@@ -119,8 +119,7 @@ function onClick(event: MouseEvent) {
     outline-offset: 2px;
   }
 
-  &:disabled,
-  &--disabled {
+  &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }

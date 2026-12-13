@@ -7,8 +7,6 @@
   - 页脚联动（可选 syncFooter，默认 true）：幕布挂载经本组件模块级计数（普通 script 块内联），
     应用根用 useCoverCurtainVisible 隐藏页脚，避免层叠穿透；不依赖 Nuxt useState，跨项目可复用
   - 约定：open 受控；样式统一走 Token
-  - 历史：原「背景光斑」层因绘制顺序只能落在右半幕布上（左半 z-index 2 遮挡、右半 z-index 1
-    被其覆盖），形成右侧单侧投影缺陷，已移除；徽标（badge 胶囊）字段已下线移除
 
   ========== 使用示例 ==========
   <CoverCurtain

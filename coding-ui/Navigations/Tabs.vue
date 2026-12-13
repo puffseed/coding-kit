@@ -55,13 +55,6 @@ export type TabsVariant = 'tabs' | 'segmented' | 'chip'
 /** 尺寸 */
 export type TabsSize = 'large' | 'default' | 'small'
 
-/** @deprecated 请改用 TabItem */
-export type CategoryOption = TabItem
-/** @deprecated 请改用 TabsVariant */
-export type CategoryVariant = TabsVariant
-/** @deprecated 请改用 TabsSize */
-export type CategorySize = TabsSize
-
 const model = defineModel<string>({ default: '' })
 
 const props = withDefaults(
@@ -247,8 +240,11 @@ onBeforeUnmount(() => {
     class="senro-tabs"
     :class="[
       `senro-tabs--${variant}`,
-      `senro-tabs--${size}`,
-      { 'is-disabled': disabled },
+      {
+        'senro-tabs--large': size === 'large',
+        'senro-tabs--small': size === 'small',
+        'is-disabled': disabled,
+      },
     ]"
   >
     <div

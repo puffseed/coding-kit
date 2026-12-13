@@ -100,17 +100,17 @@ function onClick(event: MouseEvent) {
     class="senro-button"
     :class="[
       `senro-button--${type}`,
-      `senro-button--${size}`,
-      `senro-button--${category}`,
-      `senro-button--${variant}`,
       {
+        'senro-button--large': size === 'large',
+        'senro-button--small': size === 'small',
+        'senro-button--circle': category === 'circle',
+        'senro-button--pearl': variant === 'pearl',
         'senro-button--basic-fill': variant === 'basic' && isSemantic,
         'senro-button--pearl-fill': variant === 'pearl' && isSemantic,
         'senro-button--plain-fill': variant === 'plain',
         'senro-button--secondary-tone': type === 'secondary',
         'senro-button--icon-square': isIconSquare,
         'senro-button--block': block,
-        'senro-button--loading': loading,
         'senro-button--disabled': isDisabled,
       },
     ]"

@@ -71,7 +71,7 @@ async function onClick(event: MouseEvent) {
   <button
     type="button"
     class="senro-eyedropper"
-    :class="[`senro-eyedropper--${size}`, { 'senro-eyedropper--disabled': disabled }]"
+    :class="{ 'senro-eyedropper--small': size === 'small' }"
     :aria-label="label"
     :disabled="disabled"
     @click="onClick"
@@ -132,7 +132,6 @@ async function onClick(event: MouseEvent) {
     outline-offset: 2px;
   }
 
-  &--disabled,
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;

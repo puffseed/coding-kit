@@ -36,7 +36,7 @@ withDefaults(
 <template>
   <div
     class="senro-empty"
-    :class="{ 'senro-empty--compact': compact, 'senro-empty--loading': loading }"
+    :class="{ 'senro-empty--compact': compact }"
     role="status"
   >
     <!-- 缺省态：盒体插画 -->
@@ -65,7 +65,6 @@ withDefaults(
     <svg v-else class="senro-empty__spinner" viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <circle cx="24" cy="24" r="17" stroke="var(--separator)" stroke-width="3.5" />
       <path
-        class="senro-empty__spinner-arc"
         d="M24 7a17 17 0 0 1 14.7 8.5"
         stroke="var(--primary)"
         stroke-width="3.5"

@@ -136,13 +136,12 @@ function clear() {
 <template>
   <div
     class="senro-search"
-    :class="[
-      `senro-search--${size}`,
-      {
-        'senro-search--expanded': isExpanded,
-        'senro-search--disabled': disabled,
-      },
-    ]"
+    :class="{
+      'senro-search--large': size === 'large',
+      'senro-search--small': size === 'small',
+      'senro-search--expanded': isExpanded,
+      'senro-search--disabled': disabled,
+    }"
     :style="wrapStyle"
   >
     <!-- 输入框在前：折叠态覆盖图标芯片，悬停/聚焦生效于兄弟图标（参考稿兄弟选择器） -->

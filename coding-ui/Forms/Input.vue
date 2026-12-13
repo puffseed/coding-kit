@@ -211,9 +211,14 @@ defineExpose({ focus, control: controlRef })
   <div
     class="senro-input"
     :class="[
-      `senro-input--${size}`,
-      `senro-input--${type}`,
-      { 'senro-input--focused': focused, 'senro-input--disabled': disabled, 'senro-input--mono': mono },
+      {
+        'senro-input--large': size === 'large',
+        'senro-input--small': size === 'small',
+        'senro-input--textarea': type === 'textarea',
+        'senro-input--focused': focused,
+        'senro-input--disabled': disabled,
+        'senro-input--mono': mono,
+      },
     ]"
   >
     <span v-if="$slots.prefix" class="senro-input__prefix">

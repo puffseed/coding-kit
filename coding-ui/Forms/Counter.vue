@@ -155,7 +155,11 @@ watch(
 <template>
   <div
     class="senro-counter"
-    :class="[`senro-counter--${size}`, { 'senro-counter--disabled': disabled }]"
+    :class="{
+      'senro-counter--large': size === 'large',
+      'senro-counter--small': size === 'small',
+      'senro-counter--disabled': disabled,
+    }"
   >
     <button
       type="button"

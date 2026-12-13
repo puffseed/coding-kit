@@ -65,18 +65,17 @@ function selectOption(option: RadioOption) {
 </script>
 
 <template>
-  <div class="senro-radio-group" :class="[`senro-radio-group--${size}`]" role="radiogroup">
+  <div class="senro-radio-group" role="radiogroup">
     <label
       v-for="option in normalizedOptions"
       :key="option.value"
       class="senro-radio"
-      :class="[
-        `senro-radio--${size}`,
-        {
-          'senro-radio--checked': option.value === modelValue,
-          'senro-radio--disabled': disabled || option.disabled,
-        },
-      ]"
+      :class="{
+        'senro-radio--large': size === 'large',
+        'senro-radio--small': size === 'small',
+        'senro-radio--checked': option.value === modelValue,
+        'senro-radio--disabled': disabled || option.disabled,
+      }"
     >
       <input
         type="radio"

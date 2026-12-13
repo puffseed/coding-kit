@@ -58,7 +58,8 @@
 类型引用：
 
 ```ts
-import type { ButtonSize, TagType } from '@/coding-ui/Basics/Button.vue'
+import type { ButtonSize } from '@/coding-ui/Basics/Button.vue'
+import type { TagType } from '@/coding-ui/Datas/Tag.vue'
 import { configureBrowserWindow, openBrowserWindow } from '@/coding-ui/Datas/BrowserWindow.vue'
 import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast.vue'
 import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组合式）
@@ -129,9 +130,9 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Card` | 封面媒体卡片。16:9 封面（骨架屏 + 三级兜底链）+ 悬浮遮罩操作 + 描述浮层；`@action` 由业务接管 |
-| `Tag` | 标签。五语义色 × light/dark/plain 效果 × 三尺寸，可关闭 |
+| `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Pagination` | 分页。总数 + 页码 + 每页档位（内置 small Select） |
-| `ProgressBar` | 进度条。`label-inside` 内嵌白底描边标签块（左侧标签 + 填充条占余宽，标签列样式收编组件）；外置 `showText` 模式保持兼容；`color` / `stroke-width` 自定义，`ariaLabel` 无障碍 |
+| `ProgressBar` | 进度条。状态色 / 条纹 / `color` / `stroke-width`；百分比仅 `aria-valuenow`，无外置/内嵌文案 |
 | `StatCard` | 统计卡片。顶部指标色描边 + 渐染底 + 38px 图标底座；默认直驱主题主色族 Token（`--primary` / `--primary-bg` / `--primary-border`，随外观换肤联动），`accent` / `tint` 可注入色值或 Token 链覆盖（如语义色 `var(--warning)`）；插槽 `#icon` / `#label` / `#value` / `#hint` 拔插 |
 | `Table` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（Empty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
@@ -143,7 +144,7 @@ coding-ui/
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
 | `Tree` | 树形控件。展开折叠 · 复选（`show-checkbox`）· 默认展开/勾选 · 节点禁用；递归分支见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
-| `Avatar` | 头像。circle/square · 尺寸三档或数字 · 图片/字符/图标 · 图片失败 fallback · `fit`（object-fit） |
+| `Avatar` | 头像。circle/square · 尺寸三档或数字 · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)` |
 
 ### FilePreview · 文件预览
 

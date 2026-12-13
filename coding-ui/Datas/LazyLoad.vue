@@ -163,6 +163,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+.senro-lazy-load {
+  width: 100%;
+}
+
 .senro-lazy-load__more {
   display: flex;
   justify-content: center;

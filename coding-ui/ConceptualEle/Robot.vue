@@ -153,7 +153,6 @@ onBeforeUnmount(() => {
     :class="{
       'bzbot--leaving': transforming,
       'bzbot--mood': !!mood,
-      [`bzbot--${mode}`]: true,
     }"
     role="img"
     :style="rootStyle"

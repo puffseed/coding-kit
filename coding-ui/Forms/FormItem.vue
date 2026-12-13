@@ -193,10 +193,10 @@ defineExpose({ validate: runValidate, clearValidate })
     class="senro-form-item"
     :class="[
       `senro-form-item--${labelAlign}`,
-      `senro-form-item--${itemSize}`,
       {
+        'senro-form-item--large': itemSize === 'large',
+        'senro-form-item--small': itemSize === 'small',
         'senro-form-item--error': validateState === 'error',
-        'senro-form-item--required': required,
       },
     ]"
   >

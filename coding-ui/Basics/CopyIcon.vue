@@ -144,13 +144,11 @@ onBeforeUnmount(() => {
   <component
     :is="indicator ? 'span' : 'button'"
     class="senro-copy-icon"
-    :class="[
-      `senro-copy-icon--${size}`,
-      {
-        'senro-copy-icon--copied': isCopied,
-        'senro-copy-icon--indicator': indicator,
-      },
-    ]"
+    :class="{
+      'senro-copy-icon--small': size === 'small',
+      'senro-copy-icon--copied': isCopied,
+      'senro-copy-icon--indicator': indicator,
+    }"
     :type="indicator ? undefined : 'button'"
     :disabled="indicator ? undefined : disabled"
     :aria-label="indicator ? undefined : isCopied ? successLabel : label"

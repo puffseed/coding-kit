@@ -2,7 +2,7 @@
   业务说明：coding-ui · 【Link 文字链接】
   - 能力：语义色（default/primary/success/warning/danger/info）· 禁用 · 下划线开关 · 前后图标插槽
   - 交互：悬停下划线从左向右展开（参考 menu__link）；禁用不可点
-  - 约定：默认渲染为 <a>；也可 href 空串时用 button 角色（无导航）
+  - 约定：渲染为 <a>；href 空串时 preventDefault，仅作可点击文字
 
   ========== 使用示例 ==========
   <Link type="primary" href="https://example.com" target="_blank">官网</Link>
@@ -73,7 +73,6 @@ function onClick(event: MouseEvent) {
       {
         'senro-link--disabled': disabled,
         'senro-link--underline': underline,
-        'senro-link--has-icon': !!(slots.prefix || slots.suffix),
       },
     ]"
     :href="disabled ? undefined : href || '#'"
@@ -83,11 +82,11 @@ function onClick(event: MouseEvent) {
     :tabindex="disabled ? -1 : 0"
     @click="onClick"
   >
-    <span v-if="slots.prefix" class="senro-link__icon senro-link__icon--prefix" aria-hidden="true">
+    <span v-if="slots.prefix" class="senro-link__icon" aria-hidden="true">
       <slot name="prefix" />
     </span>
     <span class="senro-link__text"><slot /></span>
-    <span v-if="slots.suffix" class="senro-link__icon senro-link__icon--suffix" aria-hidden="true">
+    <span v-if="slots.suffix" class="senro-link__icon" aria-hidden="true">
       <slot name="suffix" />
     </span>
   </a>
@@ -153,16 +152,10 @@ function onClick(event: MouseEvent) {
     width: 100%;
   }
 
-  /* 保留指针事件，悬停才能露出 not-allowed；点击仍由 onClick 拦截 */
+  /* 保留指针事件，悬停露出 not-allowed；点击由 onClick 拦截 */
   &--disabled {
     color: var(--disabled-text);
     cursor: not-allowed;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--disabled-text);
-      cursor: not-allowed;
-    }
   }
 
   &__icon {

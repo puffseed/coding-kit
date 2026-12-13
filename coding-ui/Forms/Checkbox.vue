@@ -140,21 +140,24 @@ const thumbStyle = computed(() => {
   <div
     v-if="isGroup"
     class="senro-checkbox-group"
-    :class="[`senro-checkbox-group--${size}`, { 'senro-checkbox-group--slider': isSlider }]"
+    :class="{
+      'senro-checkbox-group--large': size === 'large',
+      'senro-checkbox-group--small': size === 'small',
+      'senro-checkbox-group--slider': isSlider,
+    }"
     role="group"
   >
     <label
       v-for="option in normalizedOptions"
       :key="option.value"
       class="senro-checkbox"
-      :class="[
-        `senro-checkbox--${size}`,
-        {
-          'senro-checkbox--checked': optionChecked(option),
-          'senro-checkbox--disabled': disabled || option.disabled,
-          'senro-checkbox--slider-item': isSlider,
-        },
-      ]"
+      :class="{
+        'senro-checkbox--large': size === 'large',
+        'senro-checkbox--small': size === 'small',
+        'senro-checkbox--checked': optionChecked(option),
+        'senro-checkbox--disabled': disabled || option.disabled,
+        'senro-checkbox--slider-item': isSlider,
+      }"
     >
       <input
         type="checkbox"
@@ -195,14 +198,13 @@ const thumbStyle = computed(() => {
   <label
     v-else
     class="senro-checkbox"
-    :class="[
-      `senro-checkbox--${size}`,
-      {
-        'senro-checkbox--checked': isChecked,
-        'senro-checkbox--indeterminate': !isChecked && indeterminate,
-        'senro-checkbox--disabled': disabled,
-      },
-    ]"
+    :class="{
+      'senro-checkbox--large': size === 'large',
+      'senro-checkbox--small': size === 'small',
+      'senro-checkbox--checked': isChecked,
+      'senro-checkbox--indeterminate': !isChecked && indeterminate,
+      'senro-checkbox--disabled': disabled,
+    }"
   >
     <input
       type="checkbox"

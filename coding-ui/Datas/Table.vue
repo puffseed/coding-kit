@@ -103,7 +103,7 @@ function handleRowDrop(payload: { from: number; to: number }) {
 </script>
 
 <template>
-  <div class="senro-table" :class="{ 'senro-table--dense': dense, 'senro-table--sortable': sortable }">
+  <div class="senro-table" :class="{ 'senro-table--dense': dense }">
     <table class="senro-table__inner" :style="minWidth ? { minWidth } : undefined">
       <thead>
         <tr>

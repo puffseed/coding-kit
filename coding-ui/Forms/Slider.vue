@@ -91,7 +91,14 @@ function onChange(event: Event) {
 </script>
 
 <template>
-  <div class="senro-slider" :class="[`senro-slider--${size}`, { 'senro-slider--disabled': disabled }]">
+  <div
+    class="senro-slider"
+    :class="{
+      'senro-slider--large': size === 'large',
+      'senro-slider--small': size === 'small',
+      'senro-slider--disabled': disabled,
+    }"
+  >
     <label v-if="label" class="senro-slider__label">{{ label }}</label>
     <input
       class="senro-slider__range"

@@ -167,15 +167,10 @@ async function onSubmit(event: Event) {
   if (ok) emit('submit', props.model)
 }
 
-const formClass = computed(() => [
-  'senro-form',
-  `senro-form--${props.labelPosition}`,
-  `senro-form--${props.size}`,
-  {
-    'senro-form--inline': props.inline,
-    'senro-form--disabled': props.disabled,
-  },
-])
+const formClass = computed(() => ({
+  'senro-form--inline': props.inline,
+  'senro-form--disabled': props.disabled,
+}))
 
 defineExpose({ validate, validateField, clearValidate, resetFields })
 </script>

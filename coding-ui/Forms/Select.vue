@@ -254,7 +254,12 @@ watch(
 <template>
   <div
     class="senro-select"
-    :class="[`senro-select--${size}`, { 'senro-select--open': open, 'senro-select--disabled': disabled }]"
+    :class="{
+      'senro-select--large': size === 'large',
+      'senro-select--small': size === 'small',
+      'senro-select--open': open,
+      'senro-select--disabled': disabled,
+    }"
   >
     <div
       ref="triggerRef"

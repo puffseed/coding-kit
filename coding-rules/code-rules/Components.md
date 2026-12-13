@@ -84,7 +84,8 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Card` | 封面媒体卡片（作品集 / 资源 / 工具入口） | 16:9 封面三级兜底；`@action` 业务接管 |
-| `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 五语义色 × light/dark/plain × 三尺寸 |
+| `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
+| `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
 | `Pagination` | 列表分页（总数 + 每页档位） | 配合分页 composable 切片 |
 | `ProgressBar` | 进度展示 | — |
 | `Table` | 数据表格（columns 配置 + 插槽单元格） | 长文本列省略方案：列设百分比 `width` + 插槽内块级元素 `contain: inline-size` + ellipsis + Tooltip；`sortable` 行拖拽经 `@row-drop`；`wrap` 仅用于需换行列 |

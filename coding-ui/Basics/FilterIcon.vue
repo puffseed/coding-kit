@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="rootRef" class="senro-filter-icon" :class="`senro-filter-icon--${size}`">
+  <div ref="rootRef" class="senro-filter-icon" :class="{ 'senro-filter-icon--small': size === 'small' }">
     <button
       type="button"
       class="senro-filter-icon__btn"

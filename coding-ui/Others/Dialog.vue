@@ -174,7 +174,6 @@ onUnmounted(() => {
           class="senro-dialog"
           :class="[
             glass && 'senro-dialog--glass',
-            !hasHeader && showClose && 'senro-dialog--floating-close',
             closeDisabled && 'senro-dialog--close-disabled',
           ]"
           :style="modalStyle"

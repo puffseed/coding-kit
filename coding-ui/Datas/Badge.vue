@@ -105,8 +105,7 @@ const show = computed(() => {
     height: var(--size-16, 16px);
     padding: 0 4px;
     border-radius: 999px;
-    background: var(--error);
-    color: #fff;
+    color: var(--white, #fff);
     font-size: 10px;
     font-weight: 700;
     line-height: 1;

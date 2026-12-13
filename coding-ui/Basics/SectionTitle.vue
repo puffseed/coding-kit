@@ -45,7 +45,10 @@ withDefaults(
 <template>
   <div
     class="senro-section-title"
-    :class="[`senro-section-title--${type}`, { 'senro-section-title--spaced': spacing }]"
+    :class="[
+      type !== 'bar' ? `senro-section-title--${type}` : '',
+      { 'senro-section-title--spaced': spacing },
+    ]"
   >
     <template v-if="type === 'ears'">
       <span class="senro-section-title__ear senro-section-title__ear--left" aria-hidden="true">

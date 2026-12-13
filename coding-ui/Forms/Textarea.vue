@@ -152,7 +152,6 @@ watch(
     :class="{
       'senro-textarea--focused': focused,
       'senro-textarea--disabled': disabled,
-      'senro-textarea--readonly': readonly,
       'senro-textarea--mono': mono,
       'senro-textarea--autosize': autosize,
     }"

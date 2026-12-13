@@ -154,7 +154,7 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
       </svg>
     </button>
 
-    <!-- 手绘装饰：眼睛（左上外框）；星星 / 小花 / 爱心已按需求移除 -->
+    <!-- 手绘装饰：左上外框眼睛 -->
     <span ref="eyesRef" class="senro-notice-board__eyes" aria-hidden="true">
       <span class="senro-notice-board__eye"><i /></span>
       <span class="senro-notice-board__eye"><i /></span>
@@ -210,11 +210,6 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
   --senro-notice-highlight: #ffd93b;
   /* 多彩描边（海报外框彩虹条） */
   --senro-notice-rainbow: linear-gradient(135deg, #ffd93b 0%, #8fd0ff 30%, #ffb3c8 55%, #a7f0cf 78%, #ffd93b 100%);
-  /* 星星 / 爱心 / 小花装饰已移除，Token 保留占位以便后续恢复 */
-  --senro-notice-star: #4d9dec;
-  --senro-notice-heart: #e8353f;
-  --senro-notice-flower: #ffffff;
-  --senro-notice-flower-core: #ff8a3d;
   --senro-notice-parcel: #fdfaf3;
   --senro-notice-parcel-line: #d8cfc0;
   --senro-notice-parcel-tape: #f0e7d6;
@@ -286,7 +281,6 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
 /* ===== 青绿板面 ===== */
 .senro-notice-board__face {
   position: relative;
-  /* 顶距 12px：原 24px 为已移除的小花装饰预留，装饰下线后收紧避免标题上方空隙过大 */
   padding: var(--size-12) var(--size-16) var(--size-14);
   border-radius: var(--radius-sm);
   background: linear-gradient(160deg, color-mix(in srgb, var(--senro-notice-face) 92%, #ffffff) 0%, var(--senro-notice-face) 46%, color-mix(in srgb, var(--senro-notice-face) 90%, var(--senro-notice-face-deep, #0b3f3c)) 100%);
@@ -458,8 +452,6 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
     transform: scaleY(0.08);
   }
 }
-
-/* 爱心 / 星星 / 小花装饰已移除 */
 
 /* 进出场（外层 Transition name="notice-board-pop"） */
 .notice-board-pop-enter-active,
