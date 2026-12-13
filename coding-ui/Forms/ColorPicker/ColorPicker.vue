@@ -639,8 +639,8 @@ onBeforeUnmount(() => {
 
         <!-- 取消 / 确认（实时 / 直出隐藏，调整即提交） -->
         <div v-if="!isLive" class="senro-color-picker__actions">
-          <Button type="secondary" round size="small" @click="cancelColor">取消</Button>
-          <Button round size="small" @click="confirmColor">确认</Button>
+ <Button type="secondary" variant="pearl" size="small" @click="cancelColor">取消</Button>
+ <Button variant="pearl" size="small" @click="confirmColor">确认</Button>
         </div>
       </div>
     </Teleport>

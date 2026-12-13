@@ -1,30 +1,32 @@
 <!--
   业务说明：coding-ui · 全局【吸管】小图标组件
   - 用途：屏幕取色入口（EyeDropper API）；不支持时点击无色值回抛
-  - 尺寸口径对齐 CloseIcon：size = 按钮命中区边长；图形按命中区比例内缩，不单独传「线稿 px」
+  - 尺寸两档：default 30×30（默认）/ small 24×24
+  - 交互：默认边框线 + 主要文字色；悬停边框与文字接入外观色（--primary）
   - 能力：Tooltip 提示、禁用态；取色成功派发 pick(hex)
   - 约定：具体写回色板由业务侧 @pick 接管；样式走站点 Token
 
   ========== 使用示例 ==========
   <Eyedropper @pick="applyHex" />
-  <Eyedropper :size="28" label="屏幕取色" :disabled="locked" @pick="onPick" />
+  <Eyedropper size="small" label="屏幕取色" :disabled="locked" @pick="onPick" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Eyedropper' })
 
-import { computed } from 'vue'
+/** 尺寸：default 30×30 / small 24×24 */
+export type EyedropperSize = 'default' | 'small'
 
 const props = withDefaults(
   defineProps<{
-    /** 按钮命中区边长（px），与 CloseIcon 同口径 */
-    size?: number
+    /** 尺寸：default 30×30 / small 24×24 */
+    size?: EyedropperSize
     /** 无障碍 / 悬停提示 */
     label?: string
     /** 禁用 */
     disabled?: boolean
   }>(),
   {
-    size: 20,
+    size: 'default',
     label: '屏幕取色',
     disabled: false,
   },
@@ -38,9 +40,6 @@ const emit = defineEmits<{
   /** 当前环境不支持 EyeDropper */
   unsupported: []
 }>()
-
-/** 按钮尺寸样式（以 CSS 变量承载，便于业务侧媒体查询覆盖） */
-const iconStyle = computed(() => ({ '--senro-eyedropper-size': `${props.size}px` }))
 
 /** 打开系统吸管；成功回抛 hex，取消 / 不支持走对应事件 */
 async function onClick(event: MouseEvent) {
@@ -72,15 +71,13 @@ async function onClick(event: MouseEvent) {
   <button
     type="button"
     class="senro-eyedropper"
-    :class="{ 'senro-eyedropper--disabled': disabled }"
-    :style="iconStyle"
+    :class="[`senro-eyedropper--${size}`, { 'senro-eyedropper--disabled': disabled }]"
     :aria-label="label"
     :disabled="disabled"
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：根元素保持为按钮，attrs 透传行为不变 -->
     <Tooltip :content="label" placement="top">
-      <!-- puffseed：viewBox 24 对齐 CloseIcon；路径由 16 格等比放大 -->
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M15.75 3.75 20.25 8.25 8.25 20.25H3.75v-4.5l12-12zM12.75 6.75l4.5 4.5"
@@ -100,17 +97,17 @@ async function onClick(event: MouseEvent) {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--senro-eyedropper-size, var(--size-20));
-  height: var(--senro-eyedropper-size, var(--size-20));
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
   padding: 0;
-  border: none;
+  border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--secondary-text);
+  background: var(--surface);
+  color: var(--main-text);
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-apple), color var(--dur-fast) var(--ease-apple);
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 
-  /* Tooltip 触发容器撑满按钮并居中：图形百分比尺寸以按钮为基准不变形 */
   :deep(.senro-tooltip__wrapper) {
     display: flex;
     align-items: center;
@@ -119,16 +116,15 @@ async function onClick(event: MouseEvent) {
     height: 100%;
   }
 
-  /* puffseed：与 CloseIcon 深色档「54% 内缩」同比例，保证命中区 / 线稿视觉一致 */
   svg {
     display: block;
-    width: 54%;
-    height: 54%;
+    width: var(--size-16);
+    height: var(--size-16);
   }
 
   &:hover:not(:disabled) {
-    background: var(--hover);
-    color: var(--title);
+    color: var(--primary);
+    border-color: var(--primary);
   }
 
   &:focus-visible {
@@ -140,6 +136,16 @@ async function onClick(event: MouseEvent) {
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+.senro-eyedropper--small {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  svg {
+    width: var(--size-14);
+    height: var(--size-14);
   }
 }
 </style>

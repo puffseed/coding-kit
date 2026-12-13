@@ -278,7 +278,7 @@ function onKeydown(event: KeyboardEvent) {
         v-if="saveText"
         type="primary"
         size="small"
-        round
+        variant="pearl"
         :loading="saving"
         @click="emit('save')"
       >

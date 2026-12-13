@@ -153,11 +153,16 @@ function onClick(event: MouseEvent) {
     width: 100%;
   }
 
+  /* 保留指针事件，悬停才能露出 not-allowed；点击仍由 onClick 拦截 */
   &--disabled {
-    color: var(--disabled, var(--muted));
+    color: var(--disabled-text);
     cursor: not-allowed;
-    opacity: 0.55;
-    pointer-events: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--disabled-text);
+      cursor: not-allowed;
+    }
   }
 
   &__icon {

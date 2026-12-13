@@ -156,7 +156,7 @@ const emit = defineEmits<{
         <CopyIcon
           class="senro-code-block__copy"
           :text="code"
-          :size="14"
+          size="small"
           label="复制代码"
           success-label="已复制"
           :disabled="disabled || !code"

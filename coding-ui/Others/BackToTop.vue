@@ -1,7 +1,7 @@
 <!--
   业务说明：返回顶部组件
   - 页面滚动超过 300px 时显示（传入 target 时监听指定滚动容器）
-  - 复用全局 Button 组件圆角胶囊（round + primary，Pearl 玻璃质感；纯图标 1:1）
+ - 复用全局 Button 组件圆角胶囊（variant="pearl" + primary，Pearl 玻璃质感；纯图标 1:1）
   - 图标 / 「置顶」文字二选一渲染（悬停切换，触屏端文字常显），
     确保按钮内任意时刻只有一个 flex 子项，图标恒居圆心（不依赖 display:none 级联）
   - 固定定位在右下角，点击后平滑滚动到页面顶部
@@ -87,7 +87,6 @@ onUnmounted(() => {
       <!-- 返回顶部：按钮组件圆角胶囊（Pearl 质感），图标与文字二选一渲染保证居中 -->
       <Button
         v-if="visible"
-        round
         type="primary"
         class="back-to-top"
         :style="right ? { right } : undefined"
@@ -95,6 +94,7 @@ onUnmounted(() => {
         @click="scrollToTop"
         @mouseenter="hovering = true"
         @mouseleave="hovering = false"
+        variant="pearl"
       >
         <!-- 悬停 / 触屏：文字态 -->
         <template v-if="showText" #default>

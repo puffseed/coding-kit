@@ -66,7 +66,7 @@ function handleClick(event: MouseEvent) {
 </template>
 
 <style lang="scss" scoped>
-/* 与用户管理 / Filter 工具栏图标同规格：padding --size-6 + 16px svg */
+/* 与用户管理 / FilterIcon 工具栏图标同规格：padding --size-6 + 16px svg */
 .senro-category-manage {
   display: inline-flex;
   align-items: center;

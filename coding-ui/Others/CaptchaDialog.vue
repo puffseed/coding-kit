@@ -95,10 +95,10 @@ onUnmounted(() => {
         @click.self="close"
       >
         <div class="senro-captcha-dialog__modal" :style="{ width }">
-          <!-- 右上角关闭：CloseIcon 浅色类型（白色卡片场景） -->
+          <!-- 右上角关闭：CloseIcon small（白色卡片场景） -->
           <CloseIcon
             class="senro-captcha-dialog__close"
-            :size="24"
+            size="small"
             label="关闭对话框"
             @click="close"
           />

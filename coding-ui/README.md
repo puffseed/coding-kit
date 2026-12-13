@@ -27,8 +27,9 @@
 
 ```vue
 <template>
-  <Button type="primary" round size="large" @click="handleEnter">进入作品集</Button>
+ <Button type="primary" variant="pearl" size="large" @click="handleEnter">进入作品集</Button>
   <SectionTitle title="基本信息" />
+  <SectionTitle type="fade" title="B端表单设计" />
   <Input v-model="keyword" size="small" placeholder="搜索" clearable />
   <Card title="项目一" :cover-image="cover" card-description="简介" @action="openDetail" />
   <Loading :site-name="pageSet.header.title" />
@@ -93,15 +94,15 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Button` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/30/24）· 圆角 --radius-pill · round/rounded/block/loading |
+| `Button` | 按钮。分类 rounded/circle · 风格 basic（扁平悬停）/ pearl（Pearl 玻璃质感）/ plain（浅底悬停填充）· 六语义色 · 尺寸三档（36/30/24） |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
-| `Filter` | 筛选。漏斗小图标 + 下拉单选，默认触发钮 30×30；`v-model` 绑定筛选值（空串 = 全部） |
-| `SectionTitle` | 全局标题。变体三态（bar 16px / ears 16px / underline 20px）· 副标题 |
-| `CopyIcon` | 复制图标。库内 clipboard + 可选 FeedbackToast（`notify` prop） |
-| `DeleteIcon` / `RemoveIcon` / `CloseIcon` | 删除 / 移除 / 关闭图标原子件 |
-| `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip 提示） |
-| `RefreshIcon` | 刷新图标按钮（环形箭头 · Tooltip；方形描边钮对齐 Filter，图形默认 16px） |
-| `Eyedropper` | 吸管取色图标（size=命中区，图形 54% 内缩对齐 CloseIcon；`@pick` 回抛 hex） |
+| `FilterIcon` | 筛选图标。漏斗小图标 + 下拉单选；尺寸两档 default 30×30 / small 24×24；`v-model` 绑定筛选值（空串 = 全部） |
+| `SectionTitle` | 章节标题。一级 20px：fade（左）/ ears（中）/ underline（中）；二级 16px：bar（左，默认）· 副标题 |
+| `CopyIcon` | 复制图标。尺寸两档 default 30×30 / small 24×24；库内 clipboard + 可选 FeedbackToast（`notify` prop） |
+| `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件；尺寸两档 default 30×30 / small 24×24 |
+| `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
+| `RefreshIcon` | 刷新图标按钮（环形箭头 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
+| `Eyedropper` | 吸管取色图标（尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex） |
 | `ClickPop` | 核心价值观点击彩蛋件 |
 
 ### Forms · 表单录入

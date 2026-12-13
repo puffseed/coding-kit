@@ -106,10 +106,10 @@ function handleDownload() {
     <div v-if="showToolbar" class="senro-pdf-preview__toolbar">
       <p class="senro-pdf-preview__title">{{ title }}</p>
       <div class="senro-pdf-preview__actions">
-        <Button type="secondary" size="small" round :disabled="!hasSrc" @click="openInNewTab">
+ <Button type="secondary" size="small" variant="pearl" :disabled="!hasSrc" @click="openInNewTab">
           新窗口打开
         </Button>
-        <Button type="primary" size="small" round :disabled="!hasSrc" @click="handleDownload">
+ <Button type="primary" size="small" variant="pearl" :disabled="!hasSrc" @click="handleDownload">
           下载
         </Button>
       </div>
@@ -118,7 +118,7 @@ function handleDownload() {
     <div class="senro-pdf-preview__body" :style="{ height: frameHeight }">
       <Empty v-if="!hasSrc" compact description="暂无 PDF 可预览" />
       <Empty v-else-if="failed" compact description="PDF 预览失败，请尝试新窗口打开或下载">
-        <Button type="primary" size="small" round @click="openInNewTab">新窗口打开</Button>
+ <Button type="primary" size="small" variant="pearl" @click="openInNewTab">新窗口打开</Button>
       </Empty>
       <template v-else>
         <div v-if="loading" class="senro-pdf-preview__loading" aria-live="polite">加载中…</div>

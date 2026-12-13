@@ -119,10 +119,10 @@ function handleDownload() {
     <div v-if="showToolbar" class="senro-word-preview__toolbar">
       <p class="senro-word-preview__title">{{ title }}</p>
       <div class="senro-word-preview__actions">
-        <Button type="secondary" size="small" round :disabled="!hasSrc" @click="openInNewTab">
+ <Button type="secondary" size="small" variant="pearl" :disabled="!hasSrc" @click="openInNewTab">
           新窗口打开
         </Button>
-        <Button type="primary" size="small" round :disabled="!hasSrc" @click="handleDownload">
+ <Button type="primary" size="small" variant="pearl" :disabled="!hasSrc" @click="handleDownload">
           下载
         </Button>
       </div>
@@ -135,7 +135,7 @@ function handleDownload() {
         compact
         description="文档预览失败（需公网可访问地址），请尝试新窗口打开或下载"
       >
-        <Button type="primary" size="small" round @click="openInNewTab">新窗口打开</Button>
+ <Button type="primary" size="small" variant="pearl" @click="openInNewTab">新窗口打开</Button>
       </Empty>
       <template v-else>
         <div v-if="loading" class="senro-word-preview__loading" aria-live="polite">加载中…</div>

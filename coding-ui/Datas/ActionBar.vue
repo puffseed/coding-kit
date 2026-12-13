@@ -95,11 +95,11 @@ function handleSelectAll(value: boolean | string[]) {
           class="senro-action-bar__divider"
           aria-hidden="true"
         />
-        <Button type="secondary" round size="small" @click="emit('cancel')">{{ cancelText }}</Button>
+        <Button type="secondary" variant="pearl" size="small" @click="emit('cancel')">{{ cancelText }}</Button>
         <Button
           :type="confirmType"
-          round
           size="small"
+          variant="pearl"
           :loading="confirmLoading"
           :disabled="confirmDisabled"
           @click="emit('confirm')"

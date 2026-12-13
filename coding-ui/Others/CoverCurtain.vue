@@ -215,8 +215,8 @@ onBeforeUnmount(() => {
       <Button
         v-if="showEnter"
         type="primary"
-        round
         size="large"
+        variant="pearl"
         class="senro-curtain__enter anim anim-fade-in-up"
         @click="handleEnter"
       >

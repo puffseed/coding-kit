@@ -679,8 +679,8 @@ const fillModeModel = computed({
     <!-- 纯色：吸管 + 色相 + 透明度 -->
     <template v-if="fillMode === 'solid'">
       <div class="senro-color-group__sliders">
-        <!-- puffseed：吸管原子件；size=28 与滑块列总高对齐，比例口径同 CloseIcon -->
-        <Eyedropper :size="28" :disabled="disabled" @pick="applyEditColor" />
+        <!-- puffseed：吸管原子件；default 30×30 对齐图标钮规格 -->
+        <Eyedropper :disabled="disabled" @pick="applyEditColor" />
         <div class="senro-color-group__slider-col">
           <div
             ref="hueRef"

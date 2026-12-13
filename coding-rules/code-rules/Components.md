@@ -27,12 +27,12 @@
 3. **条件提示传空串**：Tooltip `content` 为空串或 `disabled` 时**不弹泡**（`hasContent` 守卫），条件提示直接 `:content="cond ? '提示文案' : ''"`，无需 `v-if` 分支复制按钮。
 4. **弹窗内使用**：Tooltip 浮层默认 `zIndex: 1500`，低于弹窗遮罩（3100）——在弹窗内使用必须传 `:z-index="3200"`（低于 ConfirmBox 3300），否则气泡被遮罩遮挡。
 5. **截断文本提示**：表格单元格 / 标题栏等做了单行省略（ellipsis）的文本，用 Tooltip 包裹展示完整内容；Tooltip 包裹层经 class 透传转块级（如 `display: block`）以保持内部省略号截断宽度。
-6. **内置 Tooltip 的组件无需重复包裹**：`HelpIcon` / `RefreshIcon` / `Filter` / `LayoutSwitch` / `SkillItem` 等组件内部已集成 Tooltip，业务直接传提示文案 prop 即可。
+6. **内置 Tooltip 的组件无需重复包裹**：`HelpIcon` / `RefreshIcon` / `FilterIcon` / `LayoutSwitch` / `SkillItem` 等组件内部已集成 Tooltip，业务直接传提示文案 prop 即可。
 
 ```vue
 <!-- 标准：条件提示 + 禁用按钮解释 -->
 <Tooltip :content="isBuiltinAdmin(row) ? '内置管理员不可删除' : ''">
-  <Button type="danger" size="small" round :disabled="isBuiltinAdmin(row)" @click="del(row)">删除</Button>
+ <Button type="danger" size="small" variant="pearl" :disabled="isBuiltinAdmin(row)" @click="del(row)">删除</Button>
 </Tooltip>
 
 <!-- 标准：截断文本完整提示 -->
@@ -51,14 +51,14 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 主操作 primary、次操作 secondary、危险 danger；Pearl 质感随主题；禁用态解释见悬停提示标准 |
-| `Filter` | 列表筛选（漏斗 + 下拉单选） | 空串 = 全部；与搜索关键词叠加过滤 |
-| `SectionTitle` | 区块标题（变体仅 bar / ears / underline） | 标题文字是 prop（非原生 title） |
-| `CopyIcon` | 一键复制场景 | 库内 clipboard；可选 `notify` 抛 Toast |
-| `DeleteIcon` / `RemoveIcon` / `CloseIcon` | 删除 / 移除 / 关闭图标原子件 | 必须传 `label`（无障碍）；`CloseIcon` 默认不弹悬停气泡（关闭叉号语义自明，label 仅作 aria-label），个别场景确需气泡可显式传 `tooltip` 并配 `tooltip-z-index` 高于所在遮罩层级 |
-| `HelpIcon` | 字段 / 标题旁的帮助提示 | 内置 Tooltip，传文案即可 |
-| `RefreshIcon` | 列表 / 数据刷新入口 | 内置 Tooltip；`disabled` 联动加载态 |
-| `Eyedropper` | 从屏幕取色（EyeDropper API） | `@pick` 回抛 hex；不支持的浏览器自行降级 |
+| `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic 扁平悬停（默认）/ pearl 玻璃质感 / plain 浅底悬停填充；语义色 primary/secondary/danger 等；禁用态解释见悬停提示标准 |
+| `FilterIcon` | 列表筛选（漏斗 + 下拉单选） | 尺寸两档 default 30×30 / small 24×24；空串 = 全部；与搜索关键词叠加过滤 |
+| `SectionTitle` | 章节标题（一级 fade/ears/underline 20px；二级 bar 16px） | 标题文字是 prop（非原生 title）；一级左 fade / 中 ears·underline；二级仅左 bar |
+| `CopyIcon` | 一键复制场景 | 尺寸两档 default 30×30 / small 24×24；库内 clipboard；可选 `notify` 抛 Toast |
+| `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件 | 尺寸两档 default 30×30 / small 24×24；必须传 `label`（无障碍）；`CloseIcon` 默认不弹悬停气泡（关闭叉号语义自明，label 仅作 aria-label），个别场景确需气泡可显式传 `tooltip` 并配 `tooltip-z-index` 高于所在遮罩层级 |
+| `HelpIcon` | 字段 / 标题旁的帮助提示 | 尺寸两档 default 30×30 / small 24×24；内置 Tooltip，传文案即可 |
+| `RefreshIcon` | 列表 / 数据刷新入口 | 尺寸两档 default 30×30 / small 24×24；内置 Tooltip；`disabled` 联动加载态 |
+| `Eyedropper` | 从屏幕取色（EyeDropper API） | 尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex；不支持的浏览器自行降级 |
 | `ClickPop` | 首页彩蛋装饰 | 不承载业务语义 |
 | `Grid` | 卡片 / 列表响应式栅格 | `:mobile/:tablet/:desktop/:wide` 四档列数 |
 

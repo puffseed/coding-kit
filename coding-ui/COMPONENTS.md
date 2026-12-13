@@ -31,7 +31,7 @@
 
 | 目录 | 职责 | 组件 |
 |------|------|------|
-| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Link · Filter · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · RemoveIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
+| `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Link · FilterIcon · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
 | `Forms/` | 表单录入：一切带 v-model 的输入型组件 | Input · Textarea · Select · Search · Slider · Counter · ColorPicker · Datetime · ImageUpload · Switch · FilesUpload · Rate · Transfer · Form · FormItem |
 | `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerRibbon · Pagination · ProgressBar · StatCard · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee · Tree · Badge · Avatar |
 | `Navigations/` | 导航类：底部标签栏、快捷切换、分类下拉、面包屑、侧栏菜单、分组导航、标签页、步骤条 | Tabbar · QuickSwitch · NavDropdown · Breadcrumb · SidebarMenu · NavMenu · Tabs（含原 Category / Segmented） · Steps |
@@ -103,7 +103,7 @@
 
 ## 7. 使用规则（业务侧）
 
-1. **直接调用**：模板内写全局名即可（`<Button type="primary" round size="large">`），无需 import；如需类型引用：`import type { ButtonSize } from '@/coding-ui/Basics/Button.vue'`
+1. **直接调用**：模板内写全局名即可（`<Button type="primary" variant="pearl" size="large">`），无需 import；如需类型引用：`import type { ButtonSize } from '@/coding-ui/Basics/Button.vue'`
 2. **业务接管行为**：展示型组件（如 Card）只派发语义事件（`@action`），跳转 / 弹窗等业务行为由调用方决定，禁止组件内写死路由
 3. **样式覆盖**：优先用 props / CSS 变量（如 Search 的 `--senro-search-expand`）；确需穿透时用 `:deep()` 并注释原因，禁止全局污染
 4. **间距与布局**：组件不自带外边距（Block 间距由父级布局负责）；确需内置节奏的（如 SectionTitle 的 `spacing`）以 props 开关暴露

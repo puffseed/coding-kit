@@ -374,8 +374,7 @@ function exportCanvas(): HTMLCanvasElement {
           </div>
           <CloseIcon
             class="senro-viewer__close"
-            variant="dark"
-            :size="26"
+            size="small"
             label="关闭"
             :tooltip-z-index="zIndex + 100"
             @click="close"
@@ -554,9 +553,16 @@ function exportCanvas(): HTMLCanvasElement {
   min-width: 0;
 }
 
-/* 关闭按钮：深色模式类型（26px 命中区，图形内缩比例由组件内建） */
+/* 关闭按钮：顶栏深色遮罩上覆盖浅色描边 / 文字，保证对比度 */
 .senro-viewer__close {
-  /* 顶栏为深色遮罩，按钮底色由 CloseIcon 深色类型自带 */
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
 }
 
 .senro-viewer__title {

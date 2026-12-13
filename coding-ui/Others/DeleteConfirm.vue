@@ -137,8 +137,8 @@ onBeforeUnmount(() => {
     >
       <p class="senro-delete-confirm__text">{{ text }}</p>
       <div class="senro-delete-confirm__actions">
-        <Button type="secondary" size="small" round @click="onCancel">{{ cancelLabel }}</Button>
-        <Button type="danger" size="small" round @click="onConfirm">{{ confirmLabel }}</Button>
+ <Button type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</Button>
+ <Button type="danger" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
       </div>
     </div>
   </Teleport>

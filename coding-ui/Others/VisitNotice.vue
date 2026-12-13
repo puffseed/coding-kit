@@ -143,7 +143,7 @@ onBeforeUnmount(stopAutoCountdown)
       <Button
         class="visit-notice__continue anim anim-fade-in-up"
         type="primary"
-        round
+        variant="pearl"
         :disabled="!isValidTarget"
         @click="handleContinue"
       >

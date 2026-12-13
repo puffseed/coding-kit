@@ -1,35 +1,42 @@
 <!--
-  业务说明：coding-ui · 区块标题
-  - 形态仅三态（variant）：
-    · bar（默认）：左侧竖线 · 16px
-    · ears：双耳居中 · 16px
-    · underline：居中横线 + 副标题在线下 · 20px
+  业务说明：coding-ui · 章节标题
+  - 划分：
+    · 一级章节（字号统一 20px）
+      - 左侧：fade（中下遮挡渐隐，mask 自中线向下淡出）
+      - 居中：ears（双耳）/ underline（居中横线 + 副标题在线下）
+    · 二级章节（字号统一 16px）
+      - 左侧：bar（默认，左侧竖线）
   - spacing：默认 true 带块级底边距；行内场景传 false
 
   ========== 使用示例 ==========
   <SectionTitle title="基本信息" />
-  <SectionTitle title="软件技能" variant="ears" />
-  <SectionTitle title="应用特性" variant="underline" subtitle="开箱即用…" />
+  <SectionTitle title="B端表单设计" type="fade" />
+  <SectionTitle title="软件技能" type="ears" />
+  <SectionTitle title="应用特性" type="underline" subtitle="开箱即用…" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'SectionTitle' })
 
-/** 形态：bar 竖线（默认）/ ears 双耳 / underline 居中横线 */
-export type SectionTitleVariant = 'bar' | 'ears' | 'underline'
+/**
+ * 类型：
+ * - 一级：fade（左）/ ears（中）/ underline（中）
+ * - 二级：bar（左，默认）
+ */
+export type SectionTitleType = 'bar' | 'fade' | 'ears' | 'underline'
 
 withDefaults(
   defineProps<{
     /** 标题文案 */
     title: string
-    /** 形态：缺省 bar */
-    variant?: SectionTitleVariant
-    /** 副标题（underline 展示在横线下方；其余形态展示在标题旁） */
+    /** 类型：缺省 bar（二级左侧） */
+    type?: SectionTitleType
+    /** 副标题（underline 在横线下方；其余形态在标题旁） */
     subtitle?: string
     /** 是否启用块级底边距（行内使用时传 false） */
     spacing?: boolean
   }>(),
   {
-    variant: 'bar',
+    type: 'bar',
     spacing: true,
   },
 )
@@ -38,9 +45,9 @@ withDefaults(
 <template>
   <div
     class="senro-section-title"
-    :class="[`senro-section-title--${variant}`, { 'senro-section-title--spaced': spacing }]"
+    :class="[`senro-section-title--${type}`, { 'senro-section-title--spaced': spacing }]"
   >
-    <template v-if="variant === 'ears'">
+    <template v-if="type === 'ears'">
       <span class="senro-section-title__ear senro-section-title__ear--left" aria-hidden="true">
         <span class="senro-section-title__ear-line" />
         <span class="senro-section-title__ear-jewel" />
@@ -53,9 +60,14 @@ withDefaults(
       </span>
     </template>
 
-    <template v-else-if="variant === 'underline'">
+    <template v-else-if="type === 'underline'">
       <span class="senro-section-title__text">{{ title }}</span>
       <span class="senro-section-title__rule" aria-hidden="true" />
+      <span v-if="subtitle" class="senro-section-title__subtitle">{{ subtitle }}</span>
+    </template>
+
+    <template v-else-if="type === 'fade'">
+      <span class="senro-section-title__text">{{ title }}</span>
       <span v-if="subtitle" class="senro-section-title__subtitle">{{ subtitle }}</span>
     </template>
 
@@ -78,6 +90,7 @@ withDefaults(
     margin-bottom: var(--size-12);
   }
 
+  /* 二级默认字阶；一级由 --fade / --ears / --underline 覆盖为 20px */
   &__text {
     font-size: var(--fs-16);
     font-weight: 600;
@@ -93,7 +106,7 @@ withDefaults(
     color: var(--secondary-text);
   }
 
-  /* ===== bar · 左侧竖线 · 16px ===== */
+  /* ===== 二级 · bar · 左侧竖线 · 16px ===== */
   &__bar {
     flex-shrink: 0;
     width: 3px;
@@ -102,7 +115,26 @@ withDefaults(
     background: var(--primary);
   }
 
-  /* ===== ears · 双耳居中 · 16px ===== */
+  /* ===== 一级共用字阶 20px ===== */
+  &--fade,
+  &--ears,
+  &--underline {
+    .senro-section-title__text {
+      font-size: var(--fs-20);
+      line-height: var(--lh-28);
+    }
+  }
+
+  /* ===== 一级 · fade · 左侧 · 中下渐隐 ===== */
+  &--fade {
+    .senro-section-title__text {
+      font-weight: 700;
+      mask-image: linear-gradient(to bottom, #000 48%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent);
+    }
+  }
+
+  /* ===== 一级 · ears · 居中双耳 ===== */
   &--ears {
     justify-content: center;
     gap: var(--size-12);
@@ -136,7 +168,7 @@ withDefaults(
     flex-shrink: 0;
   }
 
-  /* ===== underline · 居中横线 · 20px ===== */
+  /* ===== 一级 · underline · 居中横线 ===== */
   &--underline {
     flex-direction: column;
     align-items: center;
@@ -145,13 +177,11 @@ withDefaults(
     text-align: center;
 
     .senro-section-title__text {
-      font-size: var(--fs-20);
-      line-height: var(--lh-28);
       padding-bottom: var(--size-2);
     }
 
     .senro-section-title__subtitle {
-      margin-top: calc(var(--size-8) * -1);
+      margin-top: calc(var(--size-4) * -1);
       font-size: var(--fs-14);
       line-height: var(--lh-22);
     }

@@ -67,9 +67,7 @@ onUnmounted(() => {
       @click.self="close"
     >
       <div class="senro-qr-overlay__panel">
-        <button type="button" class="senro-qr-overlay__close" aria-label="关闭" @click="close">
-          <CloseIcon />
-        </button>
+        <CloseIcon class="senro-qr-overlay__close" size="small" label="关闭" @click="close" />
         <div class="senro-qr-overlay__body">
           <img v-if="src" :src="src" :alt="ariaLabel" class="senro-qr-overlay__image" />
           <p v-if="tip" class="senro-qr-overlay__tip">{{ tip }}</p>
@@ -106,11 +104,6 @@ onUnmounted(() => {
   top: var(--size-8);
   right: var(--size-8);
   z-index: 1;
-  display: inline-flex;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
 }
 
 .senro-qr-overlay__body {

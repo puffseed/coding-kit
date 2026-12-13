@@ -5,7 +5,7 @@
 
   ========== 使用示例 ==========
   <Badge :value="12" :max="99"><Button>消息</Button></Badge>
-  <Badge is-dot pulse><Button round>铃</Button></Badge>
+ <Badge is-dot pulse><Button variant="pearl">铃</Button></Badge>
   <Badge content="新">更新</Badge>
 -->
 <script setup lang="ts">

@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
 
     <!-- 底部状态区：加载更多兜底按钮 / 到底提示 -->
     <div v-if="source.length" class="senro-lazy-load__more" aria-live="polite">
-      <Button v-if="hasMore" round :loading="loadingMore" @click="loadMore">
+ <Button v-if="hasMore" variant="pearl" :loading="loadingMore" @click="loadMore">
         {{ loadingMore ? '正在加载…' : '加载更多' }}
       </Button>
       <span v-else class="senro-lazy-load__end">{{ endTextDisplay }}</span>

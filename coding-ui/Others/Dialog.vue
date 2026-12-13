@@ -192,7 +192,7 @@ onUnmounted(() => {
             <CloseIcon
               v-if="showClose"
               class="senro-dialog__close"
-              :size="24"
+              size="small"
               :label="closeDisabled ? '上传 / 保存进行中，暂不可关闭' : '关闭对话框'"
               :tooltip="false"
               @click="close"
@@ -205,15 +205,15 @@ onUnmounted(() => {
           <!-- 页脚：功能操作（业务插槽或缺省 取消/确定） -->
           <footer v-if="hasFooter" class="senro-dialog__foot">
             <slot name="footer">
-              <Button type="secondary" size="small" round :disabled="closeDisabled" @click="onCancel">{{ cancelLabel }}</Button>
-              <Button type="primary" size="small" round @click="onConfirm">{{ confirmLabel }}</Button>
+ <Button type="secondary" size="small" variant="pearl" :disabled="closeDisabled" @click="onCancel">{{ cancelLabel }}</Button>
+ <Button type="primary" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
             </slot>
           </footer>
           <!-- 无页头时：关闭按钮悬浮内容区右上角（适配纯内容弹窗） -->
           <CloseIcon
             v-if="!hasHeader && showClose"
             class="senro-dialog__close senro-dialog__close--floating"
-            :size="24"
+            size="small"
             label="关闭对话框"
             :tooltip="false"
             @click="close"

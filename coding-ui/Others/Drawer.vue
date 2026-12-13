@@ -163,7 +163,7 @@ onUnmounted(() => {
               <CloseIcon
                 v-if="showClose"
                 class="senro-drawer__close"
-                :size="24"
+                size="small"
                 label="关闭抽屉"
                 :tooltip="false"
                 @click="close"
@@ -178,7 +178,7 @@ onUnmounted(() => {
             <CloseIcon
               v-if="!hasHeader && showClose"
               class="senro-drawer__close senro-drawer__close--floating"
-              :size="24"
+              size="small"
               label="关闭抽屉"
               :tooltip="false"
               @click="close"

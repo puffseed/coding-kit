@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · AI 提问输入条（WorkMate 创作空间 · im 对话框形态）
   - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（点击前往密钥管理）、
-    右侧附件（Button secondary + round 圆角胶囊纯图标）+ 发送（Button primary + round 圆角胶囊）
+    右侧附件（Button secondary + category=circle）+ 发送（Button primary + category=circle）
   - 模型徽章经 fetchAiActive('text') 探测生效厂商（未接入时展示引导态）
   - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
@@ -209,11 +209,11 @@ function onImageChange(event: Event) {
 
       <!-- 右侧：附件（图片识图 / 文档上传按业务 prop 定制）+ 发送 -->
       <Tooltip v-if="showAttach" :title="attachTitle" :content="attachTip" placement="top">
-        <!-- 附件：Button secondary + small + round 圆角胶囊纯图标 -->
+        <!-- 附件：Button secondary + small + category=circle -->
         <Button
           type="secondary"
           size="small"
-          round
+          category="circle"
           :aria-label="attachTitle || '添加附件'"
           :disabled="loading"
           @click="pickImage"
@@ -225,11 +225,11 @@ function onImageChange(event: Event) {
         </Button>
       </Tooltip>
       <Tooltip :content="loading ? '停止问答' : '发送'" placement="top">
-        <!-- 发送：Button primary + round 圆角胶囊（纯图标 1:1）；生成中切停止符，不走 loading 转圈 -->
+        <!-- 发送：Button primary + category=circle；生成中切停止符，不走 loading 转圈 -->
         <Button
           type="primary"
           size="small"
-          round
+          category="circle"
           :disabled="!canSend && !loading"
           :aria-label="loading ? '停止问答' : '发送'"
           @click="onSendClick"

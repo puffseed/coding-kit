@@ -256,7 +256,7 @@ function onPreviewError() {
       v-if="showPreview"
       type="danger"
       size="small"
-      round
+      variant="pearl"
       :disabled="disabled"
       @click="handleRemove"
     >

@@ -134,7 +134,7 @@ const preset = computed(() => TYPE_PRESETS[props.type])
         <CloseIcon
           v-else
           class="senro-message-alert__close-icon"
-          :size="16"
+          size="small"
           label="关闭提示"
           :tooltip="false"
           @click="onClose"

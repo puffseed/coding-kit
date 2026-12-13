@@ -128,8 +128,8 @@ onBeforeUnmount(() => {
         </div>
         <!-- 底部操作区 -->
         <div class="senro-confirm-box__actions">
-          <Button type="secondary" size="small" round @click="onCancel">{{ cancelLabel }}</Button>
-          <Button :type="confirmButtonType" size="small" round @click="onConfirm">{{ confirmLabel }}</Button>
+ <Button type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</Button>
+ <Button :type="confirmButtonType" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
         </div>
       </div>
     </div>

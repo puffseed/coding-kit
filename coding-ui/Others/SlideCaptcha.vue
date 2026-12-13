@@ -818,12 +818,12 @@ onBeforeUnmount(() => {
     <!-- 辅助操作：帮助 / 换一张（Basics 图标原子件，显隐与换图行为仍由本组件接管） -->
     <div class="senro-captcha-actions">
       <HelpIcon
-        :size="24"
+        size="small"
         label="查看操作说明"
         :aria-expanded="helpVisible"
         @click="helpVisible = !helpVisible"
       />
-      <RefreshIcon label="换一张验证图" @click="onRefresh" />
+      <RefreshIcon size="small" label="换一张验证图" @click="onRefresh" />
     </div>
 
     <p v-if="helpVisible" class="senro-captcha-help">

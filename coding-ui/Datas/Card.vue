@@ -151,7 +151,7 @@ const coverAlt = computed(() => `${props.title}封面`)
           />
         </div>
         <div class="senro-card__overlay" :class="{ visible: hovered }">
-          <Button type="primary" round size="small" @click.stop="handleAction">
+ <Button type="primary" variant="pearl" size="small" @click.stop="handleAction">
             {{ actionLabel }}
           </Button>
         </div>

@@ -1,29 +1,30 @@
 <!--
   业务说明：全局【删除】小图标组件（coding-ui）
-  - 视觉与交互规格与全局【复制】小图标（copy-icon.vue）完全一致：
-    图形默认 14px + 左右各 6px 内边距 = 26px 命中区，悬停浅底、聚焦主题色描边
-  - 仅派发 click 事件，删除确认 / 数据变更由业务侧自行处理
+  - 用途：垃圾桶图形，作为删除入口；仅派发 click，确认 / 数据变更由业务侧处理
+  - 尺寸两档：default 30×30（默认）/ small 24×24
+  - 交互：默认边框线 + 主要文字色；悬停边框与文字接入错误色（--error）
 
   ========== 使用示例 ==========
   <DeleteIcon @click="removeItem(index)" />
-  <DeleteIcon :size="16" label="移除该奖品" :disabled="locked" @click="remove(id)" />
+  <DeleteIcon size="small" label="移除该奖品" :disabled="locked" @click="remove(id)" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'DeleteIcon' })
 
-import { computed } from 'vue'
+/** 尺寸：default 30×30 / small 24×24 */
+export type DeleteIconSize = 'default' | 'small'
 
 const props = withDefaults(
   defineProps<{
-    /** 图形尺寸（px，不含内边距） */
-    size?: number
+    /** 尺寸：default 30×30 / small 24×24 */
+    size?: DeleteIconSize
     /** 无障碍 / 悬停提示文案 */
     label?: string
     /** 禁用 */
     disabled?: boolean
   }>(),
   {
-    size: 14,
+    size: 'default',
     label: '删除',
     disabled: false,
   },
@@ -32,12 +33,6 @@ const props = withDefaults(
 const emit = defineEmits<{
   (e: 'click', event: MouseEvent): void
 }>()
-
-/** 命中区 = 图形尺寸 + 左右各 6px 内边距（与复制图标同规格） */
-const boxStyle = computed(() => ({
-  '--senro-delete-size': `${props.size}px`,
-  padding: 'var(--size-6)',
-}))
 
 /** 点击派发（禁用时拦截并阻止冒泡，避免误触外层可点击容器） */
 function onClick(event: MouseEvent) {
@@ -54,8 +49,7 @@ function onClick(event: MouseEvent) {
   <button
     type="button"
     class="senro-delete-icon"
-    :class="{ 'senro-delete-icon--disabled': disabled }"
-    :style="boxStyle"
+    :class="[`senro-delete-icon--${size}`, { 'senro-delete-icon--disabled': disabled }]"
     :aria-label="label"
     :disabled="disabled"
     @click="onClick"
@@ -87,24 +81,36 @@ function onClick(event: MouseEvent) {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: none;
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
+  border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--secondary-text);
+  background: var(--surface);
+  color: var(--main-text);
   cursor: pointer;
-  transition: color var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 
-  /* 删除语义：悬停转危险色 */
+  :deep(.senro-tooltip__wrapper) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
   &:hover:not(:disabled) {
     color: var(--error);
-    background: var(--error-bg, var(--fill));
+    border-color: var(--error);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--error);
     outline-offset: 2px;
   }
 
+  &:disabled,
   &--disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -114,7 +120,17 @@ function onClick(event: MouseEvent) {
 .senro-delete-icon__svg {
   display: block;
   flex-shrink: 0;
-  width: var(--senro-delete-size, var(--size-14));
-  height: var(--senro-delete-size, var(--size-14));
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.senro-delete-icon--small {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  .senro-delete-icon__svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
 }
 </style>

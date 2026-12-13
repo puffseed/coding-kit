@@ -1,29 +1,31 @@
 <!--
   业务说明：coding-ui · 全局【刷新】小图标组件
   - 用途：环形箭头，作为「换一张 / 重新加载 / 刷新」入口（替代各业务内重复的刷新 SVG）
-  - 视觉：对齐 Filter 触发钮——方形描边图标钮 + 16px 图形 + size-6 内边距
+  - 尺寸两档：default 30×30（默认）/ small 24×24
+  - 交互：默认边框线 + 主要文字色；悬停边框与文字接入外观色（--primary）
   - 约定：只派发 click 事件，重载 / 换图等具体行为由业务侧接管；样式统一走站点 Token
 
   ========== 使用示例 ==========
   <RefreshIcon label="换一张验证图" @click="onRefresh" />
-  <RefreshIcon :size="16" label="重新加载" :disabled="loading" @click="reload" />
+  <RefreshIcon size="small" label="重新加载" :disabled="loading" @click="reload" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'RefreshIcon' })
 
-import { computed } from 'vue'
+/** 尺寸：default 30×30 / small 24×24 */
+export type RefreshIconSize = 'default' | 'small'
 
 const props = withDefaults(
   defineProps<{
-    /** 图形尺寸（px，默认 16，对齐 Filter） */
-    size?: number
+    /** 尺寸：default 30×30 / small 24×24 */
+    size?: RefreshIconSize
     /** 无障碍标签 / 悬停提示 */
     label?: string
     /** 禁用 */
     disabled?: boolean
   }>(),
   {
-    size: 16,
+    size: 'default',
     label: '刷新',
     disabled: false,
   },
@@ -33,10 +35,6 @@ const emit = defineEmits<{
   /** 点击刷新 */
   click: [event: MouseEvent]
 }>()
-
-const iconStyle = computed(() => ({
-  '--senro-refresh-size': `${props.size}px`,
-}))
 
 /** 派发点击（禁用时拦截并阻止冒泡，避免误触外层可点击容器） */
 function onClick(event: MouseEvent) {
@@ -53,8 +51,7 @@ function onClick(event: MouseEvent) {
   <button
     type="button"
     class="senro-refresh-icon"
-    :class="{ 'senro-refresh-icon--disabled': disabled }"
-    :style="iconStyle"
+    :class="[`senro-refresh-icon--${size}`, { 'senro-refresh-icon--disabled': disabled }]"
     :aria-label="label"
     :disabled="disabled"
     @click="onClick"
@@ -79,24 +76,33 @@ function onClick(event: MouseEvent) {
 </template>
 
 <style lang="scss" scoped>
-/* puffseed：与 Filter.__btn 同规格——工具栏方形描边图标钮 */
 .senro-refresh-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: var(--size-6);
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  color: var(--secondary-text);
+  color: var(--main-text);
   cursor: pointer;
-  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+
+  :deep(.senro-tooltip__wrapper) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
 
   &:hover:not(:disabled) {
     color: var(--primary);
     border-color: var(--primary);
-    background: var(--fill);
   }
 
   &:focus-visible {
@@ -114,7 +120,17 @@ function onClick(event: MouseEvent) {
 .senro-refresh-icon__svg {
   display: block;
   flex-shrink: 0;
-  width: var(--senro-refresh-size, var(--size-16));
-  height: var(--senro-refresh-size, var(--size-16));
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.senro-refresh-icon--small {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  .senro-refresh-icon__svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
 }
 </style>

@@ -1,29 +1,34 @@
 <!--
-  业务说明：coding-ui · 全局【筛选】组件（漏斗小图标 + 下拉单选）
+  业务说明：coding-ui · 全局【筛选】图标组件（漏斗小图标 + 下拉单选）
   - 用途：工具栏紧凑筛选（如作品管理按分类过滤）
-  - 形态：方形图标钮（默认 30×30）+ 玻璃下拉列表；选中非空值时图标保持激活态
-  - 交互：点击开合；点选项回写 v-model 并收起；点击外部 / Esc 收起
+  - 形态：方形描边图标钮 + 玻璃下拉列表；选中非空值时图标保持激活态
+  - 尺寸两档：default 30×30（默认）/ small 24×24
+  - 交互：默认边框线 + 主要文字色；悬停 / 激活边框与文字接入外观色（--primary）
   - 下拉浮层 Teleport 至 body 并以 fixed 定位（按触发钮 getBoundingClientRect 实时计算，
     滚动 / 缩放跟随重算）——规避玻璃卡片（backdrop-filter 层叠上下文）等把下拉
     盖在表格卡片之下产生「半透明残影被遮挡」的问题（与 Tooltip 同范式）
   - 约定：仅派发筛选值，列表过滤由业务接管；样式走站点 Token
 
   ========== 使用示例 ==========
-  <Filter v-model="categoryFilter" :options="filterOptions" />
-  <Filter
+  <FilterIcon v-model="categoryFilter" :options="filterOptions" />
+  <FilterIcon
     v-model="categoryFilter"
+    size="small"
     :options="[{ value: '', label: '全部分类' }, { value: '设计', label: '设计' }]"
     aria-label="筛选分类"
     :disabled="!categories.length"
   />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Filter' })
+defineOptions({ name: 'FilterIcon' })
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
+/** 尺寸：default 30×30 / small 24×24 */
+export type FilterIconSize = 'default' | 'small'
+
 /** 筛选项 */
-export interface FilterOption {
+export interface FilterIconOption {
   /** 选项值（空串表示「全部 / 不限」） */
   value: string
   /** 展示文案 */
@@ -32,8 +37,10 @@ export interface FilterOption {
 
 const props = withDefaults(
   defineProps<{
+    /** 尺寸：default 30×30 / small 24×24 */
+    size?: FilterIconSize
     /** 筛选项 */
-    options?: FilterOption[]
+    options?: FilterIconOption[]
     /** 无障碍组名 */
     ariaLabel?: string
     /** 未筛选时 Tooltip */
@@ -42,6 +49,7 @@ const props = withDefaults(
     disabled?: boolean
   }>(),
   {
+    size: 'default',
     options: () => [],
     ariaLabel: '筛选',
     tooltip: '筛选',
@@ -159,11 +167,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="rootRef" class="senro-filter">
+  <div ref="rootRef" class="senro-filter-icon" :class="`senro-filter-icon--${size}`">
     <button
       type="button"
-      class="senro-filter__btn"
-      :class="{ 'senro-filter__btn--active': open || Boolean(model) }"
+      class="senro-filter-icon__btn"
+      :class="{ 'senro-filter-icon__btn--active': open || Boolean(model) }"
       :aria-label="ariaLabel"
       :aria-expanded="open"
       :aria-haspopup="true"
@@ -181,7 +189,7 @@ onBeforeUnmount(() => {
       <div
         v-if="open"
         ref="menuRef"
-        class="senro-filter__menu"
+        class="senro-filter-icon__menu"
         role="listbox"
         :aria-label="ariaLabel"
         :style="menuStyle"
@@ -190,28 +198,28 @@ onBeforeUnmount(() => {
           v-for="opt in options"
           :key="opt.value || '__all__'"
           type="button"
-          class="senro-filter__item"
-          :class="{ 'senro-filter__item--active': model === opt.value }"
+          class="senro-filter-icon__item"
+          :class="{ 'senro-filter-icon__item--active': model === opt.value }"
           role="option"
           :aria-selected="model === opt.value"
           @click="handleSelect(opt.value)"
         >
           {{ opt.label }}
         </button>
-        <p v-if="!options.length" class="senro-filter__empty">暂无筛选项</p>
+        <p v-if="!options.length" class="senro-filter-icon__empty">暂无筛选项</p>
       </div>
     </Teleport>
   </div>
 </template>
 
 <style lang="scss" scoped>
-.senro-filter {
+.senro-filter-icon {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.senro-filter__btn {
+.senro-filter-icon__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -222,20 +230,18 @@ onBeforeUnmount(() => {
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  color: var(--secondary-text);
+  color: var(--main-text);
   cursor: pointer;
-  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 
   &:hover:not(:disabled) {
     color: var(--primary);
     border-color: var(--primary);
-    background: var(--fill);
   }
 
   &--active {
     color: var(--primary);
     border-color: var(--primary);
-    background: var(--fill);
   }
 
   &:disabled {
@@ -255,10 +261,20 @@ onBeforeUnmount(() => {
   }
 }
 
-.senro-filter__menu {
+.senro-filter-icon--small .senro-filter-icon__btn {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
+}
+
+.senro-filter-icon__menu {
   /* puffseed：定位（fixed / top / left / transform / z-index）由 JS 内联写入——
      Teleport 至 body 后脱离玻璃卡片等层叠上下文，不再被表格卡片遮挡；
-     右缘对齐触发钮（Filter 惯例位于工具栏 / 标题行右侧），窄屏由 JS 钳制进视口 */
+     右缘对齐触发钮（FilterIcon 惯例位于工具栏 / 标题行右侧），窄屏由 JS 钳制进视口 */
   display: flex;
   flex-direction: column;
   gap: var(--size-4);
@@ -273,7 +289,7 @@ onBeforeUnmount(() => {
   backdrop-filter: blur(12px);
 }
 
-.senro-filter__item {
+.senro-filter-icon__item {
   display: block;
   width: 100%;
   padding: var(--size-8) var(--size-10);
@@ -304,7 +320,7 @@ onBeforeUnmount(() => {
   }
 }
 
-.senro-filter__empty {
+.senro-filter-icon__empty {
   margin: 0;
   padding: var(--size-6) var(--size-10);
   color: var(--secondary-text);

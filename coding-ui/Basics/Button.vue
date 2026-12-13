@@ -1,39 +1,49 @@
 <!--
   业务说明：coding-ui · 全局【按钮】组件
-  - 实色语义类型五种（Pearl Button 玻璃质感共用一套光影，颜色由各类型注入）：
-    · type="primary"（默认）：主题色（--primary）
-    · type="success"：成功色（--success）
-    · type="info"：信息色（--info）
-    · type="warning"：警告色（--warning）
-    · type="danger"：危险色（--error，主题变量危险色体系）
-    光影结构：纯色底 + 三层内嵌光影 + 顶部椭圆光斑（::before）+ 渐变光泽（::after）
-    + 文字底部渐隐（mask-image），悬停光斑上移 / 光泽下沉淡化 / 文字上浮，按下整体下沉
-  - type="secondary"：浅底 + 细描边 + 深色文字，悬停浅灰底
-  - 约定：loading 与 disabled 时拦截 click 并阻止原生提交；尺寸三档（large 36px / default 30px / small 24px），
-    圆角统一 --radius-pill；
-    round 圆角胶囊 / rounded 圆角按钮：rounded 恒为 1:1；round 纯图标时同样 1:1（small=24×24 / default=30×30 / large=36×36），带文案仍为横向胶囊；
-    rounded 圆角 --radius-sm（8px）；样式统一走站点 Token
+  - 分类 category：
+    · rounded（默认）：圆角按钮，内容可为文字 / 图标 / 图标+文字（由插槽决定）
+    · circle：圆形按钮，仅图标（布局恒 1:1，圆角 50%）
+  - 风格 variant：
+    · basic（默认）：扁平实色；悬停切换至 --*-hover（无玻璃光影）
+    · pearl：Pearl 玻璃质感（光斑 / 内嵌高光；圆角默认 --radius-pill；仅语义实色）
+    · plain：浅底 + 语义描边与文字；悬停变为实色填充（白字）
+  - 语义色 type：primary（默认）/ success / info / warning / danger / secondary（默认描边钮）
+  - 尺寸 size：large 36px / default 30px / small 24px
+  - 约定：loading 与 disabled 时拦截 click；样式统一走站点 Token
+
+  ========== 使用示例 ==========
+  <Button type="secondary">默认</Button>
+  <Button type="primary">主要</Button>
+  <Button type="primary" variant="pearl">Pearl 主要</Button>
+  <Button type="primary" variant="plain">朴素主要</Button>
+  <Button type="secondary" category="circle" size="small" aria-label="更多">
+    <template #icon>…</template>
+  </Button>
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Button' })
 
 import { computed, useSlots } from 'vue'
 
-/** 按钮类型：primary 主题色（默认）/ success 成功 / info 信息 / warning 警告 / danger 危险 / secondary 次要 */
+/** 分类：rounded 圆角（默认）/ circle 圆形（仅图标） */
+export type ButtonCategory = 'rounded' | 'circle'
+/** 风格：basic 基础（默认）/ plain 朴素 / pearl Pearl 玻璃质感 */
+export type ButtonVariant = 'basic' | 'plain' | 'pearl'
+/** 语义色：primary 主题色（默认）/ success / info / warning / danger / secondary */
 export type ButtonType = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'secondary'
-/** 尺寸档位：large 36px / default 30px / small 24px */
+/** 尺寸：large 36px / default 30px / small 24px */
 export type ButtonSize = 'large' | 'default' | 'small'
 
 const props = withDefaults(
   defineProps<{
-    /** 按钮类型：primary 主题色（默认）/ success 成功 / info 信息 / warning 警告 / danger 危险 / secondary 次要 */
+    /** 分类：rounded 圆角（默认）/ circle 圆形（仅图标） */
+    category?: ButtonCategory
+    /** 风格：basic 基础（默认）/ plain 朴素 / pearl Pearl 玻璃质感 */
+    variant?: ButtonVariant
+    /** 语义色 */
     type?: ButtonType
     /** 尺寸 */
     size?: ButtonSize
-    /** 圆角胶囊（纯图标时 1:1；强调态通常搭配 type=primary 玻璃质感；带文案时为横向胶囊） */
-    round?: boolean
-    /** 圆角按钮（布局恒 1:1；圆角 --radius-sm / 8px） */
-    rounded?: boolean
     /** 禁用 */
     disabled?: boolean
     /** 加载中 */
@@ -44,10 +54,10 @@ const props = withDefaults(
     nativeType?: 'button' | 'submit' | 'reset'
   }>(),
   {
+    category: 'rounded',
+    variant: 'basic',
     type: 'primary',
     size: 'default',
-    round: false,
-    rounded: false,
     disabled: false,
     loading: false,
     block: false,
@@ -65,10 +75,14 @@ const slots = useSlots()
 /** 是否为禁用态 */
 const isDisabled = computed(() => props.disabled || props.loading)
 
-/** 纯图标方钮：rounded 恒为 1:1；圆角胶囊在无文案时同样 1:1（small=24×24） */
-const isIconSquare = computed(
-  () => props.rounded || (props.round && !slots.default),
-)
+/** 纯图标：圆形分类恒 1:1；圆角分类在无文案时同样 1:1 */
+const isIconOnly = computed(() => Boolean(slots.icon) && !slots.default)
+
+/** 1:1 方 / 圆钮 */
+const isIconSquare = computed(() => props.category === 'circle' || isIconOnly.value)
+
+/** 语义实色（非 secondary） */
+const isSemantic = computed(() => props.type !== 'secondary')
 
 /** 派发点击 */
 function onClick(event: MouseEvent) {
@@ -87,9 +101,13 @@ function onClick(event: MouseEvent) {
     :class="[
       `senro-button--${type}`,
       `senro-button--${size}`,
+      `senro-button--${category}`,
+      `senro-button--${variant}`,
       {
-        'senro-button--round': round,
-        'senro-button--rounded': rounded,
+        'senro-button--basic-fill': variant === 'basic' && isSemantic,
+        'senro-button--pearl-fill': variant === 'pearl' && isSemantic,
+        'senro-button--plain-fill': variant === 'plain',
+        'senro-button--secondary-tone': type === 'secondary',
         'senro-button--icon-square': isIconSquare,
         'senro-button--block': block,
         'senro-button--loading': loading,
@@ -117,10 +135,11 @@ function onClick(event: MouseEvent) {
   align-items: center;
   justify-content: center;
   gap: var(--size-6);
+  box-sizing: border-box;
   height: var(--size-30);
   padding: 0 var(--size-16);
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: var(--fs-12);
   line-height: var(--lh-20);
@@ -145,13 +164,7 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px；圆角统一胶囊 ===== */
-.senro-button--default,
-.senro-button--large,
-.senro-button--small {
-  border-radius: var(--radius-pill);
-}
-
+/* ===== 尺寸：large 36px / default 30px / small 24px ===== */
 .senro-button--large {
   height: var(--size-36);
   padding: 0 var(--size-20);
@@ -166,7 +179,6 @@ function onClick(event: MouseEvent) {
   line-height: var(--lh-20);
 }
 
-/* 移动端：提升触控目标（small 24→30、large 36→40），改善触屏点击精度 */
 @media (max-width: 640px) {
   .senro-button--small {
     height: var(--size-30);
@@ -178,17 +190,81 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 实色语义按钮（primary/success/info/warning/danger）：Pearl Button 玻璃质感 =====
-   五种类型共用一套光影结构，颜色由各类型注入变量：
-   - --senro-btn-bg / -hover / -active：常态 / 悬停 / 按下底色
-   - inset 三层：顶部白高光 / 底部暗部 / 底部白反光，模拟玻璃厚度
-   - ::before 顶部大椭圆光斑，::after 顶部渐变光泽
-   - 文字 mask-image 底部渐隐 + 悬停上浮；参考代码 rem 数值按 32px 按钮等比换算为 px */
-.senro-button--primary,
-.senro-button--success,
-.senro-button--info,
-.senro-button--warning,
+/* ===== 分类 / 风格 · 圆角 ===== */
+/* pearl：最大胶囊圆角（--radius-pill） */
+.senro-button--pearl {
+  border-radius: var(--radius-pill);
+}
+
+/* 圆形分类：恒 50%（覆盖 pearl 的 pill，保证 1:1 正圆） */
+.senro-button--circle {
+  border-radius: 50%;
+}
+
+/* ===== 各语义色注入（危险色复用 --error Token 体系） ===== */
+.senro-button--primary {
+  --senro-btn-bg: var(--primary);
+  --senro-btn-bg-hover: var(--primary-hover);
+  --senro-btn-bg-active: var(--primary-active);
+  --senro-btn-plain-bg: var(--primary-bg);
+  --senro-btn-plain-border: var(--primary-border);
+  --senro-btn-plain-color: var(--primary);
+}
+
+.senro-button--success {
+  --senro-btn-bg: var(--success);
+  --senro-btn-bg-hover: var(--success-hover);
+  --senro-btn-bg-active: var(--success-active);
+  --senro-btn-plain-bg: var(--success-bg);
+  --senro-btn-plain-border: var(--success-border);
+  --senro-btn-plain-color: var(--success);
+}
+
+.senro-button--info {
+  --senro-btn-bg: var(--info);
+  --senro-btn-bg-hover: var(--info-hover);
+  --senro-btn-bg-active: var(--info-active);
+  --senro-btn-plain-bg: var(--info-bg);
+  --senro-btn-plain-border: var(--info-border);
+  --senro-btn-plain-color: var(--info);
+}
+
+.senro-button--warning {
+  --senro-btn-bg: var(--warning);
+  --senro-btn-bg-hover: var(--warning-hover);
+  --senro-btn-bg-active: var(--warning-active);
+  --senro-btn-plain-bg: var(--warning-bg);
+  --senro-btn-plain-border: var(--warning-border);
+  --senro-btn-plain-color: var(--warning);
+}
+
 .senro-button--danger {
+  --senro-btn-bg: var(--error);
+  --senro-btn-bg-hover: var(--error-hover);
+  --senro-btn-bg-active: var(--error-active);
+  --senro-btn-plain-bg: var(--error-bg);
+  --senro-btn-plain-border: var(--error-border);
+  --senro-btn-plain-color: var(--error);
+}
+
+/* ===== basic：扁平实色；悬停 --*-hover ===== */
+.senro-button--basic-fill {
+  border: none;
+  background: var(--senro-btn-bg);
+  color: var(--white, #ffffff);
+  box-shadow: none;
+
+  &:hover:not(.senro-button--disabled) {
+    background: var(--senro-btn-bg-hover);
+  }
+
+  &:active:not(.senro-button--disabled) {
+    background: var(--senro-btn-bg-active);
+  }
+}
+
+/* ===== pearl：Pearl 玻璃胶囊质感（仅语义实色） ===== */
+.senro-button--pearl-fill {
   position: relative;
   overflow: hidden;
   border: none;
@@ -210,7 +286,6 @@ function onClick(event: MouseEvent) {
     transition: all 0.3s ease;
   }
 
-  /* 顶部大椭圆光斑 */
   &::before {
     left: -15%;
     right: -15%;
@@ -220,7 +295,6 @@ function onClick(event: MouseEvent) {
     background-color: rgba(255, 255, 255, 0.12);
   }
 
-  /* 顶部渐变光泽 */
   &::after {
     left: 6%;
     right: 6%;
@@ -231,7 +305,6 @@ function onClick(event: MouseEvent) {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%);
   }
 
-  /* 内容置于光泽之上；文字底部渐隐（仅文案：mask 渐隐会破坏图标的视觉居中） */
   .senro-button__icon,
   .senro-button__text,
   .senro-button__spinner {
@@ -280,50 +353,48 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 各语义色注入（危险色复用 --error Token 体系） ===== */
-.senro-button--primary {
-  --senro-btn-bg: var(--primary);
-  --senro-btn-bg-hover: var(--primary-hover);
-  --senro-btn-bg-active: var(--primary-active);
+/* ===== plain：浅底 + 语义描边 / 文字；悬停实色填充 ===== */
+.senro-button--plain-fill {
+  border: var(--border-1) solid var(--senro-btn-plain-border, var(--border));
+  background: var(--senro-btn-plain-bg, var(--surface));
+  color: var(--senro-btn-plain-color, var(--main-text));
+  box-shadow: none;
+
+  &:hover:not(.senro-button--disabled) {
+    border-color: var(--senro-btn-bg, var(--primary));
+    background: var(--senro-btn-bg, var(--primary));
+    color: var(--white, #ffffff);
+  }
+
+  &:active:not(.senro-button--disabled) {
+    border-color: var(--senro-btn-bg-active, var(--primary-active));
+    background: var(--senro-btn-bg-active, var(--primary-active));
+    color: var(--white, #ffffff);
+  }
 }
 
-.senro-button--success {
-  --senro-btn-bg: var(--success);
-  --senro-btn-bg-hover: var(--success-hover);
-  --senro-btn-bg-active: var(--success-active);
-}
-
-.senro-button--info {
-  --senro-btn-bg: var(--info);
-  --senro-btn-bg-hover: var(--info-hover);
-  --senro-btn-bg-active: var(--info-active);
-}
-
-.senro-button--warning {
-  --senro-btn-bg: var(--warning);
-  --senro-btn-bg-hover: var(--warning-hover);
-  --senro-btn-bg-active: var(--warning-active);
-}
-
-.senro-button--danger {
-  --senro-btn-bg: var(--error);
-  --senro-btn-bg-hover: var(--error-hover);
-  --senro-btn-bg-active: var(--error-active);
-}
-
-/* ===== 圆角按钮（次要）：浅底 + 细描边胶囊 + 深色文字，悬停浅灰底（参考提取码胶囊形态） ===== */
-.senro-button--secondary {
+/* ===== secondary：默认描边钮（basic / plain / pearl 共用浅底描边） ===== */
+.senro-button--secondary-tone {
   border: var(--border-1) solid var(--border);
   background: var(--surface);
   color: var(--main-text);
-  transition:
-    background var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    color var(--dur-fast) ease;
+  box-shadow: none;
+
+  &::before,
+  &::after {
+    content: none;
+  }
+
+  .senro-button__text {
+    mask-image: none;
+    -webkit-mask-image: none;
+    transform: none;
+  }
 
   &:hover:not(.senro-button--disabled) {
     border-color: var(--primary-border);
     background: var(--fill);
+    color: var(--main-text);
   }
 
   &:active:not(.senro-button--disabled) {
@@ -332,18 +403,21 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* ===== 胶囊 / 圆角方钮 / 通栏 ===== */
-.senro-button--round {
-  border-radius: var(--radius-pill);
+/* plain + secondary：悬停仍保持描边浅底（无实色填充语义） */
+.senro-button--plain-fill.senro-button--secondary-tone {
+  --senro-btn-plain-bg: var(--surface);
+  --senro-btn-plain-border: var(--border);
+  --senro-btn-plain-color: var(--main-text);
+
+  &:hover:not(.senro-button--disabled) {
+    border-color: var(--primary-border);
+    background: var(--fill);
+    color: var(--main-text);
+  }
 }
 
-/* 圆角按钮：布局 1:1，圆角 8px */
-.senro-button--rounded {
-  border-radius: var(--radius-sm);
-}
-
-/* 1:1 方钮 · 次要悬停：外观色底 + 细边框（--border-fine + 外观色） */
-.senro-button--secondary.senro-button--icon-square {
+/* 1:1 方 / 圆钮 · secondary 悬停：外观色底 */
+.senro-button--secondary-tone.senro-button--icon-square {
   &:hover:not(.senro-button--disabled),
   &:active:not(.senro-button--disabled) {
     border: var(--border-fine) solid var(--primary);
@@ -353,13 +427,12 @@ function onClick(event: MouseEvent) {
   }
 }
 
-/* 1:1 方钮（rounded，或 round 且无文案）：default=30 / large=36 / small=24 */
+/* ===== 1:1 方 / 圆钮尺寸 ===== */
 .senro-button--icon-square {
   width: var(--size-30);
   min-width: var(--size-30);
   max-width: var(--size-30);
   padding: 0;
-  box-sizing: border-box;
   aspect-ratio: 1 / 1;
 }
 
@@ -402,7 +475,6 @@ function onClick(event: MouseEvent) {
 }
 
 .senro-button__icon {
-  /* flex 三轴居中：保证图标在容器内水平垂直双居中（纯图标圆钮场景） */
   display: flex;
   align-items: center;
   justify-content: center;

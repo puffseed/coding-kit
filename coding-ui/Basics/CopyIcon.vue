@@ -1,6 +1,8 @@
 <!--
   业务说明：全局【复制】小图标组件（coding-ui）
   - 点击图标复制目标文本；成功后图标切换为对勾并恢复
+  - 尺寸两档：default 30×30（默认）/ small 24×24
+  - 交互：默认边框线 + 主要文字色；悬停边框与文字接入外观色（--primary）
   - 剪贴板写入内联于本组件（clipboard 优先，失败回退 execCommand）
   - 复制结果通过 copied 事件回抛（success: boolean）
   - 复制成功可选触发全局 FeedbackToast（notify 默认 true；跨项目可关）
@@ -8,14 +10,17 @@
 
   ========== 使用示例 ==========
   <CopyIcon :text="currentTimestamp" />
-  <CopyIcon :text="url" :size="16" success-label="链接已复制" :notify="false" @copied="onCopied" />
-  <CopyIcon indicator :copied="copied" :size="13" />
+  <CopyIcon :text="url" size="small" success-label="链接已复制" :notify="false" @copied="onCopied" />
+  <CopyIcon indicator :copied="copied" size="small" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'CopyIcon' })
 
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast.vue'
+
+/** 尺寸：default 30×30 / small 24×24 */
+export type CopyIconSize = 'default' | 'small'
 
 /** 复制文本到剪贴板，返回是否成功（Clipboard API 优先需 HTTPS / localhost，不可用时降级隐藏 textarea + execCommand） */
 async function copyToClipboard(text: string): Promise<boolean> {
@@ -53,8 +58,8 @@ const props = withDefaults(
   defineProps<{
     /** 待复制的文本（为空时不执行复制） */
     text?: string
-    /** 图标尺寸（px） */
-    size?: number
+    /** 尺寸：default 30×30 / small 24×24 */
+    size?: CopyIconSize
     /** 默认态提示文案 */
     label?: string
     /** 成功态提示文案 */
@@ -75,7 +80,7 @@ const props = withDefaults(
     zIndex?: number
   }>(),
   {
-    size: 14,
+    size: 'default',
     label: '复制',
     successLabel: '已复制',
     duration: 1600,
@@ -98,11 +103,6 @@ let timer: ReturnType<typeof setTimeout> | null = null
 
 /** 当前展示的复制态 */
 const isCopied = computed(() => (props.indicator ? props.copied : innerCopied.value))
-
-const iconStyle = computed(() => ({
-  width: `${props.size}px`,
-  height: `${props.size}px`,
-}))
 
 /** 点击处理：指示器模式不响应 */
 function onClick(event: MouseEvent) {
@@ -144,7 +144,13 @@ onBeforeUnmount(() => {
   <component
     :is="indicator ? 'span' : 'button'"
     class="senro-copy-icon"
-    :class="{ 'senro-copy-icon--copied': isCopied, 'senro-copy-icon--indicator': indicator }"
+    :class="[
+      `senro-copy-icon--${size}`,
+      {
+        'senro-copy-icon--copied': isCopied,
+        'senro-copy-icon--indicator': indicator,
+      },
+    ]"
     :type="indicator ? undefined : 'button'"
     :disabled="indicator ? undefined : disabled"
     :aria-label="indicator ? undefined : isCopied ? successLabel : label"
@@ -152,11 +158,16 @@ onBeforeUnmount(() => {
     @click="onClick"
   >
     <!-- Tooltip 置于根元素内包裹图形：indicator 指示态禁用提示，复制成功切换为成功文案 -->
-    <Tooltip :content="isCopied ? successLabel : label" placement="top" :disabled="indicator" :gap="tooltipGap" :z-index="zIndex">
+    <Tooltip
+      :content="isCopied ? successLabel : label"
+      placement="top"
+      :disabled="indicator"
+      :gap="tooltipGap"
+      :z-index="zIndex"
+    >
       <svg
         v-if="!isCopied"
         class="senro-copy-icon__svg"
-        :style="iconStyle"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -168,20 +179,19 @@ onBeforeUnmount(() => {
         <rect x="9" y="9" width="12" height="12" rx="2" ry="2" />
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
       </svg>
-    <svg
-      v-else
-      class="senro-copy-icon__svg"
-      :style="iconStyle"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.4"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
+      <svg
+        v-else
+        class="senro-copy-icon__svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
     </Tooltip>
   </component>
 </template>
@@ -192,17 +202,28 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: var(--size-6);
-  border: none;
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
+  border: var(--border-1) solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--secondary-text);
+  background: var(--surface);
+  color: var(--main-text);
   cursor: pointer;
-  transition: color var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+
+  :deep(.senro-tooltip__wrapper) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
 
   &:hover:not(:disabled) {
     color: var(--primary);
-    background: var(--fill);
+    border-color: var(--primary);
   }
 
   &:focus-visible {
@@ -217,11 +238,13 @@ onBeforeUnmount(() => {
 
   &--copied {
     color: var(--success);
+    border-color: var(--success);
   }
 
   /* 指示器模式：纯展示，不参与交互 */
   &--indicator {
-    padding: 0;
+    border: none;
+    background: transparent;
     cursor: default;
     pointer-events: none;
   }
@@ -230,5 +253,17 @@ onBeforeUnmount(() => {
 .senro-copy-icon__svg {
   display: block;
   flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.senro-copy-icon--small {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  .senro-copy-icon__svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
 }
 </style>
