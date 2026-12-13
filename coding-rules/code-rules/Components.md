@@ -128,7 +128,7 @@
 | `Tabbar` | 移动端底部标签栏 | 桌面自动隐藏；选中态业务接管 |
 | `QuickSwitch` | 快捷切换（Teleport 下拉面板） | featured 突出项 + `#icon` 作用域插槽 |
 | `NavDropdown` | 导航分类下拉 | — |
-| `Tabs` | 标签 / 分段 / 芯片统一切换 | `variant=tabs\|segmented\|chip`；`v-model` 绑定 name；tabs 白滑块（吸收原 Segmented）/ segmented Pearl 主题滑块（原 Category）/ chip 芯片；可带 count、swatch、sub、dot、icon、toggleable、面板插槽 |
+| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 禁用） | `variant=basic\|slider\|chip`；`v-model` 绑定 name；basic 白滑块（含 sub/dot）/ slider Pearl 滑块（文字·图标+文字）/ chip；尺寸三档、禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑 | — |
 

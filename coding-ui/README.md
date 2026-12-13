@@ -175,7 +175,7 @@ coding-ui/
 | `Breadcrumb` | 面包屑。模块名称 / 菜单名称（current 加粗强调，缺省仅模块名）；`divided` 前置竖线；默认插槽追加扩展内容 |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
-| `Tabs` | 标签 / 分段 / 芯片统一切换。`variant=tabs`（默认白滑块，含原 Segmented）/ `segmented`（Pearl 主题滑块）/ `chip`；尺寸三档、禁用、图标/计数/色点/副文案；`v-model` 绑定 name，`#panel` 可选 |
+| `Tabs` | 统一切换。`variant=basic`（默认白滑块，含副文案）/ `slider`（Pearl 滑块，文字·图标+文字）/ `chip`；尺寸三档、禁用；`v-model` 绑定 name，`#panel` 可选 |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### Notices · 反馈提示

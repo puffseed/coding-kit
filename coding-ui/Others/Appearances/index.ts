@@ -7,7 +7,8 @@
  *
  * ========== 接入三步 ==========
  * 1. main.ts：import '@/coding-ui/Others/Appearances' 中 useAppearance → initFromStorage() +
- *    每分钟 calibrate()（auto 模式跨浅色窗口自动切换）；如需项目专属存储键先调 configureAppearance
+ *    每分钟 calibrate()（auto 模式跨浅色窗口自动切换）+ storage 跨窗口实时同步；
+ *    如需项目专属存储键先调 configureAppearance
  * 2. App.vue / 页头：渲染 <AppearanceThemeDialog v-model="visible" />（菜单入口触发）
  * 3. CSS：main.ts 按序引入 coding-rules/ui-variables 五件套（底座 + 特色主题 Token）
  */

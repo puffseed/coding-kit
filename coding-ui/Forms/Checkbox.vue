@@ -1,13 +1,15 @@
 <!--
   业务说明：coding-ui · 全局【多选框】组件
-  - 业务参考 Element Plus Checkbox + 站点参考样式，两种形态（variant）：
-    · default（默认）：手绘方框勾选样式——SVG 描边勾勒（选中主题色描边 + 对勾书写动画，未选中细描边，悬停变主题色）
-    · slider（滑块）：胶囊滑块分段样式（参考 filter-switch）——容器描边胶囊，选中项主题色实底圆角高亮，
-      用于 2~3 个互斥 / 多选分段切换场景（仅选项组模式生效）
+  - 手绘方框勾选：SVG 描边勾勒（选中主题色描边 + 对勾书写动画，未选中细描边，悬停变主题色）
   - 单选用法：v-model 绑定 boolean（label / 默认插槽提供文案）
   - 选项组用法：v-model 绑定数组，经 options 一次渲染多选（纯字符串或 { label, value, disabled }）
   - 能力：半选态（indeterminate，常配合「全选」联动）、禁用（单项 / 整组）、三档尺寸（large 16px / default 14px / small 12px 方框）
   - 约定：原生 input[type=checkbox] 隐藏承载语义与键盘操作，方框自绘统一样式；样式统一走站点 Token
+
+  ========== 使用示例 ==========
+  <Checkbox v-model="agree">同意协议</Checkbox>
+  <Checkbox v-model="ind" indeterminate>半选</Checkbox>
+  <Checkbox v-model="chosen" :options="[{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }]" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Checkbox' })
@@ -30,8 +32,6 @@ const props = withDefaults(
     modelValue?: boolean | Array<string>
     /** 选项列表：提供后进入选项组模式，v-model 为选中值数组 */
     options?: Array<CheckboxOption | string>
-    /** 形态：default 方框勾选 / slider 胶囊滑块分段（仅选项组模式生效） */
-    variant?: 'default' | 'slider'
     /** 单选模式文案（优先级低于默认插槽） */
     label?: string
     /** 半选态（仅单选模式，部分选中样式） */
@@ -48,7 +48,6 @@ const props = withDefaults(
   {
     modelValue: false,
     options: () => [],
-    variant: 'default',
     label: '',
     indeterminate: false,
     disabled: false,
@@ -68,9 +67,6 @@ const emit = defineEmits<{
 /** 是否选项组模式 */
 const isGroup = computed(() => (props.options?.length ?? 0) > 0)
 
-/** 是否滑块形态 */
-const isSlider = computed(() => props.variant === 'slider' && isGroup.value)
-
 /** 归一化选项 */
 const normalizedOptions = computed<CheckboxOption[]>(() =>
   (props.options ?? []).map((item) => (typeof item === 'string' ? { label: item, value: item } : item)),
@@ -80,21 +76,7 @@ const normalizedOptions = computed<CheckboxOption[]>(() =>
 const isChecked = computed(() => props.modelValue === true)
 
 /** 选项组选中集合 */
-const groupValue = computed(() =>
-  Array.isArray(props.modelValue) ? props.modelValue : [],
-)
-
-/** 选项组全选态（供「全选」多选框联动半选样式） */
-const groupAllChecked = computed(
-  () =>
-    normalizedOptions.value.length > 0 &&
-    normalizedOptions.value.every((item) => groupValue.value.includes(item.value)),
-)
-
-/** 选项组部分选中态 */
-const groupIndeterminate = computed(
-  () => !groupAllChecked.value && normalizedOptions.value.some((item) => groupValue.value.includes(item.value)),
-)
+const groupValue = computed(() => (Array.isArray(props.modelValue) ? props.modelValue : []))
 
 /** 单选切换 */
 function toggleSingle() {
@@ -117,22 +99,6 @@ function toggleOption(option: CheckboxOption) {
 function optionChecked(option: CheckboxOption) {
   return groupValue.value.includes(option.value)
 }
-
-/** slider 形态：首个选中项下标（-1 表示当前无选中） */
-const sliderIndex = computed(() => {
-  if (!isSlider.value) return -1
-  return normalizedOptions.value.findIndex((item) => groupValue.value.includes(item.value))
-})
-
-/** slider 滑块定位样式：宽度按选项数均分，位移跟随选中下标（参考 filter-switch 滑动背景块） */
-const thumbStyle = computed(() => {
-  const count = normalizedOptions.value.length || 1
-  return {
-    width: `calc((100% - 2 * var(--size-4)) / ${count})`,
-    left: 'var(--size-4)',
-    transform: `translateX(${Math.max(sliderIndex.value, 0) * 100}%)`,
-  }
-})
 </script>
 
 <template>
@@ -143,7 +109,6 @@ const thumbStyle = computed(() => {
     :class="{
       'senro-checkbox-group--large': size === 'large',
       'senro-checkbox-group--small': size === 'small',
-      'senro-checkbox-group--slider': isSlider,
     }"
     role="group"
   >
@@ -156,7 +121,6 @@ const thumbStyle = computed(() => {
         'senro-checkbox--small': size === 'small',
         'senro-checkbox--checked': optionChecked(option),
         'senro-checkbox--disabled': disabled || option.disabled,
-        'senro-checkbox--slider-item': isSlider,
       }"
     >
       <input
@@ -168,7 +132,7 @@ const thumbStyle = computed(() => {
         :aria-label="option.label"
         @change="toggleOption(option)"
       >
-      <span v-if="!isSlider" class="senro-checkbox__box" aria-hidden="true">
+      <span class="senro-checkbox__box" aria-hidden="true">
         <svg class="senro-checkbox__mark" viewBox="0 0 24 24" fill="none">
           <rect class="senro-checkbox__mark-rect" x="1.5" y="1.5" width="21" height="21" rx="5" ry="5" stroke="currentColor" stroke-width="3" />
           <polyline
@@ -184,17 +148,9 @@ const thumbStyle = computed(() => {
       </span>
       <span class="senro-checkbox__label">{{ option.label }}</span>
     </label>
-
-    <!-- slider 滑动背景块：跟随选中项平移（参考 filter-switch .background） -->
-    <span
-      v-if="isSlider && sliderIndex >= 0"
-      class="senro-checkbox__thumb"
-      :style="thumbStyle"
-      aria-hidden="true"
-    />
   </div>
 
-  <!-- 单选模式（default 形态） -->
+  <!-- 单选模式 -->
   <label
     v-else
     class="senro-checkbox"
@@ -239,6 +195,8 @@ const thumbStyle = computed(() => {
 
 <style lang="scss" scoped>
 .senro-checkbox {
+  /* 相对定位：约束内部绝对隐藏的 native input，避免聚焦时相对祖先定位并撑大滚动区底部空白 */
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--size-8);
@@ -255,11 +213,12 @@ const thumbStyle = computed(() => {
   }
 }
 
-/* 原生 input：仅承载语义 / 键盘焦点，视觉隐藏（focus-visible 外环由 :focus-visible 透出） */
+/* 原生 input：仅承载语义 / 键盘焦点，视觉隐藏（裁剪在选项盒内，不参与外层滚动高度） */
 .senro-checkbox__native {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   pointer-events: none;
@@ -346,58 +305,12 @@ const thumbStyle = computed(() => {
   opacity: 0.5;
 }
 
-/* 选项组排布（default 形态） */
+/* 选项组排布 */
 .senro-checkbox-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--size-8) var(--size-20);
-}
-
-/* ===== slider 滑块形态：描边胶囊容器 + 滑动背景块（参考 filter-switch 动画） ===== */
-.senro-checkbox-group--slider {
-  position: relative;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0;
-  padding: var(--size-4);
-  border: 2px solid var(--primary);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-/* 滑动背景块：宽高与选项段对齐，位移按选中下标过渡 */
-.senro-checkbox__thumb {
-  position: absolute;
-  top: var(--size-4);
-  bottom: var(--size-4);
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.senro-checkbox--slider-item {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  justify-content: center;
-  text-align: center;
-  border-radius: var(--radius-pill);
-  font-weight: 500;
-  transition: color 0.3s ease;
-
-  &:hover:not(.senro-checkbox--disabled):not(.senro-checkbox--checked) {
-    color: var(--primary);
-  }
-
-  &.senro-checkbox--checked {
-    color: #fff;
-  }
-
-  &:not(.senro-checkbox--checked) {
-    color: var(--secondary-text);
-  }
 }
 
 /* ===== 尺寸：large 16px / default 14px（基线）/ small 12px 方框 ===== */

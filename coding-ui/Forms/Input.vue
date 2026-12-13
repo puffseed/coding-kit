@@ -3,11 +3,13 @@
   - 业务参考 Element Plus Input：单行输入 / 文本域 / 密码三种形态
   - 能力：清空按钮（默认开启）、字数统计、前后缀插槽、禁用 / 只读、三档尺寸（large 36px / default 30px / small 24px）、原生表单属性透传
   - 约定：v-model 双向绑定；回车触发 enter；清空触发 clear；样式统一走站点 Token
+  - 禁用：自身 disabled，或处于 Form disabled 上下文时自动禁用
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Input' })
 
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
+import { FORM_CONTEXT_KEY, type FormContext } from './Form.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -110,6 +112,8 @@ const emit = defineEmits<{
   enter: [event: KeyboardEvent]
 }>()
 
+const form = inject<FormContext | null>(FORM_CONTEXT_KEY, null)
+
 /** 当前文本 */
 const text = computed(() =>
   props.modelValue === undefined || props.modelValue === null ? '' : String(props.modelValue),
@@ -124,6 +128,9 @@ const focused = ref(false)
 /** 密码可见态 */
 const passwordVisible = ref(false)
 
+/** 实际禁用：自身 prop 或 Form 整表禁用 */
+const isDisabled = computed(() => props.disabled || !!form?.disabled.value)
+
 /** 实际输入类型（密码可切换明文；toggle 禁用时强制密文） */
 const inputType = computed(() => {
   if (props.type === 'password') {
@@ -137,7 +144,7 @@ const inputType = computed(() => {
 
 /** 是否展示清空按钮 */
 const showClear = computed(
-  () => props.clearable && !props.disabled && !props.readonly && text.value.length > 0,
+  () => props.clearable && !isDisabled.value && !props.readonly && text.value.length > 0,
 )
 
 /**
@@ -198,6 +205,31 @@ function clear() {
   emit('clear')
 }
 
+/** 文本域自定义拖拽缩放（手柄放在字数统计右侧） */
+function onResizeStart(event: PointerEvent) {
+  if (isDisabled.value || props.readonly || event.button !== 0) return
+  const el = controlRef.value
+  if (!(el instanceof HTMLTextAreaElement)) return
+  const handle = event.currentTarget as HTMLElement | null
+  const startY = event.clientY
+  const startH = el.getBoundingClientRect().height
+  handle?.setPointerCapture?.(event.pointerId)
+
+  const onMove = (ev: PointerEvent) => {
+    const next = Math.max(72, Math.round(startH + (ev.clientY - startY)))
+    el.style.height = `${next}px`
+  }
+  const onUp = (ev: PointerEvent) => {
+    handle?.releasePointerCapture?.(ev.pointerId)
+    handle?.removeEventListener('pointermove', onMove)
+    handle?.removeEventListener('pointerup', onUp)
+    handle?.removeEventListener('pointercancel', onUp)
+  }
+  handle?.addEventListener('pointermove', onMove)
+  handle?.addEventListener('pointerup', onUp)
+  handle?.addEventListener('pointercancel', onUp)
+}
+
 /** 暴露聚焦方法（供父组件调用） */
 function focus() {
   controlRef.value?.focus()
@@ -216,7 +248,7 @@ defineExpose({ focus, control: controlRef })
         'senro-input--small': size === 'small',
         'senro-input--textarea': type === 'textarea',
         'senro-input--focused': focused,
-        'senro-input--disabled': disabled,
+        'senro-input--disabled': isDisabled,
         'senro-input--mono': mono,
       },
     ]"
@@ -232,7 +264,7 @@ defineExpose({ focus, control: controlRef })
       :value="text"
       :rows="rows"
       :placeholder="placeholder"
-      :disabled="disabled"
+      :disabled="isDisabled"
       :readonly="readonly"
       :maxlength="maxlength"
       :name="name"
@@ -254,7 +286,7 @@ defineExpose({ focus, control: controlRef })
       :type="inputType"
       :value="text"
       :placeholder="placeholder"
-      :disabled="disabled"
+      :disabled="isDisabled"
       :readonly="readonly"
       :maxlength="maxlength"
       :name="name"
@@ -277,7 +309,7 @@ defineExpose({ focus, control: controlRef })
       v-if="type === 'password'"
       type="button"
       class="senro-input__suffix-btn"
-      :disabled="disabled || passwordToggleDisabled"
+      :disabled="isDisabled || passwordToggleDisabled"
       :aria-label="
         passwordToggleDisabled
           ? '密文不可查看'
@@ -287,7 +319,15 @@ defineExpose({ focus, control: controlRef })
       "
       @click="passwordVisible = !passwordVisible"
     >
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+      <!-- 睁眼：明文可见；闭眼：密文隐藏 -->
+      <svg
+        v-if="passwordVisible"
+        viewBox="0 0 24 24"
+        width="15"
+        height="15"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"
           stroke="currentColor"
@@ -295,6 +335,15 @@ defineExpose({ focus, control: controlRef })
           stroke-linejoin="round"
         />
         <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+      <svg v-else viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <path
+          d="M3 3l18 18M10.6 10.6A3 3 0 0 0 13.4 13.4M9.4 5.6A10.5 10.5 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a18.4 18.4 0 0 1-4.1 4.7M6.1 6.1A18.5 18.5 0 0 0 2.5 12S6 18.5 12 18.5a10.2 10.2 0 0 0 4.2-.9"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </button>
 
@@ -308,9 +357,28 @@ defineExpose({ focus, control: controlRef })
       </svg>
     </button>
 
-    <span v-if="showWordLimit" class="senro-input__count">
+    <!-- 单行：字数统计仍跟在右侧 -->
+    <span v-if="showWordLimit && type !== 'textarea'" class="senro-input__count">
       {{ wordCount }}<template v-if="maxlength">/{{ maxlength }}</template>
     </span>
+
+    <!-- 文本域底栏：字数统计 + 右侧缩放手柄 -->
+    <div v-if="type === 'textarea'" class="senro-input__footer">
+      <span v-if="showWordLimit" class="senro-input__count">
+        {{ wordCount }}<template v-if="maxlength">/{{ maxlength }}</template>
+      </span>
+      <button
+        v-if="!isDisabled && !readonly"
+        type="button"
+        class="senro-input__resize"
+        aria-label="拖拽调整高度"
+        @pointerdown.prevent="onResizeStart"
+      >
+        <svg viewBox="0 0 10 10" width="10" height="10" fill="none" aria-hidden="true">
+          <path d="M8 2L2 8M9 5L5 9M9 8L8 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
   </div>
 </template>
 
@@ -338,6 +406,15 @@ defineExpose({ focus, control: controlRef })
 .senro-input--disabled {
   opacity: 0.55;
   cursor: not-allowed;
+
+  /* 内部控件悬停时仍走禁用光标（原生 input 默认会盖掉父级 cursor） */
+  .senro-input__control,
+  .senro-input__suffix-btn,
+  .senro-input__prefix,
+  .senro-input__suffix,
+  .senro-input__count {
+    cursor: not-allowed;
+  }
 }
 
 .senro-input__control {
@@ -381,10 +458,16 @@ defineExpose({ focus, control: controlRef })
 }
 
 .senro-input__control--textarea {
+  /* flex:none：避免列布局 flex:1 盖掉拖拽写入的 height */
+  flex: none;
+  width: 100%;
   height: auto;
-  padding: var(--size-10) 0;
+  min-height: calc(var(--lh-22) * 3);
+  padding: var(--size-4) 0 0;
   line-height: var(--lh-22);
-  resize: vertical;
+  /* 原生手柄关闭：改由底栏自定义手柄（位于字数统计右侧） */
+  resize: none;
+  overflow: auto;
 }
 
 /* 等宽字体变体（代码 / 正则场景） */
@@ -462,14 +545,51 @@ defineExpose({ focus, control: controlRef })
   }
 }
 
-/* 文本域：上下内边距自适应，高度由 rows 决定（不受尺寸档位约束） */
+/* 文本域：列布局；底栏右对齐「字数 + 缩放手柄」 */
 .senro-input--textarea {
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
   height: auto;
-  padding: var(--size-10) var(--size-12);
+  padding: var(--size-10) var(--size-12) var(--size-8);
 
   .senro-input__control {
     height: auto;
+  }
+}
+
+.senro-input__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--size-6);
+  flex-shrink: 0;
+  margin-top: var(--size-4);
+  min-height: var(--size-20);
+}
+
+.senro-input__resize {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs, 4px);
+  background: transparent;
+  color: var(--secondary-text);
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+
+  &:hover {
+    color: var(--title);
+    background: color-mix(in srgb, var(--title) 6%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
   }
 }
 </style>

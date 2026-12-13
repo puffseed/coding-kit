@@ -6,6 +6,7 @@
  * - 模式 auto = 按本地时间在浅色窗口（06:00-18:00）内自动解析
  * - 触发：<html data-theme="...">；持久化 localStorage（键可经 configureAppearance 配置，
  *   默认通用键 'senro:appearance-mode'；历史 puffseed-ai 主题键归一为 senro-ai）
+ * - 跨窗口：useAppearance 监听 storage，其它标签页 / 窗口切换主题后本页实时跟随
  * - ⚠️ 相辅相成：本目录组件必须与 coding-rules/ui-variables 五件套一同引入，缺一不可
  */
 

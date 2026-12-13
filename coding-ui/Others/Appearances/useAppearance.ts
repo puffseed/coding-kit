@@ -19,6 +19,9 @@ const mode = ref<AppearanceMode>('auto')
 /** 当前生效外观（模块级单例，全站共享） */
 const appearance = ref<Appearance>(resolveAppearanceByMode(mode.value))
 
+/** 跨窗口同步是否已绑定（同页只挂一次） */
+let crossTabBound = false
+
 /** 从 localStorage 读取持久化的外观模式（无效值 / 隐私模式回退 auto；历史 `puffseed-ai` 归一为 `senro-ai`） */
 function readStoredMode(): AppearanceMode {
   try {
@@ -43,11 +46,31 @@ function syncAppearance(date: Date = new Date()): void {
   if (appearance.value !== next) appearance.value = next
 }
 
+/** 其它窗口写入 localStorage 后，本窗口实时跟随（storage 事件不在发起写入的窗口触发） */
+function applyModeFromOtherTab(raw: string | null): void {
+  const next = normalizeAppearanceMode(raw)
+  if (mode.value === next) return
+  mode.value = next
+  syncAppearance()
+}
+
+/** 绑定跨浏览器窗口 / 标签页外观同步 */
+function bindCrossTabSync(): void {
+  if (crossTabBound || typeof window === 'undefined') return
+  crossTabBound = true
+  window.addEventListener('storage', (event: StorageEvent) => {
+    if (event.storageArea && event.storageArea !== localStorage) return
+    if (event.key !== getAppearanceStorageKey()) return
+    applyModeFromOtherTab(event.newValue)
+  })
+}
+
 export function useAppearance() {
   /** 客户端初始化：读取持久化模式并校准生效外观（应用启动时调用一次） */
   function initFromStorage(): void {
     mode.value = readStoredMode()
     syncAppearance()
+    bindCrossTabSync()
   }
 
   function setMode(next: AppearanceMode): void {

@@ -596,7 +596,7 @@ const canAddStop = computed(
   () => draft.value.mode === 'linear' && draft.value.stops.length < MAX_STOPS,
 )
 
-/** 色值类型分段（Tabs segmented：纯色默认 / 线性渐变） */
+/** 色值类型分段（Tabs slider：纯色默认 / 线性渐变） */
 const fillModeOptions = computed(() => [
   { label: '纯色', value: 'solid', disabled: props.disabled },
   { label: '线性渐变', value: 'linear', disabled: props.disabled },
@@ -617,7 +617,7 @@ const fillModeModel = computed({
       v-if="showModeSwitch"
       v-model="fillModeModel"
       class="senro-color-group__modes"
-      variant="segmented"
+      variant="slider"
       size="small"
       aria-label="色值类型"
       :items="fillModeOptions"
@@ -885,7 +885,7 @@ const fillModeModel = computed({
   width: 100%;
 
   /* puffseed：分段通栏均分，视觉对齐角色管理顶栏切换 */
-  :deep(.senro-tabs--segmented .senro-tabs__nav) {
+  :deep(.senro-tabs--slider .senro-tabs__nav) {
     display: flex;
     width: 100%;
   }

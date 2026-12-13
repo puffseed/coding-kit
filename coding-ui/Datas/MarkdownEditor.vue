@@ -1,6 +1,6 @@
 <!--
   业务说明：coding-ui · 全局【Markdown 编辑器】组件（md-editor-v3 封装）
-  - 形态：顶部模式条（Tabs segmented：编辑 / 对比 / 预览）+ 编辑器 / 预览主体
+  - 形态：顶部模式条（Tabs slider：编辑 / 对比 / 预览）+ 编辑器 / 预览主体
   - 三态：编辑 = 仅内容区；对比 = 左编辑右实时预览；预览 = 单独预览区（MdPreview）
   - 工具栏：格式 / 列表 / 插入 / 保存 / 撤销重做 / 预览 + 自定义导入 / 导出小图标（defToolbars）
   - 快捷键：md-editor-v3 内置（Ctrl+B 加粗 / Ctrl+I 斜体 / Ctrl+1~6 标题 /
@@ -127,7 +127,7 @@ const emit = defineEmits<{
   'upload-error': [message: string]
 }>()
 
-/* ===== 编辑 / 对比 / 预览 三态（Tabs segmented） ===== */
+/* ===== 编辑 / 对比 / 预览 三态（Tabs slider） ===== */
 type MarkdownViewMode = 'edit' | 'compare' | 'preview'
 
 const viewMode = ref<MarkdownViewMode>('compare')
@@ -297,7 +297,7 @@ async function handleUploadImg(files: File[], callback: (urls: string[]) => void
     <div class="senro-md-editor__bar">
       <Tabs
         v-model="viewMode"
-        variant="segmented"
+        variant="slider"
         size="small"
         aria-label="编辑器视图模式"
         :items="viewModeOptions"

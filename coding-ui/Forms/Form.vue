@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 【Form 表单】
-  - 能力：典型/行内布局 · 标签右对齐/顶部对齐 · 校验（含自定义 validator）· 动态项 · 尺寸
-  - 约定：配合 FormItem；model 为响应式对象；rules 按字段名配置
+  - 能力：典型/行内布局 · 标签右对齐/顶部对齐 · 校验（含自定义 validator）· 动态项 · 尺寸 · 整表禁用
+  - 约定：配合 FormItem；model 为响应式对象；rules 按字段名配置；disabled 经上下文下传给 Input 等控件
   - 方法：validate / validateField / clearValidate / resetFields（defineExpose）
 
   ========== 使用示例 ==========
@@ -57,13 +57,15 @@ export interface FormItemContext {
   clearValidate: () => void
 }
 
-/** Form → FormItem 注入 */
+/** Form → FormItem / 表单控件 注入 */
 export interface FormContext {
   model: Ref<Record<string, unknown>>
   rules: Ref<FormRules>
   labelPosition: Ref<'right' | 'top'>
   labelWidth: Ref<string>
   size: Ref<'large' | 'default' | 'small'>
+  /** 整表禁用（子控件应合并自身 disabled） */
+  disabled: Ref<boolean>
   addField: (field: FormItemContext) => void
   removeField: (field: FormItemContext) => void
 }
@@ -126,6 +128,7 @@ provide(FORM_CONTEXT_KEY, {
   labelPosition: toRef(props, 'labelPosition') as FormContext['labelPosition'],
   labelWidth: toRef(props, 'labelWidth') as FormContext['labelWidth'],
   size: toRef(props, 'size') as FormContext['size'],
+  disabled: toRef(props, 'disabled') as FormContext['disabled'],
   addField,
   removeField,
 })
@@ -213,6 +216,13 @@ defineExpose({ validate, validateField, clearValidate, resetFields })
 
   &--disabled {
     opacity: 0.72;
+    cursor: not-allowed;
+
+    /* 悬停标签 / 控件文案时仍显示禁用光标 */
+    :deep(.senro-form-item),
+    :deep(.senro-form-item *) {
+      cursor: not-allowed;
+    }
   }
 }
 </style>

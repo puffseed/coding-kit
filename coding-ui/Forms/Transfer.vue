@@ -1,6 +1,8 @@
 <!--
   业务说明：coding-ui · 【Transfer 穿梭框】
-  - 能力：左右列表互传 · 全选 · 可搜索过滤 · 禁用单项
+  - 能力：左右列表互传 · 全选（含半选）· 可搜索过滤 · 禁用单项
+  - 勾选：列表项 / 表头全选走库内 Checkbox（全局 reset 会抹掉原生 checkbox 外观）
+  - 操作钮：库内 Button · category=rounded 圆角纯图标
   - 约定：v-model 为右侧（目标）已选 key 数组；data 为全量选项
 
   ========== 使用示例 ==========
@@ -10,6 +12,9 @@
 defineOptions({ name: 'Transfer' })
 
 import { computed, ref } from 'vue'
+import Button from '../Basics/Button.vue'
+import Checkbox from './Checkbox.vue'
+import Input from './Input.vue'
 
 /** 穿梭项 */
 export interface TransferItem {
@@ -92,6 +97,13 @@ function isAllChecked(list: TransferItem[], checked: (string | number)[]) {
   return keys.length > 0 && keys.every((k) => checked.includes(k))
 }
 
+function isPartialChecked(list: TransferItem[], checked: (string | number)[]) {
+  const keys = allCheckable(list)
+  if (!keys.length) return false
+  const n = keys.filter((k) => checked.includes(k)).length
+  return n > 0 && n < keys.length
+}
+
 function toggleAll(side: 'left' | 'right') {
   const list = side === 'left' ? leftList.value : rightList.value
   const pool = side === 'left' ? leftChecked : rightChecked
@@ -133,82 +145,102 @@ function moveToLeft() {
   <div class="senro-transfer" role="group" aria-label="穿梭框">
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
-        <label class="senro-transfer__check-all">
-          <input
-            type="checkbox"
-            :checked="isAllChecked(leftList, leftChecked)"
-            :disabled="!allCheckable(leftList).length"
-            @change="toggleAll('left')"
-          />
-          <span>{{ leftTitle }}</span>
-        </label>
+        <Checkbox
+          size="small"
+          :model-value="isAllChecked(leftList, leftChecked)"
+          :indeterminate="isPartialChecked(leftList, leftChecked)"
+          :disabled="!allCheckable(leftList).length"
+          @update:model-value="toggleAll('left')"
+        >
+          {{ leftTitle }}
+        </Checkbox>
         <span class="senro-transfer__count">{{ leftList.length }}</span>
       </header>
       <div v-if="filterable" class="senro-transfer__filter">
-        <input v-model="leftQuery" type="search" :placeholder="filterPlaceholder" />
+        <Input v-model="leftQuery" type="search" :placeholder="filterPlaceholder" />
       </div>
       <ul class="senro-transfer__list">
         <li
           v-for="item in leftList"
           :key="item.key"
           class="senro-transfer__item"
-          :class="{ 'senro-transfer__item--disabled': item.disabled }"
+          :class="{
+            'senro-transfer__item--checked': leftChecked.includes(item.key),
+            'senro-transfer__item--disabled': item.disabled,
+          }"
         >
-          <label>
-            <input
-              type="checkbox"
-              :checked="leftChecked.includes(item.key)"
-              :disabled="item.disabled"
-              @change="toggleLeftCheck(item.key, item.disabled)"
-            />
-            <span>{{ item.label }}</span>
-          </label>
+          <Checkbox
+            size="small"
+            :model-value="leftChecked.includes(item.key)"
+            :disabled="item.disabled"
+            @update:model-value="toggleLeftCheck(item.key, item.disabled)"
+          >
+            {{ item.label }}
+          </Checkbox>
         </li>
         <li v-if="!leftList.length" class="senro-transfer__empty">暂无数据</li>
       </ul>
     </section>
 
     <div class="senro-transfer__ops">
-      <button type="button" class="senro-transfer__btn" :disabled="!leftChecked.length" aria-label="移到右侧" @click="moveToRight">
-        →
-      </button>
-      <button type="button" class="senro-transfer__btn" :disabled="!rightChecked.length" aria-label="移到左侧" @click="moveToLeft">
-        ←
-      </button>
+      <Button
+        category="rounded"
+        type="primary"
+        :disabled="!leftChecked.length"
+        aria-label="移到右侧"
+        @click="moveToRight"
+      >
+        <template #icon>
+          <span aria-hidden="true">→</span>
+        </template>
+      </Button>
+      <Button
+        category="rounded"
+        type="primary"
+        :disabled="!rightChecked.length"
+        aria-label="移到左侧"
+        @click="moveToLeft"
+      >
+        <template #icon>
+          <span aria-hidden="true">←</span>
+        </template>
+      </Button>
     </div>
 
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
-        <label class="senro-transfer__check-all">
-          <input
-            type="checkbox"
-            :checked="isAllChecked(rightList, rightChecked)"
-            :disabled="!allCheckable(rightList).length"
-            @change="toggleAll('right')"
-          />
-          <span>{{ rightTitle }}</span>
-        </label>
+        <Checkbox
+          size="small"
+          :model-value="isAllChecked(rightList, rightChecked)"
+          :indeterminate="isPartialChecked(rightList, rightChecked)"
+          :disabled="!allCheckable(rightList).length"
+          @update:model-value="toggleAll('right')"
+        >
+          {{ rightTitle }}
+        </Checkbox>
         <span class="senro-transfer__count">{{ rightList.length }}</span>
       </header>
       <div v-if="filterable" class="senro-transfer__filter">
-        <input v-model="rightQuery" type="search" :placeholder="filterPlaceholder" />
+        <Input v-model="rightQuery" type="search" :placeholder="filterPlaceholder" />
       </div>
       <ul class="senro-transfer__list">
         <li
           v-for="item in rightList"
           :key="item.key"
           class="senro-transfer__item"
-          :class="{ 'senro-transfer__item--disabled': item.disabled }"
+          :class="{
+            'senro-transfer__item--checked': rightChecked.includes(item.key),
+            'senro-transfer__item--disabled': item.disabled,
+          }"
         >
-          <label>
-            <input
-              type="checkbox"
-              :checked="rightChecked.includes(item.key)"
-              :disabled="item.disabled"
-              @change="toggleRightCheck(item.key, item.disabled)"
-            />
-            <span>{{ item.label }}</span>
-          </label>
+          <Checkbox
+            size="small"
+            :model-value="rightChecked.includes(item.key)"
+            :disabled="item.disabled"
+            @update:model-value="toggleRightCheck(item.key, item.disabled)"
+          >
+            {{ item.label }}
+          </Checkbox>
         </li>
         <li v-if="!rightList.length" class="senro-transfer__empty">暂无数据</li>
       </ul>
@@ -246,35 +278,12 @@ function moveToLeft() {
     color: var(--title);
   }
 
-  &__check-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-
   &__count {
     color: var(--muted);
   }
 
   &__filter {
     padding: var(--size-8, 8px);
-
-    input {
-      width: 100%;
-      height: var(--size-32, 32px);
-      padding: 0 var(--size-8, 8px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm, 6px);
-      background: var(--surface);
-      color: var(--title);
-      font-size: var(--fs-12, 12px);
-
-      &:focus-visible {
-        outline: 2px solid var(--primary);
-        outline-offset: 1px;
-      }
-    }
   }
 
   &__list {
@@ -287,27 +296,26 @@ function moveToLeft() {
 
   &__item {
     border-radius: var(--radius-xs, 4px);
+    padding: 2px var(--size-4, 4px);
+    transition: background-color var(--dur-fast, 0.2s) var(--ease-apple, ease);
 
-    label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      cursor: pointer;
-      font-size: var(--fs-12, 12px);
-      color: var(--title);
+    &:hover:not(.senro-transfer__item--disabled) {
+      background: var(--hover-bg, color-mix(in srgb, var(--primary) 8%, transparent));
     }
 
-    &:hover {
-      background: var(--hover-bg, color-mix(in srgb, var(--primary) 8%, transparent));
+    &--checked {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
     }
 
     &--disabled {
       opacity: 0.45;
+    }
 
-      label {
-        cursor: not-allowed;
-      }
+    :deep(.senro-checkbox) {
+      width: 100%;
+      padding: 6px 4px;
+      font-size: var(--fs-12, 12px);
+      line-height: var(--lh-20, 20px);
     }
   }
 
@@ -323,29 +331,6 @@ function moveToLeft() {
     flex-direction: column;
     justify-content: center;
     gap: var(--size-8, 8px);
-  }
-
-  &__btn {
-    width: var(--size-32, 32px);
-    height: var(--size-32, 32px);
-    border-radius: var(--radius-sm, 6px);
-    border: 1px solid var(--border);
-    background: var(--primary);
-    color: #fff;
-    cursor: pointer;
-    font-size: var(--fs-14, 14px);
-    transition: opacity var(--dur-fast, 0.2s) var(--ease-apple, ease);
-
-    &:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      background: var(--muted);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
   }
 }
 </style>
