@@ -8,8 +8,9 @@
     海报艺术色经组件 Token（--senro-notice-face / --senro-notice-face-deep / --senro-notice-highlight 等）
     暴露——板面色与深色调成对覆写即可整体换肤，五个特色主题已在 ui-variables/AppearanceVariable.css
     按主题覆写（浅色缺省 = 青绿 kata 海报原色）
-  - 关闭：closable（默认 true）渲染右上角圆形关闭钮，点击派发 close（显隐由业务 v-if 控制，
-    组件不自持状态）；推荐外层配 Transition name="notice-board-pop"（样式已内置）
+  - 关闭：closable（默认 true）渲染右上角圆形关闭钮；默认隐藏，鼠标悬停公告板后显示
+    （无 hover 能力的触控端常显）；点击派发 close（显隐由业务 v-if 控制，组件不自持状态）；
+    推荐外层配 Transition name="notice-board-pop"（样式已内置）
   - 内容：title 公告名称（highlight 指定黄色马克笔高亮片段）；content 公告内容（\n 分段）；
     signName / signDate 署名与日期（可选，缺省不渲染）；brand 左下角品牌署名（可选）
 
@@ -224,7 +225,7 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
   font-family: var(--font-sans);
 }
 
-/* ===== 关闭钮：白色圆钮压在外框右上角 ===== */
+/* ===== 关闭钮：白色圆钮压在外框右上角；默认隐藏，悬停公告板后显示 ===== */
 .senro-notice-board__close {
   position: absolute;
   top: calc(var(--size-8) * -1);
@@ -242,7 +243,10 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
   color: var(--secondary-text);
   cursor: pointer;
   box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
   transition:
+    opacity var(--dur-fast) var(--ease-apple),
     color var(--dur-fast) var(--ease-apple),
     transform var(--dur-fast) var(--ease-apple),
     box-shadow var(--dur-fast) var(--ease-apple);
@@ -259,8 +263,23 @@ const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i)
   }
 
   &:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
     outline: 2px solid var(--primary);
     outline-offset: 2px;
+  }
+}
+
+.senro-notice-board:hover .senro-notice-board__close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 触控等无 hover 能力设备：关闭钮常显，避免无法关闭 */
+@media (hover: none) {
+  .senro-notice-board__close {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 

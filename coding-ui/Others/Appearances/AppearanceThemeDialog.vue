@@ -446,13 +446,38 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: var(--border-1) solid var(--border);
-  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  z-index: 0;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+
+  /* 参考 card1：角标圆点悬停径向放大铺满 */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -12px;
+    right: -12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    transform: scale(1);
+    transform-origin: 50% 50%;
+    transition: transform 0.28s ease-out;
+    pointer-events: none;
+  }
+
+  .sk {
+    z-index: 2;
+    transition: opacity 0.28s ease-out, filter 0.28s ease-out;
+  }
 
   svg {
     position: absolute;
     inset: 0;
+    z-index: 2;
     width: 100%;
     height: 100%;
+    transition: opacity 0.28s ease-out, filter 0.28s ease-out;
   }
 }
 
@@ -461,6 +486,10 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
     box-shadow:
       0 0 0 2px var(--surface),
       0 0 0 4px var(--title);
+
+    &::before {
+      transform: scale(1.15);
+    }
   }
 
   .senro-appearance-card__name {
@@ -471,8 +500,23 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
 
 .senro-appearance-card:hover:not(.senro-appearance-card--pending) {
   .senro-appearance-card__preview {
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
     box-shadow: var(--shadow-md);
+
+    &::before {
+      transform: scale(18);
+    }
+
+    svg,
+    .sk {
+      filter: brightness(1.08) contrast(1.05);
+      opacity: 0.92;
+    }
+  }
+
+  .senro-appearance-card__name {
+    color: var(--primary);
+    transition: color 0.28s ease-out;
   }
 }
 
@@ -490,6 +534,10 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
 
 .senro-appearance-card--pending {
   cursor: default;
+
+  .senro-appearance-card__preview::before {
+    display: none;
+  }
 }
 
 .senro-appearance-card__preview--pending {

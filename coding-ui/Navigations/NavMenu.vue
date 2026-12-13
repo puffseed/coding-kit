@@ -7,7 +7,7 @@
     · 收起态（collapsed）：隐藏分组标题与菜单文字，仅呈现 1:1 图标命中盒，
       悬停经 Tooltip 右侧气泡显示菜单名
     · 激活态 / 禁用态 / 无障碍（aria-current / aria-expanded）
-  - 图标：经 #icon 作用域插槽由业务注入（组件仅提供 1:1 命中方盒，宽度锁定不变形）
+  - 图标：经 #icon 作用域插槽由业务注入；仅收起态展示（展开态只留文案）
   - 全局适用性：不依赖任何业务组件；样式统一走站点 Token
 
   ========== 使用示例 ==========
@@ -238,8 +238,8 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
             :aria-label="item.label"
             @click="handleSelect(item)"
           >
-            <!-- 图标 1:1 命中方盒（16×16 居中，业务图标经作用域插槽注入，宽度锁定不变形） -->
-            <span class="senro-nav-menu__item-icon" aria-hidden="true">
+            <!-- 图标仅收起态展示（展开态只留文案，避免首字占位与标题叠字） -->
+            <span v-if="collapsed" class="senro-nav-menu__item-icon" aria-hidden="true">
               <slot name="icon" :item="item" :active="isItemActive(item)" />
             </span>
             <span class="senro-nav-menu__item-label">{{ item.label }}</span>
@@ -276,9 +276,7 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
         :aria-label="item.label"
         @click="handleFlyoutSelect(item)"
       >
-        <span class="senro-nav-menu__item-icon" aria-hidden="true">
-          <slot name="icon" :item="item" :active="isItemActive(item)" />
-        </span>
+        <!-- 收起悬停浮层仅展示完整文案，不重复首字/图标 -->
         <span class="senro-nav-menu__flyout-item-label">{{ item.label }}</span>
       </button>
     </div>

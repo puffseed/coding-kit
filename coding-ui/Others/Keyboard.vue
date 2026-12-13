@@ -164,7 +164,8 @@ function isPressed(key: KeyDef): boolean {
 
 .senro-keyboard__row {
   display: flex;
-  gap: var(--size-2);
+  /* 左右间距与行距对齐（行距见 .senro-keyboard gap） */
+  gap: var(--size-4);
 }
 
 /* 键帽：浅面 + 细描边 + 下投影，悬浮上浮 / 按下下沉的按压手感 */

@@ -3,14 +3,14 @@
   - panel=square：方块纯色（SV / 色相 / 透明度 / HEX·RGBA），无类型切换
   - panel=gradient：渐变色预览块（翻转 / 旋转 90°）+ 节点；节点色用圆盘取色器
   - panel=switcher：顶栏可切换纯色 / 线性渐变（兼容旧色值组）
-  - 色值文案格式：HEX（色值 + %）/ CSS（rgba(...)），右侧下拉切换
+  - 色值文案：固定 HEX（色值 + %），无格式切换
   - 屏幕取色：Basics/Eyedropper；色相 / 透明度轨道高度 8px
   - 草稿态：由父级 ColorPicker 在确认时提交
 -->
 <script setup lang="ts">
 defineOptions({ name: 'ColorGroup' })
 
-import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import type { ColorGroupStop, ColorGroupValue } from '../ColorPicker/colors.types'
 import Tabs from '../../Navigations/Tabs.vue'
 
@@ -370,21 +370,6 @@ function onPointerUp() {
 const hexText = ref('C5C5C5')
 const alphaPct = ref(100)
 const rgba = ref({ r: 197, g: 197, b: 197, a: 255 })
-/** puffseed：主色值文案格式 HEX（# + 透明度%）/ CSS（rgba(...)） */
-type ColorTextFormat = 'hex' | 'css'
-const textFormat = ref<ColorTextFormat>('hex')
-const formatMenuOpen = ref(false)
-const cssText = ref('rgba(197, 197, 197, 1)')
-
-/** CSS 通道透明度文案（去多余尾零） */
-function formatCssAlpha(alpha: number): string {
-  const n = Math.round(clamp(alpha, 0, 1) * 100) / 100
-  return Number.isInteger(n) ? String(n) : String(n)
-}
-
-function buildCssText(r: number, g: number, b: number, alpha: number): string {
-  return `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${formatCssAlpha(alpha)})`
-}
 
 watch(
   [currentHex, editAlpha],
@@ -398,7 +383,6 @@ watch(
       b: Math.round(rgb.b),
       a: Math.round(editAlpha.value * 255),
     }
-    cssText.value = buildCssText(rgb.r, rgb.g, rgb.b, editAlpha.value)
   },
   { immediate: true },
 )
@@ -410,62 +394,6 @@ function commitHexText() {
 function commitAlphaPct() {
   applyEditAlpha(clamp(alphaPct.value, 0, 100) / 100)
 }
-
-/** 解析 CSS rgba/rgb 或 #RRGGBB */
-function parseCssColor(raw: string): { hex: string; alpha: number } | null {
-  const s = raw.trim()
-  const rgbaMatch =
-    /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(s)
-  if (rgbaMatch) {
-    return {
-      hex: rgbToHex(Number(rgbaMatch[1]), Number(rgbaMatch[2]), Number(rgbaMatch[3])),
-      alpha: rgbaMatch[4] !== undefined ? clamp(Number(rgbaMatch[4]), 0, 1) : 1,
-    }
-  }
-  if (/^#?[0-9a-fA-F]{6}$/.test(s)) {
-    return { hex: normalizeHex(s.startsWith('#') ? s : `#${s}`), alpha: editAlpha.value }
-  }
-  return null
-}
-
-function commitCssText() {
-  const parsed = parseCssColor(cssText.value)
-  if (!parsed) {
-    // 非法输入：回写当前色，避免脏文案残留
-    const rgb = currentRgb.value
-    cssText.value = buildCssText(rgb.r, rgb.g, rgb.b, editAlpha.value)
-    return
-  }
-  applyEditColor(parsed.hex, parsed.alpha)
-}
-
-function setTextFormat(format: ColorTextFormat) {
-  textFormat.value = format
-  formatMenuOpen.value = false
-}
-
-const formatWrapRef = ref<HTMLElement | null>(null)
-
-function toggleFormatMenu() {
-  if (props.disabled) return
-  formatMenuOpen.value = !formatMenuOpen.value
-}
-
-function onFormatMenuPointerDown(event: PointerEvent) {
-  const target = event.target as Node | null
-  const wrap = formatWrapRef.value
-  if (wrap && target && wrap.contains(target)) return
-  formatMenuOpen.value = false
-}
-
-watch(formatMenuOpen, (open) => {
-  if (open) document.addEventListener('pointerdown', onFormatMenuPointerDown, true)
-  else document.removeEventListener('pointerdown', onFormatMenuPointerDown, true)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onFormatMenuPointerDown, true)
-})
 
 /** 解析 0~100 百分比文案 */
 function parsePct(raw: string | number): number {
@@ -703,86 +631,25 @@ const fillModeModel = computed({
       <div class="senro-color-group__hex-row">
         <div class="senro-color-group__hex-box">
           <span class="senro-color-group__swatch" :style="{ background: currentHex }" />
-          <!-- HEX：色值 + 不透明度%；CSS：单行 rgba(...)（图 2） -->
-          <template v-if="textFormat === 'hex'">
-            <input
-              v-model="hexText"
-              class="senro-color-group__input senro-color-group__input--hex"
-              maxlength="6"
-              spellcheck="false"
-              aria-label="HEX"
-              @change="commitHexText"
-              @keydown.enter="commitHexText"
-            >
-            <input
-              v-model.number="alphaPct"
-              class="senro-color-group__input senro-color-group__input--pct"
-              aria-label="不透明度"
-              @change="commitAlphaPct"
-              @keydown.enter="commitAlphaPct"
-              @keydown="onAlphaPctKeydown"
-            >
-            <span class="senro-color-group__suffix">%</span>
-          </template>
+          <!-- 固定 HEX：色值 + 不透明度% -->
           <input
-            v-else
-            v-model="cssText"
-            class="senro-color-group__input senro-color-group__input--css"
+            v-model="hexText"
+            class="senro-color-group__input senro-color-group__input--hex"
+            maxlength="6"
             spellcheck="false"
-            aria-label="CSS rgba"
-            @change="commitCssText"
-            @keydown.enter="commitCssText"
+            aria-label="HEX"
+            @change="commitHexText"
+            @keydown.enter="commitHexText"
           >
-        </div>
-        <div ref="formatWrapRef" class="senro-color-group__format-wrap">
-          <button
-            type="button"
-            class="senro-color-group__format-btn"
-            :disabled="disabled"
-            :aria-expanded="formatMenuOpen"
-            aria-haspopup="listbox"
-            aria-label="色值格式"
-            @click="toggleFormatMenu"
+          <input
+            v-model.number="alphaPct"
+            class="senro-color-group__input senro-color-group__input--pct"
+            aria-label="不透明度"
+            @change="commitAlphaPct"
+            @keydown.enter="commitAlphaPct"
+            @keydown="onAlphaPctKeydown"
           >
-            <span>{{ textFormat === 'hex' ? 'HEX' : 'CSS' }}</span>
-            <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-              <path
-                d="m3 4.5 3 3 3-3"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <div
-            v-if="formatMenuOpen"
-            class="senro-color-group__format-menu"
-            role="listbox"
-            aria-label="色值格式选项"
-          >
-            <button
-              type="button"
-              class="senro-color-group__format-option"
-              :class="{ 'is-active': textFormat === 'hex' }"
-              role="option"
-              :aria-selected="textFormat === 'hex'"
-              @click="setTextFormat('hex')"
-            >
-              HEX
-            </button>
-            <button
-              type="button"
-              class="senro-color-group__format-option"
-              :class="{ 'is-active': textFormat === 'css' }"
-              role="option"
-              :aria-selected="textFormat === 'css'"
-              @click="setTextFormat('css')"
-            >
-              CSS
-            </button>
-          </div>
+          <span class="senro-color-group__suffix">%</span>
         </div>
       </div>
 
@@ -1099,75 +966,6 @@ const fillModeModel = computed({
   color: var(--secondary-text);
   font-size: var(--fs-12);
   line-height: var(--lh-22);
-}
-
-.senro-color-group__input--css {
-  text-align: left;
-}
-
-.senro-color-group__format-wrap {
-  position: relative;
-  flex-shrink: 0;
-}
-
-.senro-color-group__format-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-2);
-  height: var(--size-28);
-  padding: 0 var(--size-4);
-  border: none;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: var(--secondary-text);
-  font-size: var(--fs-12);
-  line-height: var(--lh-22);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    color: var(--main-text);
-    background: var(--fill);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.senro-color-group__format-menu {
-  position: absolute;
-  top: calc(100% + var(--size-4));
-  right: 0;
-  z-index: 5;
-  /* puffseed：勿用未定义的 --size-64，过窄会把 HEX/CSS 竖排挤断 */
-  min-width: 72px;
-  padding: var(--size-4);
-  border: var(--border-1) solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised, var(--surface));
-  box-shadow: var(--shadow-md);
-}
-
-.senro-color-group__format-option {
-  display: block;
-  width: 100%;
-  height: var(--size-28);
-  padding: 0 var(--size-8);
-  border: none;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: var(--main-text);
-  font-size: var(--fs-12);
-  line-height: var(--lh-22);
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:hover,
-  &.is-active {
-    background: var(--fill);
-  }
 }
 
 .senro-color-group__rgba-labels {

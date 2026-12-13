@@ -1,15 +1,17 @@
 <!--
-  业务说明：全局【反馈提示】组件（coding-ui，右下角轻提示 Toast）
-  - 用途：复制成功 / 下载完成等轻量操作反馈，右下角深色毛玻璃胶囊（移动端底部居中）
-  - 用法：应用根（app.vue）挂载一次 <FeedbackToast />，业务侧调用 useFeedbackToast().notify('文案')
+  业务说明：全局【反馈提示】组件（coding-ui，轻提示 Toast）
+  - 类型 position：top 顶部 / bottom 底部 / top-left 左上角 / top-right 右上角 / bottom-left 左下角 / bottom-right 右下角（默认）/ center 水平垂直居中
+  - 用途：复制成功 / 下载完成等轻量操作反馈，深色毛玻璃胶囊
+  - 用法：应用根挂载一次 <FeedbackToast />，业务侧 useFeedbackToast().notify('文案')；notify 第二参可临时覆盖位置
   - 交互：默认 2 秒自动收起；连续 notify 重新计时；Teleport 到 body 避免父级 transform / overflow 影响
 
   ========== 使用示例 ==========
-  // 根组件挂载一次：
-  <FeedbackToast :duration="2000" />
+  // 根组件挂载一次（可指定默认位置）：
+  <FeedbackToast position="bottom-right" :duration="2000" />
   // 业务侧触发：
   const { notify } = useFeedbackToast()
-  notify('菡茜 #4C8DAE 复制成功！')
+  notify('复制成功！')
+  notify('已置顶提示', 'top-right')
 -->
 <script lang="ts">
 /**
@@ -20,48 +22,77 @@
  */
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 
+/** 位置类型：顶部 / 底部 / 左上 / 右上 / 左下 / 右下 / 水平垂直居中 */
+export type FeedbackToastPosition =
+  | 'top'
+  | 'bottom'
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'center'
+
 /** 提示文案 */
 const message = ref('')
 /** 通知序号：每次调用自增，用于触发重复同文案时的动画 */
 const seq = ref(0)
+/** 单次 notify 覆盖的位置（null 表示沿用组件 prop） */
+const notifyPosition = ref<FeedbackToastPosition | null>(null)
 
 export interface FeedbackToastApi {
   /** 提示文案 */
   message: Ref<string>
   /** 通知序号 */
   seq: Ref<number>
-  /** 触发一条反馈提示（默认自动消失，时长由组件 duration 决定） */
-  notify: (text: string) => void
+  /** 单次覆盖位置 */
+  notifyPosition: Ref<FeedbackToastPosition | null>
+  /** 触发一条反馈提示；第二参可临时覆盖位置 */
+  notify: (text: string, position?: FeedbackToastPosition) => void
 }
 
 export function useFeedbackToast(): FeedbackToastApi {
-  function notify(text: string): void {
+  function notify(text: string, position?: FeedbackToastPosition): void {
     message.value = text
+    notifyPosition.value = position ?? null
     seq.value += 1
   }
 
-  return { message, seq, notify }
+  return { message, seq, notifyPosition, notify }
 }
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'FeedbackToast' })
 
+import { computed } from 'vue'
+
 const props = withDefaults(
   defineProps<{
     /** 提示停留时长（毫秒） */
     duration?: number
+    /**
+     * 位置类型：
+     * top 顶部居中 / bottom 底部居中 /
+     * top-left 左上角 / top-right 右上角 /
+     * bottom-left 左下角 / bottom-right 右下角（默认）/
+     * center 水平垂直居中
+     */
+    position?: FeedbackToastPosition
   }>(),
   {
     duration: 2000,
+    position: 'bottom-right',
   },
 )
 
-const { message, seq } = useFeedbackToast()
+const { message, seq, notifyPosition } = useFeedbackToast()
 
 const visible = ref(false)
 const text = ref('')
 let timer: ReturnType<typeof setTimeout> | null = null
+
+/** 实际展示位置：单次 notify 覆盖优先，否则用组件 prop */
+const resolvedPosition = computed(() => notifyPosition.value ?? props.position)
 
 watch(seq, () => {
   if (!message.value) return
@@ -81,8 +112,11 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div class="senro-feedback-toast-root">
-      <Transition name="senro-feedback-toast">
+    <div
+      class="senro-feedback-toast-root"
+      :class="`senro-feedback-toast-root--${resolvedPosition}`"
+    >
+      <Transition :name="`senro-feedback-toast-${resolvedPosition}`">
         <div v-if="visible" class="senro-feedback-toast" role="status" aria-live="polite">
           <svg
             class="senro-feedback-toast__icon"
@@ -110,14 +144,55 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .senro-feedback-toast-root {
   position: fixed;
-  right: var(--size-24);
-  bottom: var(--size-24);
   /* 高于登录弹窗遮罩（3000）与二次确认弹窗（3100）：
      登录 / 保存等操作在弹窗打开期间触发的反馈提示不能被遮罩压暗遮挡 */
   z-index: 3600;
   display: flex;
-  justify-content: flex-end;
   pointer-events: none;
+}
+
+.senro-feedback-toast-root--top {
+  top: var(--size-24);
+  left: 0;
+  right: 0;
+  justify-content: center;
+}
+
+.senro-feedback-toast-root--bottom {
+  bottom: var(--size-24);
+  left: 0;
+  right: 0;
+  justify-content: center;
+}
+
+.senro-feedback-toast-root--top-left {
+  top: var(--size-24);
+  left: var(--size-24);
+  justify-content: flex-start;
+}
+
+.senro-feedback-toast-root--top-right {
+  top: var(--size-24);
+  right: var(--size-24);
+  justify-content: flex-end;
+}
+
+.senro-feedback-toast-root--bottom-left {
+  bottom: var(--size-24);
+  left: var(--size-24);
+  justify-content: flex-start;
+}
+
+.senro-feedback-toast-root--bottom-right {
+  bottom: var(--size-24);
+  right: var(--size-24);
+  justify-content: flex-end;
+}
+
+.senro-feedback-toast-root--center {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
 }
 
 /* 深色毛玻璃胶囊：浅色 / 深色外观下都能保持对比 */
@@ -149,17 +224,50 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
-.senro-feedback-toast-enter-active,
-.senro-feedback-toast-leave-active {
+/* ===== 出场动画：随位置方向入场 ===== */
+.senro-feedback-toast-top-enter-active,
+.senro-feedback-toast-top-leave-active,
+.senro-feedback-toast-bottom-enter-active,
+.senro-feedback-toast-bottom-leave-active,
+.senro-feedback-toast-top-left-enter-active,
+.senro-feedback-toast-top-left-leave-active,
+.senro-feedback-toast-top-right-enter-active,
+.senro-feedback-toast-top-right-leave-active,
+.senro-feedback-toast-bottom-left-enter-active,
+.senro-feedback-toast-bottom-left-leave-active,
+.senro-feedback-toast-bottom-right-enter-active,
+.senro-feedback-toast-bottom-right-leave-active,
+.senro-feedback-toast-center-enter-active,
+.senro-feedback-toast-center-leave-active {
   transition:
     opacity var(--dur-base) var(--ease-apple),
     transform var(--dur-base) var(--ease-apple);
 }
 
-.senro-feedback-toast-enter-from,
-.senro-feedback-toast-leave-to {
+.senro-feedback-toast-top-enter-from,
+.senro-feedback-toast-top-leave-to,
+.senro-feedback-toast-top-left-enter-from,
+.senro-feedback-toast-top-left-leave-to,
+.senro-feedback-toast-top-right-enter-from,
+.senro-feedback-toast-top-right-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+}
+
+.senro-feedback-toast-bottom-enter-from,
+.senro-feedback-toast-bottom-leave-to,
+.senro-feedback-toast-bottom-left-enter-from,
+.senro-feedback-toast-bottom-left-leave-to,
+.senro-feedback-toast-bottom-right-enter-from,
+.senro-feedback-toast-bottom-right-leave-to {
   opacity: 0;
   transform: translateY(10px) scale(0.96);
+}
+
+.senro-feedback-toast-center-enter-from,
+.senro-feedback-toast-center-leave-to {
+  opacity: 0;
+  transform: scale(0.92);
 }
 
 /* 深色外观：反转为浅色胶囊 */
@@ -169,11 +277,26 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
-  .senro-feedback-toast-root {
-    right: var(--size-12);
+  .senro-feedback-toast-root--top-left,
+  .senro-feedback-toast-root--bottom-left {
     left: var(--size-12);
+  }
+
+  .senro-feedback-toast-root--top-right,
+  .senro-feedback-toast-root--bottom-right {
+    right: var(--size-12);
+  }
+
+  .senro-feedback-toast-root--top,
+  .senro-feedback-toast-root--top-left,
+  .senro-feedback-toast-root--top-right {
+    top: var(--size-16);
+  }
+
+  .senro-feedback-toast-root--bottom,
+  .senro-feedback-toast-root--bottom-left,
+  .senro-feedback-toast-root--bottom-right {
     bottom: var(--size-16);
-    justify-content: center;
   }
 }
 </style>

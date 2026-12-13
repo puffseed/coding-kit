@@ -290,27 +290,30 @@ function clear() {
   caret-color: #fff;
   font-family: inherit;
   font-size: var(--senro-fs);
-  line-height: var(--senro-lh);
+  /* 与胶囊高度对齐，保证文案 / placeholder 垂直居中（尤其 small 档） */
+  line-height: var(--senro-box);
   cursor: pointer;
   transition: color 0.18s ease, padding 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 
   &::placeholder {
     color: transparent;
     font-size: var(--fs-12);
+    line-height: var(--senro-box);
     transition: color 0.18s ease;
   }
 }
 
-/* 展开：白色文字 14px / 半透明白 placeholder 12px + 左侧让出图标位；cursor: none 还原参考稿 */
+/* 展开：白色文字 / 半透明白 placeholder + 左侧让出图标位；cursor: none 还原参考稿 */
 .senro-search--expanded .senro-search__input {
   padding: 0 var(--size-24) 0 calc(var(--senro-box) + var(--size-8));
   color: var(--senro-search-text);
-  font-size: var(--fs-14);
+  font-size: var(--senro-fs);
   cursor: none;
 
   &::placeholder {
     color: rgba(255, 255, 255, 0.55);
     font-size: var(--fs-12);
+    line-height: var(--senro-box);
   }
 }
 

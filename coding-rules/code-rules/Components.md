@@ -66,9 +66,9 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Input` | 一切单行输入（含 password / number / tel / email 等原生类型） | 占位 12px / 输入 14px 统一已内置；**「文本框 + 密码框」组合必须 `guard-autofill`**（防浏览器灌入已存凭据）；悬停提示见悬停提示标准 |
-| `Textarea` | 多行文本（描述 / 简介 / 逐行清单） | 支持字数统计、autosize、mono 变体 |
-| `Select` | 下拉单选（自绘下拉，Teleport 到 body） | 分组 / 键盘导航 / 清空；弹窗内层级无需处理（下拉自持 z-index）；贴近视口底部时 `placement="top"` 向上展开防遮挡（分页条已内置） |
+| `Input` | 一切单行输入（含 password / number / tel / email；多行用 Textarea） | 输入长度限制：`maxlength` + `show-word-limit`；复合型 `#prepend` / `#append`；**「文本框 + 密码框」须 `guard-autofill`** |
+| `Textarea` | 多行文本（描述 / 简介 / 逐行清单；承接原 Input 文本域样式） | 基础默认清空（在字数左）· 字数与自适应 · 禁用（含 Form 上下文） |
+| `Select` | 下拉单选（自绘下拉，Teleport 到 body） | 分组 / 键盘 / 清空；尺寸 large/default/small（默认 30px）；展开间距统一；贴近视口底部时 `placement="top"` 向上展开防遮挡 |
 | `Search` | 搜索框（折叠图标芯片 ↔ 展开输入） | 展开宽度可用 `--senro-search-expand` 覆盖；Pearl 主色质感随主题 |
 | `Slider` | 数值滑杆（百分比 / 范围） | 三档尺寸；`unit` 后缀展示 |
 | `Counter` | 步进计数（min / max / step） | 与 Slider 二选一，小空间用 Counter |
@@ -76,8 +76,9 @@
 | `Datetime` | 日期 / 月份 / 时间选择 | 清空表示「至今」等语义由业务解释 |
 | `ImageUpload` | 单 / 多图片上传（dropzone / button / inline 三形态） | 体积超限内置提示；删除联动云文件由业务接管 |
 | `Switch` | 布尔开关（显隐 / 启停） | 46×24 滑轨；选中态 `--primary` 随主题；`type="exquisite"` 精美样式：success 绿实色胶囊 + 纯白圆点滑块（无图标）+ 左侧状态圆点（与开关左右间距 12px，颜色随状态联动） |
-| `FilesUpload` | 文件上传（涂鸦文件袋；音视频 / 字体 / 图片 / 文档 / 视频常用格式） | `maxCount` / `maxSizeMB` 校验；重复文件与超限经 `@error` 抛文案；点击走 label 原生转发（勿改回 JS `input.click()`）；预览链路见 FilePreview |
+| `FilesUpload` | 文件上传（涂鸦文件袋；音视频 / 字体 / 图片 / 文档 / 视频常用格式） | 回显类型徽标复用 `Tag`（primary / dark / round）；`maxCount` / `maxSizeMB` 校验；重复文件与超限经 `@error` 抛文案；点击走 label 原生转发；预览链路见 FilePreview |
 | `Checkbox` / `Radio` | 多选 / 单选原子件 | 表单分组时配合 label |
+| `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | rules 校验；`disabled` 经上下文下传 Input 等 |
 
 ### Datas · 数据展示
 
@@ -116,7 +117,7 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Tooltip` | **一切悬停提示（强制，见第二节）** | 空内容不弹泡；弹窗内传 `:z-index="3200"`；触发元素经默认插槽；`placement` 支持 12 向（`top` / `top-left` / `top-right` / `bottom*` / `left*` / `right*`） |
-| `FeedbackToast` + `useFeedbackToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<FeedbackToast />`；业务 `notify(文案)` |
+| `FeedbackToast` + `useFeedbackToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<FeedbackToast />`；`position`：顶部 / 底部 / 左上 / 右上 / 左下 / 右下（默认）/ 居中；`notify(文案, position?)` 可临时覆盖 |
 | `ConfirmBox` | 危险 / 重要操作二次确认 | 破坏性操作 `type="danger"`；弹窗内 `:z-index="3300"` |
 | `Loading` | 全屏加载 | `siteName` 业务注入 |
 | `MessageAlert` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
@@ -126,18 +127,17 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Tabbar` | 移动端底部标签栏 | 桌面自动隐藏；选中态业务接管 |
-| `QuickSwitch` | 快捷切换（Teleport 下拉面板） | featured 突出项 + `#icon` 作用域插槽 |
-| `NavDropdown` | 导航分类下拉 | — |
+| `Dropdown` | 下拉菜单（基础 / hover·click / 三档尺寸） | `items` 或 `#dropdown`；`@command` |
 | `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 禁用） | `variant=basic\|slider\|chip`；`v-model` 绑定 name；basic 白滑块（含 sub/dot）/ slider Pearl 滑块（文字·图标+文字）/ chip；尺寸三档、禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
-| `Breadcrumb` | 面包屑 | — |
+| `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | — |
 
 ### Others · 组合交互件
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Dialog` | **一切标准弹窗（强制）**：页头标题 + 可滚动内容 + 页脚操作的模态业务（后台表单弹窗、查看弹窗、提示弹窗） | `v-model` 显隐；页脚传 footer 插槽或 `show-footer` 缺省【取消/确定】（confirm 不自动关闭，保存成功后业务自行关闭）；`zIndex` 档位：前台缺省 1000、后台业务 3100、弹窗之上叠层 3200（叠层之上的 ConfirmBox 传 3300、弹窗内 Tooltip 3400+）；宽度经 `width`、超长内容经 `maxHeight` 内部滚动；默认仅右上角关闭 / 页脚取消 / Esc 可关（点遮罩需显式 `maskClosable`）；遮罩 dim / blur、卡片 glass 毛玻璃；**正文区默认四边 `padding: var(--size-16)`**（业务无需再包一层同值边距，避免叠距；需贴边全出血时在正文容器上显式 `padding: 0` 覆盖） |
-| `Drawer` | **侧滑 / 底滑面板**（管理抽屉、类型 CRUD、辅助配置） | `placement`：`left` / `right`（默认）/ `top` / `bottom`；`size` 控宽或高；`v-model` 显隐；页头 + 默认插槽 + `#footer`；叠在弹窗之上时 `:z-index="3300"`；点遮罩 / Esc 可关 |
+| `Drawer` | **侧滑 / 底滑面板**（管理抽屉、类型 CRUD、辅助配置） | `placement`：`left` / `right`（默认）/ `top` / `bottom`；`size` 控宽或高；`v-model` 显隐；页头 + 默认插槽 + `#footer`；**正文区默认四边 `padding: var(--size-16)`**（同 Dialog；全出血时插槽根上 `padding: 0`）；叠在弹窗之上时 `:z-index="3300"`；点遮罩 / Esc 可关 |
 | `CoverCurtain` | 频道封面幕布（壁纸 + 进入） | 藏页脚用 `useCoverCurtainVisible` |
 | `CaptchaDialog` + `SlideCaptcha` | 滑块验证码 | — |
 | `DeleteConfirm` | 轻量删除确认气泡 | 重量级确认用 ConfirmBox |

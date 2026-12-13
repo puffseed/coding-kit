@@ -1,16 +1,22 @@
 <!--
-  业务说明：coding-ui · 全局【文本域】组件
-  - 业务参考 Element Plus Input（type="textarea"）：多行文本输入
-  - 能力：字数统计、最大长度、清空、禁用 / 只读、等宽字体变体、自适应高度
-  - 约定：v-model 双向绑定；失焦触发 change；样式统一走站点 Token
+  业务说明：coding-ui · 【Textarea 文本域】
+  - 样式主源：原 Input type=textarea（列布局边框盒 · 底栏 · 自定义缩放手柄）
+  - 划分：
+    · 基础：默认带清空（底栏左侧）；字数 / 缩放在右侧
+    · 字数与自适应：showWordLimit / maxlength · autosize + maxRows
+    · 禁用：自身 disabled，或 Form disabled 上下文
+  - 约定：v-model 双向绑定；失焦触发 change；样式只走站点 Token
 
   ========== 使用示例 ==========
-  <Textarea v-model="text" :rows="4" placeholder="请输入内容" show-word-limit :maxlength="200" />
+  <Textarea v-model="text" placeholder="请输入内容" />
+  <Textarea v-model="text" show-word-limit :maxlength="200" autosize :max-rows="8" />
+  <Textarea model-value="不可编辑" disabled />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Textarea' })
 
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
+import { FORM_CONTEXT_KEY, type FormContext } from './Form/index.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -24,7 +30,7 @@ const props = withDefaults(
     disabled?: boolean
     /** 只读 */
     readonly?: boolean
-    /** 显示清空按钮 */
+    /** 显示清空按钮（默认开启；有值即显示，位于字数统计左侧） */
     clearable?: boolean
     /** 最大长度 */
     maxlength?: number
@@ -51,7 +57,7 @@ const props = withDefaults(
     placeholder: '',
     disabled: false,
     readonly: false,
-    clearable: false,
+    clearable: true,
     showWordLimit: false,
     name: undefined,
     id: undefined,
@@ -76,6 +82,8 @@ const emit = defineEmits<{
   clear: []
 }>()
 
+const form = inject<FormContext | null>(FORM_CONTEXT_KEY, null)
+
 /** 当前文本 */
 const text = computed(() =>
   props.modelValue === undefined || props.modelValue === null ? '' : String(props.modelValue),
@@ -87,9 +95,12 @@ const controlRef = ref<HTMLTextAreaElement | null>(null)
 /** 聚焦态 */
 const focused = ref(false)
 
-/** 是否展示清空按钮 */
+/** 实际禁用：自身 prop 或 Form 整表禁用 */
+const isDisabled = computed(() => props.disabled || !!form?.disabled.value)
+
+/** 是否展示清空按钮（位于字数统计左侧） */
 const showClear = computed(
-  () => props.clearable && !props.disabled && !props.readonly && text.value.length > 0,
+  () => props.clearable && !isDisabled.value && !props.readonly && text.value.length > 0,
 )
 
 /** 字数统计 */
@@ -98,16 +109,59 @@ const wordCount = computed(() => text.value.length)
 /** 容器样式（最小高度覆盖） */
 const wrapStyle = computed(() => (props.minHeight ? { minHeight: props.minHeight } : undefined))
 
-/** 自适应高度：重置后按 scrollHeight 重新计算，最高到 maxRows 行 */
+/**
+ * 自适应高度：先压到 0 再量 scrollHeight，保证增删内容都能跟手缩高 / 长高
+ * （仅设 height:auto 时，受 min-height / 旧 height 影响往往量不准）
+ */
 function resize() {
   const el = controlRef.value
   if (!el || !props.autosize) return
-  el.style.height = 'auto'
-  const lineHeight = Number.parseFloat(getComputedStyle(el).lineHeight) || 22
-  const maxHeight = props.maxRows * lineHeight
-  const next = Math.min(el.scrollHeight, maxHeight)
+  const style = getComputedStyle(el)
+  const lineHeight = Number.parseFloat(style.lineHeight) || 22
+  const paddingY =
+    (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.paddingBottom) || 0)
+  const minH = lineHeight + paddingY
+  const maxHeight = props.maxRows * lineHeight + paddingY
+
+  el.style.overflowY = 'hidden'
+  el.style.height = '0px'
+  const contentH = el.scrollHeight
+  const next = Math.min(Math.max(contentH, minH), maxHeight)
   el.style.height = `${next}px`
-  el.style.overflowY = el.scrollHeight > maxHeight ? 'auto' : 'hidden'
+  el.style.overflowY = contentH > maxHeight ? 'auto' : 'hidden'
+}
+
+/** 关闭自适应时清掉内联高度，交还 CSS / rows */
+function clearAutosizeHeight() {
+  const el = controlRef.value
+  if (!el) return
+  el.style.height = ''
+  el.style.overflowY = ''
+}
+
+/** 自定义拖拽缩放（非 autosize；手柄在字数统计右侧） */
+function onResizeStart(event: PointerEvent) {
+  if (isDisabled.value || props.readonly || props.autosize || event.button !== 0) return
+  const el = controlRef.value
+  if (!el) return
+  const handle = event.currentTarget as HTMLElement | null
+  const startY = event.clientY
+  const startH = el.getBoundingClientRect().height
+  handle?.setPointerCapture?.(event.pointerId)
+
+  const onMove = (ev: PointerEvent) => {
+    const next = Math.max(72, Math.round(startH + (ev.clientY - startY)))
+    el.style.height = `${next}px`
+  }
+  const onUp = (ev: PointerEvent) => {
+    handle?.releasePointerCapture?.(ev.pointerId)
+    handle?.removeEventListener('pointermove', onMove)
+    handle?.removeEventListener('pointerup', onUp)
+    handle?.removeEventListener('pointercancel', onUp)
+  }
+  handle?.addEventListener('pointermove', onMove)
+  handle?.addEventListener('pointerup', onUp)
+  handle?.addEventListener('pointercancel', onUp)
 }
 
 /** 同步输入 */
@@ -137,9 +191,36 @@ function clear() {
   if (props.autosize) nextTick(resize)
 }
 
-// 外部赋值（如异步回填）时同步自适应高度
+/** 暴露聚焦方法 */
+function focus() {
+  controlRef.value?.focus()
+}
+
+defineExpose({ focus, control: controlRef })
+
+onMounted(() => {
+  if (props.autosize) nextTick(resize)
+})
+
 watch(
   () => props.modelValue,
+  () => {
+    if (props.autosize) nextTick(resize)
+  },
+)
+
+watch(
+  () => props.autosize,
+  (on) => {
+    nextTick(() => {
+      if (on) resize()
+      else clearAutosizeHeight()
+    })
+  },
+)
+
+watch(
+  () => props.maxRows,
   () => {
     if (props.autosize) nextTick(resize)
   },
@@ -151,7 +232,7 @@ watch(
     class="senro-textarea"
     :class="{
       'senro-textarea--focused': focused,
-      'senro-textarea--disabled': disabled,
+      'senro-textarea--disabled': isDisabled,
       'senro-textarea--mono': mono,
       'senro-textarea--autosize': autosize,
     }"
@@ -164,7 +245,7 @@ watch(
       :value="text"
       :rows="autosize ? 1 : rows"
       :placeholder="placeholder"
-      :disabled="disabled"
+      :disabled="isDisabled"
       :readonly="readonly"
       :maxlength="maxlength"
       :name="name"
@@ -174,7 +255,8 @@ watch(
       @blur="onBlur"
     />
 
-    <div v-if="showClear || showWordLimit" class="senro-textarea__footer">
+    <!-- 底栏：左清空 · 右字数 + 缩放手柄 -->
+    <div class="senro-textarea__footer">
       <button
         v-if="showClear"
         type="button"
@@ -186,26 +268,43 @@ watch(
           <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
         </svg>
       </button>
-      <span v-if="showWordLimit" class="senro-textarea__count">
-        {{ wordCount }}<template v-if="maxlength">/{{ maxlength }}</template>
-      </span>
+      <div class="senro-textarea__footer-end">
+        <span v-if="showWordLimit" class="senro-textarea__count">
+          {{ wordCount }}<template v-if="maxlength">/{{ maxlength }}</template>
+        </span>
+        <button
+          v-if="!isDisabled && !readonly && !autosize"
+          type="button"
+          class="senro-textarea__resize"
+          aria-label="拖拽调整高度"
+          @pointerdown.prevent="onResizeStart"
+        >
+          <svg viewBox="0 0 10 10" width="10" height="10" fill="none" aria-hidden="true">
+            <path d="M8 2L2 8M9 5L5 9M9 8L8 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
+/* 样式主源：原 Input type=textarea 列布局边框盒 */
 .senro-textarea {
   display: flex;
   flex-direction: column;
-  gap: var(--size-4);
+  align-items: stretch;
   width: 100%;
   min-width: 0;
-  padding: var(--size-10) var(--size-12);
+  height: auto;
+  padding: var(--size-10) var(--size-12) var(--size-8);
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--fill);
   color: var(--title);
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
 .senro-textarea--focused {
@@ -216,20 +315,30 @@ watch(
 .senro-textarea--disabled {
   opacity: 0.55;
   cursor: not-allowed;
+
+  .senro-textarea__control,
+  .senro-textarea__clear,
+  .senro-textarea__count,
+  .senro-textarea__resize {
+    cursor: not-allowed;
+  }
 }
 
 .senro-textarea__control {
+  flex: none;
   width: 100%;
-  padding: 0;
+  height: auto;
+  min-height: calc(var(--lh-22) * 3);
+  padding: var(--size-4) 0 0;
   border: none;
   background: transparent;
   color: var(--title);
   font-family: inherit;
-  /* puffseed：已输入文案 14px；占位提示单独 12px（对齐 Input） */
   font-size: var(--fs-14);
   line-height: var(--lh-22);
   outline: none;
-  resize: vertical;
+  resize: none;
+  overflow: auto;
 
   &::placeholder {
     color: var(--secondary-text);
@@ -252,25 +361,37 @@ watch(
   }
 }
 
-/* 等宽字体变体（代码 / 正则场景） */
 .senro-textarea--mono .senro-textarea__control {
   font-family: var(--font-mono);
+  font-size: var(--fs-12);
 }
 
-/* 自适应高度：禁用手动拖拽 */
+/* 自适应：放开三行 min-height，高度完全跟内容走（JS 写入） */
 .senro-textarea--autosize .senro-textarea__control {
-  resize: none;
+  min-height: var(--lh-22);
+  overflow-y: hidden;
 }
 
 .senro-textarea__footer {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--size-6);
+  flex-shrink: 0;
+  margin-top: var(--size-4);
+  min-height: var(--size-20);
+}
+
+.senro-textarea__footer-end {
+  display: inline-flex;
+  align-items: center;
   justify-content: flex-end;
-  gap: var(--size-8);
-  min-height: var(--size-16);
+  gap: var(--size-6);
+  margin-left: auto;
 }
 
 .senro-textarea__clear {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -282,9 +403,11 @@ watch(
   background: var(--fill);
   color: var(--secondary-text);
   cursor: pointer;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+  transition:
+    background var(--dur-fast) ease,
+    color var(--dur-fast) ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--separator);
     color: var(--title);
   }
@@ -296,9 +419,36 @@ watch(
 }
 
 .senro-textarea__count {
+  flex-shrink: 0;
   color: var(--secondary-text);
   font-family: var(--font-mono);
   font-size: var(--fs-12);
   line-height: var(--lh-20);
+}
+
+.senro-textarea__resize {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs, 4px);
+  background: transparent;
+  color: var(--secondary-text);
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+
+  &:hover {
+    color: var(--title);
+    background: color-mix(in srgb, var(--title) 6%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
 }
 </style>

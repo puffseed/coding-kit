@@ -77,7 +77,7 @@ coding-ui/
 ├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · BrowserWindow）
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
-├── Navigations/     导航类（Tabbar · QuickSwitch · Breadcrumb · SidebarMenu · NavMenu）
+├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · Dropdown）
 ├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 FeedbackToast.vue）
 ├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePreview）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
@@ -110,9 +110,9 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Input` | 输入框。单行 / 密码 / 文本域 / 原生类型透传 · 清空 / 字数统计 / 前后缀插槽 |
-| `Textarea` | 多行文本域 |
-| `Select` | 选择器。自绘下拉（Teleport 到 body）· 分组 / 键盘导航 / 清空；`placement="top"` 向上展开（贴近视口底部防遮挡） |
+| `Input` | 输入框。单行 / 密码 / 复合型（`#prepend` · `#append`）· 输入长度限制（`maxlength` + `show-word-limit`）· 清空（多行用 Textarea） |
+| `Textarea` | 多行文本域（原 Input 文本域样式）。基础（清空在字数左）· 字数与自适应 · 禁用 |
+| `Select` | 选择器。自绘下拉（Teleport 到 body）· 分组 / 键盘导航 / 清空；尺寸 `large` 36 / `default` 30 / `small` 24；`placement="top"` 向上展开；展开面板内边距与选项间距统一 |
 | `Search` | 搜索框。折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
 | `Slider` | 滑块。进度填充轨道 + 圆形拇指，三档尺寸 |
 | `Counter` | 计数器。`[-] 输入 [+]` 步进器，min/max/step 钳制 |
@@ -120,10 +120,10 @@ coding-ui/
 | `Datetime` | 日期时间选择 |
 | `ImageUpload` | 图片上传。dropzone / button / inline（预览+移除+上传）三形态；体积超限内置提示 |
 | `Switch` | 开关。46×24 滑轨；`type="default"` Pearl 质感 ✕/✓ 图标滑块（缺省）/ `type="exquisite"` 精美样式（success 绿实色胶囊 + 纯白圆点滑块 + 左侧状态圆点，圆点与开关左右间距 12px）；基础用法 / 禁用状态 |
-| `FilesUpload` | 文件上传（涂鸦文件袋）。点击 / 拖拽录入 + 回显（类型徽标 / 体积 / 移除）；音频·字体·图片·文档·视频常用格式；maxCount / maxSizeMB 校验，error 事件抛文案 |
+| `FilesUpload` | 文件上传（涂鸦文件袋：文件夹插画 + 选择按钮，无外框）。点击 / 拖拽录入 + 回显（类型 `Tag` primary/dark/round · 体积 · 移除）；音频·字体·图片·文档·视频常用格式；maxCount / maxSizeMB 校验，error 事件抛文案 |
 | `Rate` | 评分。星标悬停预览 · 半星 · 区分/不区分颜色 · 辅助文字 texts · 只读/禁用 |
 | `Transfer` | 穿梭框。左右互传 · 全选 · `filterable` 搜索过滤 · 单项禁用；`v-model` 为右侧 key 数组 |
-| `Form` / `FormItem` | 表单容器 + 表单项。典型/行内 · 标签右对齐/顶部对齐 · rules 校验（含自定义 validator、数字类型）· 尺寸 · `validate` / `clearValidate` |
+| `Form/` | 表单目录：`index.vue`（容器）+ `FormItem.vue`（表单项）。典型/行内 · 标签右对齐/顶部对齐 · rules 校验 · 尺寸 · `validate` / `clearValidate` |
 
 ### Datas · 数据展示
 
@@ -170,9 +170,9 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Tabbar` | 底部标签栏。胶囊玻璃条 + 图标上 / 文字下，fixed 底部居中可调 zIndex；选中经 `@change` 交业务接管；桌面端（≥1025px）自动隐藏 |
-| `QuickSwitch` | 快捷切换选择器。点击展开 / 收起 + Teleport 下拉面板（fixed 定位、滚动跟随；点击外部 / Esc 关闭）；支持 featured 突出项（强调色 + 徽标）与 `#icon` 作用域插槽 |
-| `Breadcrumb` | 面包屑。模块名称 / 菜单名称（current 加粗强调，缺省仅模块名）；`divided` 前置竖线；默认插槽追加扩展内容 |
+| `Tabbar` | 贴底导航。图标上 / 文案下；`featured` 中心凸起主操作；选中经 `@change`；桌面端（≥1025px）自动隐藏 |
+| `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
+| `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；尺寸 large / default / small；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
 | `Tabs` | 统一切换。`variant=basic`（默认白滑块，含副文案）/ `slider`（Pearl 滑块，文字·图标+文字）/ `chip`；尺寸三档、禁用；`v-model` 绑定 name，`#panel` 可选 |
@@ -183,10 +183,10 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Tooltip` | 气泡提示（Teleport + fixed；12 向定位：上/下/左/右 × 左中右或上中下；视口边界自适应） |
-| `FeedbackToast` | 全局操作反馈吐司（useFeedbackToast composable 驱动；组合式内联于组件普通 script 块导出） |
+| `FeedbackToast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useFeedbackToast` |
 | `Loading` | 全屏加载（目录 `Notices/Loading/`）。`siteName` 由业务注入；时效函数 `resolveLoadingTiming` 经根入口 / 目录 barrel 导出 |
 | `MessageAlert` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
-| `NoticeBoard` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 手动关闭，艺术色经组件 Token 接入外观换肤） |
+| `NoticeBoard` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 关闭钮默认隐藏、悬停显示；艺术色经组件 Token 接入外观换肤） |
 
 ### Others · 组合交互件
 

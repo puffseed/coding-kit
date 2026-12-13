@@ -1,6 +1,7 @@
 <!--
   业务说明：FilesUpload 文件上传（涂鸦文件袋风格）
-  - 录入方式：点击 / 拖拽；文件回显（类型徽标 + 名称 + 体积 + 移除）
+  - 视觉：仅保留中间文件夹插画 + 选择按钮（无虚线外框 / 横线纸底 / 回形针）
+  - 录入方式：点击 / 拖拽；文件回显（类型 Tag + 名称 + 体积 + 移除）
   - 支持类型：音频 / 字体 / 图片 / 文档 / 视频（常用格式，见 FILE_TYPES）
   - 限制：一次最多 maxCount 个文件（默认 10）、单文件不超过 maxSizeMB（默认 500MB）
   - 校验失败经 error 事件抛出文案（业务侧自行提示）；通过校验的文件合并入 v-model
@@ -9,6 +10,7 @@
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import Tag from '../Datas/Tag.vue'
 
 defineOptions({ name: 'FilesUpload' })
 
@@ -224,16 +226,6 @@ function kindLabel(name: string): string {
         />
       </svg>
 
-      <svg class="doodle-paperclip" viewBox="0 0 24 24">
-        <path
-          d="M 12 4 L 12 18 C 12 20 9 20 9 18 L 9 6 C 9 3 15 3 15 6 L 15 16 C 15 18 13 18 13 16 L 13 8"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        />
-      </svg>
-
       <!-- 拖拽提示层 -->
       <span v-if="dragOver" class="doodle-drop-hint">松开即可添加</span>
     </label>
@@ -242,7 +234,7 @@ function kindLabel(name: string): string {
     <!-- 已选文件回显 -->
     <ul v-if="model.length" class="files-echo">
       <li v-for="(file, index) in model" :key="`${file.name}-${file.size}-${index}`" class="files-echo__item">
-        <span class="files-echo__kind">{{ kindLabel(file.name) }}</span>
+        <Tag class="files-echo__kind" type="primary" effect="dark" round>{{ kindLabel(file.name) }}</Tag>
         <span class="files-echo__name" :title="file.name">{{ file.name }}</span>
         <span class="files-echo__size">{{ formatSize(file.size) }}</span>
         <button type="button" class="files-echo__remove" aria-label="移除文件" :disabled="disabled" @click="removeFile(index)">
@@ -283,19 +275,13 @@ function kindLabel(name: string): string {
   color: var(--ink-color);
   transform: scale(var(--doodle-scale, 0.42));
   transform-origin: top left;
+  /* 无外框：去掉虚线描边 / 横线纸底 / 硬偏移阴影，仅保留中间文件夹与按钮 */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 
-  /* Lined Paper Background */
-  background:
-    linear-gradient(var(--zone-bg) 20px, transparent 20px) 0 0 / 100% 24px,
-    linear-gradient(var(--paper-line) 2px, transparent 2px) 0 20px / 100% 24px var(--zone-bg);
-
-  border: 3px dashed var(--ink-color);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  box-shadow: 8px 8px 0 var(--ink-shadow);
-
-  transition:
-    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   filter: url(#doodle-jitter);
 }
 
@@ -310,9 +296,7 @@ function kindLabel(name: string): string {
      取不到 --btn-default 落到了黄色回退色） */
   /* 墨色（描边 / 文字）→ 标题色 */
   --ink-color: var(--title);
-  /* 横线纸背景 → 表面 + 分隔线 */
-  --zone-bg: var(--surface);
-  --paper-line: var(--separator);
+  /* 文件夹内纸片 */
   --paper-file: var(--surface);
   /* 文件夹 → 主色系（背板深 / 面板浅） */
   --folder-back: var(--primary-border);
@@ -466,7 +450,7 @@ function kindLabel(name: string): string {
   border: 3px solid var(--ink-color);
   padding: var(--size-12) 28px;
   border-radius: 15px 255px 15px 225px / 255px 15px 225px 15px;
-  box-shadow: 4px 4px 0 var(--ink-shadow);
+  box-shadow: none;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 3;
 }
@@ -502,16 +486,6 @@ function kindLabel(name: string): string {
   left: var(--size-30);
   transform: scale(0) rotate(0deg);
 }
-.doodle-paperclip {
-  position: absolute;
-  top: -15px;
-  left: var(--size-20);
-  width: var(--size-40);
-  height: var(--size-40);
-  z-index: 10;
-  transform: rotate(-15deg);
-}
-
 /* --- HOVER ANIMATIONS --- */
 @keyframes doodleFloat {
   0%,
@@ -544,8 +518,6 @@ function kindLabel(name: string): string {
 
 .doodle-upload-container:hover {
   transform: scale(var(--doodle-scale, 0.42)) translateY(-4px);
-  box-shadow: 10px 10px 0 var(--ink-shadow);
-  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
 }
 
 .doodle-upload-container:hover .folder-front {
@@ -564,7 +536,7 @@ function kindLabel(name: string): string {
 .doodle-upload-container:hover .doodle-btn {
   background: var(--btn-hover);
   transform: scale(1.08) rotate(-3deg) translateY(-4px);
-  box-shadow: 6px 6px 0 var(--ink-shadow);
+  box-shadow: none;
 }
 .doodle-upload-container:hover .btn-text {
   color: var(--white);
@@ -583,17 +555,15 @@ function kindLabel(name: string): string {
 
 .doodle-upload-container:active {
   transform: scale(var(--doodle-scale, 0.42)) translate(6px, 6px);
-  box-shadow: 2px 2px 0 var(--ink-shadow);
 }
 .doodle-upload-container:active .doodle-btn {
   transform: scale(0.95);
-  box-shadow: 2px 2px 0 var(--ink-shadow);
+  box-shadow: none;
 }
 
 /* 拖拽悬停高亮 */
 .doodle-upload-container--drag {
   transform: scale(calc(var(--doodle-scale, 0.42) * 1.02)) translateY(-4px);
-  box-shadow: 10px 10px 0 var(--ink-shadow);
 }
 
 .doodle-drop-hint {
@@ -603,7 +573,7 @@ function kindLabel(name: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: inherit;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--surface) 78%, transparent);
   color: var(--accent-blue);
   font-size: var(--fs-16);
@@ -632,18 +602,12 @@ function kindLabel(name: string): string {
   border: 2px solid var(--separator);
   border-radius: var(--size-10) var(--size-4) var(--size-10) var(--size-4);
   background: var(--surface);
-  box-shadow: 2px 2px 0 var(--ink-shadow);
+  box-shadow: none;
 }
 
 .files-echo__kind {
   flex-shrink: 0;
-  padding: 1px var(--size-8);
-  border: 2px solid var(--primary);
-  border-radius: var(--radius-pill);
-  background: var(--primary-bg);
-  color: var(--primary);
-  font-size: var(--fs-12);
-  line-height: var(--lh-20);
+  pointer-events: none;
 }
 
 .files-echo__name {

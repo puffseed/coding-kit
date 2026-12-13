@@ -18,7 +18,7 @@ import {
   type FormItemContext,
   type FormRule,
   type FormValidateError,
-} from './Form.vue'
+} from './index.vue'
 
 const props = withDefaults(
   defineProps<{

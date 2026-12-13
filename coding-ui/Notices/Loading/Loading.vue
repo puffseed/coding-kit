@@ -120,39 +120,50 @@ const writeStyle = computed(() => {
   box-sizing: border-box;
 }
 
-/* 站名容器：相对定位叠两层；字距 6px */
+/* 站名容器：相对定位叠两层；字距用 em，避免固定 px + 负 margin 被父级裁切 */
 .senro-loading__name {
   position: relative;
   display: inline-block;
   max-width: 100%;
+  box-sizing: border-box;
   font-family: var(--font-sans);
-  font-size: clamp(28px, 7vw, 68px);
+  font-size: clamp(24px, 6vw, 56px);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 6px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--title);
-  /* 末字 letter-spacing 不占尾空白 */
-  padding-right: 6px;
-  margin-right: -6px;
-  /* 促合成层，mask 位移动画更稳 */
+  padding-right: 0.08em;
+  overflow: visible;
   transform: translateZ(0);
+}
+
+/* 局部容器更窄：再收字号，保证整词可见 */
+.senro-loading--local .senro-loading__name {
+  font-size: clamp(20px, 7cqi, 36px);
+  letter-spacing: 0.06em;
+  padding-right: 0.06em;
+}
+
+.senro-loading--local .senro-loading__stage {
+  container-type: inline-size;
+  width: 100%;
+  overflow: visible;
 }
 
 .senro-loading__name-stroke,
 .senro-loading__name-fill {
   display: block;
   white-space: nowrap;
-  /* 软边渐变 mask：从右往左露出，视觉连续手写，避免硬裁切卡顿感 */
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%);
-  -webkit-mask-size: 280% 100%;
-  mask-size: 280% 100%;
+  /* 软边渐变 mask：收尾硬覆盖，避免结束后右侧仍被淡出裁切 */
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  -webkit-mask-size: 220% 100%;
+  mask-size: 220% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
-  /* 匀速扫过：手写速度恒定，不在中段减速造成顿挫 */
   animation-timing-function: linear;
   animation-fill-mode: forwards;
   animation-iteration-count: 1;
@@ -228,15 +239,21 @@ const writeStyle = computed(() => {
   }
 }
 
-/* 整词 mask 匀速从右滑到左 → 文字从左到右连续显现 */
+/* 整词 mask 匀速从右滑到左 → 文字从左到右连续显现；收尾去掉 mask 防裁切 */
 @keyframes senro-loading-write-mask {
   from {
     -webkit-mask-position: 100% 0;
     mask-position: 100% 0;
   }
+  92% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
   to {
     -webkit-mask-position: 0% 0;
     mask-position: 0% 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 

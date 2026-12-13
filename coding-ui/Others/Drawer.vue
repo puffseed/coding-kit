@@ -306,6 +306,9 @@ onUnmounted(() => {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  /* 与 Dialog 正文一致：默认四边 16px，业务全出血时可在插槽根上 padding:0 覆盖 */
+  padding: var(--size-16);
+  box-sizing: border-box;
 }
 
 .senro-drawer__foot {

@@ -1,17 +1,17 @@
 <!--
   业务说明：coding-ui · 全局【底部标签栏】组件（Tabbar）
-  - 移动端 / 平板端底部导航条：胶囊形玻璃 Dock（高斯模糊 + 高饱和 + 内透高光），
-    图标在上、文字在下，均分撑满条宽，桌面端（≥1025px）自动隐藏
-  - 受控组件：不内置路由跳转，选中项经 change 事件交由业务接管（已在当前页时业务可自行回顶）
-  - 定位 fixed 底部居中，zIndex 可调（需高于封面幕布 90 时业务自行传入）
-  - 图标：默认渲染 item.icon（iconfont 类名），可用 #icon 作用域插槽自定义（内联 SVG 等）
+  - 形态：贴底导航条（参考常见移动端 Tab：图标上 / 文案下；选中主色）
+  - 突出项 featured：中间凸起圆形主操作（参考扫码 / 二维码中心钮）
+  - 受控：选中经 change 交业务；桌面端（≥1025px）默认隐藏
+  - 图标：item.icon 或 #icon 作用域插槽
 
   ========== 使用示例 ==========
-  <Tabbar :items="items" :active-key="activeKey" :z-index="95" @change="handleChange">
-    <template #icon="{ item }">
-      <ModuleIcon :module="item.key" />
-    </template>
-  </Tabbar>
+  <Tabbar :items="items" :active-key="activeKey" @change="handleChange" />
+  <Tabbar :items="[
+    { key: 'home', label: '首页' },
+    { key: 'scan', label: '二维码', featured: true },
+    { key: 'me', label: '我的' },
+  ]" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Tabbar' })
@@ -19,10 +19,12 @@ defineOptions({ name: 'Tabbar' })
 export interface TabbarItem {
   /** 唯一标识（同时用于选中态匹配） */
   key: string
-  /** 标签文字 */
-  label: string
+  /** 标签文字（可空：仅图标） */
+  label?: string
   /** iconfont 图标类名（可选；与 #icon 插槽二选一） */
   icon?: string
+  /** 中心凸起主操作（圆形主色钮） */
+  featured?: boolean
 }
 
 const props = withDefaults(
@@ -56,97 +58,93 @@ function isActive(item: TabbarItem) {
 </script>
 
 <template>
-  <nav class="senro-tabbar" :style="{ zIndex }" aria-label="底部导航">
+  <nav
+    class="senro-tabbar"
+    :class="{ 'senro-tabbar--has-featured': items.some((i) => i.featured) }"
+    :style="{ zIndex }"
+    aria-label="底部导航"
+  >
     <button
       v-for="item in items"
       :key="item.key"
       type="button"
       class="senro-tabbar__item"
-      :class="{ 'senro-tabbar__item--active': isActive(item) }"
+      :class="{
+        'senro-tabbar__item--active': isActive(item) && !item.featured,
+        'senro-tabbar__item--featured': item.featured,
+      }"
       :aria-current="isActive(item) ? 'page' : undefined"
+      :aria-label="item.label || item.key"
       @click="handleSelect(item)"
     >
-      <span class="senro-tabbar__icon">
+      <span class="senro-tabbar__icon" aria-hidden="true">
         <slot name="icon" :item="item">
-          <i v-if="item.icon" class="iconfont" :class="item.icon" aria-hidden="true" />
+          <i v-if="item.icon" class="iconfont" :class="item.icon" />
         </slot>
       </span>
-      <span class="senro-tabbar__label">{{ item.label }}</span>
+      <span v-if="item.label" class="senro-tabbar__label">{{ item.label }}</span>
     </button>
   </nav>
 </template>
 
 <style lang="scss" scoped>
-/* 玻璃胶囊 Dock：全宽贴边（留 20px 边距）+ 上限 520px，圆胶囊 + 高斯模糊高饱和 */
+/* 贴底导航条：全宽底栏 + 顶部分割；有 featured 时预留上凸空间 */
 .senro-tabbar {
   position: fixed;
-  left: 50%;
-  bottom: calc(var(--size-12) + env(safe-area-inset-bottom, var(--size-0)));
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
-  justify-content: center;
-  gap: var(--size-8);
-  width: calc(100% - var(--size-20));
-  max-width: var(--layout-tabbar);
-  padding: var(--size-8);
-  border: var(--border-1) solid var(--glass-border);
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(1.6);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(1.6);
-  box-shadow: var(--shadow-md);
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: var(--size-4);
+  width: 100%;
+  max-width: none;
+  padding: var(--size-6) var(--size-8) calc(var(--size-6) + env(safe-area-inset-bottom, var(--size-0)));
+  border: none;
+  border-top: var(--border-1) solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
 
-  /* 内透高光层：双侧内阴影模拟玻璃厚度，不拦截点击 */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow:
-      inset 2px 2px 5px -2px rgba(255, 255, 255, 0.4),
-      inset -2px -2px 5px 2px rgba(255, 255, 255, 0.4),
-      inset 0 -2px 0 rgba(255, 255, 255, 0.2);
-    pointer-events: none;
+  &--has-featured {
+    padding-top: var(--size-20);
   }
 }
 
-/* 标签项：均分撑满（flex:1），胶囊态，弹性悬停 + 按压回弹 */
 .senro-tabbar__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--size-4);
   flex: 1 1 0;
   min-width: 0;
-  padding: var(--size-10) var(--size-6);
+  min-height: var(--size-48);
+  padding: var(--size-4) var(--size-6);
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--secondary-text);
   font-family: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    background 0.18s var(--ease-apple),
-    color 0.18s var(--ease-apple),
-    transform 0.18s var(--ease-apple),
-    box-shadow 0.3s ease-in-out;
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) ease;
 
   &:hover {
-    background: var(--hover);
     color: var(--primary);
-    box-shadow:
-      inset 2px 2px 5px -2px rgba(255, 255, 255, 0.4),
-      inset -2px -1px 5px 0 rgba(255, 255, 255, 0.4),
-      inset 0 -2px 0 rgba(255, 255, 255, 0.2);
   }
 
   &--active {
-    background: var(--primary-bg);
     color: var(--primary);
+
+    .senro-tabbar__icon {
+      filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--primary) 35%, transparent));
+    }
   }
 
-  /* 按压反馈：轻微回缩，与玻璃 Dock 的弹性手感呼应 */
   &:active {
     transform: scale(0.96);
   }
@@ -157,7 +155,46 @@ function isActive(item: TabbarItem) {
   }
 }
 
+/* 中心凸起主操作：圆形渐变钮上浮 */
+.senro-tabbar__item--featured {
+  color: var(--secondary-text);
+
+  .senro-tabbar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-48);
+    height: var(--size-48);
+    margin-top: calc(var(--size-24) * -1);
+    border-radius: 50%;
+    background: linear-gradient(
+      145deg,
+      var(--primary-hover, var(--primary)) 0%,
+      var(--primary) 55%,
+      color-mix(in srgb, var(--primary) 70%, #00d4ff) 100%
+    );
+    color: #fff;
+    box-shadow:
+      0 6px 16px color-mix(in srgb, var(--primary) 40%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    filter: none;
+  }
+
+  &:hover {
+    color: var(--main-text);
+
+    .senro-tabbar__icon {
+      filter: brightness(1.05);
+    }
+  }
+
+  &:active .senro-tabbar__icon {
+    transform: scale(0.96);
+  }
+}
+
 .senro-tabbar__icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,16 +202,27 @@ function isActive(item: TabbarItem) {
   height: var(--wh-20);
   font-size: var(--wh-20);
   line-height: 1;
+  /* 轻微投影层次（参考图示图标叠影） */
+  filter: drop-shadow(1px 2px 0 color-mix(in srgb, currentColor 18%, transparent));
 
-  svg {
+  svg,
+  :deep(svg) {
     width: 100%;
     height: 100%;
   }
 }
 
+.senro-tabbar__item--featured .senro-tabbar__icon {
+  svg,
+  :deep(svg) {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
 .senro-tabbar__label {
   font-size: var(--fs-12);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
 }

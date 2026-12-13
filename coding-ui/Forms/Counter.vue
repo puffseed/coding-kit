@@ -259,15 +259,22 @@ watch(
   position: relative;
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
+  /* 固定窄输入区，避免 text input 默认 size=20 撑宽 */
+  width: var(--size-48);
   min-width: 0;
-  flex: 1;
+}
+
+.senro-counter__field:has(.senro-counter__unit) {
+  width: calc(var(--size-48) + var(--size-12));
 }
 
 .senro-counter__input {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  /* 左右内边距 12px */
-  padding: 0 var(--size-12);
+  /* 左右内边距 8px，单位时右侧再让位 */
+  padding: 0 var(--size-8);
   border: none;
   background: transparent;
   color: var(--main-text);
@@ -293,6 +300,6 @@ watch(
 }
 
 .senro-counter__field:has(.senro-counter__unit) .senro-counter__input {
-  padding-right: var(--size-24);
+  padding-right: var(--size-20);
 }
 </style>

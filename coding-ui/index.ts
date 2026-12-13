@@ -115,6 +115,7 @@ export default codingUI
 export { configureAppearance, useAppearance }
 export type { Appearance, AppearanceMode } from './Others/Appearances'
 export { useFeedbackToast } from './Notices/FeedbackToast.vue'
+export type { FeedbackToastPosition } from './Notices/FeedbackToast.vue'
 export { useCoverCurtainVisible } from './Others/CoverCurtain.vue'
 export {
   resolveLoadingTiming,
