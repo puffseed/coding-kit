@@ -133,16 +133,16 @@ coding-ui/
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Pagination` | 分页。总数 + 页码 + 每页档位（内置 small Select） |
 | `ProgressBar` | 进度条。状态色 / 条纹 / `color` / `stroke-width`；百分比仅 `aria-valuenow`，无外置/内嵌文案 |
-| `StatCard` | 统计卡片。顶部指标色描边 + 渐染底 + 38px 图标底座；默认直驱主题主色族 Token（`--primary` / `--primary-bg` / `--primary-border`，随外观换肤联动），`accent` / `tint` 可注入色值或 Token 链覆盖（如语义色 `var(--warning)`）；插槽 `#icon` / `#label` / `#value` / `#hint` 拔插 |
+| `Statistic` | 数值统计。`type`：`basic`（默认）/ `chart`（右侧内联 SVG 平滑折线/面积，非 echarts，`data` 驱动，`#chart` 可替换）；图标：`icon` 传阿里 iconfont 类名，或 `#icon` 传内联 SVG（插槽优先）；顶部指标色描边 + 渐染底；`accent` / `tint` 可覆盖；插槽 `#label` / `#value` / `#hint` |
 | `Table` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（Empty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
 | `Empty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
 | `BrowserWindow` | 浏览器窗口（可复用）。`<BrowserWindow to>` 另开标签；业务仓 `configureBrowserWindow({ routes })` 注入返回关标签路径。API：`openBrowserWindow` / `closeBrowserWindow` / `isBrowserWindowRoute` / `handleBrowserWindowBack` |
 | `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
-| `CornerRibbon` | 卡片角标，两态：`basic` 基础角标（默认，贴角扁平标签）/ `ribbon` 立体绶带（45° 折角投影 + 呼吸发光可关）；`color` / `corner`；绶带尺寸以 `--cr-size`（缺省 68px）等比缩放 |
+| `CornerMark` | 卡片角标。`type`：`basic` / `ribbon` / `hang`（顶挂折耳）；`color` / `corner`（含 `top-center`）；`ribbon` 以 `--cm-size`（缺省 68px）等比 |
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
-| `Tree` | 树形控件。展开折叠 · 复选（`show-checkbox`）· 默认展开/勾选 · 节点禁用；递归分支见 `TreeBranch.vue` |
+| `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon` / `#icon`；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
 | `Avatar` | 头像。circle/square · 尺寸三档或数字 · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)` |
 

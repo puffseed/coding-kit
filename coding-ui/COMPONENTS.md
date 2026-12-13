@@ -33,7 +33,7 @@
 |------|------|------|
 | `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | Button · Link · FilterIcon · SectionTitle · CloseIcon · CopyIcon · DeleteIcon · HelpIcon · RefreshIcon · Eyedropper · ClickPop |
 | `Forms/` | 表单录入：一切带 v-model 的输入型组件 | Input · Textarea · Select · Search · Slider · Counter · ColorPicker · Datetime · ImageUpload · Switch · FilesUpload · Rate · Transfer · Form · FormItem |
-| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerRibbon · Pagination · ProgressBar · StatCard · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee · Tree · Badge · Avatar |
+| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | Card · Tag · CornerMark · Pagination · ProgressBar · Statistic · Table · LayoutSwitch · Empty · LazyLoad · DragSort · MarkdownEditor · CodeBlock · ActionBar · BrowserWindow · Marquee · Tree · Badge · Avatar |
 | `Navigations/` | 导航类：底部标签栏、快捷切换、分类下拉、面包屑、侧栏菜单、分组导航、标签页、步骤条 | Tabbar · QuickSwitch · NavDropdown · Breadcrumb · SidebarMenu · NavMenu · Tabs（含原 Category / Segmented） · Steps |
 | `Notices/` | 反馈提示：浮层提示、加载、轻切换 | Tooltip · FeedbackToast（内联导出 useFeedbackToast） · **Loading/**（组件 + loadingTiming，同 Appearances 子目录模式） · MessageAlert · NoticeBoard · ConfirmBox |
 | `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | Dialog · Drawer · CoverCurtain · CaptchaDialog · SlideCaptcha · DeleteConfirm · BackToTop · SiteIntro · SkillItem · QrOverlay · Clock · Keyboard · VisitNotice · Timeline · Divider · Calendar · Image · Others/Appearances |

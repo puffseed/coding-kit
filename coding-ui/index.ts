@@ -45,10 +45,11 @@ import Dialog from './Others/Dialog.vue'
 import Drawer from './Others/Drawer.vue'
 import Empty from './Datas/Empty.vue'
 import Tag from './Datas/Tag.vue'
-import CornerRibbon from './Datas/CornerRibbon.vue'
-import StatCard from './Datas/StatCard.vue'
+import CornerMark from './Datas/CornerMark.vue'
+import Statistic from './Datas/Statistic.vue'
 import ActionBar from './Datas/ActionBar.vue'
 import DragSort from './Datas/DragSort.vue'
+import Tree from './Datas/Tree.vue'
 import Marquee from './Datas/Marquee.vue'
 import AiPromptBar from './LargeModel/AiPromptBar.vue'
 import AnswerLoading from './LargeModel/AnswerLoading.vue'
@@ -74,10 +75,11 @@ const components = {
   Drawer,
   Empty,
   Tag,
-  CornerRibbon,
-  StatCard,
+  CornerMark,
+  Statistic,
   ActionBar,
   DragSort,
+  Tree,
   Marquee,
   AiPromptBar,
   AnswerLoading,
