@@ -95,7 +95,6 @@ coding-ui/
 |------|------|
 | `Button` | 按钮。六类型（primary/success/info/warning/danger/secondary）· Pearl 玻璃质感 · 尺寸三档（36/30/24）· 圆角 --radius-pill · round/rounded/block/loading |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
-| `Category` | 分类选择器。chip 胶囊 / segmented 分段两种形态，带计数徽标；segmented 选中态为 Pearl 玻璃质感主题色滑块（对齐 Button 圆角主要按钮） |
 | `Filter` | 筛选。漏斗小图标 + 下拉单选，默认触发钮 30×30；`v-model` 绑定筛选值（空串 = 全部） |
 | `SectionTitle` | 全局标题。变体三态（bar 16px / ears 16px / underline 20px）· 副标题 |
 | `CopyIcon` | 复制图标。库内 clipboard + 可选 FeedbackToast（`notify` prop） |
@@ -174,7 +173,7 @@ coding-ui/
 | `Breadcrumb` | 面包屑。模块名称 / 菜单名称（current 加粗强调，缺省仅模块名）；`divided` 前置竖线；默认插槽追加扩展内容 |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
-| `Tabs` | 标签页。滑块指示器跟手 · 尺寸三档 · 禁用项；`v-model` 绑定 name，`#panel` 渲染内容 |
+| `Tabs` | 标签 / 分段 / 芯片统一切换。`variant=tabs`（默认白滑块，含原 Segmented）/ `segmented`（Pearl 主题滑块）/ `chip`；尺寸三档、禁用、图标/计数/色点/副文案；`v-model` 绑定 name，`#panel` 可选 |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### Notices · 反馈提示
@@ -184,7 +183,6 @@ coding-ui/
 | `Tooltip` | 气泡提示（Teleport + fixed；12 向定位：上/下/左/右 × 左中右或上中下；视口边界自适应） |
 | `FeedbackToast` | 全局操作反馈吐司（useFeedbackToast composable 驱动；组合式内联于组件普通 script 块导出） |
 | `Loading` | 全屏加载（目录 `Notices/Loading/`）。`siteName` 由业务注入；时效函数 `resolveLoadingTiming` 经根入口 / 目录 barrel 导出 |
-| `Segmented` | 分段切换（轻量视图切换） |
 | `MessageAlert` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
 | `NoticeBoard` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 手动关闭，艺术色经组件 Token 接入外观换肤） |
 

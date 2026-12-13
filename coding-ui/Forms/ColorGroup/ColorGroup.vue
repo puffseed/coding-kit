@@ -12,6 +12,7 @@ defineOptions({ name: 'ColorGroup' })
 
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from 'vue'
 import type { ColorGroupStop, ColorGroupValue } from '../ColorPicker/colors.types'
+import Tabs from '../../Navigations/Tabs.vue'
 
 /** 异步引入避免与 ColorPicker 循环依赖；节点色用圆盘类型 */
 const ColorPicker = defineAsyncComponent(() => import('../ColorPicker/ColorPicker.vue'))
@@ -595,7 +596,7 @@ const canAddStop = computed(
   () => draft.value.mode === 'linear' && draft.value.stops.length < MAX_STOPS,
 )
 
-/** 色值类型分段（对齐角色管理 Category segmented：纯色默认 / 线性渐变） */
+/** 色值类型分段（Tabs segmented：纯色默认 / 线性渐变） */
 const fillModeOptions = computed(() => [
   { label: '纯色', value: 'solid', disabled: props.disabled },
   { label: '线性渐变', value: 'linear', disabled: props.disabled },
@@ -612,14 +613,14 @@ const fillModeModel = computed({
 <template>
   <div class="senro-color-group" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp">
     <!-- puffseed：仅 switcher 显示类型切换；square / gradient 由 variant 锁定 -->
-    <Category
+    <Tabs
       v-if="showModeSwitch"
       v-model="fillModeModel"
       class="senro-color-group__modes"
       variant="segmented"
       size="small"
       aria-label="色值类型"
-      :options="fillModeOptions"
+      :items="fillModeOptions"
     />
 
     <!-- 纯色：SV 面板 -->
@@ -884,12 +885,12 @@ const fillModeModel = computed({
   width: 100%;
 
   /* puffseed：分段通栏均分，视觉对齐角色管理顶栏切换 */
-  :deep(.senro-category--segmented) {
+  :deep(.senro-tabs--segmented .senro-tabs__nav) {
     display: flex;
     width: 100%;
   }
 
-  :deep(.senro-category__item) {
+  :deep(.senro-tabs__tab) {
     flex: 1;
     justify-content: center;
   }

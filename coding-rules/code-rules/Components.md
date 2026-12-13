@@ -52,7 +52,6 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 主操作 primary、次操作 secondary、危险 danger；Pearl 质感随主题；禁用态解释见悬停提示标准 |
-| `Category` | 分类 / 模式切换（chip 胶囊或分段） | 带计数徽标；`v-model` 绑定选中值；segmented 选中态滑块 = Button 圆角主要按钮同款 Pearl 质感（主题色底 + 内嵌光影 + 顶部光斑/光泽，白字），颜色走 `--primary` 随外观联动 |
 | `Filter` | 列表筛选（漏斗 + 下拉单选） | 空串 = 全部；与搜索关键词叠加过滤 |
 | `SectionTitle` | 区块标题（变体仅 bar / ears / underline） | 标题文字是 prop（非原生 title） |
 | `CopyIcon` | 一键复制场景 | 库内 clipboard；可选 `notify` 抛 Toast |
@@ -119,7 +118,6 @@
 | `FeedbackToast` + `useFeedbackToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<FeedbackToast />`；业务 `notify(文案)` |
 | `ConfirmBox` | 危险 / 重要操作二次确认 | 破坏性操作 `type="danger"`；弹窗内 `:z-index="3300"` |
 | `Loading` | 全屏加载 | `siteName` 业务注入 |
-| `Segmented` | 轻量分段切换 | — |
 | `MessageAlert` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
 
 ### Navigations · 导航
@@ -129,6 +127,9 @@
 | `Tabbar` | 移动端底部标签栏 | 桌面自动隐藏；选中态业务接管 |
 | `QuickSwitch` | 快捷切换（Teleport 下拉面板） | featured 突出项 + `#icon` 作用域插槽 |
 | `NavDropdown` | 导航分类下拉 | — |
+| `Tabs` | 标签 / 分段 / 芯片统一切换 | `variant=tabs\|segmented\|chip`；`v-model` 绑定 name；tabs 白滑块（吸收原 Segmented）/ segmented Pearl 主题滑块（原 Category）/ chip 芯片；可带 count、swatch、sub、dot、icon、toggleable、面板插槽 |
+| `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
+| `Breadcrumb` | 面包屑 | — |
 
 ### Others · 组合交互件
 

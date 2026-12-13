@@ -40,7 +40,6 @@ import Radio from './Forms/Radio.vue'
 import Tooltip from './Notices/Tooltip.vue'
 import FeedbackToast from './Notices/FeedbackToast.vue'
 import MessageAlert from './Notices/MessageAlert.vue'
-import Segmented from './Notices/Segmented.vue'
 import ConfirmBox from './Notices/ConfirmBox.vue'
 import Dialog from './Others/Dialog.vue'
 import Drawer from './Others/Drawer.vue'
@@ -70,7 +69,6 @@ const components = {
   Tooltip,
   FeedbackToast,
   MessageAlert,
-  Segmented,
   ConfirmBox,
   Dialog,
   Drawer,
