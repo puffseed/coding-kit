@@ -1,0 +1,165 @@
+
+/* 公告条艺术色（组件 Token 缺省值全部取自主题 Token，随浅色 / 深色 / 特色主题联动换肤） */
+.senro-marquee {
+  /* 屏面底色（主题色淡洗染） */
+  --senro-marquee-face: var(--primary-bg);
+  /* 屏面描边 */
+  --senro-marquee-bezel: var(--primary-border);
+  /* 走字文字（主题色） */
+  --senro-marquee-text: var(--primary);
+  /* 文字辉光（主题色边框档，弱光环） */
+  --senro-marquee-glow: var(--primary-border);
+  /* 分隔符（主题色边框档） */
+  --senro-marquee-sep: var(--primary-border);
+  /* 广播指示灯（错误红，功能色 Token） */
+  --senro-marquee-lamp: var(--error);
+  /* 关闭钮（屏面内的次要文本） */
+  --senro-marquee-close: var(--secondary-text);
+
+  /* 版心 1024px 居中（业务容器内自适应收窄） */
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  font-family: var(--font-sans);
+}
+
+/* ===== 屏框：描边 + 主题色屏面 + 高度 48px ===== */
+.senro-marquee__frame {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+  height: var(--size-48);
+  padding: 0 var(--size-14);
+  border: var(--border-1) solid var(--senro-marquee-bezel);
+  border-radius: var(--radius-md);
+  background: var(--senro-marquee-face);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 广播指示灯：呼吸闪烁 */
+.senro-marquee__lamp {
+  flex-shrink: 0;
+  width: var(--size-10);
+  height: var(--size-10);
+  border-radius: 50%;
+  background: var(--senro-marquee-lamp);
+  box-shadow: 0 0 6px var(--senro-marquee-lamp);
+  animation: senro-marquee-lamp-breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes senro-marquee-lamp-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px var(--senro-marquee-lamp);
+  }
+
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px var(--senro-marquee-lamp);
+  }
+}
+
+/* ===== 走字视口：占满剩余宽度，纵向居中裁切 ===== */
+.senro-marquee__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.senro-marquee__track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: senro-marquee-scroll var(--senro-marquee-duration, 30s) linear infinite;
+}
+
+/* 悬停暂停阅读，移出续播 */
+.senro-marquee__viewport:hover .senro-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes senro-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 内容组（复制两份，组内等宽保证循环无缝） */
+.senro-marquee__group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.senro-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  padding-left: var(--size-16);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  letter-spacing: var(--border-1);
+  color: var(--senro-marquee-text);
+  text-shadow:
+    0 0 6px var(--senro-marquee-glow),
+    0 0 14px var(--senro-marquee-glow);
+}
+
+.senro-marquee__sep {
+  margin-left: var(--size-16);
+  font-size: var(--fs-10);
+  line-height: var(--lh-18);
+  font-style: normal;
+  color: var(--senro-marquee-sep);
+  text-shadow: 0 0 4px var(--senro-marquee-glow);
+}
+
+/* ===== 关闭钮：屏面内右侧弱化圆钮 ===== */
+.senro-marquee__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--senro-marquee-close);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-apple),
+    background var(--dur-fast) var(--ease-apple);
+
+  svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
+
+  &:hover {
+    color: var(--title);
+    background: var(--hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--senro-marquee-text);
+    outline-offset: 2px;
+  }
+}
+
+/* 减少动态：走字与指示灯动画关闭（屏面静态展示内容首屏） */
+@media (prefers-reduced-motion: reduce) {
+  .senro-marquee__track {
+    animation: none;
+  }
+
+  .senro-marquee__lamp {
+    animation: none;
+  }
+}

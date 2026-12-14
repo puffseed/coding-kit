@@ -29,9 +29,11 @@
 <template>
  <Button type="primary" variant="pearl" size="large" @click="handleEnter">进入作品集</Button>
   <SectionTitle title="基本信息" />
-  <SectionTitle type="fade" title="B端表单设计" />
+  <SectionTitle type="ears" title="软件技能" />
+  <SectionTitle type="underline" title="应用特性" subtitle="开箱即用…" />
+  <SectionTitle type="exquisite" :level="1" title="主要界面" subtitle="MAIN INTERFACE" index="02" />
   <Input v-model="keyword" placeholder="搜索" clearable />
-  <Card title="项目一" :cover-image="cover" card-description="简介" @action="openDetail" />
+  <Cards type="media" variant="flip" title="翻转卡片" description="简介" cover-image="..." action-label="查看" @action="openDetail" />
   <Loading :site-name="pageSet.header.title" />
   <SiteIntro :logo="pageSet.header.logo" :site-name="pageSet.header.title" slogan="一人公司 · AI 与设计" />
 </template>
@@ -58,10 +60,10 @@
 类型引用：
 
 ```ts
-import type { ButtonSize } from '@/coding-ui/Basics/Button.vue'
-import type { TagType } from '@/coding-ui/Datas/Tag.vue'
-import { configureBrowserWindow, openBrowserWindow } from '@/coding-ui/Datas/BrowserWindow.vue'
-import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast.vue'
+import type { ButtonSize } from '@/coding-ui/Basics/Button/index.vue'
+import type { TagType } from '@/coding-ui/Datas/Tag/index.vue'
+import { configureBrowserWindow, openBrowserWindow } from '@/coding-ui/Datas/BrowserWindow/index.vue'
+import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast/index.vue'
 import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组合式）
 ```
 
@@ -78,7 +80,7 @@ coding-ui/
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
 ├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · Dropdown）
-├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 FeedbackToast.vue）
+├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 FeedbackToast/index.vue）
 ├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePreview）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
 ├── LargeModel/      大模型对话（回答加载 · 提问条 · Markdown 编辑器）
@@ -98,7 +100,7 @@ coding-ui/
 | `Button` | 按钮。分类 rounded/circle · 风格 basic（扁平悬停）/ pearl（Pearl 玻璃质感）/ plain（浅底悬停填充）· 六语义色 · 尺寸三档（36/30/24） |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `FilterIcon` | 筛选图标。漏斗小图标 + 下拉单选；尺寸两档 default 30×30 / small 24×24；`v-model` 绑定筛选值（空串 = 全部） |
-| `SectionTitle` | 章节标题。一级 20px：fade（左）/ ears（中）/ underline（中）；二级 16px：bar（左，默认）· 副标题 |
+| `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
 | `CopyIcon` | 复制图标。尺寸两档 default 30×30 / small 24×24；库内 clipboard + 可选 FeedbackToast（`notify` prop） |
 | `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件；尺寸两档 default 30×30 / small 24×24 |
 | `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
@@ -110,17 +112,16 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Input` | 输入框。单行 / 密码 / 复合型（`#prepend` · `#append`）· 输入长度限制（`maxlength` + `show-word-limit`）· 清空（多行用 Textarea） |
+| `Input` | 输入框。尺寸 `default` 30px / `small` 24px；单行 / 密码 / 复合型（`#prepend` · `#append`）· 输入长度限制 · 清空（多行用 Textarea） |
 | `Textarea` | 多行文本域（原 Input 文本域样式）。基础（清空在字数左）· 字数与自适应 · 禁用 |
-| `Select` | 选择器。自绘下拉（Teleport 到 body）· 分组 / 键盘导航 / 清空；`placement="top"` 向上展开；展开面板内边距与选项间距统一 |
+| `Select` | 选择器。尺寸 `default` 30px / `small` 24px；自绘下拉（Teleport）· 分组 / 键盘导航 / 清空；`placement="top"` 向上展开 |
 | `Search` | 搜索框。折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
 | `Slider` | 滑块。进度填充轨道 + 圆形拇指 |
-| `Counter` | 计数器。`[-] 输入 [+]` 步进器，min/max/step 钳制 |
+| `Counter/` | 计数器目录。尺寸 `default` 30px / `small` 24px；`[-] 输入 [+]` 步进器，min/max/step 钳制 |
 | `ColorPicker` | 颜色选择器（目录 `Forms/ColorPicker/`，色值类型 `colors.types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
-| `Datetime` | 日期时间选择 |
-| `ImageUpload` | 图片上传。dropzone / button / inline（预览+移除+上传）三形态；体积超限内置提示 |
-| `Switch` | 开关。46×24 滑轨；`type="default"` Pearl 质感 ✕/✓ 图标滑块（缺省）/ `type="exquisite"` 精美样式（success 绿实色胶囊 + 纯白圆点滑块 + 左侧状态圆点，圆点与开关左右间距 12px）；基础用法 / 禁用状态 |
-| `FilesUpload` | 文件上传（涂鸦文件袋：文件夹插画 + 选择按钮，无外框）。点击 / 拖拽录入 + 回显（类型 `Tag` primary/dark/round · 体积 · 移除）；音频·字体·图片·文档·视频常用格式；maxCount / maxSizeMB 校验，error 事件抛文案 |
+| `Datetime/` | 日期时间选择目录。`type`：datetime / date / month |
+| `FilesUpload/` | 上传目录。`index.vue` 入口；`type`：`image`（`variant` dropzone → `ImageDrop.vue` / button → `ImageButton.vue`）· `file` → `FileBag.vue`；v-model `File[]`；`@error` |
+| `Switch/` | 开关目录。经典 Pearl 在 `index.vue`；精美套件 `Exquisite.vue`；尺寸 default 20px / small 16px |
 | `Rate` | 评分。星标悬停预览 · 半星 · 区分/不区分颜色 · 辅助文字 texts · 只读/禁用 |
 | `Transfer` | 穿梭框。左右互传 · 全选 · `filterable` 搜索过滤 · 单项禁用；`v-model` 为右侧 key 数组 |
 | `Form/` | 表单目录：`index.vue`（容器）+ `FormItem.vue`（表单项）。典型/行内 · 标签右对齐/顶部对齐 · rules 校验 · `validate` / `clearValidate` |
@@ -129,18 +130,18 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Card` | 封面媒体卡片。16:9 封面（骨架屏 + 三级兜底链）+ 悬浮遮罩操作 + 描述浮层；`@action` 由业务接管 |
+| `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
-| `Pagination` | 分页。总数 + 页码 + 每页档位（内置 Select） |
+| `Pagination/` | 分页目录。`type`：`default` 总数+翻页+每页档位 / `simple` 精简翻页一体框 |
 | `ProgressBar` | 进度条。状态色 / 条纹 / `color` / `stroke-width`；百分比仅 `aria-valuenow`，无外置/内嵌文案 |
-| `Statistic` | 数值统计。`type`：`basic`（默认）/ `chart`（右侧内联 SVG 平滑折线/面积，非 echarts，`data` 驱动，`#chart` 可替换）；图标：`icon` 传阿里 iconfont 类名，或 `#icon` 传内联 SVG（插槽优先）；顶部指标色描边 + 渐染底；`accent` / `tint` 可覆盖；插槽 `#label` / `#value` / `#hint` |
+| `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
 | `Table` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（Empty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
 | `Empty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
 | `BrowserWindow` | 浏览器窗口（可复用）。`<BrowserWindow to>` 另开标签；业务仓 `configureBrowserWindow({ routes })` 注入返回关标签路径。API：`openBrowserWindow` / `closeBrowserWindow` / `isBrowserWindowRoute` / `handleBrowserWindowBack` |
 | `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
-| `CornerMark` | 卡片角标。`type`：`basic` / `ribbon` / `hang`（顶挂折耳）；`color` / `corner`（含 `top-center`）；`ribbon` 以 `--cm-size`（缺省 68px）等比 |
+| `CornerMark/` | 卡片角标目录。`type`：`basic` / `ribbon` / `hang`；模块 Basic / Ribbon / Hang；`color` / `corner` |
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
 | `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon` / `#icon`；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
@@ -175,7 +176,7 @@ coding-ui/
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
-| `Tabs` | 统一切换。`variant=basic`（默认白滑块，含副文案）/ `slider`（Pearl 滑块，紧凑档）/ `chip`（紧凑档）；禁用；`v-model` 绑定 name，`#panel` 可选 |
+| `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### Notices · 反馈提示
@@ -200,7 +201,7 @@ coding-ui/
 | `DeleteConfirm` | 删除确认气泡 |
 | `BackToTop` | 返回顶部 |
 | `SiteIntro` | 进站开场。`logo` / `siteName` / `slogan` / `skip` / `routeName` / `skipRouteNames` 由业务注入（不强制 vue-router） |
-| `SkillItem` | 软件技能图标项（内置 Tooltip 全名） |
+| `SkillItem` | 软件技能图标项。`icon` 支持阿里 iconfont 与 jpeg/png/webp/svg 地址；`#icon` 插槽传内联 SVG；内置 Tooltip 全名 |
 | `QrOverlay` | 二维码弹窗。自建 Teleport 壳；`src` / `tip` 由业务传入 |
 | `Clock` | 模拟时钟。刻度表盘 + 时 / 分 / 秒三针，JS 每秒走时；`size` 控制直径 |
 | `Keyboard` | Mac 键盘概念元素（六行键位数据驱动渲染；`pressedCodes` 外部键位联动高亮） |
@@ -220,6 +221,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
+| `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
 
 ### LargeModel · 大模型对话
 

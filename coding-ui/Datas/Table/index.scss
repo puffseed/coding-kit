@@ -1,0 +1,98 @@
+
+.senro-table {
+  overflow-x: auto;
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.senro-table__inner {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-14);
+  line-height: var(--lh-22);
+
+  th,
+  td {
+    padding: var(--size-8) var(--size-10);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: var(--border-1) solid var(--separator);
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--secondary-text);
+    font-size: var(--fs-12);
+    line-height: var(--lh-20);
+    font-weight: 500;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.senro-table__cell--center {
+  text-align: center;
+}
+
+.senro-table__cell--right {
+  text-align: right;
+}
+
+/* 允许换行列：长无空格文案不再横向撑开整表 */
+.senro-table__cell--wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}
+
+/* 拖拽手柄列 */
+.senro-table__drag-cell {
+  width: var(--size-32);
+  padding-left: var(--size-8);
+  padding-right: 0;
+  vertical-align: middle;
+}
+
+.senro-table__drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  color: var(--secondary-text);
+  font-size: var(--fs-14);
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &--disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.senro-table__row--dragging {
+  opacity: 0.45;
+}
+
+.senro-table__row--drop td {
+  box-shadow: inset 0 2px 0 var(--primary);
+}
+
+/* 紧凑密度：多列数据表 */
+.senro-table--dense .senro-table__inner {
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+}
+
+/* 空态行：内边距交给 Empty 自身控制 */
+.senro-table__inner tbody tr:last-child td[colspan] {
+  padding: 0;
+}

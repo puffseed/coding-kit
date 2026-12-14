@@ -1,0 +1,112 @@
+
+.senro-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-16);
+}
+
+.senro-pagination--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.senro-pagination__total {
+  color: var(--secondary-text);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  white-space: nowrap;
+}
+
+.senro-pagination__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+}
+
+.senro-pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--main-text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-border);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.senro-pagination__pages {
+  min-width: var(--size-48);
+  color: var(--title);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 数量选择器：固定宽度，避免 Select 默认 width:100% 拉伸 */
+.senro-pagination__size {
+  width: 108px;
+}
+
+/* ===== 精简：仅翻页一体框 `< 1 / 11 >` ===== */
+.senro-pagination--simple {
+  gap: 0;
+
+  .senro-pagination__nav {
+    gap: 0;
+    height: var(--size-30);
+    border: var(--solid);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .senro-pagination__btn {
+    width: var(--size-30);
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    &:hover:not(:disabled) {
+      border-color: transparent;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+  }
+
+  .senro-pagination__pages {
+    min-width: var(--size-48);
+    padding: 0 var(--size-8);
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

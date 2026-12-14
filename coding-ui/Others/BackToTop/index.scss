@@ -1,0 +1,31 @@
+
+/* 定位；按钮本体样式（胶囊、玻璃光影、悬停、按压）全部由 Button 组件提供 */
+.back-to-top {
+  position: fixed;
+  right: var(--size-12);
+  bottom: 66px;
+  z-index: 90;
+}
+
+.back-to-top__text {
+  font-size: var(--fs-10);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: var(--size-16);
+    bottom: calc(var(--size-16) + env(safe-area-inset-bottom, var(--size-0)));
+  }
+}
+
+/* 淡入淡出过渡 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}

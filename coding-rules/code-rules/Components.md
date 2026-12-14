@@ -20,7 +20,7 @@
 
 ## 二、悬停提示标准（强制）
 
-业务中一切「鼠标悬停显示提示文字」的场景，**统一使用 `coding-ui/Notices/Tooltip.vue`**：
+业务中一切「鼠标悬停显示提示文字」的场景，**统一使用 `coding-ui/Notices/Tooltip/index.vue`**：
 
 1. **禁用原生 `title` 属性**：原生元素（`span` / `div` / `button` / `code` / `h*` 等）上的 `title` / `:title` 悬停显示的是浏览器原生气泡（样式不可控、深浅色不联动），**一律改用 Tooltip 包裹触发元素**。
 2. **组件 attr 透传同样算原生 title**：`Button` / `Select` 等 coding-ui 组件无 `title` prop，写 `:title` 会透传到内部原生元素产生同款原生气泡——同样禁止，改用 Tooltip 包裹。
@@ -53,7 +53,7 @@
 |------|---------------------|--------|
 | `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic 扁平悬停（默认）/ pearl 玻璃质感 / plain 浅底悬停填充；语义色 primary/secondary/danger 等；禁用态解释见悬停提示标准 |
 | `FilterIcon` | 列表筛选（漏斗 + 下拉单选） | 尺寸两档 default 30×30 / small 24×24；空串 = 全部；与搜索关键词叠加过滤 |
-| `SectionTitle` | 章节标题（一级 fade/ears/underline 20px；二级 bar 16px） | 标题文字是 prop（非原生 title）；一级左 fade / 中 ears·underline；二级仅左 bar |
+| `SectionTitle/` | 章节标题目录（`type` classic/ears/underline/exquisite · `level` 1/2/3 · `align`） | 经典族在 `index.vue`；精美套件拆 `Exquisite.vue`（后续套件同目录扩展）；字号 20/16/14 |
 | `CopyIcon` | 一键复制场景 | 尺寸两档 default 30×30 / small 24×24；库内 clipboard；可选 `notify` 抛 Toast |
 | `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件 | 尺寸两档 default 30×30 / small 24×24；必须传 `label`（无障碍）；`CloseIcon` 默认不弹悬停气泡（关闭叉号语义自明，label 仅作 aria-label），个别场景确需气泡可显式传 `tooltip` 并配 `tooltip-z-index` 高于所在遮罩层级 |
 | `HelpIcon` | 字段 / 标题旁的帮助提示 | 尺寸两档 default 30×30 / small 24×24；内置 Tooltip，传文案即可 |
@@ -74,9 +74,8 @@
 | `Counter` | 步进计数（min / max / step） | 与 Slider 二选一，小空间用 Counter |
 | `ColorPicker` | 取色（disc / square / gradient 变体） | 表单内直出（inline）或触发弹层 |
 | `Datetime` | 日期 / 月份 / 时间选择 | 清空表示「至今」等语义由业务解释 |
-| `ImageUpload` | 单 / 多图片上传（dropzone / button / inline 三形态） | 体积超限内置提示；删除联动云文件由业务接管 |
-| `Switch` | 布尔开关（显隐 / 启停） | 46×24 滑轨；选中态 `--primary` 随主题；`type="exquisite"` 精美样式：success 绿实色胶囊 + 纯白圆点滑块（无图标）+ 左侧状态圆点（与开关左右间距 12px，颜色随状态联动） |
-| `FilesUpload` | 文件上传（涂鸦文件袋；音视频 / 字体 / 图片 / 文档 / 视频常用格式） | 回显类型徽标复用 `Tag`（primary / dark / round）；`maxCount` / `maxSizeMB` 校验；重复文件与超限经 `@error` 抛文案；点击走 label 原生转发；预览链路见 FilePreview |
+| `Switch/` | 布尔开关目录（经典 Pearl + 精美套件） | `index.vue` 经典；`Exquisite.vue` 精美（success 绿胶囊 + 左侧状态圆点）；尺寸 default 20px / small 16px |
+| `FilesUpload/` | 上传目录（`type`：image / file） | `ImageDrop` / `ImageButton` / `FileBag`；`v-model` File[]；`maxCount` / `maxSizeMB`；`@error`；预览见 FilePreview |
 | `Checkbox` / `Radio` | 多选 / 单选原子件 | 表单分组时配合 label |
 | `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | rules 校验；`disabled` 经上下文下传 Input 等 |
 
@@ -84,10 +83,10 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Card` | 封面媒体卡片（作品集 / 资源 / 工具入口） | 16:9 封面三级兜底；`@action` 业务接管 |
+| `Cards/` | 卡片目录（`Text/` 文字 · `Teletext/` 图文） | `type` + `variant`；新增模板按子目录扩展；`@action` 业务接管 |
 | `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
-| `Pagination` | 列表分页（总数 + 每页档位） | 配合分页 composable 切片 |
+| `Pagination/` | 列表分页目录（`type` default / simple） | 总数 + 翻页 + 每页档位；simple 精简一体框 |
 | `ProgressBar` | 进度展示 | — |
 | `Table` | 数据表格（columns 配置 + 插槽单元格） | 长文本列省略方案：列设百分比 `width` + 插槽内块级元素 `contain: inline-size` + ellipsis + Tooltip；`sortable` 行拖拽经 `@row-drop`；`wrap` 仅用于需换行列 |
 | `LayoutSwitch` | 表格 / 卡片布局切换 | 仅 ≥1025px 显示；偏好持久化由业务接管（后端白名单需同步） |

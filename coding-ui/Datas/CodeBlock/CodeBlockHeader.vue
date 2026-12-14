@@ -2,7 +2,7 @@
   CodeBlock 标题栏：折叠 / 名称 / 语言 / 风格 / 复制 / 更多 + 显隐标题栏
 -->
 <script setup lang="ts">
-import CopyIcon from '../../Basics/CopyIcon.vue'
+import CopyIcon from '../../Basics/CopyIcon/index.vue'
 
 defineOptions({ name: 'CodeBlockHeader' })
 

@@ -494,10 +494,6 @@ function onAutoIndent() {
 </template>
 
 <!-- BEM 前缀隔离；子组件共用，故不 scoped -->
-<style lang="scss">
-@use './code-block.scss';
-</style>
 
-<style lang="scss">
-@use './code-block-panels.scss';
-</style>
+<style lang="scss" src="./index-1.scss"></style>
+<style lang="scss" src="./index-2.scss"></style>

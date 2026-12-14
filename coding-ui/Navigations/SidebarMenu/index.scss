@@ -1,0 +1,106 @@
+
+.senro-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: var(--size-8);
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  /* 收起态：56px 图标栏（与后台侧栏同口径）——左右内边距精确收敛为 12px − 1px，
+     内容宽 = 56 − 2(边框) − 22 = 32px：切换钮 / 菜单项（32×32 命中块）天然占满即严格 1:1 居中，
+     不依赖 align / justify 对齐推导 */
+  &--collapsed {
+    align-items: center;
+    padding: var(--size-8) calc(var(--size-12) - 1px);
+  }
+}
+
+.senro-sidebar-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8);
+  width: 100%;
+  min-height: var(--size-32);
+  padding: 0 var(--size-4) var(--size-8);
+}
+
+.senro-sidebar-menu__title {
+  flex: 1;
+  min-width: 0;
+  color: var(--secondary-text);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.senro-sidebar-menu__title-spacer {
+  flex: 1;
+}
+
+/* 收起切换（32×32 命中方盒，与菜单项激活块同口径；collapsed 态整行居中） */
+.senro-sidebar-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-32);
+  height: var(--size-32);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+
+  svg {
+    display: block;
+    width: var(--size-16);
+    height: var(--size-16);
+  }
+
+  &:hover {
+    background: var(--fill);
+    color: var(--title);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: var(--border-1);
+  }
+}
+
+.senro-sidebar-menu--collapsed .senro-sidebar-menu__head {
+  justify-content: center;
+  padding: 0 0 var(--size-8);
+}
+
+/* 收起态标题隐藏，其弹性占位符一并隐藏——否则把切换钮推向右缘，图标列无法水平居中 */
+.senro-sidebar-menu--collapsed .senro-sidebar-menu__title-spacer {
+  display: none;
+}
+
+.senro-sidebar-menu__body {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.senro-sidebar-menu__foot {
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: var(--size-8);
+  padding-top: var(--size-8);
+  border-top: var(--border-1) solid var(--separator);
+}
+
+.senro-sidebar-menu--collapsed .senro-sidebar-menu__foot {
+  display: flex;
+  justify-content: center;
+}

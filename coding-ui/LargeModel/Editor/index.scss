@@ -1,0 +1,91 @@
+
+.senro-editor {
+  --md-bk-color: var(--surface);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  &--readonly {
+    .senro-editor__preview {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
+
+.senro-editor__title {
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0 0 var(--size-8);
+  border: none;
+  background: transparent;
+  color: var(--title);
+  font-family: inherit;
+  font-size: var(--fs-24);
+  font-weight: 700;
+  line-height: var(--lh-32);
+  letter-spacing: -0.015em;
+  outline: none;
+
+  &::placeholder {
+    color: var(--disabled-text, var(--secondary-text));
+    opacity: 0.55;
+  }
+}
+
+/* 业务扩展条（AI 插槽 + 保存）：钉在 md 工具栏上方 */
+.senro-editor__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: var(--size-8);
+  padding: var(--size-4) var(--size-4) var(--size-8);
+}
+
+.senro-editor__chrome-extra {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  margin-right: auto;
+}
+
+.senro-editor__ai {
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.senro-editor__body {
+  flex: 1 1 0;
+  min-height: 0;
+
+  :deep(.md-editor) {
+    height: 100%;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* puffseed：工具栏不随正文滚动（md-editor 内部已分栏；强化粘性兜底） */
+  :deep(.md-editor-toolbar-wrapper) {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface-raised, var(--surface));
+  }
+}
+
+.senro-editor__preview {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--size-16) var(--size-20);
+  background: var(--surface);
+}
+
+.senro-editor__footer {
+  flex-shrink: 0;
+}
