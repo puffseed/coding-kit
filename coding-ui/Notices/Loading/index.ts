@@ -9,4 +9,4 @@ export {
   LOADING_DRAW_DELAY_MS,
   LOADING_TARGET_MS,
 } from './loadingTiming'
-export type { LoadingTiming } from './loadingTiming'
+export type { LoadingTiming } from './types'

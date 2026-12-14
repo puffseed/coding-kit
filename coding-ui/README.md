@@ -118,7 +118,7 @@ coding-ui/
 | `Search` | 搜索框。折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
 | `Slider` | 滑块。进度填充轨道 + 圆形拇指 |
 | `Counter/` | 计数器目录。尺寸 `default` 30px / `small` 24px；`[-] 输入 [+]` 步进器，min/max/step 钳制 |
-| `ColorPicker` | 颜色选择器（目录 `Forms/ColorPicker/`，色值类型 `colors.types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
+| `ColorPicker` | 颜色选择器（目录 `Forms/ColorPicker/`，色值类型 `types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
 | `Datetime/` | 日期时间选择目录。`type`：datetime / date / month |
 | `FilesUpload/` | 上传目录。`index.vue` 入口；`type`：`image`（`variant` dropzone → `ImageDrop.vue` / button → `ImageButton.vue`）· `file` → `FileBag.vue`；v-model `File[]`；`@error` |
 | `Switch/` | 开关目录。经典 Pearl 在 `index.vue`；精美套件 `Exquisite.vue`；尺寸 default 20px / small 16px |
@@ -208,7 +208,7 @@ coding-ui/
 | `Timeline` | 时间线。按时间戳排列 activity · completed/active/pending · 自定义节点色/尺寸/图标 · 时间戳侧旁或置顶 |
 | `Divider` | 分割线。水平/垂直 · 线上文案与左/中/右对齐 |
 | `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日；艺术色经组件 Token 接入外观换肤 |
-| `Image` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
+| `Picture` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
 
 ### Animation · 过渡动画
 

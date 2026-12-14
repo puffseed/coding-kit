@@ -12,12 +12,15 @@
   <CloseIcon size="small" label="关闭" @click="handleClose" />
   <CloseIcon size="small" label="关闭对话框" tooltip @click="handleClose" />
 -->
+<script lang="ts">
+export type { CloseIconSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'CloseIcon' })
 
-/** 尺寸：default 30×30 / small 24×24 */
-export type CloseIconSize = 'default' | 'small'
 
+import type { CloseIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

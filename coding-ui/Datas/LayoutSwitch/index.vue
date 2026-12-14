@@ -9,25 +9,15 @@
   <LayoutSwitch v-model="layoutMode" />
   <LayoutSwitch v-model="layoutMode" aria-label="作品列表布局" />
 -->
+<script lang="ts">
+export type { LayoutMode } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'LayoutSwitch' })
 
-/** 内置布局取值（表格 / 卡片） */
-export type LayoutMode = 'table' | 'card'
 
-withDefaults(
-  defineProps<{
-    /** 无障碍组名 */
-    ariaLabel?: string
-    /** 禁用切换 */
-    disabled?: boolean
-  }>(),
-  {
-    ariaLabel: '列表布局',
-    disabled: false,
-  },
-)
-
+import type { LayoutMode } from './types'
 const model = defineModel<LayoutMode>({ default: 'table' })
 
 function handleSelect(mode: LayoutMode) {

@@ -8,23 +8,15 @@
   <Steps v-model="step" :items="[{ title: '提交' }, { title: '审核' }, { title: '完成' }]" />
   <Steps direction="vertical" :items="items" :active="1" />
 -->
+<script lang="ts">
+export type { StepStatus, StepItem } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Steps' })
 
+import type { StepStatus, StepItem } from './types'
 import { computed } from 'vue'
-
-/** 步骤状态 */
-export type StepStatus = 'wait' | 'process' | 'finish' | 'error'
-
-/** 步骤项 */
-export interface StepItem {
-  /** 标题 */
-  title: string
-  /** 描述 */
-  description?: string
-  /** 强制状态（覆盖按 active 推导） */
-  status?: StepStatus
-}
 
 const model = defineModel<number>({ default: 0 })
 

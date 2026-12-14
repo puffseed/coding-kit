@@ -17,13 +17,9 @@
   页内关标签：closeBrowserWindow()
 -->
 <script lang="ts">
-/** 另开窗口可关闭路由匹配规则 */
-export type BrowserWindowRule = {
-  /** 匹配路径（如 `/about` 或 `/admin`） */
-  path: string
-  /** 是否按前缀匹配（默认 false = 精确相等） */
-  prefix?: boolean
-}
+import type { BrowserWindowRule } from './types'
+
+export type { BrowserWindowRule } from './types'
 
 /** 运行时路由规则（由 configureBrowserWindow 注入，默认空 = 不拦截返回） */
 let runtimeRoutes: readonly BrowserWindowRule[] = []

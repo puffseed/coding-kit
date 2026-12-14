@@ -15,14 +15,17 @@
   />
   <Pagination type="simple" v-model:page="page" v-model:pageSize="pageSize" :total="list.length" />
 -->
+
+
 <script lang="ts">
-/** 分页类型：default 完整 / simple 精简 */
-export type PaginationType = 'default' | 'simple'
+export type { PaginationType } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Pagination' })
 
+
+import type { PaginationType } from './types'
 import { computed, watch } from 'vue'
 
 const props = withDefaults(

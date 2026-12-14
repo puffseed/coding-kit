@@ -32,13 +32,17 @@
   </Teleport>
 </template>
 
+<script lang="ts">
+export type { BlurWipeDirection } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'BlurWipe' })
 
+
+import type { BlurWipeDirection } from './types'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 
-/** 扫过方向：ltr 左→右 · rtl 右→左 */
-export type BlurWipeDirection = 'ltr' | 'rtl'
 
 const props = withDefaults(
   defineProps<{

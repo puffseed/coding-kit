@@ -25,4 +25,4 @@ export {
   resolveAppearance,
   resolveAppearanceByMode,
 } from './appearance'
-export type { Appearance, AppearanceMode } from './appearance'
+export type { Appearance, AppearanceMode } from './types'

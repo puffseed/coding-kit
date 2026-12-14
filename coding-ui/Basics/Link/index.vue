@@ -9,13 +9,15 @@
   <Link type="danger" :underline="false" disabled>不可用</Link>
   <Link type="success"><template #prefix>★</template>带图标</Link>
 -->
+<script lang="ts">
+export type { LinkType } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Link' })
 
+import type { LinkType } from './types'
 import { computed, useSlots } from 'vue'
-
-/** 链接语义色 */
-export type LinkType = 'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
 
 const props = withDefaults(
   defineProps<{

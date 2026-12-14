@@ -7,4 +7,4 @@ export type {
   ColorSolidValue,
   ColorGradientValue,
   ColorGroupValue,
-} from './colors.types'
+} from './types'

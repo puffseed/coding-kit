@@ -9,22 +9,17 @@
   <Cards type="text" variant="article" title="标题" description="摘要" date="2026-12-14" @action="go" />
   <Cards type="media" variant="flip" title="翻转卡片" description="简介" cover-image="..." action-label="查看" @action="open" />
 -->
+
+
 <script lang="ts">
-/** 卡片大类 */
-export type CardsType = 'text' | 'media'
-
-/** 文字卡片变体 */
-export type CardsTextVariant = 'article' | 'go'
-
-/** 图文并茂变体 */
-export type CardsMediaVariant = 'flip'
-
-export type CardsVariant = CardsTextVariant | CardsMediaVariant
+export type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Cards' })
 
+
+import type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } from './types'
 import { computed, type Component } from 'vue'
 import CardsTextArticle from './Text/Article.vue'
 import CardsTextGo from './Text/Go.vue'

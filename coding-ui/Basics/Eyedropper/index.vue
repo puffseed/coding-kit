@@ -10,12 +10,15 @@
   <Eyedropper @pick="applyHex" />
   <Eyedropper size="small" label="屏幕取色" :disabled="locked" @pick="onPick" />
 -->
+<script lang="ts">
+export type { EyedropperSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Eyedropper' })
 
-/** 尺寸：default 30×30 / small 24×24 */
-export type EyedropperSize = 'default' | 'small'
 
+import type { EyedropperSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

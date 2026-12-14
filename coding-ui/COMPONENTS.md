@@ -39,8 +39,8 @@
 | `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | 各组件目录化；另 `Others/Appearances/` |
 | `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览 | 各组件目录化 |
 | `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time（目录化） |
-| `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `colors.types.ts` · `index.ts` |
-| `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `index.ts` |
+| `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
+| `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
 | `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | AnswerLoading · AiPromptBar · Editor（目录化） |
 | `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe（目录化） |
 
@@ -92,6 +92,7 @@
 
 1. **文档头**：每个 `.vue` 顶部必须有 `<!-- 业务说明 -->` 块：职责、能力清单、约定，附 **使用示例**（含必填 props 与事件）
 2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）
+2.1 **类型文件（强制）**：每个组件目录必须有同级 `types.ts`（对外 `export type` / `export interface` 放此处）；`index.vue` 再导出：若已有普通 `<script>`（组合式 / 模块配置），把 `export type { … } from './types'` 写进**同一块**；否则可单独一块普通 `<script>` + `<script setup>`（**禁止两个普通 `<script>`**）；`<script setup>` 内 `import type` 引用；暂无对外类型时保留空模块：`export {}`
 3. **v-model**：输入型组件用 `defineModel` / `update:modelValue` + `change` 事件组合（参照 Input / Select / Slider）；行为型组件用显式事件（如 Cards 的 `@action`）
 4. **副作用**：`window` / `document` 访问必须在 `onMounted` 之后（SSR 安全），监听器在 `onBeforeUnmount` / 浮层关闭时成对移除
 5. **无障碍**：可交互元素提供 `aria-label`、`:focus-visible` 焦点环（`outline: 2px solid var(--primary)`）、键盘可达（Enter/Space/方向键参照 Select / DeleteConfirm）
@@ -103,7 +104,7 @@
 
 ## 7. 使用规则（业务侧）
 
-1. **直接调用**：模板内写全局名即可（`<Button type="primary" variant="pearl" size="large">`），无需 import；如需类型引用：`import type { ButtonSize } from '@/coding-ui/Basics/Button/index.vue'`
+1. **直接调用**：模板内写全局名即可（`<Button type="primary" variant="pearl" size="large">`），无需 import；如需类型引用优先：`import type { ButtonSize } from '@/coding-ui/Basics/Button/types'`（亦可从 `index.vue` 再导出路径引用）
 2. **业务接管行为**：展示型组件（如 Cards）只派发语义事件（`@action`），跳转 / 弹窗等业务行为由调用方决定，禁止组件内写死路由
 3. **样式覆盖**：优先用 props / CSS 变量（如 Search 的 `--senro-search-expand`）；确需穿透时用 `:deep()` 并注释原因，禁止全局污染
 4. **间距与布局**：组件不自带外边距（Block 间距由父级布局负责）；确需内置节奏的（如 SectionTitle 的 `spacing`）以 props 开关暴露

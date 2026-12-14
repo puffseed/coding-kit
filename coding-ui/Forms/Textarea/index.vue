@@ -16,7 +16,7 @@
 defineOptions({ name: 'Textarea' })
 
 import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
-import { FORM_CONTEXT_KEY, type FormContext } from '../Form/index.vue'
+import { FORM_CONTEXT_KEY, type FormContext } from '../Form/types'
 
 const props = withDefaults(
   defineProps<{

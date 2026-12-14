@@ -13,20 +13,17 @@
     { key: 'me', label: '我的' },
   ]" />
 -->
+<script lang="ts">
+export type { TabbarItem } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Tabbar' })
 
-export interface TabbarItem {
-  /** 唯一标识（同时用于选中态匹配） */
-  key: string
-  /** 标签文字（可空：仅图标） */
-  label?: string
-  /** iconfont 图标类名（可选；与 #icon 插槽二选一） */
-  icon?: string
-  /** 中心凸起主操作（圆形主色钮） */
-  featured?: boolean
-}
 
+
+
+import type { TabbarItem } from './types'
 const props = withDefaults(
   defineProps<{
     /** 标签项列表 */

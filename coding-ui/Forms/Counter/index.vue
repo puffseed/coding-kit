@@ -10,14 +10,17 @@
   <Counter v-model="weight" :min="0" :max="100" :step="1" aria-label="抽奖概率百分比" />
   <Counter v-model="count" size="small" :min="1" :max="99" unit="%" />
 -->
+
+
 <script lang="ts">
-/** 尺寸：default 30px / small 24px */
-export type CounterSize = 'default' | 'small'
+export type { CounterSize } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Counter' })
 
+
+import type { CounterSize } from './types'
 import { computed, ref, watch } from 'vue'
 
 const props = withDefaults(

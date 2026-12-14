@@ -9,12 +9,15 @@
   <HelpIcon label="查看操作说明" @click="helpVisible = !helpVisible" />
   <HelpIcon size="small" label="帮助" :disabled="locked" @click="openHelp" />
 -->
+<script lang="ts">
+export type { HelpIconSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'HelpIcon' })
 
-/** 尺寸：default 30×30 / small 24×24 */
-export type HelpIconSize = 'default' | 'small'
 
+import type { HelpIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

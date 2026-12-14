@@ -20,17 +20,10 @@
  * - 模块级共享状态：应用根挂载一次本组件后，任意处调用 notify 即可触发
  * - 只由用户交互写入，SSR 期间不产生内容，模块级状态安全
  */
-import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
+import { ref } from 'vue'
+import type { FeedbackToastApi, FeedbackToastPosition } from './types'
 
-/** 位置类型：顶部 / 底部 / 左上 / 右上 / 左下 / 右下 / 水平垂直居中 */
-export type FeedbackToastPosition =
-  | 'top'
-  | 'bottom'
-  | 'top-left'
-  | 'top-right'
-  | 'bottom-left'
-  | 'bottom-right'
-  | 'center'
+export type { FeedbackToastPosition, FeedbackToastApi } from './types'
 
 /** 提示文案 */
 const message = ref('')
@@ -38,17 +31,6 @@ const message = ref('')
 const seq = ref(0)
 /** 单次 notify 覆盖的位置（null 表示沿用组件 prop） */
 const notifyPosition = ref<FeedbackToastPosition | null>(null)
-
-export interface FeedbackToastApi {
-  /** 提示文案 */
-  message: Ref<string>
-  /** 通知序号 */
-  seq: Ref<number>
-  /** 单次覆盖位置 */
-  notifyPosition: Ref<FeedbackToastPosition | null>
-  /** 触发一条反馈提示；第二参可临时覆盖位置 */
-  notify: (text: string, position?: FeedbackToastPosition) => void
-}
 
 export function useFeedbackToast(): FeedbackToastApi {
   function notify(text: string, position?: FeedbackToastPosition): void {
@@ -64,7 +46,8 @@ export function useFeedbackToast(): FeedbackToastApi {
 <script setup lang="ts">
 defineOptions({ name: 'FeedbackToast' })
 
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import type { FeedbackToastPosition } from './types'
 
 const props = withDefaults(
   defineProps<{

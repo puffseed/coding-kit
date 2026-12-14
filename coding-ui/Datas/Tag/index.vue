@@ -14,15 +14,17 @@
   <Tag v-model="name" editable closable @close="remove" />
   <Tag addable @add="(v) => tags.push(v)" />
 -->
+<script lang="ts">
+export type { TagType, TagEffect } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Tag' })
 
+
+import type { TagType, TagEffect } from './types'
 import { computed, nextTick, ref } from 'vue'
 
-/** 标签语义色 */
-export type TagType = 'primary' | 'success' | 'info' | 'warning' | 'danger'
-/** 标签效果 */
-export type TagEffect = 'light' | 'dark' | 'plain'
 
 const model = defineModel<string>({ default: '' })
 

@@ -8,13 +8,15 @@
  <Badge is-dot pulse><Button variant="pearl">铃</Button></Badge>
   <Badge content="新">更新</Badge>
 -->
+<script lang="ts">
+export type { BadgeType } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Badge' })
 
+import type { BadgeType } from './types'
 import { computed } from 'vue'
-
-/** 徽标语义色 */
-export type BadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info'
 
 const props = withDefaults(
   defineProps<{

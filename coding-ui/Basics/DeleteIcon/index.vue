@@ -8,12 +8,15 @@
   <DeleteIcon @click="removeItem(index)" />
   <DeleteIcon size="small" label="移除该奖品" :disabled="locked" @click="remove(id)" />
 -->
+<script lang="ts">
+export type { DeleteIconSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'DeleteIcon' })
 
-/** 尺寸：default 30×30 / small 24×24 */
-export type DeleteIconSize = 'default' | 'small'
 
+import type { DeleteIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

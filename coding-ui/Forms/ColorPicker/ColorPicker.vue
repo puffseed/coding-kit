@@ -20,7 +20,7 @@
 defineOptions({ name: 'ColorPicker' })
 
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import type { ColorGradientValue, ColorGroupValue } from './colors.types'
+import type { ColorGradientValue, ColorGroupValue } from './types'
 import ColorGroup from '../ColorGroup/ColorGroup.vue'
 
 type PickerVariant = 'disc' | 'square' | 'gradient' | 'default' | 'group'

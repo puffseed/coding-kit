@@ -20,13 +20,17 @@
     <Dialog v-model="visible" title="新增" :z-index="3100" show-footer @confirm="save" />
   - 定位：Teleport 到 body + fixed 遮罩居中（弹窗内浮层规范）
 -->
+<script lang="ts">
+export type { DialogMask } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Dialog' })
 
+
+import type { DialogMask } from './types'
 import { computed, onUnmounted, useSlots, watch } from 'vue'
 
-/** 遮罩风格：dim 半透明黑（默认）/ blur 毛玻璃 */
-export type DialogMask = 'dim' | 'blur'
 
 const props = withDefaults(
   defineProps<{

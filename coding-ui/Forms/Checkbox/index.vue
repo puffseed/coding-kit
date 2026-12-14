@@ -11,20 +11,18 @@
   <Checkbox v-model="ind" indeterminate>半选</Checkbox>
   <Checkbox v-model="chosen" :options="[{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }]" />
 -->
+<script lang="ts">
+export type { CheckboxOption } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Checkbox' })
 
+
+import type { CheckboxOption } from './types'
 import { computed } from 'vue'
 
-/** 选项 */
-export interface CheckboxOption {
-  /** 展示文本 */
-  label: string
-  /** 选项值 */
-  value: string
-  /** 禁用 */
-  disabled?: boolean
-}
+
 
 const props = withDefaults(
   defineProps<{

@@ -9,7 +9,7 @@ defineOptions({ name: 'TreeBranch' })
 
 import { useSlots } from 'vue'
 import Checkbox from '../../Forms/Checkbox/index.vue'
-import type { TreeNode } from './index.vue'
+import type { TreeNode } from './types'
 
 const props = withDefaults(
   defineProps<{

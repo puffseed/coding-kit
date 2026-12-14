@@ -9,13 +9,17 @@
   <ProgressBar :model-value="75" striped :stroke-width="10" />
   <ProgressBar :model-value="90" color="var(--title)" />
 -->
+<script lang="ts">
+export type { ProgressStatus } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'ProgressBar' })
 
+
+import type { ProgressStatus } from './types'
 import { computed } from 'vue'
 
-/** 进度状态 */
-export type ProgressStatus = 'primary' | 'success' | 'warning' | 'exception'
 
 const props = withDefaults(
   defineProps<{

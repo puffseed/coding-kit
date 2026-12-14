@@ -13,25 +13,17 @@
     <FilePreview :src="fileUrl" :type="fileType" height="70dvh" @error="notify" />
   </ClientOnly>
 -->
+<script lang="ts">
+export type { FilePreviewType } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'FilePreview' })
 
+
+import type { FilePreviewType } from './types'
 import { computed, ref, watch } from 'vue'
 
-/** 预览类型（excel 与 word 同走 Office Online 嵌入） */
-export type FilePreviewType =
-  | 'auto'
-  | 'image'
-  | 'pdf'
-  | 'word'
-  | 'ppt'
-  | 'excel'
-  | 'audio'
-  | 'video'
-  | 'font'
-  | 'text'
-  | 'markdown'
-  | 'html'
 
 const props = withDefaults(
   defineProps<{

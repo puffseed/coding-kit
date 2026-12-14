@@ -9,12 +9,15 @@
   <RefreshIcon label="换一张验证图" @click="onRefresh" />
   <RefreshIcon size="small" label="重新加载" :disabled="loading" @click="reload" />
 -->
+<script lang="ts">
+export type { RefreshIconSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'RefreshIcon' })
 
-/** 尺寸：default 30×30 / small 24×24 */
-export type RefreshIconSize = 'default' | 'small'
 
+import type { RefreshIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

@@ -10,27 +10,16 @@
   <Select v-model="val" size="small" :options="options" />
   <Select v-model="val" clearable placement="top" :options="options" />
 -->
+
 <script lang="ts">
-/** 尺寸：default 30px / small 24px */
-export type SelectSize = 'default' | 'small'
+export type { SelectSize, SelectOption } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Select' })
 
+import type { SelectOption } from './types'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-
-/** 选项 */
-export interface SelectOption {
-  /** 展示文本 */
-  label: string
-  /** 选项值 */
-  value: string
-  /** 禁用 */
-  disabled?: boolean
-  /** 分组名（同组连续排列时自动渲染分组标题） */
-  group?: string
-}
 
 const props = withDefaults(
   defineProps<{

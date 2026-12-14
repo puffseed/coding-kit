@@ -16,13 +16,17 @@
   - 交互：确定先派发 confirm 再关闭（业务侧动作依赖弹框目标状态，须在置空前执行）；取消 / 关闭按钮 / 遮罩点击 / Esc 关闭
   - 定位：Teleport 到 body + fixed 遮罩居中（弹窗内浮层规范）
 -->
+<script lang="ts">
+export type { ConfirmType } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'ConfirmBox' })
 
+
+import type { ConfirmType } from './types'
 import { computed, onBeforeUnmount, watch } from 'vue'
 
-/** 确认弹框形态：primary 主题色 / warning 警告 / danger 危险（决定图标与确定按钮配色） */
-export type ConfirmType = 'primary' | 'warning' | 'danger'
 
 const props = withDefaults(
   defineProps<{

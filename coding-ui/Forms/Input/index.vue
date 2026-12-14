@@ -14,16 +14,19 @@
     <template #prepend>Http://</template>
   </Input>
 -->
+
+
 <script lang="ts">
-/** 尺寸：default 30px / small 24px */
-export type InputSize = 'default' | 'small'
+export type { InputSize } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Input' })
 
+
+import type { InputSize } from './types'
 import { computed, inject, ref, useSlots } from 'vue'
-import { FORM_CONTEXT_KEY, type FormContext } from '../Form/index.vue'
+import { FORM_CONTEXT_KEY, type FormContext } from '../Form/types'
 
 const props = withDefaults(
   defineProps<{

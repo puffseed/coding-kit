@@ -18,16 +18,17 @@
     </template>
   </Drawer>
 -->
+<script lang="ts">
+export type { DrawerPlacement, DrawerMask } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Drawer' })
 
+
+import type { DrawerPlacement, DrawerMask } from './types'
 import { computed, onUnmounted, useSlots, watch } from 'vue'
 
-/** 抽屉滑入方向 */
-export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom'
-
-/** 遮罩风格：dim 半透明黑（默认）/ blur 毛玻璃 */
-export type DrawerMask = 'dim' | 'blur'
 
 const props = withDefaults(
   defineProps<{

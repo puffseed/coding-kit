@@ -8,13 +8,17 @@
   <MediaPreview src="https://example.com/a.mp3" title="背景音乐" />
   <MediaPreview src="https://example.com/b.mp4" kind="video" height="60dvh" @error="notify" />
 -->
+<script lang="ts">
+export type { MediaKind } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'MediaPreview' })
 
+
+import type { MediaKind } from './types'
 import { computed, ref, watch } from 'vue'
 
-/** 预览形态（audio 音频 / video 视频；auto 按扩展名推断） */
-export type MediaKind = 'auto' | 'audio' | 'video'
 
 const props = withDefaults(
   defineProps<{

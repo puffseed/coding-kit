@@ -16,17 +16,15 @@
   <Tabs v-model="mode" variant="slider" size="small" :items="modes" aria-label="模式" />
   <Tabs v-model="cat" variant="chip" :items="[{ name: 'c', label: 'Chip C' }]" />
 -->
-<script lang="ts">
-/** 尺寸：default 30px / small 24px */
-export type TabsSize = 'default' | 'small'
 
-/** 形态：基础 / 滑块 / 芯片 */
-export type TabsVariant = 'basic' | 'slider' | 'chip'
+<script lang="ts">
+export type { TabsSize, TabsVariant, TabItem } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'Tabs' })
 
+import type { TabItem } from './types'
 import {
   computed,
   nextTick,
@@ -36,24 +34,6 @@ import {
   watch,
   type Component,
 } from 'vue'
-
-/** 切换项 */
-export interface TabItem {
-  /** 唯一名（推荐） */
-  name?: string
-  /** name 别名（兼容 value） */
-  value?: string
-  /** 展示文案 */
-  label: string
-  /** 禁用 */
-  disabled?: boolean
-  /** 前置图标（滑块 · 基础均可） */
-  icon?: Component
-  /** 主文案右侧小圆点（基础 / 副文案） */
-  dot?: boolean
-  /** 副文案（如 Day / Week） */
-  sub?: string
-}
 
 const model = defineModel<string>({ default: '' })
 

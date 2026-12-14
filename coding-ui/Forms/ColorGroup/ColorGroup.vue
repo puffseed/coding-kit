@@ -11,7 +11,7 @@
 defineOptions({ name: 'ColorGroup' })
 
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
-import type { ColorGroupStop, ColorGroupValue } from '../ColorPicker/colors.types'
+import type { ColorGroupStop, ColorGroupValue } from './types'
 import Tabs from '../../Navigations/Tabs/index.vue'
 
 /** 异步引入避免与 ColorPicker 循环依赖；节点色用圆盘类型 */

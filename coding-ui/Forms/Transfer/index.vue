@@ -8,23 +8,18 @@
   ========== 使用示例 ==========
   <Transfer v-model="chosen" :data="list" filterable />
 -->
+<script lang="ts">
+export type { TransferItem } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Transfer' })
 
+import type { TransferItem } from './types'
 import { computed, ref } from 'vue'
 import Button from '../../Basics/Button/index.vue'
 import Checkbox from '../Checkbox/index.vue'
 import Input from '../Input/index.vue'
-
-/** 穿梭项 */
-export interface TransferItem {
-  /** 唯一键 */
-  key: string | number
-  /** 展示文案 */
-  label: string
-  /** 禁用不可操作 */
-  disabled?: boolean
-}
 
 const model = defineModel<(string | number)[]>({ default: () => [] })
 

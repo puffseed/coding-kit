@@ -27,12 +27,17 @@
     回收站内容保留 <strong>{{ retentionDays }}</strong> 天，到期自动彻底删除
   </MessageAlert>
 -->
+<script lang="ts">
+export type { MessageAlertType } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'MessageAlert' })
 
+
+import type { MessageAlertType } from './types'
 import { computed, ref } from 'vue'
 
-export type MessageAlertType = 'success' | 'info' | 'warning' | 'error'
 
 const props = withDefaults(
   defineProps<{

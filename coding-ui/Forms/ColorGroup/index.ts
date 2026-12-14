@@ -1,5 +1,5 @@
 /**
- * ColorGroup 目录出口（色值类型见同级 ColorPicker/colors.types）
+ * ColorGroup 目录出口（色值类型见同级 ColorPicker/types）
  */
 export { default } from './ColorGroup.vue'
 export type {
@@ -7,4 +7,4 @@ export type {
   ColorSolidValue,
   ColorGradientValue,
   ColorGroupValue,
-} from '../ColorPicker/colors.types'
+} from './types'

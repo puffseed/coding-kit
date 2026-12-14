@@ -11,16 +11,15 @@
   <Avatar size="large" shape="square">张</Avatar>
   <Avatar v-model="url" size="large" editable closable @change="onUpload" @close="onClear" />
 -->
+<script lang="ts">
+export type { AvatarShape, AvatarSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Avatar' })
 
+import type { AvatarShape, AvatarSize } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-
-/** 头像形状 */
-export type AvatarShape = 'circle' | 'square'
-
-/** 头像尺寸：default 30px / large 100px（仅两档） */
-export type AvatarSize = 'default' | 'large'
 
 const model = defineModel<string>({ default: '' })
 

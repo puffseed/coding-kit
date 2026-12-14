@@ -7,20 +7,18 @@
   - 能力：禁用（整组 / 单项）
   - 约定：原生 input[type=radio] 隐藏承载语义与键盘操作，圆环自绘统一样式；样式统一走站点 Token
 -->
+<script lang="ts">
+export type { RadioOption } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'Radio' })
 
+
+import type { RadioOption } from './types'
 import { computed } from 'vue'
 
-/** 选项 */
-export interface RadioOption {
-  /** 展示文本 */
-  label: string
-  /** 选项值 */
-  value: string
-  /** 禁用 */
-  disabled?: boolean
-}
+
 
 const props = withDefaults(
   defineProps<{

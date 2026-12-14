@@ -1,26 +1,28 @@
 <!--
-  业务说明：coding-ui · 【Image 图片】
+  业务说明：coding-ui · 【Picture 图片】
   - 能力：object-fit（fill/contain/cover/none/scale-down）· 占位 · 失败态 · 懒加载 · 大图预览
   - 约定：preview 开启后点击打开灯箱；懒加载用原生 loading="lazy"
 
   ========== 使用示例 ==========
-  <Image src="/a.jpg" fit="cover" preview />
-  <Image src="bad.png"><template #error>加载失败</template></Image>
+  <Picture src="/a.jpg" fit="cover" preview />
+  <Picture src="bad.png"><template #error>加载失败</template></Picture>
 -->
+<script lang="ts">
+export type { PictureFit } from './types'
+</script>
+
 <script setup lang="ts">
-defineOptions({ name: 'Image' })
+defineOptions({ name: 'Picture' })
 
+import type { PictureFit } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-
-/** 图片适应方式 */
-export type ImageFit = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
 
 const props = withDefaults(
   defineProps<{
     /** 图片地址 */
     src?: string
     /** 适应方式 */
-    fit?: ImageFit
+    fit?: PictureFit
     /** alt */
     alt?: string
     /** 宽度（css） */
@@ -109,20 +111,20 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
 <template>
   <div
-    class="senro-image"
+    class="senro-picture"
     :class="{ 'is-previewable': preview && !errored }"
     :style="boxStyle"
     @click="openPreview"
   >
-    <div v-if="loading && !errored" class="senro-image__placeholder">
+    <div v-if="loading && !errored" class="senro-picture__placeholder">
       <slot name="placeholder">加载中…</slot>
     </div>
-    <div v-if="errored" class="senro-image__error">
+    <div v-if="errored" class="senro-picture__error">
       <slot name="error">加载失败</slot>
     </div>
     <img
       v-show="!errored"
-      class="senro-image__img"
+      class="senro-picture__img"
       :src="src"
       :alt="alt"
       referrerpolicy="no-referrer"
@@ -133,19 +135,19 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     />
 
     <Teleport to="body">
-      <div v-if="previewOpen" class="senro-image__viewer" role="dialog" aria-modal="true" @click.self="closePreview">
-        <button type="button" class="senro-image__close" aria-label="关闭预览" @click="closePreview">×</button>
+      <div v-if="previewOpen" class="senro-picture__viewer" role="dialog" aria-modal="true" @click.self="closePreview">
+        <button type="button" class="senro-picture__close" aria-label="关闭预览" @click="closePreview">×</button>
         <button
           v-if="list.length > 1"
           type="button"
-          class="senro-image__nav senro-image__nav--prev"
+          class="senro-picture__nav senro-picture__nav--prev"
           aria-label="上一张"
           @click="previewIndex = (previewIndex - 1 + list.length) % list.length"
         >
           ‹
         </button>
         <img
-          class="senro-image__viewer-img"
+          class="senro-picture__viewer-img"
           :src="list[previewIndex]"
           :alt="alt"
           referrerpolicy="no-referrer"
@@ -153,7 +155,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         <button
           v-if="list.length > 1"
           type="button"
-          class="senro-image__nav senro-image__nav--next"
+          class="senro-picture__nav senro-picture__nav--next"
           aria-label="下一张"
           @click="previewIndex = (previewIndex + 1) % list.length"
         >
