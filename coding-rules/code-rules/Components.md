@@ -68,9 +68,9 @@
 |------|---------------------|--------|
 | `Input` | 一切单行输入（含 password / number / tel / email；多行用 Textarea） | 输入长度限制：`maxlength` + `show-word-limit`；复合型 `#prepend` / `#append`；**「文本框 + 密码框」须 `guard-autofill`** |
 | `Textarea` | 多行文本（描述 / 简介 / 逐行清单；承接原 Input 文本域样式） | 基础默认清空（在字数左）· 字数与自适应 · 禁用（含 Form 上下文） |
-| `Select` | 下拉单选（自绘下拉，Teleport 到 body） | 分组 / 键盘 / 清空；尺寸 large/default/small（默认 30px）；展开间距统一；贴近视口底部时 `placement="top"` 向上展开防遮挡 |
+| `Select` | 下拉单选（自绘下拉，Teleport 到 body） | 分组 / 键盘 / 清空；展开间距统一；贴近视口底部时 `placement="top"` 向上展开防遮挡 |
 | `Search` | 搜索框（折叠图标芯片 ↔ 展开输入） | 展开宽度可用 `--senro-search-expand` 覆盖；Pearl 主色质感随主题 |
-| `Slider` | 数值滑杆（百分比 / 范围） | 三档尺寸；`unit` 后缀展示 |
+| `Slider` | 数值滑杆（百分比 / 范围） | `unit` 后缀展示 |
 | `Counter` | 步进计数（min / max / step） | 与 Slider 二选一，小空间用 Counter |
 | `ColorPicker` | 取色（disc / square / gradient 变体） | 表单内直出（inline）或触发弹层 |
 | `Datetime` | 日期 / 月份 / 时间选择 | 清空表示「至今」等语义由业务解释 |
@@ -127,8 +127,8 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Tabbar` | 移动端底部标签栏 | 桌面自动隐藏；选中态业务接管 |
-| `Dropdown` | 下拉菜单（基础 / hover·click / 三档尺寸） | `items` 或 `#dropdown`；`@command` |
-| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 禁用） | `variant=basic\|slider\|chip`；`v-model` 绑定 name；basic 白滑块（含 sub/dot）/ slider Pearl 滑块（文字·图标+文字）/ chip；尺寸三档、禁用、面板插槽 |
+| `Dropdown` | 下拉菜单（基础 / hover·click） | `items` 或 `#dropdown`；`@command` |
+| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 禁用） | `variant=basic\|slider\|chip`；`v-model` 绑定 name；basic 白滑块（含 sub/dot）/ slider·chip 默认紧凑档；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | — |
 

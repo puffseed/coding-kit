@@ -1,6 +1,6 @@
 <!--
   业务说明：coding-ui · 【Avatar 头像】
-  - 能力：shape（circle/square）· size 三档或自定义 px · 图标/图片/字符 · 图片失败 fallback · object-fit
+  - 能力：shape（circle/square）· size（default=--size-30 / large=--size-100）· 图标/图片/字符 · 图片失败 fallback · object-fit
   - 增删改（上传图片）：
     · 新增 / 更换：editable 时点击头像选图；本地预览写入 v-model，并派发 @change(File)
     · 删除：closable 且已有图时，悬停显示清除钮；清空 v-model 并派发 @close
@@ -8,8 +8,8 @@
 
   ========== 使用示例 ==========
   <Avatar src="/a.png" />
-  <Avatar shape="square" size="large">张</Avatar>
-  <Avatar v-model="url" editable closable @change="onUpload" @close="onClear" />
+  <Avatar size="large" shape="square">张</Avatar>
+  <Avatar v-model="url" size="large" editable closable @change="onUpload" @close="onClear" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Avatar' })
@@ -18,8 +18,9 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 /** 头像形状 */
 export type AvatarShape = 'circle' | 'square'
-/** 头像尺寸档 */
-export type AvatarSize = 'large' | 'default' | 'small' | number
+
+/** 头像尺寸：default 30px / large 100px（仅两档） */
+export type AvatarSize = 'default' | 'large'
 
 const model = defineModel<string>({ default: '' })
 
@@ -29,7 +30,7 @@ const props = withDefaults(
     src?: string
     /** 形状 */
     shape?: AvatarShape
-    /** 尺寸：large 36 / default 30 / small 24，或数字 px */
+    /** 尺寸：default（--size-30）/ large（--size-100） */
     size?: AvatarSize
     /** 图片适应方式 */
     fit?: 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
@@ -77,13 +78,6 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const ownedObjectUrl = ref('')
 
 const displaySrc = computed(() => model.value || props.src)
-
-const sizePx = computed(() => {
-  if (typeof props.size === 'number') return props.size
-  if (props.size === 'large') return 36
-  if (props.size === 'small') return 24
-  return 30
-})
 
 const showImage = computed(() => !!displaySrc.value && !imgError.value)
 
@@ -150,17 +144,13 @@ function handleClose(event: MouseEvent) {
     class="senro-avatar"
     :class="[
       `senro-avatar--${shape}`,
+      `senro-avatar--${size}`,
       {
         'senro-avatar--editable': editable && !disabled,
         'senro-avatar--closable': canClear,
         'senro-avatar--disabled': disabled,
       },
     ]"
-    :style="{
-      width: `${sizePx}px`,
-      height: `${sizePx}px`,
-      fontSize: `${Math.max(12, Math.round(sizePx * 0.42))}px`,
-    }"
     role="img"
     :aria-label="alt || (editable ? '头像' : undefined)"
   >
@@ -243,6 +233,18 @@ function handleClose(event: MouseEvent) {
   flex-shrink: 0;
   vertical-align: middle;
   user-select: none;
+
+  &--default {
+    width: var(--size-30);
+    height: var(--size-30);
+    font-size: calc(var(--size-30) * 0.42);
+  }
+
+  &--large {
+    width: var(--size-100);
+    height: var(--size-100);
+    font-size: calc(var(--size-100) * 0.42);
+  }
 
   &--disabled {
     opacity: 0.55;

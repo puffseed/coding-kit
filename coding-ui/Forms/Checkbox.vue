@@ -3,7 +3,7 @@
   - 手绘方框勾选：SVG 描边勾勒（选中主题色描边 + 对勾书写动画，未选中细描边，悬停变主题色）
   - 单选用法：v-model 绑定 boolean（label / 默认插槽提供文案）
   - 选项组用法：v-model 绑定数组，经 options 一次渲染多选（纯字符串或 { label, value, disabled }）
-  - 能力：半选态（indeterminate，常配合「全选」联动）、禁用（单项 / 整组）、三档尺寸（large 16px / default 14px / small 12px 方框）
+  - 能力：半选态（indeterminate，常配合「全选」联动）、禁用（单项 / 整组）
   - 约定：原生 input[type=checkbox] 隐藏承载语义与键盘操作，方框自绘统一样式；样式统一走站点 Token
 
   ========== 使用示例 ==========
@@ -38,8 +38,6 @@ const props = withDefaults(
     indeterminate?: boolean
     /** 禁用（整组件） */
     disabled?: boolean
-    /** 尺寸 */
-    size?: 'large' | 'default' | 'small'
     /** 表单字段名 */
     name?: string
     /** 元素 id（仅单选模式） */
@@ -51,7 +49,6 @@ const props = withDefaults(
     label: '',
     indeterminate: false,
     disabled: false,
-    size: 'default',
     name: undefined,
     id: undefined,
   },
@@ -106,10 +103,6 @@ function optionChecked(option: CheckboxOption) {
   <div
     v-if="isGroup"
     class="senro-checkbox-group"
-    :class="{
-      'senro-checkbox-group--large': size === 'large',
-      'senro-checkbox-group--small': size === 'small',
-    }"
     role="group"
   >
     <label
@@ -117,8 +110,6 @@ function optionChecked(option: CheckboxOption) {
       :key="option.value"
       class="senro-checkbox"
       :class="{
-        'senro-checkbox--large': size === 'large',
-        'senro-checkbox--small': size === 'small',
         'senro-checkbox--checked': optionChecked(option),
         'senro-checkbox--disabled': disabled || option.disabled,
       }"
@@ -155,8 +146,6 @@ function optionChecked(option: CheckboxOption) {
     v-else
     class="senro-checkbox"
     :class="{
-      'senro-checkbox--large': size === 'large',
-      'senro-checkbox--small': size === 'small',
       'senro-checkbox--checked': isChecked,
       'senro-checkbox--indeterminate': !isChecked && indeterminate,
       'senro-checkbox--disabled': disabled,
@@ -313,33 +302,4 @@ function optionChecked(option: CheckboxOption) {
   gap: var(--size-8) var(--size-20);
 }
 
-/* ===== 尺寸：large 16px / default 14px（基线）/ small 12px 方框 ===== */
-.senro-checkbox--large {
-  font-size: var(--fs-14);
-  line-height: var(--lh-22);
-
-  .senro-checkbox__box {
-    width: var(--size-16);
-    height: var(--size-16);
-  }
-}
-
-.senro-checkbox--small {
-  font-size: var(--fs-12);
-  line-height: var(--lh-20);
-  gap: var(--size-6);
-
-  .senro-checkbox__box {
-    width: var(--size-12);
-    height: var(--size-12);
-  }
-}
-
-.senro-checkbox-group--small {
-  gap: var(--size-6) var(--size-16);
-}
-
-.senro-checkbox-group--large {
-  gap: var(--size-8) var(--size-24);
-}
 </style>

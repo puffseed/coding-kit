@@ -6,7 +6,7 @@
 
   ========== 使用示例 ==========
   <Counter v-model="weight" :min="0" :max="100" :step="1" aria-label="抽奖概率百分比" />
-  <Counter v-model="count" :min="1" :max="99" size="small" unit="%" />
+  <Counter v-model="count" :min="1" :max="99" unit="%" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Counter' })
@@ -29,8 +29,6 @@ const props = withDefaults(
     unit?: string
     /** 禁用 */
     disabled?: boolean
-    /** 尺寸：large 36px / default 30px / small 24px */
-    size?: 'large' | 'default' | 'small'
     /** 占位提示 */
     placeholder?: string
     /** 无障碍标签 */
@@ -44,7 +42,6 @@ const props = withDefaults(
     precision: undefined,
     unit: '',
     disabled: false,
-    size: 'default',
     placeholder: '',
     ariaLabel: undefined,
   },
@@ -155,11 +152,7 @@ watch(
 <template>
   <div
     class="senro-counter"
-    :class="{
-      'senro-counter--large': size === 'large',
-      'senro-counter--small': size === 'small',
-      'senro-counter--disabled': disabled,
-    }"
+    :class="{ 'senro-counter--disabled': disabled }"
   >
     <button
       type="button"
@@ -220,14 +213,6 @@ watch(
 
   &--disabled {
     opacity: 0.55;
-  }
-
-  &--large {
-    height: var(--size-36);
-  }
-
-  &--small {
-    height: var(--size-24);
   }
 }
 

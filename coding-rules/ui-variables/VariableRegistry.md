@@ -70,6 +70,7 @@ alwaysApply: false
 |控件 large 档高度（按钮 / 输入框加高档）|36px|--size-36|
 |区块间距|40px|--size-40|
 |单元间距|48px|--size-48|
+|大尺寸通用|100px|--size-100|
 
 ### 1.2 布局尺寸
 

@@ -2,14 +2,14 @@
   业务说明：coding-ui · 【Dropdown 下拉菜单】
   - 类型：基础——触发区悬停 / 点击后展开更多操作
   - 触发：trigger=hover（默认）/ click
-  - 尺寸：size=large 36 / default 30 / small 24（触发文案与菜单项同档）
+  - 尺寸：触发与菜单项固定 default 档（30px 行高）
   - 菜单：items（key / label / disabled / divided / icon）或 #dropdown 自定义
   - 浮层：Teleport + fixed，跟随触发矩形；外部点击 / Esc 收起；选中后默认关闭
   - 默认插槽：触发内容；未传时渲染「下拉菜单 + 箭头」
 
   ========== 使用示例 ==========
   <Dropdown :items="[{ key: 'a', label: '操作一' }, { key: 'b', label: '操作二' }]" @command="onCmd" />
-  <Dropdown trigger="click" size="large" :items="items">
+  <Dropdown trigger="click" :items="items">
     <Button type="primary">更多</Button>
   </Dropdown>
   <Dropdown trigger="hover">
@@ -23,7 +23,6 @@
 defineOptions({ name: 'Dropdown' })
 
 import {
-  computed,
   nextTick,
   onBeforeUnmount,
   ref,
@@ -34,8 +33,6 @@ import {
 
 /** 触发方式 */
 export type DropdownTrigger = 'hover' | 'click'
-/** 尺寸 */
-export type DropdownSize = 'large' | 'default' | 'small'
 /** 弹出位置 */
 export type DropdownPlacement =
   | 'bottom'
@@ -65,8 +62,6 @@ const props = withDefaults(
     items?: DropdownItem[]
     /** 触发方式：hover（默认）/ click */
     trigger?: DropdownTrigger
-    /** 尺寸 */
-    size?: DropdownSize
     /** 弹出位置 */
     placement?: DropdownPlacement
     /** 禁用整组 */
@@ -81,7 +76,6 @@ const props = withDefaults(
   {
     items: () => [],
     trigger: 'hover',
-    size: 'default',
     placement: 'bottom',
     disabled: false,
     hideOnClick: true,
@@ -237,8 +231,6 @@ function onCommand(item: DropdownItem) {
   if (props.hideOnClick) hide()
 }
 
-const sizeClass = computed(() => `senro-dropdown--${props.size}`)
-
 defineExpose({ show, hide, toggle })
 </script>
 
@@ -246,7 +238,7 @@ defineExpose({ show, hide, toggle })
   <div
     ref="triggerRef"
     class="senro-dropdown"
-    :class="[sizeClass, { 'senro-dropdown--open': open, 'senro-dropdown--disabled': disabled }]"
+    :class="{ 'senro-dropdown--open': open, 'senro-dropdown--disabled': disabled }"
     @mouseenter="onTriggerEnter"
     @mouseleave="onTriggerLeave"
   >
@@ -291,7 +283,6 @@ defineExpose({ show, hide, toggle })
           v-if="open"
           ref="panelRef"
           class="senro-dropdown__panel"
-          :class="sizeClass"
           :style="panelStyle"
           role="menu"
           :aria-label="ariaLabel"
@@ -331,6 +322,11 @@ defineExpose({ show, hide, toggle })
 
 <style lang="scss" scoped>
 .senro-dropdown {
+  --senro-dd-fs: var(--fs-14);
+  --senro-dd-lh: var(--lh-22);
+  --senro-dd-item-h: var(--size-30);
+  --senro-dd-pad-x: var(--size-12);
+
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -343,27 +339,6 @@ defineExpose({ show, hide, toggle })
     .senro-dropdown__trigger {
       pointer-events: none;
     }
-  }
-
-  &--large {
-    --senro-dd-fs: var(--fs-14);
-    --senro-dd-lh: var(--lh-22);
-    --senro-dd-item-h: var(--size-36);
-    --senro-dd-pad-x: var(--size-14);
-  }
-
-  &--default {
-    --senro-dd-fs: var(--fs-14);
-    --senro-dd-lh: var(--lh-22);
-    --senro-dd-item-h: var(--size-30);
-    --senro-dd-pad-x: var(--size-12);
-  }
-
-  &--small {
-    --senro-dd-fs: var(--fs-12);
-    --senro-dd-lh: var(--lh-20);
-    --senro-dd-item-h: var(--size-24);
-    --senro-dd-pad-x: var(--size-8);
   }
 }
 
@@ -404,6 +379,11 @@ defineExpose({ show, hide, toggle })
 <style lang="scss">
 /* Teleport 面板挂 body */
 .senro-dropdown__panel {
+  --senro-dd-fs: var(--fs-14);
+  --senro-dd-lh: var(--lh-22);
+  --senro-dd-item-h: var(--size-30);
+  --senro-dd-pad-x: var(--size-12);
+
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -414,27 +394,6 @@ defineExpose({ show, hide, toggle })
   background: var(--surface-raised, var(--surface));
   box-shadow: var(--shadow-md);
   transform-origin: top center;
-}
-
-.senro-dropdown__panel.senro-dropdown--large {
-  --senro-dd-fs: var(--fs-14);
-  --senro-dd-lh: var(--lh-22);
-  --senro-dd-item-h: var(--size-36);
-  --senro-dd-pad-x: var(--size-14);
-}
-
-.senro-dropdown__panel.senro-dropdown--default {
-  --senro-dd-fs: var(--fs-14);
-  --senro-dd-lh: var(--lh-22);
-  --senro-dd-item-h: var(--size-30);
-  --senro-dd-pad-x: var(--size-12);
-}
-
-.senro-dropdown__panel.senro-dropdown--small {
-  --senro-dd-fs: var(--fs-12);
-  --senro-dd-lh: var(--lh-20);
-  --senro-dd-item-h: var(--size-24);
-  --senro-dd-pad-x: var(--size-8);
 }
 
 .senro-dropdown__item {

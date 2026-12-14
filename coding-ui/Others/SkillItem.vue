@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【软件技能】组件
   - 用途：首页「软件技能」图标网格（工具图标，悬浮 Tooltip 显示完整名称）
-  - 能力：图标尺寸可调、外链跳转、悬停浮起、可选图标下方简称（label，默认不展示）、悬浮说明
+  - 能力：外链跳转、悬停浮起、可选图标下方简称（label，默认不展示）、悬浮说明（图标固定 30px）
   - 约定：图标走 props.icon；链接走 props.href；样式统一走站点 Token
 
   ========== 使用示例 ==========
@@ -12,9 +12,6 @@ defineOptions({ name: 'SkillItem' })
 
 import { computed } from 'vue'
 
-/** 图标尺寸档位 */
-export type SkillSize = 'small' | 'default' | 'large'
-
 const props = withDefaults(
   defineProps<{
     /** 图标地址 */
@@ -23,8 +20,6 @@ const props = withDefaults(
     label?: string
     /** 完整名称（无障碍标签 / 悬浮说明） */
     name?: string
-    /** 图标尺寸档位 */
-    size?: SkillSize
     /** 外链地址 */
     href?: string
     /** 链接打开方式 */
@@ -36,7 +31,6 @@ const props = withDefaults(
     icon: '',
     label: '',
     name: '',
-    size: 'default',
     href: '',
     target: '_blank',
     showTip: true,
@@ -50,7 +44,7 @@ const ariaLabel = computed(() =>
 </script>
 
 <template>
-  <li class="senro-skill-item" :class="`senro-skill-item--${size}`">
+  <li class="senro-skill-item">
     <!-- 名称悬浮提示包裹整个图标（悬停显示完整名称） -->
     <Tooltip :content="name" placement="bottom" :disabled="!(showTip && name)">
       <a
@@ -120,31 +114,11 @@ const ariaLabel = computed(() =>
 
 .senro-skill-item__icon {
   display: block;
+  width: var(--size-30);
+  height: var(--size-30);
   border-radius: var(--radius-sm);
   border: 2px solid var(--bg);
   object-fit: contain;
-}
-
-/* ===== 图标尺寸档位：small 24px / default 30px / large 36px（与按钮尺寸体系对齐） ===== */
-.senro-skill-item--small .senro-skill-item__icon {
-  width: var(--size-24);
-  height: var(--size-24);
-}
-
-/* small 档位：图标内文字占位同步降为 12px（24px 图标容器内 14px 会偏大） */
-.senro-skill-item--small .senro-skill-item__icon--text {
-  font-size: var(--fs-12);
-  line-height: var(--lh-20);
-}
-
-.senro-skill-item--default .senro-skill-item__icon {
-  width: var(--size-30);
-  height: var(--size-30);
-}
-
-.senro-skill-item--large .senro-skill-item__icon {
-  width: var(--size-36);
-  height: var(--size-36);
 }
 
 .senro-skill-item__icon--text {

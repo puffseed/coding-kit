@@ -4,7 +4,7 @@
     圆环 = 浅底 + 多层内阴影塑形（内凹 3D 感）；悬停 = 描边变主题色 + 主题色浅晕内衬；
     选中 = 圆环内主题色实心圆点（点身带内阴影立体感，圆环与文案保持基线态）；禁用 = 灰度化半透明
   - 用法：v-model 绑定字符串，经 options 一次渲染整组（纯字符串或 { label, value, disabled }）
-  - 能力：禁用（整组 / 单项）、三档尺寸（large 24px / default 20px / small 16px 圆环）
+  - 能力：禁用（整组 / 单项）
   - 约定：原生 input[type=radio] 隐藏承载语义与键盘操作，圆环自绘统一样式；样式统一走站点 Token
 -->
 <script setup lang="ts">
@@ -30,8 +30,6 @@ const props = withDefaults(
     options?: Array<RadioOption | string>
     /** 禁用（整组） */
     disabled?: boolean
-    /** 尺寸 */
-    size?: 'large' | 'default' | 'small'
     /** 表单字段名（同组 radio 需一致） */
     name?: string
   }>(),
@@ -39,7 +37,6 @@ const props = withDefaults(
     modelValue: '',
     options: () => [],
     disabled: false,
-    size: 'default',
     name: 'senro-radio',
   },
 )
@@ -71,8 +68,6 @@ function selectOption(option: RadioOption) {
       :key="option.value"
       class="senro-radio"
       :class="{
-        'senro-radio--large': size === 'large',
-        'senro-radio--small': size === 'small',
         'senro-radio--checked': option.value === modelValue,
         'senro-radio--disabled': disabled || option.disabled,
       }"
@@ -184,25 +179,4 @@ function selectOption(option: RadioOption) {
   opacity: 0.6;
 }
 
-/* ===== 尺寸：large 24px / default 20px（基线）/ small 16px 圆环 ===== */
-.senro-radio--large {
-  font-size: var(--fs-14);
-  line-height: var(--lh-22);
-
-  .senro-radio__dot {
-    width: var(--size-24);
-    height: var(--size-24);
-  }
-}
-
-.senro-radio--small {
-  font-size: var(--fs-12);
-  line-height: var(--lh-20);
-  gap: var(--size-6);
-
-  .senro-radio__dot {
-    width: var(--size-16);
-    height: var(--size-16);
-  }
-}
 </style>

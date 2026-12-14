@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【输入框】组件
   - 业务参考 Element Plus Input：单行输入 / 密码 / 复合型（prepend · append）
-  - 能力：清空（默认开启）、输入长度限制（maxlength + showWordLimit）、内嵌 prefix/suffix · 外侧 prepend/append、禁用 / 只读、三档尺寸
+  - 能力：清空（默认开启）、输入长度限制（maxlength + showWordLimit）、内嵌 prefix/suffix · 外侧 prepend/append、禁用 / 只读
   - 约定：v-model 双向绑定；回车触发 enter；清空触发 clear；多行请用 Textarea
   - 禁用：自身 disabled，或处于 Form disabled 上下文时自动禁用
 
@@ -33,8 +33,6 @@ const props = withDefaults(
       | 'email'
       | 'tel'
       | 'search'
-    /** 尺寸 */
-    size?: 'large' | 'default' | 'small'
     /** 占位提示 */
     placeholder?: string
     /** 禁用 */
@@ -79,7 +77,6 @@ const props = withDefaults(
   {
     modelValue: '',
     type: 'text',
-    size: 'default',
     placeholder: '',
     disabled: false,
     readonly: false,
@@ -222,8 +219,6 @@ defineExpose({ focus, control: controlRef })
     class="senro-input-wrap"
     :class="{
       'senro-input-wrap--composite': isComposite,
-      'senro-input-wrap--large': size === 'large',
-      'senro-input-wrap--small': size === 'small',
       'senro-input-wrap--disabled': isDisabled,
     }"
   >
@@ -234,8 +229,6 @@ defineExpose({ focus, control: controlRef })
     <div
       class="senro-input"
       :class="{
-        'senro-input--large': size === 'large',
-        'senro-input--small': size === 'small',
         'senro-input--focused': focused,
         'senro-input--disabled': isDisabled,
         'senro-input--with-prepend': !!$slots.prepend,
@@ -402,16 +395,6 @@ defineExpose({ focus, control: controlRef })
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
-.senro-input-wrap--large .senro-input__addon {
-  padding: 0 var(--size-14, 14px);
-  font-size: var(--fs-14);
-}
-
-.senro-input-wrap--small .senro-input__addon {
-  padding: 0 var(--size-8);
-  font-size: var(--fs-12);
-}
-
 .senro-input {
   display: inline-flex;
   align-items: center;
@@ -553,25 +536,4 @@ defineExpose({ focus, control: controlRef })
   line-height: var(--lh-20);
 }
 
-/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
-.senro-input--large {
-  height: var(--size-36);
-
-  .senro-input__control {
-    height: var(--size-36);
-    font-size: var(--fs-14);
-    line-height: var(--lh-22);
-  }
-}
-
-.senro-input--small {
-  height: var(--size-24);
-  padding: 0 var(--size-8);
-
-  .senro-input__control {
-    height: var(--size-24);
-    font-size: var(--fs-12);
-    line-height: var(--lh-20);
-  }
-}
 </style>

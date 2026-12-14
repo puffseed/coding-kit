@@ -1,6 +1,6 @@
 <!--
   业务说明：coding-ui · 【FormItem 表单项】（配合 Form）
-  - 能力：标签 · 必填星号 · 错误文案 · 与 Form 对齐方式 / 尺寸继承
+  - 能力：标签 · 必填星号 · 错误文案 · 与 Form 对齐方式继承
   - 约定：prop 对应 model 字段名；自定义规则可写在 Form rules 或本项 rules
 
   ========== 使用示例 ==========
@@ -32,8 +32,6 @@ const props = withDefaults(
     rules?: FormRule | FormRule[]
     /** 标签宽度（覆盖 Form labelWidth） */
     labelWidth?: string
-    /** 表单项尺寸（覆盖 Form size） */
-    size?: 'large' | 'default' | 'small'
   }>(),
   {
     label: '',
@@ -41,7 +39,6 @@ const props = withDefaults(
     required: false,
     rules: undefined,
     labelWidth: undefined,
-    size: undefined,
   },
 )
 
@@ -51,7 +48,6 @@ const validateState = ref<'' | 'error' | 'success'>('')
 const validateMessage = ref('')
 
 const labelAlign = computed(() => form?.labelPosition.value ?? 'right')
-const itemSize = computed(() => props.size || form?.size.value || 'default')
 const width = computed(() => props.labelWidth || form?.labelWidth.value || '100px')
 
 function collectRules(): FormRule[] {
@@ -194,8 +190,6 @@ defineExpose({ validate: runValidate, clearValidate })
     :class="[
       `senro-form-item--${labelAlign}`,
       {
-        'senro-form-item--large': itemSize === 'large',
-        'senro-form-item--small': itemSize === 'small',
         'senro-form-item--error': validateState === 'error',
       },
     ]"
@@ -239,32 +233,15 @@ defineExpose({ validate: runValidate, clearValidate })
     text-align: right;
   }
 
-  &--small {
-    margin-bottom: var(--size-12, 12px);
-    font-size: var(--fs-12, 12px);
-  }
-
-  &--large {
-    font-size: var(--fs-14, 14px);
-  }
-
   &__label {
     display: inline-flex;
     align-items: flex-start;
     flex-shrink: 0;
     padding-right: var(--size-12, 12px);
     color: var(--title);
-    font-size: inherit;
+    font-size: var(--fs-14, 14px);
     line-height: var(--size-30, 30px);
     box-sizing: border-box;
-  }
-
-  &--small &__label {
-    line-height: var(--size-24, 24px);
-  }
-
-  &--large &__label {
-    line-height: var(--size-36, 36px);
   }
 
   &__star {

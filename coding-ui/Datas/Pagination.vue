@@ -112,7 +112,6 @@ function onSizeChange(value: string): void {
     <!-- 每页数量（puffseed：档位下拉向上展开——分页条贴近视口底部，向下展开会被页脚 / 视口边缘遮挡） -->
     <div class="senro-pagination__size">
       <Select
-        size="small"
         placement="top"
         :model-value="String(pageSize)"
         :options="sizeOptions"

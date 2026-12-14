@@ -1,6 +1,6 @@
 <!--
   业务说明：coding-ui · 【Form 表单】
-  - 能力：典型/行内布局 · 标签右对齐/顶部对齐 · 校验（含自定义 validator）· 动态项 · 尺寸 · 整表禁用
+  - 能力：典型/行内布局 · 标签右对齐/顶部对齐 · 校验（含自定义 validator）· 动态项 · 整表禁用
   - 约定：配合 FormItem；model 为响应式对象；rules 按字段名配置；disabled 经上下文下传给 Input 等控件
   - 方法：validate / validateField / clearValidate / resetFields（defineExpose）
 
@@ -63,7 +63,6 @@ export interface FormContext {
   rules: Ref<FormRules>
   labelPosition: Ref<'right' | 'top'>
   labelWidth: Ref<string>
-  size: Ref<'large' | 'default' | 'small'>
   /** 整表禁用（子控件应合并自身 disabled） */
   disabled: Ref<boolean>
   addField: (field: FormItemContext) => void
@@ -90,8 +89,6 @@ const props = withDefaults(
     labelWidth?: string
     /** 行内表单（水平排列表单项） */
     inline?: boolean
-    /** 统一控件尺寸 */
-    size?: 'large' | 'default' | 'small'
     /** 禁用整表 */
     disabled?: boolean
   }>(),
@@ -100,7 +97,6 @@ const props = withDefaults(
     labelPosition: 'right',
     labelWidth: '100px',
     inline: false,
-    size: 'default',
     disabled: false,
   },
 )
@@ -127,7 +123,6 @@ provide(FORM_CONTEXT_KEY, {
   rules: toRef(props, 'rules') as FormContext['rules'],
   labelPosition: toRef(props, 'labelPosition') as FormContext['labelPosition'],
   labelWidth: toRef(props, 'labelWidth') as FormContext['labelWidth'],
-  size: toRef(props, 'size') as FormContext['size'],
   disabled: toRef(props, 'disabled') as FormContext['disabled'],
   addField,
   removeField,

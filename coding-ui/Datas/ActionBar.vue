@@ -78,7 +78,6 @@ function handleSelectAll(value: boolean | string[]) {
           :model-value="selectAll"
           :indeterminate="selectAllIndeterminate"
           :label="selectAllLabel"
-          size="small"
           name="senro-action-bar-select-all"
           @update:model-value="handleSelectAll"
         />

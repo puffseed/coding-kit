@@ -5,7 +5,7 @@
     · 展开：聚焦或已有内容 → 约 0.36s 仅根节点 width 展开为完整主色胶囊（避免内部双重布局动画卡顿），
       白色文字 / 半透明白 placeholder，图标白色浮于左侧
   - 交互保留：悬停输入框 → 图标旋转 360°（0.2s）；悬停光斑上浮 / 光泽淡出（按钮悬停同构）；cursor: none
-  - 能力：v-model、可清空、尺寸三档（large 36px / default 30px / small 24px）、回车搜索、禁用
+  - 能力：v-model、可清空、回车搜索、禁用
   - 外观接入：主色走 --primary / --primary-hover（随浅 / 深外观与五特色主题联动）
   - 约定：展开宽度可用 CSS 变量 --senro-search-expand 覆盖（如 100% 随容器）
 
@@ -17,17 +17,12 @@ defineOptions({ name: 'Search' })
 
 import { computed, ref } from 'vue'
 
-/** 搜索框尺寸：large 36px / default 30px / small 24px */
-export type SearchSize = 'large' | 'default' | 'small'
-
 const props = withDefaults(
   defineProps<{
     /** 绑定值 */
     modelValue?: string
     /** 占位提示 */
     placeholder?: string
-    /** 尺寸 */
-    size?: SearchSize
     /** 禁用 */
     disabled?: boolean
     /** 只读 */
@@ -36,13 +31,12 @@ const props = withDefaults(
     clearable?: boolean
     /** 无障碍标签 */
     ariaLabel?: string
-    /** 展开宽度（CSS 值），不传用尺寸档默认 */
+    /** 展开宽度（CSS 值），不传则用内置默认展开宽度 */
     width?: string
   }>(),
   {
     modelValue: '',
     placeholder: '搜索',
-    size: 'default',
     disabled: false,
     readonly: false,
     clearable: true,
@@ -97,7 +91,7 @@ const showClear = computed(
   () => props.clearable && !props.disabled && !props.readonly && text.value.length > 0,
 )
 
-/** 容器样式：width 即展开后的搜索框宽度（不传则用尺寸档默认值） */
+/** 容器样式：width 即展开后的搜索框宽度（不传则用内置默认） */
 const wrapStyle = computed<Record<string, string> | undefined>(() =>
   props.width ? { '--senro-search-expand': props.width } : undefined,
 )
@@ -137,8 +131,6 @@ function clear() {
   <div
     class="senro-search"
     :class="{
-      'senro-search--large': size === 'large',
-      'senro-search--small': size === 'small',
       'senro-search--expanded': isExpanded,
       'senro-search--disabled': disabled,
     }"
@@ -188,7 +180,6 @@ function clear() {
 
 <style lang="scss" scoped>
 .senro-search {
-  /* 尺寸变量（default：30px） */
   --senro-box: var(--size-30);
   --senro-expand: 290px;
   --senro-radius: var(--radius-sm);
@@ -290,7 +281,6 @@ function clear() {
   caret-color: #fff;
   font-family: inherit;
   font-size: var(--senro-fs);
-  /* 与胶囊高度对齐，保证文案 / placeholder 垂直居中（尤其 small 档） */
   line-height: var(--senro-box);
   cursor: pointer;
   transition: color 0.18s ease, padding 0.36s cubic-bezier(0.22, 1, 0.36, 1);
@@ -384,20 +374,4 @@ function clear() {
   }
 }
 
-/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
-.senro-search--large {
-  --senro-box: var(--size-36);
-  --senro-expand: 320px;
-  --senro-radius: var(--radius-md);
-  --senro-fs: var(--fs-14);
-  --senro-lh: var(--lh-22);
-}
-
-.senro-search--small {
-  --senro-box: var(--size-24);
-  --senro-expand: 240px;
-  --senro-radius: var(--radius-xs);
-  --senro-fs: var(--fs-12);
-  --senro-lh: var(--lh-20);
-}
 </style>

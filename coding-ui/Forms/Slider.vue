@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【滑块】组件
   - 用途：区间数值调节（压缩质量 / 缩放比例 / 圆角半径 / 水印透明度等）
-  - 能力：说明文案、当前值展示、禁用态、尺寸三档（large / default / small）
+  - 能力：说明文案、当前值展示、禁用态
   - 约定：v-model 双向绑定（数值）；样式统一走站点 Token
 
   ========== 使用示例 ==========
@@ -11,9 +11,6 @@
 defineOptions({ name: 'Slider' })
 
 import { computed } from 'vue'
-
-/** 滑块尺寸：large / default / small */
-export type SliderSize = 'large' | 'default' | 'small'
 
 const props = withDefaults(
   defineProps<{
@@ -33,8 +30,6 @@ const props = withDefaults(
     unit?: string
     /** 禁用 */
     disabled?: boolean
-    /** 尺寸 */
-    size?: SliderSize
     /** 元素 id */
     id?: string
     /** 无障碍标签 */
@@ -49,7 +44,6 @@ const props = withDefaults(
     showValue: true,
     unit: '',
     disabled: false,
-    size: 'default',
     id: undefined,
     ariaLabel: '',
   },
@@ -93,11 +87,7 @@ function onChange(event: Event) {
 <template>
   <div
     class="senro-slider"
-    :class="{
-      'senro-slider--large': size === 'large',
-      'senro-slider--small': size === 'small',
-      'senro-slider--disabled': disabled,
-    }"
+    :class="{ 'senro-slider--disabled': disabled }"
   >
     <label v-if="label" class="senro-slider__label">{{ label }}</label>
     <input
@@ -201,35 +191,6 @@ function onChange(event: Event) {
 
 .senro-slider__range:focus-visible {
   box-shadow: 0 0 0 3px var(--primary-bg);
-}
-
-/* ===== 尺寸：large / default（基线）/ small ===== */
-.senro-slider--large .senro-slider__range {
-  height: var(--size-8);
-}
-
-.senro-slider--large .senro-slider__range::-webkit-slider-thumb {
-  width: var(--size-20);
-  height: var(--size-20);
-}
-
-.senro-slider--large .senro-slider__range::-moz-range-thumb {
-  width: var(--size-20);
-  height: var(--size-20);
-}
-
-.senro-slider--small .senro-slider__range {
-  height: var(--size-4);
-}
-
-.senro-slider--small .senro-slider__range::-webkit-slider-thumb {
-  width: var(--size-12);
-  height: var(--size-12);
-}
-
-.senro-slider--small .senro-slider__range::-moz-range-thumb {
-  width: var(--size-12);
-  height: var(--size-12);
 }
 
 .senro-slider--disabled {

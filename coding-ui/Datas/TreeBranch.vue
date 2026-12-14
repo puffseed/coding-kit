@@ -76,7 +76,6 @@ function isDisabled(node: TreeNode) {
         <!-- 复选：走库内 Checkbox（全局 reset 会抹掉原生 checkbox 外观） -->
         <span v-if="showCheckbox" class="senro-tree__check" @click.stop>
           <Checkbox
-            size="small"
             :model-value="checked.includes(node.key)"
             :disabled="isDisabled(node)"
             :aria-label="`勾选 ${node.label}`"

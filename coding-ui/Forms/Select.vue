@@ -1,12 +1,11 @@
 <!--
   业务说明：coding-ui · 全局【选择器】组件
   - 自绘下拉 · 分组 / 清空 / 键盘导航 · placement bottom|top
-  - 尺寸 size：large 36px / default 30px / small 24px
   - 定位：Teleport + fixed，规避祖先 overflow 裁剪
 
   ========== 使用示例 ==========
   <Select v-model="val" :options="options" />
-  <Select v-model="val" size="large" clearable placement="top" :options="options" />
+  <Select v-model="val" clearable placement="top" :options="options" />
 -->
 <script setup lang="ts">
 defineOptions({ name: 'Select' })
@@ -35,8 +34,6 @@ const props = withDefaults(
     placeholder?: string
     /** 禁用 */
     disabled?: boolean
-    /** 尺寸：large 36px / default 30px / small 24px */
-    size?: 'large' | 'default' | 'small'
     /** 是否可清空 */
     clearable?: boolean
     /** 无选项时的提示 */
@@ -51,7 +48,6 @@ const props = withDefaults(
     options: () => [],
     placeholder: '请选择',
     disabled: false,
-    size: 'default',
     clearable: false,
     emptyText: '暂无选项',
     placement: 'bottom',
@@ -265,8 +261,6 @@ watch(
   <div
     class="senro-select"
     :class="{
-      'senro-select--large': size === 'large',
-      'senro-select--small': size === 'small',
       'senro-select--open': open,
       'senro-select--disabled': disabled,
     }"
@@ -317,11 +311,7 @@ watch(
           v-if="open"
           ref="panelRef"
           class="senro-select__panel"
-          :class="{
-            'senro-select__panel--top': placement === 'top',
-            'senro-select__panel--large': size === 'large',
-            'senro-select__panel--small': size === 'small',
-          }"
+          :class="{ 'senro-select__panel--top': placement === 'top' }"
           :style="panelStyle"
           role="listbox"
         >
@@ -456,25 +446,6 @@ watch(
   transform: rotate(180deg);
 }
 
-/* ===== 尺寸：large 36px / default 30px（基线）/ small 24px ===== */
-.senro-select--large .senro-select__trigger {
-  height: var(--size-36);
-
-  .senro-select__value {
-    font-size: var(--fs-14);
-    line-height: var(--lh-22);
-  }
-}
-
-.senro-select--small .senro-select__trigger {
-  height: var(--size-24);
-  padding: 0 var(--size-8);
-
-  .senro-select__value {
-    font-size: var(--fs-12);
-    line-height: var(--lh-20);
-  }
-}
 </style>
 <style lang="scss" scoped>
 /* 下拉面板（Teleport 到 body）：fixed 定位 + 独立滚动区；层级须高于全站弹窗遮罩（3100） */
@@ -525,17 +496,6 @@ watch(
   &:hover {
     background: var(--fill);
   }
-}
-
-.senro-select__panel--large .senro-select__option {
-  height: var(--size-36);
-  font-size: var(--fs-14);
-  line-height: var(--lh-22);
-}
-
-.senro-select__panel--small .senro-select__option {
-  height: var(--size-24);
-  padding: 0 var(--size-8);
 }
 
 .senro-select__option--highlight {

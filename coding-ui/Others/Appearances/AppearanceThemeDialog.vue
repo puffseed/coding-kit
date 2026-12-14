@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · Others/Appearances【全部主题选择弹窗】（AppearanceThemeDialog · 全局单例）
   - 主题清单（弹窗渲染共源）：appearance.ts 的 APPEARANCE_THEMES / APPEARANCE_THEME_LABELS
-  - 切换动效：点击卡片圆形扩散过渡（目标主题底色铺满 → 应用主题 → 温馨文案驻留渐隐）
+  - 切换动效：选中后自右上角圆心径向放大铺满（目标主题底色 → 应用主题 → 温馨文案驻留渐隐）；卡片选中仅示右上角标
   - 持久化：useAppearance.setMode（localStorage，存储键可经 configureAppearance 配置）
   - ⚠️ 相辅相成：特色主题 Token 覆写维护在 coding-rules/ui-variables/AppearanceVariable.css，
     本组件必须与 coding-rules/ui-variables 五件套一同引入，缺一不可
@@ -52,10 +52,13 @@ watch(visible, (open) => {
 
 onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
-/* ===== 应用主题（圆形扩散过渡 + 温馨文案驻留） ===== */
+/* ===== 应用主题（右上角径向放大过渡 + 温馨文案驻留） ===== */
 
 /** 过渡进行中标记：动画未结束前忽略重复触发，避免覆盖层叠加 */
 const switching = ref(false)
+
+/** 右上角圆心放大时长（对齐参考卡 :before 0.35s） */
+const CORNER_EXPAND_MS = 350
 
 /** 外观切换温馨文案池（按主题意境定制；auto 档按解析结果展示对应时段文案） */
 const WARM_TIPS: Record<Appearance, string[]> = {
@@ -96,7 +99,7 @@ const WARM_TIPS: Record<Appearance, string[]> = {
   ],
 }
 
-function handleSelect(theme: AppearanceMode, event: MouseEvent) {
+function handleSelect(theme: AppearanceMode) {
   closeDialog()
   if (theme === mode.value) return
 
@@ -108,14 +111,6 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
   if (switching.value) return
   switching.value = true
 
-  const rect = (event.currentTarget as HTMLElement | null)?.getBoundingClientRect()
-  const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
-  const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  )
-
   const root = document.documentElement
   const prevTheme = root.getAttribute('data-theme') ?? ''
   const targetTheme = resolveAppearanceByMode(theme)
@@ -125,30 +120,49 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
   const tipColor = rootStyle.getPropertyValue('--title').trim()
   root.setAttribute('data-theme', prevTheme)
 
+  /*
+   * 过程态：右上角种子圆径向放大铺满视口（参考 .card:before scale，仅用于选中后切换）
+   * 圆心约在视口右上角，向左下覆盖全屏。
+   */
+  const seed = 32
+  const coverRadius = Math.hypot(window.innerWidth, window.innerHeight)
+  const scaleTo = Math.ceil(coverRadius / (seed / 2)) + 1
+
   const overlay = document.createElement('div')
+  overlay.setAttribute('data-senro-appearance-switch', '')
   overlay.style.cssText = [
     'position:fixed',
-    `left:${x}px`,
-    `top:${y}px`,
-    `width:${radius * 2}px`,
-    `height:${radius * 2}px`,
-    `margin-left:${-radius}px`,
-    `margin-top:${-radius}px`,
+    'inset:0',
+    'z-index:9999',
+    'pointer-events:none',
+    'overflow:hidden',
+    'opacity:1',
+    'transition:opacity 0.24s ease-in',
+  ].join(';')
+
+  const bloom = document.createElement('div')
+  bloom.style.cssText = [
+    'position:absolute',
+    'top:-16px',
+    'right:-16px',
+    `width:${seed}px`,
+    `height:${seed}px`,
     'border-radius:50%',
     `background:${bg}`,
-    'transform:scale(0)',
-    'transition:transform 0.4s ease-out, opacity 0.24s ease-in',
-    'z-index:9999',
+    'transform:scale(1)',
+    'transform-origin:50% 50%',
+    `transition:transform ${CORNER_EXPAND_MS}ms ease-out`,
   ].join(';')
+  overlay.appendChild(bloom)
   document.body.appendChild(overlay)
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      overlay.style.transform = 'scale(1)'
+      bloom.style.transform = `scale(${scaleTo})`
     })
   })
 
-  window.setTimeout(() => setMode(theme), 400)
+  window.setTimeout(() => setMode(theme), CORNER_EXPAND_MS)
 
   const tips = WARM_TIPS[targetTheme]
   const tip = document.createElement('p')
@@ -170,23 +184,32 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
     'transition:opacity 0.2s ease-out',
   ].join(';')
   document.body.appendChild(tip)
+
+  const tipInAt = CORNER_EXPAND_MS + 60
+  /** 温馨文案驻留时长（切换铺满后居中展示，约 2s） */
+  const tipHoldMs = 2000
+  const tipOutAt = tipInAt + tipHoldMs
+  const tipRemoveAt = tipOutAt + 290
+  const overlayFadeAt = tipOutAt + 90
+  const cleanupAt = overlayFadeAt + 280
+
   window.setTimeout(() => {
     tip.style.opacity = '1'
-  }, 460)
+  }, tipInAt)
   window.setTimeout(() => {
     tip.style.opacity = '0'
-  }, 3460)
+  }, tipOutAt)
   window.setTimeout(() => {
     tip.remove()
-  }, 3750)
+  }, tipRemoveAt)
 
   window.setTimeout(() => {
     overlay.style.opacity = '0'
-  }, 3550)
+  }, overlayFadeAt)
   window.setTimeout(() => {
     overlay.remove()
     switching.value = false
-  }, 3900)
+  }, cleanupAt)
 }
 </script>
 
@@ -223,7 +246,7 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
               class="senro-appearance-card"
               role="option"
               :aria-selected="card.key === mode"
-              @click="handleSelect(card.key, $event)"
+              @click="handleSelect(card.key)"
             >
               <span class="senro-appearance-card__preview" :class="`senro-appearance-card__preview--${card.key}`">
                 <template v-if="card.key === 'light'">
@@ -439,36 +462,38 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
 }
 
 .senro-appearance-card__preview {
+  --appearance-card-radius: var(--radius-lg);
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 152 / 96;
-  border-radius: var(--radius-lg);
+  border-radius: var(--appearance-card-radius);
   overflow: hidden;
   border: var(--border-1) solid var(--border);
   z-index: 0;
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 
-  /* 参考 card1：角标圆点悬停径向放大铺满 */
+  /*
+   * 选中态右上角标（对齐参考 .go-corner）；
+   * 径向放大铺满仅用于选中后的全屏过程层，不用在本卡片 :hover。
+   */
   &::before {
     content: '';
     position: absolute;
-    z-index: 1;
-    top: -12px;
-    right: -12px;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    width: 1.75em;
+    height: 1.75em;
     background: var(--primary);
-    transform: scale(1);
-    transform-origin: 50% 50%;
-    transition: transform 0.28s ease-out;
+    border-radius: 0 var(--appearance-card-radius) 0 32px;
+    opacity: 0;
     pointer-events: none;
+    transition: opacity var(--dur-fast) ease;
   }
 
   .sk {
     z-index: 2;
-    transition: opacity 0.28s ease-out, filter 0.28s ease-out;
   }
 
   svg {
@@ -477,18 +502,18 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
     z-index: 2;
     width: 100%;
     height: 100%;
-    transition: opacity 0.28s ease-out, filter 0.28s ease-out;
   }
 }
 
 .senro-appearance-card[aria-selected='true'] {
   .senro-appearance-card__preview {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
     box-shadow:
       0 0 0 2px var(--surface),
-      0 0 0 4px var(--title);
+      0 0 0 4px var(--primary);
 
     &::before {
-      transform: scale(1.15);
+      opacity: 1;
     }
   }
 
@@ -500,23 +525,13 @@ function handleSelect(theme: AppearanceMode, event: MouseEvent) {
 
 .senro-appearance-card:hover:not(.senro-appearance-card--pending) {
   .senro-appearance-card__preview {
-    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-    box-shadow: var(--shadow-md);
-
-    &::before {
-      transform: scale(18);
-    }
-
-    svg,
-    .sk {
-      filter: brightness(1.08) contrast(1.05);
-      opacity: 0.92;
-    }
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+    box-shadow: var(--shadow-sm, var(--shadow-md));
   }
 
   .senro-appearance-card__name {
     color: var(--primary);
-    transition: color 0.28s ease-out;
+    transition: color var(--dur-fast) ease;
   }
 }
 

@@ -146,7 +146,6 @@ function moveToLeft() {
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
         <Checkbox
-          size="small"
           :model-value="isAllChecked(leftList, leftChecked)"
           :indeterminate="isPartialChecked(leftList, leftChecked)"
           :disabled="!allCheckable(leftList).length"
@@ -170,7 +169,6 @@ function moveToLeft() {
           }"
         >
           <Checkbox
-            size="small"
             :model-value="leftChecked.includes(item.key)"
             :disabled="item.disabled"
             @update:model-value="toggleLeftCheck(item.key, item.disabled)"
@@ -210,7 +208,6 @@ function moveToLeft() {
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
         <Checkbox
-          size="small"
           :model-value="isAllChecked(rightList, rightChecked)"
           :indeterminate="isPartialChecked(rightList, rightChecked)"
           :disabled="!allCheckable(rightList).length"
@@ -234,7 +231,6 @@ function moveToLeft() {
           }"
         >
           <Checkbox
-            size="small"
             :model-value="rightChecked.includes(item.key)"
             :disabled="item.disabled"
             @update:model-value="toggleRightCheck(item.key, item.disabled)"

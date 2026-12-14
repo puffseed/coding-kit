@@ -4,7 +4,7 @@
     · basic（默认）：浅灰轨道 + 白色滑块（基础 / 副文案共用）
     · slider：主题色 Pearl 滑块（文字 / 图标+文字）
     · chip：独立边框芯片
-  - 能力：尺寸三档 · 禁用项 / 整组禁用 · 图标 · 副文案 · 圆点标记
+  - 能力：禁用项 / 整组禁用 · 图标 · 副文案 · 圆点标记（basic 默认档；slider / chip 默认紧凑档）
   - 面板：variant=basic 可用默认插槽或 #panel
   - 约定：v-model 绑定当前 name；items[].name 为主键（兼容 value 别名）
 
@@ -12,7 +12,7 @@
   <Tabs v-model="tab" :items="[{ name: 'a', label: '资料' }, { name: 'b', label: '设置' }]">
     <template #panel="{ item }">{{ item.label }} 内容</template>
   </Tabs>
-  <Tabs v-model="mode" variant="slider" size="small" :items="modes" aria-label="模式" />
+  <Tabs v-model="mode" variant="slider" :items="modes" aria-label="模式" />
   <Tabs v-model="cat" variant="chip" :items="[{ name: 'c', label: 'Chip C' }]" />
 -->
 <script setup lang="ts">
@@ -48,8 +48,6 @@ export interface TabItem {
 
 /** 形态：基础 / 滑块 / 芯片 */
 export type TabsVariant = 'basic' | 'slider' | 'chip'
-/** 尺寸 */
-export type TabsSize = 'large' | 'default' | 'small'
 
 const model = defineModel<string>({ default: '' })
 
@@ -64,8 +62,6 @@ const props = withDefaults(
      * - chip：独立芯片
      */
     variant?: TabsVariant
-    /** 尺寸 */
-    size?: TabsSize
     /** 无障碍分组标签 */
     ariaLabel?: string
     /** 整组禁用 */
@@ -74,7 +70,6 @@ const props = withDefaults(
   {
     items: () => [],
     variant: 'basic',
-    size: 'default',
     ariaLabel: '标签切换',
     disabled: false,
   },
@@ -198,14 +193,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     class="senro-tabs"
-    :class="[
-      `senro-tabs--${variant}`,
-      {
-        'senro-tabs--large': size === 'large',
-        'senro-tabs--small': size === 'small',
-        'is-disabled': disabled,
-      },
-    ]"
+    :class="[`senro-tabs--${variant}`, { 'is-disabled': disabled }]"
   >
     <div
       ref="rootRef"
@@ -353,16 +341,6 @@ onBeforeUnmount(() => {
     }
   }
 
-  &.senro-tabs--small .senro-tabs__tab {
-    min-width: 72px;
-    height: var(--size-24, 24px);
-  }
-
-  &.senro-tabs--large .senro-tabs__tab {
-    min-width: 110px;
-    height: var(--size-36, 36px);
-    font-size: var(--fs-14, 14px);
-  }
 }
 
 /* ===== variant=slider：主题色 Pearl 滑块 ===== */
@@ -391,8 +369,8 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: center;
     gap: var(--size-6);
-    height: var(--size-30);
-    padding: 0 var(--size-12);
+    height: var(--size-24);
+    padding: 0 var(--size-8);
     border: none;
     border-radius: var(--radius-pill);
     background: transparent;
@@ -486,17 +464,6 @@ onBeforeUnmount(() => {
     }
   }
 
-  &.senro-tabs--small .senro-tabs__tab {
-    height: var(--size-24);
-    padding: 0 var(--size-8);
-  }
-
-  &.senro-tabs--large .senro-tabs__tab {
-    height: var(--size-36);
-    padding: 0 var(--size-16);
-    font-size: var(--fs-14);
-  }
-
   @media (max-width: 1360px) {
     .senro-tabs__tab {
       padding: 0 var(--size-8);
@@ -519,9 +486,9 @@ onBeforeUnmount(() => {
     display: inline-flex;
     align-items: center;
     gap: var(--size-8);
-    height: var(--size-30);
+    height: var(--size-24);
     margin: 0;
-    padding: 0 var(--size-20);
+    padding: 0 var(--size-12);
     border: var(--border-1) solid var(--border);
     border-radius: var(--radius-pill);
     background: var(--surface);
@@ -560,16 +527,6 @@ onBeforeUnmount(() => {
     }
   }
 
-  &.senro-tabs--small .senro-tabs__tab {
-    height: var(--size-24);
-    padding: 0 var(--size-12);
-  }
-
-  &.senro-tabs--large .senro-tabs__tab {
-    height: var(--size-36);
-    padding: 0 var(--size-24);
-    font-size: var(--fs-14);
-  }
 }
 
 /* ===== 共用装饰 ===== */
