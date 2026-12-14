@@ -10,15 +10,15 @@
   - 时效函数经 `@/coding-ui` 或 `@/coding-ui/Notices/Loading` 导出，勿依赖旧旁挂路径
 
   ========== 使用示例 ==========
-  <Transition name="fade"><Loading v-if="loading" site-name="Acme" /></Transition>
-  <Loading v-if="loading" site-name="Acme" text="正在加载" />
-  <Loading v-if="loading" local site-name="MyApp" />
+  <Transition name="fade"><SeedLoading v-if="loading" site-name="Acme" /></Transition>
+  <SeedLoading v-if="loading" site-name="Acme" text="正在加载" />
+  <SeedLoading v-if="loading" local site-name="MyApp" />
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { resolveLoadingTiming } from './loadingTiming'
 
-defineOptions({ name: 'Loading' })
+defineOptions({ name: 'SeedLoading' })
 
 const props = withDefaults(
   defineProps<{

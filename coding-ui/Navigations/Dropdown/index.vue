@@ -8,23 +8,23 @@
   - 默认插槽：触发内容；未传时渲染「下拉菜单 + 箭头」
 
   ========== 使用示例 ==========
-  <Dropdown :items="[{ key: 'a', label: '操作一' }, { key: 'b', label: '操作二' }]" @command="onCmd" />
-  <Dropdown trigger="click" :items="items">
-    <Button type="primary">更多</Button>
-  </Dropdown>
-  <Dropdown trigger="hover">
+  <SeedDropdown :items="[{ key: 'a', label: '操作一' }, { key: 'b', label: '操作二' }]" @command="onCmd" />
+  <SeedDropdown trigger="click" :items="items">
+    <SeedButton type="primary">更多</SeedButton>
+  </SeedDropdown>
+  <SeedDropdown trigger="hover">
     <span>自定义触发</span>
     <template #dropdown>
       <button type="button" @click="…">自定义项</button>
     </template>
-  </Dropdown>
+  </SeedDropdown>
 -->
 <script lang="ts">
 export type { DropdownTrigger, DropdownPlacement, DropdownItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Dropdown' })
+defineOptions({ name: 'SeedDropdown' })
 
 import type { DropdownTrigger, DropdownPlacement, DropdownItem } from './types'
 import {

@@ -5,14 +5,14 @@
   - 方法：validate / validateField / clearValidate / resetFields（defineExpose）
 
   ========== 使用示例 ==========
-  <Form ref="formRef" :model="form" :rules="rules" label-position="right" @submit="onSubmit">
-    <FormItem label="密码" prop="password" required>
-      <Input v-model="form.password" type="password" />
-    </FormItem>
-    <FormItem label="确认" prop="confirm">
-      <Input v-model="form.confirm" type="password" />
-    </FormItem>
-  </Form>
+  <SeedForm ref="formRef" :model="form" :rules="rules" label-position="right" @submit="onSubmit">
+    <SeedFormItem label="密码" prop="password" required>
+      <SeedInput v-model="form.password" type="password" />
+    </SeedFormItem>
+    <SeedFormItem label="确认" prop="confirm">
+      <SeedInput v-model="form.confirm" type="password" />
+    </SeedFormItem>
+  </SeedForm>
 -->
 <script lang="ts">
 export type {
@@ -35,7 +35,7 @@ import {
   type FormValidateError,
 } from './types'
 
-defineOptions({ name: 'Form' })
+defineOptions({ name: 'SeedForm' })
 
 const props = withDefaults(
   defineProps<{

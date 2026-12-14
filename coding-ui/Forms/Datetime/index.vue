@@ -15,13 +15,13 @@
     触发器显示 YYYY/MM/DD；底部仅保留 清除 / 今天（无时间行，封面年月日等场景）
 
   ========== 使用示例 ==========
-  <Datetime v-model="dtInput" aria-label="日期时间" />
-  <Datetime v-model="start" min="2020-01-01T00:00" max="2030-12-31T23:59" clearable />
-  <Datetime v-model="startDate" type="date" clearable aria-label="封面年月日" />
-  <Datetime v-model="startMonth" type="month" clearable aria-label="开始年月" />
+  <SeedDatetime v-model="dtInput" aria-label="日期时间" />
+  <SeedDatetime v-model="start" min="2020-01-01T00:00" max="2030-12-31T23:59" clearable />
+  <SeedDatetime v-model="startDate" type="date" clearable aria-label="封面年月日" />
+  <SeedDatetime v-model="startMonth" type="month" clearable aria-label="开始年月" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Datetime' })
+defineOptions({ name: 'SeedDatetime' })
 
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 

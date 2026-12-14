@@ -136,87 +136,51 @@
   border-bottom: var(--border-1) solid var(--senro-cb-border);
 }
 
-/* 隐藏标题栏：底边中点小柄，仅悬停 / 聚焦工具栏时显现 */
-.senro-code-block__hide-header {
+/* 隐藏标题栏：底边中点 · SeedButton circle small；默认隐藏，仅悬停标题栏时显现 */
+.senro-code-block__hide-header.senro-button {
   position: absolute;
   left: 50%;
   bottom: 0;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-28);
-  height: var(--size-16);
-  padding: 0;
-  border: var(--border-1) solid var(--senro-cb-border);
-  border-radius: var(--radius-pill);
-  background: var(--senro-cb-header-bg);
-  color: var(--senro-cb-muted);
   transform: translate(-50%, 50%);
   opacity: 0;
   pointer-events: none;
-  cursor: pointer;
   transition:
     opacity var(--dur-fast) var(--ease-apple),
-    color var(--dur-fast) var(--ease-apple),
-    background var(--dur-fast) var(--ease-apple);
+    transform var(--dur-fast) var(--ease-apple);
 
-  .is-toolbar-visible & {
+  .senro-code-block__header:hover &,
+  &:focus-visible {
     opacity: 1;
     pointer-events: auto;
   }
 
-  &:hover,
-  &:focus-visible {
-    color: var(--senro-cb-fg);
-    background: var(--surface-raised, var(--senro-cb-bg));
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: var(--border-1);
+  &:active:not(.senro-button--disabled) {
+    transform: translate(-50%, calc(50% + 1px));
   }
 }
 
-/* 显示标题栏：顶边中点小柄（标题已隐藏时；全部落在 overflow 盒内，避免被裁切） */
-.senro-code-block__show-header {
+/* 显示标题栏：顶边中点 · SeedButton circle small；默认隐藏，仅悬停整个代码块时显现 */
+.senro-code-block__show-header.senro-button {
   position: absolute;
   top: var(--size-4);
   left: 50%;
   z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-28);
-  height: var(--size-16);
-  padding: 0;
-  border: var(--border-1) solid var(--senro-cb-border);
-  border-radius: var(--radius-pill);
-  background: var(--senro-cb-header-bg);
-  color: var(--senro-cb-muted);
   transform: translateX(-50%);
   opacity: 0;
   pointer-events: none;
-  cursor: pointer;
   transition:
     opacity var(--dur-fast) var(--ease-apple),
-    color var(--dur-fast) var(--ease-apple);
+    transform var(--dur-fast) var(--ease-apple);
 
-  .is-toolbar-visible &,
-  .is-header-hidden:hover & {
+  .is-header-hidden:hover &,
+  &:focus-visible {
     opacity: 1;
     pointer-events: auto;
   }
 
-  &:hover,
-  &:focus-visible {
-    color: var(--senro-cb-fg);
-    background: var(--surface-raised, var(--senro-cb-bg));
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: var(--border-1);
+  &:active:not(.senro-button--disabled) {
+    transform: translate(-50%, 1px);
   }
 }
 

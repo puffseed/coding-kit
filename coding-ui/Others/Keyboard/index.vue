@@ -10,12 +10,12 @@
 
   ========== 使用示例 ==========
   <!-- 全局已注册（nuxt.config components · coding-ui pathPrefix: false），无需 import -->
-  <Keyboard />
+  <SeedKeyboard />
   <!-- 键位联动：物理键盘按下时对应键帽高亮 -->
-  <Keyboard :pressed-codes="['KeyA', 'Space']" />
+  <SeedKeyboard :pressed-codes="['KeyA', 'Space']" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Keyboard' })
+defineOptions({ name: 'SeedKeyboard' })
 
 import { computed } from 'vue'
 

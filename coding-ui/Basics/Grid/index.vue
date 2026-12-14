@@ -10,12 +10,12 @@
   - 约定：列数为正整数；间距走 --size-* 档位
 
   ========== 使用示例 ==========
-  <Grid :mobile="2" :tablet="3" :desktop="4" :wide="5">
-    <Cards v-for="item in list" ... />
-  </Grid>
+  <SeedGrid :mobile="2" :tablet="3" :desktop="4" :wide="5">
+    <SeedCards v-for="item in list" ... />
+  </SeedGrid>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Grid' })
+defineOptions({ name: 'SeedGrid' })
 
 withDefaults(
   defineProps<{

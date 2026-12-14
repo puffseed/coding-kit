@@ -5,25 +5,25 @@
   - 交互：默认边框线 + 主要文字色；悬停边框与文字接入外观色（--primary）
   - 剪贴板写入内联于本组件（clipboard 优先，失败回退 execCommand）
   - 复制结果通过 copied 事件回抛（success: boolean）
-  - 复制成功可选触发全局 FeedbackToast（notify 默认 true；跨项目可关）
+  - 复制成功可选触发全局 Toast（notify 默认 true；跨项目可关）
   - 指示器模式（indicator）：只展示图标状态、不自行复制，配合 copied 受控属性使用
 
   ========== 使用示例 ==========
-  <CopyIcon :text="currentTimestamp" />
-  <CopyIcon :text="url" size="small" success-label="链接已复制" :notify="false" @copied="onCopied" />
-  <CopyIcon indicator :copied="copied" size="small" />
+  <SeedCopyIcon :text="currentTimestamp" />
+  <SeedCopyIcon :text="url" size="small" success-label="链接已复制" :notify="false" @copied="onCopied" />
+  <SeedCopyIcon indicator :copied="copied" size="small" />
 -->
 <script lang="ts">
 export type { CopyIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'CopyIcon' })
+defineOptions({ name: 'SeedCopyIcon' })
 
 
 import type { CopyIconSize } from './types'
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast/index.vue'
+import { useToast } from '@/coding-ui/Notices/Toast/index.vue'
 
 
 const props = withDefaults(
@@ -46,7 +46,7 @@ const props = withDefaults(
     copied?: boolean
     /** 提示浮层与图标的间距（px，默认 8；需要气泡紧贴时可传 0） */
     tooltipGap?: number
-    /** 复制成功是否触发全局 FeedbackToast（需根节点已挂载 FeedbackToast） */
+    /** 复制成功是否触发全局 Toast（需根节点已挂载 Toast） */
     notify?: boolean
     /** 提示浮层层级（透传 Tooltip zIndex；宿主浮层层级高于默认 1500 时须显式传更高值，避免气泡被压在宿主下面） */
     zIndex?: number
@@ -83,7 +83,37 @@ function onClick(event: MouseEvent) {
   void handleCopy()
 }
 
-/** 剪贴板写入内联于本组件（clipboard 优先，失败回退 execCommand） */
+/** 剪贴板写入内联于本组件（Clipboard API 优先；失败回退 execCommand） */
+async function copyToClipboard(text: string): Promise<boolean> {
+  if (typeof document === 'undefined' || !text) return false
+
+  try {
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    /* 权限被拒或浏览器限制：走降级方案 */
+  }
+
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.top = '-9999px'
+  textarea.style.opacity = '0'
+  document.body.appendChild(textarea)
+  try {
+    textarea.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    textarea.remove()
+  }
+}
+
+/** 执行复制并更新成功态 / Toast */
 async function handleCopy() {
   if (props.disabled) return
   const text = props.text ?? ''
@@ -98,7 +128,7 @@ async function handleCopy() {
   }
   if (success) {
     innerCopied.value = true
-    if (props.notify) useFeedbackToast().notify(props.successLabel)
+    if (props.notify) useToast().notify(props.successLabel)
     timer = setTimeout(() => {
       innerCopied.value = false
       timer = null
@@ -128,7 +158,7 @@ onBeforeUnmount(() => {
     @click="onClick"
   >
     <!-- Tooltip 置于根元素内包裹图形：indicator 指示态禁用提示，复制成功切换为成功文案 -->
-    <Tooltip
+    <SeedTooltip
       :content="isCopied ? successLabel : label"
       placement="top"
       :disabled="indicator"
@@ -162,7 +192,7 @@ onBeforeUnmount(() => {
       >
         <path d="M20 6 9 17l-5-5" />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
   </component>
 </template>
 

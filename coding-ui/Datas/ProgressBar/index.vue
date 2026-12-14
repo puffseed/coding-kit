@@ -5,16 +5,16 @@
   - 约定：modelValue 为 0-100 的数值；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <ProgressBar :model-value="62" status="success" />
-  <ProgressBar :model-value="75" striped :stroke-width="10" />
-  <ProgressBar :model-value="90" color="var(--title)" />
+  <SeedProgressBar :model-value="62" status="success" />
+  <SeedProgressBar :model-value="75" striped :stroke-width="10" />
+  <SeedProgressBar :model-value="90" color="var(--title)" />
 -->
 <script lang="ts">
 export type { ProgressStatus } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'ProgressBar' })
+defineOptions({ name: 'SeedProgressBar' })
 
 
 import type { ProgressStatus } from './types'

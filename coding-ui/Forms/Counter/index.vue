@@ -7,8 +7,8 @@
   - 尺寸：size=default 高 30px（缺省）/ small 高 24px
 
   ========== 使用示例 ==========
-  <Counter v-model="weight" :min="0" :max="100" :step="1" aria-label="抽奖概率百分比" />
-  <Counter v-model="count" size="small" :min="1" :max="99" unit="%" />
+  <SeedCounter v-model="weight" :min="0" :max="100" :step="1" aria-label="抽奖概率百分比" />
+  <SeedCounter v-model="count" size="small" :min="1" :max="99" unit="%" />
 -->
 
 
@@ -17,7 +17,7 @@ export type { CounterSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Counter' })
+defineOptions({ name: 'SeedCounter' })
 
 
 import type { CounterSize } from './types'

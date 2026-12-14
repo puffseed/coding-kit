@@ -10,7 +10,7 @@
   - props 注入站点名与目标链接，跨项目可复用
 -->
 <script setup lang="ts">
-defineOptions({ name: 'VisitNotice' })
+defineOptions({ name: 'SeedVisitNotice' })
 
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
@@ -140,7 +140,7 @@ onBeforeUnmount(stopAutoCountdown)
       <p v-else class="visit-notice__url anim anim-fade-in-up">链接无效或缺失，无法继续访问</p>
 
       <!-- 继续访问：圆角主要按钮；目标非法时禁用 -->
-      <Button
+      <SeedButton
         class="visit-notice__continue anim anim-fade-in-up"
         type="primary"
         variant="pearl"
@@ -148,7 +148,7 @@ onBeforeUnmount(stopAutoCountdown)
         @click="handleContinue"
       >
         继续访问
-      </Button>
+      </SeedButton>
     </div>
   </div>
 </template>

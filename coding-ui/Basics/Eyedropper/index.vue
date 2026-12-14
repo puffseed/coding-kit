@@ -7,15 +7,15 @@
   - 约定：具体写回色板由业务侧 @pick 接管；样式走站点 Token
 
   ========== 使用示例 ==========
-  <Eyedropper @pick="applyHex" />
-  <Eyedropper size="small" label="屏幕取色" :disabled="locked" @pick="onPick" />
+  <SeedEyedropper @pick="applyHex" />
+  <SeedEyedropper size="small" label="屏幕取色" :disabled="locked" @pick="onPick" />
 -->
 <script lang="ts">
 export type { EyedropperSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Eyedropper' })
+defineOptions({ name: 'SeedEyedropper' })
 
 
 import type { EyedropperSize } from './types'
@@ -80,7 +80,7 @@ async function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：根元素保持为按钮，attrs 透传行为不变 -->
-    <Tooltip :content="label" placement="top">
+    <SeedTooltip :content="label" placement="top">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M15.75 3.75 20.25 8.25 8.25 20.25H3.75v-4.5l12-12zM12.75 6.75l4.5 4.5"
@@ -90,7 +90,7 @@ async function onClick(event: MouseEvent) {
           stroke-linejoin="round"
         />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
   </button>
 </template>
 

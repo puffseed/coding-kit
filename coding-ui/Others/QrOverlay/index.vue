@@ -6,10 +6,10 @@
   - src / tip / ariaLabel 均由业务传入（组件不内置站点二维码配置）
 
   ========== 使用示例 ==========
-  <QrOverlay v-model="open" :src="qr.src" :tip="qr.tip" :aria-label="qr.ariaLabel" />
+  <SeedQrOverlay v-model="open" :src="qr.src" :tip="qr.tip" :aria-label="qr.ariaLabel" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'QrOverlay' })
+defineOptions({ name: 'SeedQrOverlay' })
 
 import { onUnmounted, watch } from 'vue'
 
@@ -67,7 +67,7 @@ onUnmounted(() => {
       @click.self="close"
     >
       <div class="senro-qr-overlay__panel">
-        <CloseIcon class="senro-qr-overlay__close" size="small" label="关闭" @click="close" />
+        <SeedCloseIcon class="senro-qr-overlay__close" size="small" label="关闭" @click="close" />
         <div class="senro-qr-overlay__body">
           <img v-if="src" :src="src" :alt="ariaLabel" class="senro-qr-overlay__image" />
           <p v-if="tip" class="senro-qr-overlay__tip">{{ tip }}</p>

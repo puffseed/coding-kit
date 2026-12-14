@@ -75,7 +75,7 @@
 | `ColorPicker` | 取色（disc / square / gradient 变体） | 表单内直出（inline）或触发弹层 |
 | `Datetime` | 日期 / 月份 / 时间选择 | 清空表示「至今」等语义由业务解释 |
 | `Switch/` | 布尔开关目录（经典 Pearl + 精美套件） | `index.vue` 经典；`Exquisite.vue` 精美（success 绿胶囊 + 左侧状态圆点）；尺寸 default 20px / small 16px |
-| `FilesUpload/` | 上传目录（`type`：image / file） | `ImageDrop` / `ImageButton` / `FileBag`；`v-model` File[]；`maxCount` / `maxSizeMB`；`@error`；预览见 FilePreview |
+| `Upload/` | 上传目录（`type`：image / file） | `ImageDrop` / `ImageButton` / `FileBag`；`v-model` File[]；`maxCount` / `maxSizeMB`；`@error`；预览见 FilePre |
 | `Checkbox` / `Radio` | 多选 / 单选原子件 | 表单分组时配合 label |
 | `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | rules 校验；`disabled` 经上下文下传 Input 等 |
 
@@ -93,33 +93,33 @@
 | `Empty` | 空态（整页 / 卡片 / 单元格内嵌 compact） | — |
 | `LazyLoad` | 大列表懒加载 | 首批建议约一屏；触底续载参数见组件文档头 |
 | `ActionBar` | 批量操作吸底栏（默认批量删除；`#actions` 自定义操作 + 有内容才显示竖线） | `title` 是 prop（非原生 title） |
-| `BrowserWindow` | 另开窗口页 | 业务仓先 `configureBrowserWindow({ routes })` |
+| `Browser` | 另开窗口页 | 业务仓先 `configureBrowser({ routes })` |
 | `CodeBlock` | 代码 / JSON 展示与编辑（`Datas/CodeBlock/`） | `mode=edit\|preview`；预览标题只读、不可切语言、无「更多」；`maxRows=0` 随内容撑满 |
 | `DragSort` | 拖拽排序（armed / gate 模式） | 排序确认后落库由业务接管 |
-| `CategoryManage` | 分类管理弹窗骨架 | 新增分类管理弹窗优先复用 |
-| `MarkdownEditor` | Markdown 编辑 | — |
+| `Category` | 分类管理弹窗骨架 | 新增分类管理弹窗优先复用 |
+| `Markdown` | Markdown 编辑 | — |
 
-### FilePreview · 文件预览
+### FilePre · 文件预览
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `FilePreview` | **文件预览统一入口**（业务只接这一个即可，auto 按扩展名分发） | 覆盖图片 / PDF / Word / PPT / Excel / 音视频 / 字体 / 文本；Office 系需公网 HTTPS；SSR 建议 ClientOnly |
-| `ImageViewer` | 图片全屏灯箱（缩放 / 旋转 / 裁剪导出）；业务遇到图片预览可直接开灯箱 | `v-model:visible` + `v-model:index` + `:images`；弹窗场景 `:z-index="3200"` |
-| `PdfPreview` | PDF 内嵌（iframe 原生） | 移动端受限时工具栏新窗口兜底 |
-| `WordPreview` | Word / PPT / Excel（Office Online embed） | **src 必须公网 HTTPS** |
-| `MediaPreview` | 音频 / 视频内嵌（原生 media） | `kind` 缺省按扩展名推断 |
-| `FontPreview` | 字体样张（FontFace；`sampleLines` 可注入） | 卸载自动移除注册 |
-| `TextPreview` | 文本 / 网页（fetch / iframe sandbox） | src 须可跨域拉取；2MB 上限 |
+| `FilePre` | **文件预览统一入口**（业务只接这一个即可，auto 按扩展名分发） | 覆盖图片 / PDF / Word / PPT / Excel / 音视频 / 字体 / 文本；Office 系需公网 HTTPS；SSR 建议 ClientOnly |
+| `ImagePre` | 图片全屏灯箱（缩放 / 旋转 / 裁剪导出）；业务遇到图片预览可直接开灯箱 | `v-model:visible` + `v-model:index` + `:images`；弹窗场景 `:z-index="3200"` |
+| `PdfPre` | PDF 内嵌（iframe 原生） | 移动端受限时工具栏新窗口兜底 |
+| `WordPre` | Word / PPT / Excel（Office Online embed） | **src 必须公网 HTTPS** |
+| `MediaPre` | 音频 / 视频内嵌（原生 media） | `kind` 缺省按扩展名推断 |
+| `FontPre` | 字体样张（FontFace；`sampleLines` 可注入） | 卸载自动移除注册 |
+| `TextPre` | 文本 / 网页（fetch / iframe sandbox） | src 须可跨域拉取；2MB 上限 |
 
 ### Notices · 反馈提示
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Tooltip` | **一切悬停提示（强制，见第二节）** | 空内容不弹泡；弹窗内传 `:z-index="3200"`；触发元素经默认插槽；`placement` 支持 12 向（`top` / `top-left` / `top-right` / `bottom*` / `left*` / `right*`） |
-| `FeedbackToast` + `useFeedbackToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<FeedbackToast />`；`position`：顶部 / 底部 / 左上 / 右上 / 左下 / 右下（默认）/ 居中；`notify(文案, position?)` 可临时覆盖 |
+| `Toast` + `useToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<seed-toast />`；`position`：顶部 / 底部 / 左上 / 右上 / 左下 / 右下（默认）/ 居中；`notify(文案, position?)` 可临时覆盖 |
 | `ConfirmBox` | 危险 / 重要操作二次确认 | 破坏性操作 `type="danger"`；弹窗内 `:z-index="3300"` |
 | `Loading` | 全屏加载 | `siteName` 业务注入 |
-| `MessageAlert` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
+| `Message` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
 
 ### Navigations · 导航
 
@@ -160,14 +160,14 @@
 | `clipboard` | 复制能力（CopyIcon 内部依赖） |
 | `lunar` | 农历换算 |
 | `captchaBackground` / `captchaBingWallpaper` | 验证码底图 |
-| `loadFontFace` | 字体预览辅助（FontPreview 内部依赖） |
+| `loadFontFace` | 字体预览辅助（FontPre 内部依赖） |
 
 ### LargeModel · 大模型对话
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `AnswerLoading` | 对话流式生成中的「回答中」指示（贴在 AI 内容末尾） | `text` / `size`（默认 16）；字色 `--title`，扫光斑 `color-mix(--primary, --bg)` 随外观主题联动；支持 `prefers-reduced-motion` |
-| `AiPromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 附件 + 发送/停止） | 发送中 `loading` 时发送位变停止；模型探测与上传由业务接管 |
+| `PromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 附件 + 发送/停止） | 发送中 `loading` 时发送位变停止；模型探测与上传由业务接管 |
 | `Editor` | Markdown 长文编辑 / 只读预览（LargeModel） | `v-model:content` 为 Markdown 源；插槽 `#toolbar-extra` / `#ai` / `#footer` 预留 AI；保存 / 插图由业务事件接管 |
 
 ---

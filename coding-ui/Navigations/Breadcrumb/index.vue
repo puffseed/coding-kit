@@ -9,21 +9,21 @@
   - 兼容：仍支持 module / current 简写（内部转 items）
 
   ========== 使用示例 ==========
-  <Breadcrumb :items="[
+  <SeedBreadcrumb :items="[
     { label: '首页', href: '/' },
     { label: '其他层级标题', href: '/other' },
     { label: '当前页标题' },
   ]" />
-  <Breadcrumb separator=">" :items="items" />
-  <Breadcrumb :items="itemsWithIcon" />
-  <Breadcrumb :items="itemsWithDropdown" @dropdown-select="onPick" />
+  <SeedBreadcrumb separator=">" :items="items" />
+  <SeedBreadcrumb :items="itemsWithIcon" />
+  <SeedBreadcrumb :items="itemsWithDropdown" @dropdown-select="onPick" />
 -->
 <script lang="ts">
 export type { BreadcrumbDropdownOption, BreadcrumbItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Breadcrumb' })
+defineOptions({ name: 'SeedBreadcrumb' })
 
 
 import type { BreadcrumbDropdownOption, BreadcrumbItem } from './types'

@@ -2,7 +2,8 @@
   CodeBlock 标题栏：折叠 / 名称 / 语言 / 风格 / 复制 / 更多 + 显隐标题栏
 -->
 <script setup lang="ts">
-import CopyIcon from '../../Basics/CopyIcon/index.vue'
+import SeedButton from '../../Basics/Button/index.vue'
+import SeedCopyIcon from '../../Basics/CopyIcon/index.vue'
 
 defineOptions({ name: 'CodeBlockHeader' })
 
@@ -153,7 +154,7 @@ const emit = defineEmits<{
 
         <span class="senro-code-block__divider" aria-hidden="true" />
 
-        <CopyIcon
+        <SeedCopyIcon
           class="senro-code-block__copy"
           :text="code"
           size="small"
@@ -186,41 +187,49 @@ const emit = defineEmits<{
       </div>
     </div>
 
-    <button
-      type="button"
+    <SeedButton
+      type="secondary"
+      category="circle"
+      size="small"
       class="senro-code-block__hide-header"
       aria-label="隐藏标题栏"
       title="隐藏标题栏"
       @click="emit('hideHeader')"
     >
+      <template #icon>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
+          <path
+            d="m6 15 6-6 6 6"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </template>
+    </SeedButton>
+  </div>
+
+  <SeedButton
+    v-if="headerHidden"
+    type="secondary"
+    category="circle"
+    size="small"
+    class="senro-code-block__show-header"
+    aria-label="显示标题栏"
+    title="显示标题栏"
+    @click="emit('showHeader')"
+  >
+    <template #icon>
       <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
         <path
-          d="m6 15 6-6 6 6"
+          d="m6 9 6 6 6-6"
           stroke="currentColor"
           stroke-width="2.2"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
       </svg>
-    </button>
-  </div>
-
-  <button
-    v-if="headerHidden"
-    type="button"
-    class="senro-code-block__show-header"
-    aria-label="显示标题栏"
-    title="显示标题栏"
-    @click="emit('showHeader')"
-  >
-    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
-      <path
-        d="m6 9 6 6 6-6"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-    </svg>
-  </button>
+    </template>
+  </SeedButton>
 </template>

@@ -7,16 +7,16 @@
   - 约定：src / v-model 有值优先图片；失败后回退到字符 / 默认图标插槽；体积默认 2MB
 
   ========== 使用示例 ==========
-  <Avatar src="/a.png" />
-  <Avatar size="large" shape="square">张</Avatar>
-  <Avatar v-model="url" size="large" editable closable @change="onUpload" @close="onClear" />
+  <SeedAvatar src="/a.png" />
+  <SeedAvatar size="large" shape="square">张</SeedAvatar>
+  <SeedAvatar v-model="url" size="large" editable closable @change="onUpload" @close="onClear" />
 -->
 <script lang="ts">
 export type { AvatarShape, AvatarSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Avatar' })
+defineOptions({ name: 'SeedAvatar' })
 
 import type { AvatarShape, AvatarSize } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'

@@ -6,15 +6,15 @@
   - 约定：只派发 click 事件，帮助内容的显隐由业务侧接管；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <HelpIcon label="查看操作说明" @click="helpVisible = !helpVisible" />
-  <HelpIcon size="small" label="帮助" :disabled="locked" @click="openHelp" />
+  <SeedHelpIcon label="查看操作说明" @click="helpVisible = !helpVisible" />
+  <SeedHelpIcon size="small" label="帮助" :disabled="locked" @click="openHelp" />
 -->
 <script lang="ts">
 export type { HelpIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'HelpIcon' })
+defineOptions({ name: 'SeedHelpIcon' })
 
 
 import type { HelpIconSize } from './types'
@@ -60,7 +60,7 @@ function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：组件根元素保持为按钮，业务侧 attrs 透传行为不变 -->
-    <Tooltip :content="label" placement="top">
+    <SeedTooltip :content="label" placement="top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
         <circle cx="12" cy="12" r="9" stroke-width="1.7" />
         <path
@@ -70,7 +70,7 @@ function onClick(event: MouseEvent) {
         />
         <circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none" />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
   </button>
 </template>
 

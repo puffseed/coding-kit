@@ -6,15 +6,15 @@
   - 约定：Timeline 强调时间戳叙事，非任务进度
 
   ========== 使用示例 ==========
-  <Timeline :items="[{ timestamp: '10:24', title: '下单', status: 'completed' }]" />
-  <Timeline timestamp-position="side" :items="items" />
+  <SeedTimeline :items="[{ timestamp: '10:24', title: '下单', status: 'completed' }]" />
+  <SeedTimeline timestamp-position="side" :items="items" />
 -->
 <script lang="ts">
 export type { TimelineStatus, TimelineItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Timeline' })
+defineOptions({ name: 'SeedTimeline' })
 
 import type { TimelineStatus, TimelineItem } from './types'
 withDefaults(

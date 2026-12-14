@@ -8,11 +8,11 @@
   - 约定：v-model 绑定选中日期（YYYY-MM-DD）；events 为日期→文案映射
 
   ========== 使用示例 ==========
-  <Calendar v-model="day" :events="{ '2026-10-20': 'Meeting' }" />
-  <Calendar month="2026-10" :default-expanded="true" />
+  <SeedCalendar v-model="day" :events="{ '2026-10-20': 'Meeting' }" />
+  <SeedCalendar month="2026-10" :default-expanded="true" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Calendar' })
+defineOptions({ name: 'SeedCalendar' })
 
 import { computed, ref, watch } from 'vue'
 

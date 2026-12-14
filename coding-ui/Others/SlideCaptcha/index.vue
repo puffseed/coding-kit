@@ -11,12 +11,12 @@
     拖拽结束自动吸附整数像素，降低触屏亚像素偏差
 
   ========== 使用示例 ==========
-  <SlideCaptcha @success="onVerified" />
-  <SlideCaptcha :remote-wallpaper="false" @success="onVerified" />
-  <SlideCaptcha wallpaper-url="https://cdn.example.com/captcha-bg.jpg" @success="onVerified" />
+  <SeedSlideCaptcha @success="onVerified" />
+  <SeedSlideCaptcha :remote-wallpaper="false" @success="onVerified" />
+  <SeedSlideCaptcha wallpaper-url="https://cdn.example.com/captcha-bg.jpg" @success="onVerified" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SlideCaptcha' })
+defineOptions({ name: 'SeedSlideCaptcha' })
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
@@ -817,13 +817,13 @@ onBeforeUnmount(() => {
 
     <!-- 辅助操作：帮助 / 换一张（Basics 图标原子件，显隐与换图行为仍由本组件接管） -->
     <div class="senro-captcha-actions">
-      <HelpIcon
+      <SeedHelpIcon
         size="small"
         label="查看操作说明"
         :aria-expanded="helpVisible"
         @click="helpVisible = !helpVisible"
       />
-      <RefreshIcon size="small" label="换一张验证图" @click="onRefresh" />
+      <SeedRefreshIcon size="small" label="换一张验证图" @click="onRefresh" />
     </div>
 
     <p v-if="helpVisible" class="senro-captcha-help">

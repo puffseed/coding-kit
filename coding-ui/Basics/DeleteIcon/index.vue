@@ -5,15 +5,15 @@
   - 交互：默认边框线 + 主要文字色；悬停边框与文字接入错误色（--error）
 
   ========== 使用示例 ==========
-  <DeleteIcon @click="removeItem(index)" />
-  <DeleteIcon size="small" label="移除该奖品" :disabled="locked" @click="remove(id)" />
+  <SeedDeleteIcon @click="removeItem(index)" />
+  <SeedDeleteIcon size="small" label="移除该奖品" :disabled="locked" @click="remove(id)" />
 -->
 <script lang="ts">
 export type { DeleteIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'DeleteIcon' })
+defineOptions({ name: 'SeedDeleteIcon' })
 
 
 import type { DeleteIconSize } from './types'
@@ -58,7 +58,7 @@ function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：组件根元素保持为按钮，业务侧 attrs 透传行为不变 -->
-    <Tooltip :content="label" placement="top">
+    <SeedTooltip :content="label" placement="top">
       <svg
         class="senro-delete-icon__svg"
         viewBox="0 0 24 24"
@@ -74,7 +74,7 @@ function onClick(event: MouseEvent) {
         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
         <path d="M10 11v6M14 11v6" />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
   </button>
 </template>
 

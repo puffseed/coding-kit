@@ -7,7 +7,7 @@
     本组件必须与 coding-rules/ui-variables 五件套一同引入，缺一不可
 
   ========== 使用示例 ==========
-  <AppearanceThemeDialog v-model="appearanceVisible" />
+  <SeedAppearanceThemeDialog v-model="appearanceVisible" />
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -19,7 +19,7 @@ import {
   type AppearanceMode,
 } from './appearance'
 
-defineOptions({ name: 'AppearanceThemeDialog' })
+defineOptions({ name: 'SeedAppearanceThemeDialog' })
 
 const visible = defineModel<boolean>({ default: false })
 

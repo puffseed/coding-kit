@@ -10,7 +10,7 @@ export type { SwitchSize, SwitchType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Switch' })
+defineOptions({ name: 'SeedSwitch' })
 
 import type { SwitchSize, SwitchType } from './types'
 import Exquisite from './Exquisite.vue'

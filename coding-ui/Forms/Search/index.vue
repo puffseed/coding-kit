@@ -10,10 +10,10 @@
   - 约定：展开宽度可用 CSS 变量 --senro-search-expand 覆盖（如 100% 随容器）
 
   ========== 使用示例 ==========
-  <Search v-model="keyword" placeholder="搜索轻工具，如：计算器 / 抽奖" @enter="handleSearch" />
+  <SeedSearch v-model="keyword" placeholder="搜索轻工具，如：计算器 / 抽奖" @enter="handleSearch" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Search' })
+defineOptions({ name: 'SeedSearch' })
 
 import { computed, ref } from 'vue'
 

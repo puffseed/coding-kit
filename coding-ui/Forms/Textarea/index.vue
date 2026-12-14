@@ -8,12 +8,12 @@
   - 约定：v-model 双向绑定；失焦触发 change；样式只走站点 Token
 
   ========== 使用示例 ==========
-  <Textarea v-model="text" placeholder="请输入内容" />
-  <Textarea v-model="text" show-word-limit :maxlength="200" autosize :max-rows="8" />
-  <Textarea model-value="不可编辑" disabled />
+  <SeedTextarea v-model="text" placeholder="请输入内容" />
+  <SeedTextarea v-model="text" show-word-limit :maxlength="200" autosize :max-rows="8" />
+  <SeedTextarea model-value="不可编辑" disabled />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Textarea' })
+defineOptions({ name: 'SeedTextarea' })
 
 import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
 import { FORM_CONTEXT_KEY, type FormContext } from '../Form/types'

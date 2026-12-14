@@ -10,11 +10,11 @@
   - 约定：v-model 绑定当前 name；items[].name 为主键（兼容 value 别名）
 
   ========== 使用示例 ==========
-  <Tabs v-model="tab" :items="[{ name: 'a', label: '资料' }, { name: 'b', label: '设置' }]">
+  <SeedTabs v-model="tab" :items="[{ name: 'a', label: '资料' }, { name: 'b', label: '设置' }]">
     <template #panel="{ item }">{{ item.label }} 内容</template>
-  </Tabs>
-  <Tabs v-model="mode" variant="slider" size="small" :items="modes" aria-label="模式" />
-  <Tabs v-model="cat" variant="chip" :items="[{ name: 'c', label: 'Chip C' }]" />
+  </SeedTabs>
+  <SeedTabs v-model="mode" variant="slider" size="small" :items="modes" aria-label="模式" />
+  <SeedTabs v-model="cat" variant="chip" :items="[{ name: 'c', label: 'Chip C' }]" />
 -->
 
 <script lang="ts">
@@ -22,7 +22,7 @@ export type { TabsSize, TabsVariant, TabItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Tabs' })
+defineOptions({ name: 'SeedTabs' })
 
 import type { TabItem } from './types'
 import {

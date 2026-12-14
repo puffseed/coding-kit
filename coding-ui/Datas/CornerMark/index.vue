@@ -7,16 +7,16 @@
   - 约定：宿主 position: relative；ribbon / hang 宿主务必 overflow: visible
 
   ========== 使用示例 ==========
-  <CornerMark text="基础" />
-  <CornerMark type="ribbon" text="使用中" color="var(--primary)" />
-  <CornerMark type="hang" text="新品上市" corner="top-center" />
+  <SeedCornerMark text="基础" />
+  <SeedCornerMark type="ribbon" text="使用中" color="var(--primary)" />
+  <SeedCornerMark type="hang" text="新品上市" corner="top-center" />
 -->
 <script lang="ts">
 export type { CornerMarkCorner, CornerMarkType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'CornerMark' })
+defineOptions({ name: 'SeedCornerMark' })
 
 import { computed } from 'vue'
 import type { CornerMarkCorner, CornerMarkType } from './types'

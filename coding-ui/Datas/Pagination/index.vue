@@ -7,13 +7,13 @@
     组件只负责页码与档位状态，数据切片由业务侧按 page / pageSize 自行计算
 
   ========== 使用示例 ==========
-  <Pagination
+  <SeedPagination
     v-model:page="page"
     v-model:pageSize="pageSize"
     :total="list.length"
     :page-sizes="[8, 20, 50]"
   />
-  <Pagination type="simple" v-model:page="page" v-model:pageSize="pageSize" :total="list.length" />
+  <SeedPagination type="simple" v-model:page="page" v-model:pageSize="pageSize" :total="list.length" />
 -->
 
 
@@ -22,7 +22,7 @@ export type { PaginationType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Pagination' })
+defineOptions({ name: 'SeedPagination' })
 
 
 import type { PaginationType } from './types'
@@ -133,7 +133,7 @@ function onSizeChange(value: string): void {
 
     <!-- 每页数量（精简类型不展示；向上展开避免贴底被裁） -->
     <div v-if="!isSimple" class="senro-pagination__size">
-      <Select
+      <SeedSelect
         placement="top"
         :model-value="String(pageSize)"
         :options="sizeOptions"

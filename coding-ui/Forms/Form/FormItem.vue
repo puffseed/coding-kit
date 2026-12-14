@@ -4,12 +4,12 @@
   - 约定：prop 对应 model 字段名；自定义规则可写在 Form rules 或本项 rules
 
   ========== 使用示例 ==========
-  <FormItem label="用户名" prop="name" required>
-    <Input v-model="form.name" />
-  </FormItem>
+  <SeedFormItem label="用户名" prop="name" required>
+    <SeedInput v-model="form.name" />
+  </SeedFormItem>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'FormItem' })
+defineOptions({ name: 'SeedFormItem' })
 
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {

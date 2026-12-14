@@ -19,7 +19,7 @@
 
 1. **不写死站点业务**：禁止 `@/config`、`@/api`、业务路由（如 `/admin`）、站点品牌文案作为组件必选依赖
 2. **品牌 / 路由 / 二维码等由调用方注入**：props、`configure*`、或业务仓 `plugins` 注入
-3. **业务逻辑单文件自包含**：组件专属逻辑（剪贴板 / 农历 / 验证码底图 / 字体加载 / 组合式 / 状态机）一律内联进组件 SFC——纯函数与实例态放 `<script setup>`，模块级单例与对外组合式 API 放普通 `<script>` 块具名导出（如 `FeedbackToast/index.vue` 导出 useFeedbackToast）；不设独立 .ts 文件暴露在目录下，复制单个组件目录即开箱即用。例外：`Others/Appearances/`（外观业务：组件 + 逻辑 + 统一出口 index.ts 成套维护）
+3. **业务逻辑单文件自包含**：组件专属逻辑（剪贴板 / 农历 / 验证码底图 / 字体加载 / 组合式 / 状态机）一律内联进组件 SFC——纯函数与实例态放 `<script setup>`，模块级单例与对外组合式 API 放普通 `<script>` 块具名导出（如 `Toast/index.vue` 导出 useToast）；不设独立 .ts 文件暴露在目录下，复制单个组件目录即开箱即用。例外：`Others/Appearances/`（外观业务：组件 + 逻辑 + 统一出口 index.ts 成套维护）
 4. **行为型组件只提供能力**：打开窗口、关标签、幕布计数等；站点规则在业务仓配置
 5. **Token 依赖 ui-variables**：目标项目需引入 `coding-rules/ui-variables` 五件套（或经 `coding-ui` 根插件自动引入）
 
@@ -32,7 +32,7 @@
 | 目录 | 职责 | 组件 |
 |------|------|------|
 | `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | 各组件均为 `Component/index.vue`（+ 同名 `.scss`）；**SectionTitle/** 另含 `Exquisite.vue` |
-| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | 各组件目录化；**Switch/** / **FilesUpload/** / **Form/** / **Datetime/** / **Counter/** / ColorPicker · ColorGroup |
+| `Forms/` | 表单录入：一切带 v-model 的输入型组件 | 各组件目录化；**Switch/** / **Upload/** / **Form/** / **Datetime/** / **Counter/** / ColorPicker · ColorGroup |
 | `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`）· CodeBlock 等 |
 | `Navigations/` | 导航类：底部标签栏、下拉菜单、面包屑、侧栏菜单、分组导航、标签页、步骤条 | 各组件目录化（含 **Tabs/**） |
 | `Notices/` | 反馈提示：浮层提示、加载、轻切换 | 各组件目录化；**Loading/**（组件 + loadingTiming） |
@@ -41,7 +41,7 @@
 | `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time（目录化） |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
 | `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
-| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | AnswerLoading · AiPromptBar · Editor（目录化） |
+| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | AnswerLoading · PromptBar · Editor（目录化） |
 | `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe（目录化） |
 
 归类原则：**按职责归类，不按使用页面归类**。一个组件只属于一个目录；拿不准时归 `Others/` 并在使用者确认后调整。
@@ -51,7 +51,7 @@
 ## 3. 命名规范
 
 - **目录 / 文件**：每个组件一个目录 `Component/index.vue`（入口）+ 同目录样式 `index.scss`（或子模块 `Foo.vue` + `Foo.scss`）；通用语义名（`Button/`、`Cards/`），禁带业务前缀（✗ `PortfolioButton`）；多模板组件可再分子目录（如 `Cards/Text`、`Cards/Teletext`）
-- **组件名（自动导入名）**：`coding-ui` 在 `nuxt.config.ts` 中以 `pathPrefix: false` 注册 → 模板内**直接用目录名**调用（`<Button>`、`<Cards>`、`<SectionTitle>`），无需 import；目录名即全局命名空间，**新增前必须先全局搜重名**
+- **组件名（全局注册名）**：插件以 `Seed*` 注册（对齐 Element Plus 的 `El*`），模板用 `<seed-button>` / `<SeedButton>`；`defineOptions({ name: 'SeedXxx' })` 与目录名对应（`Button/` → `SeedButton`）；**新增前必须先全局搜重名**
 - **类型导出**：对外类型与组件同名语义（`ButtonSize`、`TagType`），**不加**品牌前缀；在 `<script setup>` 顶层 `export type`
 - **样式类**：`senro-` 前缀 + BEM：块 `senro-button`、元素 `senro-button__text`、修饰 `senro-button--primary`；同一组件内禁出现第二前缀
 - **事件**：业务语义事件用具名词（`change` / `enter` / `clear` / `close` / `action` / `detail`），动作回调函数 `handle` 前缀

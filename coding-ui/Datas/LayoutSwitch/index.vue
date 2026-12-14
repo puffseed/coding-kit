@@ -6,15 +6,15 @@
   - 约定：仅派发布局值变更，列表渲染由业务接管；样式走站点 Token
 
   ========== 使用示例 ==========
-  <LayoutSwitch v-model="layoutMode" />
-  <LayoutSwitch v-model="layoutMode" aria-label="作品列表布局" />
+  <SeedLayoutSwitch v-model="layoutMode" />
+  <SeedLayoutSwitch v-model="layoutMode" aria-label="作品列表布局" />
 -->
 <script lang="ts">
 export type { LayoutMode } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'LayoutSwitch' })
+defineOptions({ name: 'SeedLayoutSwitch' })
 
 
 import type { LayoutMode } from './types'
@@ -42,12 +42,12 @@ function handleSelect(mode: LayoutMode) {
       :disabled="disabled"
       @click="handleSelect('table')"
     >
-      <Tooltip content="表格" placement="top">
+      <SeedTooltip content="表格" placement="top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <path d="M3 9h18M3 15h18M9 3v18" />
         </svg>
-      </Tooltip>
+      </SeedTooltip>
     </button>
     <button
       type="button"
@@ -58,14 +58,14 @@ function handleSelect(mode: LayoutMode) {
       :disabled="disabled"
       @click="handleSelect('card')"
     >
-      <Tooltip content="卡片" placement="top">
+      <SeedTooltip content="卡片" placement="top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1" />
           <rect x="14" y="3" width="7" height="7" rx="1" />
           <rect x="3" y="14" width="7" height="7" rx="1" />
           <rect x="14" y="14" width="7" height="7" rx="1" />
         </svg>
-      </Tooltip>
+      </SeedTooltip>
     </button>
   </div>
 </template>

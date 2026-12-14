@@ -4,15 +4,15 @@
   - 约定：preview 开启后点击打开灯箱；懒加载用原生 loading="lazy"
 
   ========== 使用示例 ==========
-  <Picture src="/a.jpg" fit="cover" preview />
-  <Picture src="bad.png"><template #error>加载失败</template></Picture>
+  <SeedPicture src="/a.jpg" fit="cover" preview />
+  <SeedPicture src="bad.png"><template #error>加载失败</template></SeedPicture>
 -->
 <script lang="ts">
 export type { PictureFit } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Picture' })
+defineOptions({ name: 'SeedPicture' })
 
 import type { PictureFit } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'

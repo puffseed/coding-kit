@@ -8,8 +8,8 @@
   - 业务侧（解锁标识写入、页面跳转等）由使用方在 success / close 回调中自行处理
 
   ========== 使用示例 ==========
-  <CaptchaDialog v-model="visible" @success="onVerified" @close="onClosed" />
-  <CaptchaDialog
+  <SeedCaptchaDialog v-model="visible" @success="onVerified" @close="onClosed" />
+  <SeedCaptchaDialog
     v-model="visible"
     title="拖动下方滑块完成拼图"
     help-text="验证通过后 5 分钟内可直接查看简历。"
@@ -17,7 +17,7 @@
   />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'CaptchaDialog' })
+defineOptions({ name: 'SeedCaptchaDialog' })
 
 import { onUnmounted, watch } from 'vue'
 
@@ -96,7 +96,7 @@ onUnmounted(() => {
       >
         <div class="senro-captcha-dialog__modal" :style="{ width }">
           <!-- 右上角关闭：CloseIcon small（白色卡片场景） -->
-          <CloseIcon
+          <SeedCloseIcon
             class="senro-captcha-dialog__close"
             size="small"
             label="关闭对话框"
@@ -106,7 +106,7 @@ onUnmounted(() => {
           <!-- 主体：标题 + 拼图验证 -->
           <div class="senro-captcha-dialog__body">
             <h2 class="senro-captcha-dialog__title">{{ title }}</h2>
-            <SlideCaptcha :help-text="helpText" @success="emit('success')" />
+            <SeedSlideCaptcha :help-text="helpText" @success="emit('success')" />
           </div>
         </div>
       </div>

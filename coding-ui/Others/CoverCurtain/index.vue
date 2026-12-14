@@ -9,7 +9,7 @@
   - 约定：open 受控；样式统一走 Token
 
   ========== 使用示例 ==========
-  <CoverCurtain
+  <SeedCoverCurtain
     :cover="coverUrl"
     title="轻工具"
     slogan="即开即用"
@@ -51,7 +51,7 @@ export function useCoverCurtainVisible(): {
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'CoverCurtain' })
+defineOptions({ name: 'SeedCoverCurtain' })
 
 const props = withDefaults(
   defineProps<{
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
       </p>
 
       <!-- 进入按钮：统一使用 coding-ui【按钮】组件（圆角 · 主要 · 大尺寸） -->
-      <Button
+      <SeedButton
         v-if="showEnter"
         type="primary"
         size="large"
@@ -228,7 +228,7 @@ onBeforeUnmount(() => {
             stroke-linejoin="round"
           />
         </svg>
-      </Button>
+      </SeedButton>
 
       <slot name="extra" />
     </div>

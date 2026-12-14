@@ -39,7 +39,7 @@
 </template>
 ```
 
-本站业务注入示例见 `plugins/coding-ui.client.ts`（BrowserWindow 路由）与 `app.vue`（SiteIntro / Loading / 幕布页脚）。
+本站业务注入示例见 `plugins/coding-ui.client.ts`（Browser 路由）与 `app.vue`（SiteIntro / Loading / 幕布页脚）。
 
 ### 迁到其他项目
 
@@ -53,17 +53,17 @@
    ```
 
 3. 品牌 / 文案 / 二维码等全部经 **props** 传入，勿改组件内默认业务
-4. 另开窗口关标签：业务仓调用 `configureBrowserWindow({ routes })`
+4. 另开窗口关标签：业务仓调用 `configureBrowser({ routes })`
 5. 封面幕布藏页脚：应用根使用 `useCoverCurtainVisible()`
-6. Toast：根节点挂载 `<FeedbackToast />`，业务调用 `useFeedbackToast().notify`
+6. Toast：根节点挂载 `<Toast />`，业务调用 `useToast().notify`
 
 类型引用：
 
 ```ts
 import type { ButtonSize } from '@/coding-ui/Basics/Button/index.vue'
 import type { TagType } from '@/coding-ui/Datas/Tag/index.vue'
-import { configureBrowserWindow, openBrowserWindow } from '@/coding-ui/Datas/BrowserWindow/index.vue'
-import { useFeedbackToast } from '@/coding-ui/Notices/FeedbackToast/index.vue'
+import { configureBrowser, openBrowser } from '@/coding-ui/Datas/Browser/index.vue'
+import { useToast } from '@/coding-ui/Notices/Toast/index.vue'
 import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组合式）
 ```
 
@@ -76,12 +76,12 @@ coding-ui/
 ├── index.ts         ★ 根入口（Vue 插件：app.use 一步完成组件注册 + 五件套样式 + 外观初始化）
 ├── Basics/          基础元素（按钮 · 标题 · 图标原子件）
 ├── ConceptualEle/   概念元素（可配置 IP 装饰）
-├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · BrowserWindow）
+├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · Browser）
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
 ├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · Dropdown）
-├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 FeedbackToast/index.vue）
-├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePreview）
+├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 Toast/index.vue）
+├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePre）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
 ├── LargeModel/      大模型对话（回答加载 · 提问条 · Markdown 编辑器）
 ├── Animation/       过渡动画件（全屏模糊扫过等，行为型 play API）
@@ -101,7 +101,7 @@ coding-ui/
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `FilterIcon` | 筛选图标。漏斗小图标 + 下拉单选；尺寸两档 default 30×30 / small 24×24；`v-model` 绑定筛选值（空串 = 全部） |
 | `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
-| `CopyIcon` | 复制图标。尺寸两档 default 30×30 / small 24×24；库内 clipboard + 可选 FeedbackToast（`notify` prop） |
+| `CopyIcon` | 复制图标。尺寸两档 default 30×30 / small 24×24；库内 clipboard + 可选 Toast（`notify` prop） |
 | `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件；尺寸两档 default 30×30 / small 24×24 |
 | `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
 | `RefreshIcon` | 刷新图标按钮（环形箭头 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
@@ -120,7 +120,7 @@ coding-ui/
 | `Counter/` | 计数器目录。尺寸 `default` 30px / `small` 24px；`[-] 输入 [+]` 步进器，min/max/step 钳制 |
 | `ColorPicker` | 颜色选择器（目录 `Forms/ColorPicker/`，色值类型 `types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
 | `Datetime/` | 日期时间选择目录。`type`：datetime / date / month |
-| `FilesUpload/` | 上传目录。`index.vue` 入口；`type`：`image`（`variant` dropzone → `ImageDrop.vue` / button → `ImageButton.vue`）· `file` → `FileBag.vue`；v-model `File[]`；`@error` |
+| `Upload/` | 上传目录。`index.vue` 入口；`type`：`image`（`variant` dropzone → `ImageDrop.vue` / button → `ImageButton.vue`）· `file` → `FileBag.vue`；v-model `File[]`；`@error` |
 | `Switch/` | 开关目录。经典 Pearl 在 `index.vue`；精美套件 `Exquisite.vue`；尺寸 default 20px / small 16px |
 | `Rate` | 评分。星标悬停预览 · 半星 · 区分/不区分颜色 · 辅助文字 texts · 只读/禁用 |
 | `Transfer` | 穿梭框。左右互传 · 全选 · `filterable` 搜索过滤 · 单项禁用；`v-model` 为右侧 key 数组 |
@@ -139,7 +139,7 @@ coding-ui/
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
 | `Empty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
-| `BrowserWindow` | 浏览器窗口（可复用）。`<BrowserWindow to>` 另开标签；业务仓 `configureBrowserWindow({ routes })` 注入返回关标签路径。API：`openBrowserWindow` / `closeBrowserWindow` / `isBrowserWindowRoute` / `handleBrowserWindowBack` |
+| `Browser` | 浏览器窗口（可复用）。`<Browser to>` 另开标签；业务仓 `configureBrowser({ routes })` 注入返回关标签路径。API：`openBrowser` / `closeBrowser` / `isBrowserRoute` / `handleBrowserBack` |
 | `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
 | `CornerMark/` | 卡片角标目录。`type`：`basic` / `ribbon` / `hang`；模块 Basic / Ribbon / Hang；`color` / `corner` |
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
@@ -147,23 +147,23 @@ coding-ui/
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
 | `Avatar` | 头像。circle/square · size default(--size-30)/large(--size-100) · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)`；预览含叠放头像组（+N） |
 
-### FilePreview · 文件预览
+### FilePre · 文件预览
 
 | 组件 | 说明 |
 |------|------|
-| `FilePreview` | 统一入口。按 `type` / 扩展名分发 PDF、Word 或 PPT；不支持类型走 Empty 缺省 |
-| `PdfPreview` | PDF 内嵌预览（浏览器原生 iframe）。工具栏新窗口 / 下载；默认高度 `clamp(360px, 70dvh, 800px)`，平板 / 移动工具栏自适应 |
-| `WordPreview` | Word / PPT / Excel 内嵌预览（Office Online embed）。**src 须公网 HTTPS**；工具栏新窗口 / 下载；三端响应式同 PdfPreview |
-| `ImageViewer` | 图片查看器（全屏灯箱：上下张 / 比例裁剪 / 旋转 / 缩放 / 导出下载） |
-| `MediaPreview` | 音频 / 视频预览（原生 audio / video，移动端手势与全屏原生支持）；失败缺省 + 新窗口兜底 |
-| `FontPreview` | 字体预览（FontFace；默认中英文 pangram，可用 `sampleLines` 注入品牌样张）；失败缺省 |
-| `TextPreview` | 文本预览（txt / csv / rtf 等宽换行展示；上限 2MB） |
-| `MarkdownPreview` | Markdown 渲染预览（md-editor-v3 MdPreview，github 主题，深浅色跟随站点外观；上限 5MB） |
-| `HtmlPreview` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载，页内交互 / 锚点 / 重载可用；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
+| `FilePre` | 统一入口。按 `type` / 扩展名分发 PDF、Word 或 PPT；不支持类型走 Empty 缺省 |
+| `PdfPre` | PDF 内嵌预览（浏览器原生 iframe）。工具栏新窗口 / 下载；默认高度 `clamp(360px, 70dvh, 800px)`，平板 / 移动工具栏自适应 |
+| `WordPre` | Word / PPT / Excel 内嵌预览（Office Online embed）。**src 须公网 HTTPS**；工具栏新窗口 / 下载；三端响应式同 PdfPre |
+| `ImagePre` | 图片查看器（全屏灯箱：上下张 / 比例裁剪 / 旋转 / 缩放 / 导出下载） |
+| `MediaPre` | 音频 / 视频预览（原生 audio / video，移动端手势与全屏原生支持）；失败缺省 + 新窗口兜底 |
+| `FontPre` | 字体预览（FontFace；默认中英文 pangram，可用 `sampleLines` 注入品牌样张）；失败缺省 |
+| `TextPre` | 文本预览（txt / csv / rtf 等宽换行展示；上限 2MB） |
+| `MarkdownPre` | Markdown 渲染预览（md-editor-v3 MdPreview，github 主题，深浅色跟随站点外观；上限 5MB） |
+| `HtmlPre` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载，页内交互 / 锚点 / 重载可用；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
 
 ```vue
 <ClientOnly>
-  <FilePreview src="https://cdn.example.com/resume.docx" title="个人简历" @error="notify" />
+  <FilePre src="https://cdn.example.com/resume.docx" title="个人简历" @error="notify" />
 </ClientOnly>
 ```
 
@@ -184,10 +184,10 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Tooltip` | 气泡提示（Teleport + fixed；12 向定位：上/下/左/右 × 左中右或上中下；视口边界自适应） |
-| `FeedbackToast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useFeedbackToast` |
+| `Toast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useToast` |
 | `Loading` | 全屏加载（目录 `Notices/Loading/`）。`siteName` 由业务注入；时效函数 `resolveLoadingTiming` 经根入口 / 目录 barrel 导出 |
-| `MessageAlert` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
-| `NoticeBoard` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 关闭钮默认隐藏、悬停显示；艺术色经组件 Token 接入外观换肤） |
+| `Message` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
+| `Board` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 关闭钮默认隐藏、悬停显示；艺术色经组件 Token 接入外观换肤） |
 
 ### Others · 组合交互件
 
@@ -228,7 +228,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
-| `AiPromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `Editor` | Markdown 编辑器（md-editor-v3）。编辑 / 只读预览；`#toolbar-extra` / `#ai` / `#footer` 预留 AI 拓展；保存 / 插图经事件交业务 |
 
 ---
@@ -244,6 +244,6 @@ coding-ui/
 ## 新增组件流程
 
 1. 判定边界：跨业务通用 → coding-ui；单业务专属 → `components/<业务域>/`
-2. 由使用者指定分类目录（Basics / Forms / Datas / FilePreview / Notices / Others / Navigations / ConceptualEle / LargeModel / Animation）
+2. 由使用者指定分类目录（Basics / Forms / Datas / FilePre / Notices / Others / Navigations / ConceptualEle / LargeModel / Animation）
 3. 按 `COMPONENTS.md` 规则编写（文档头 + Token 样式 + senro- 前缀 + 无障碍）
 4. 全局搜重名 → 注册即生效（自动导入）→ **同步更新本文件速查表**

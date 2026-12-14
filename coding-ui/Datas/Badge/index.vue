@@ -4,16 +4,16 @@
   - 约定：默认插槽为被标记内容；value / is-dot / content 控制徽标
 
   ========== 使用示例 ==========
-  <Badge :value="12" :max="99"><Button>消息</Button></Badge>
- <Badge is-dot pulse><Button variant="pearl">铃</Button></Badge>
-  <Badge content="新">更新</Badge>
+  <SeedBadge :value="12" :max="99"><SeedButton>消息</SeedButton></SeedBadge>
+ <SeedBadge is-dot pulse><SeedButton variant="pearl">铃</SeedButton></SeedBadge>
+  <SeedBadge content="新">更新</SeedBadge>
 -->
 <script lang="ts">
 export type { BadgeType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Badge' })
+defineOptions({ name: 'SeedBadge' })
 
 import type { BadgeType } from './types'
 import { computed } from 'vue'

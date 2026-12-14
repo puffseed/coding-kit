@@ -7,11 +7,11 @@
   - 减弱动效：prefers-reduced-motion 下调为静止实色字
 
   ========== 使用示例 ==========
-  <AnswerLoading />
-  <AnswerLoading text="回答中" :size="16" />
+  <SeedAnswerLoading />
+  <SeedAnswerLoading text="回答中" :size="16" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'AnswerLoading' })
+defineOptions({ name: 'SeedAnswerLoading' })
 
 import { computed } from 'vue'
 

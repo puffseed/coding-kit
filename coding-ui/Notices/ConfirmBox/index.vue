@@ -8,11 +8,11 @@
     · warning：警告橙——状态变更类业务（如禁用 / 解禁）
     · danger：危险红——删除类业务
   - 用法：
-    <ConfirmBox v-model="visible" text="此操作将永久删除该文件，是否继续？" @confirm="doDelete" />
-    <ConfirmBox v-model="visible" type="warning" text="确定禁用该用户吗？" confirm-label="禁用" @confirm="doBan" />
-    <ConfirmBox v-model="visible">
+    <SeedConfirmBox v-model="visible" text="此操作将永久删除该文件，是否继续？" @confirm="doDelete" />
+    <SeedConfirmBox v-model="visible" type="warning" text="确定禁用该用户吗？" confirm-label="禁用" @confirm="doBan" />
+    <SeedConfirmBox v-model="visible">
       确定将角色变更为 <strong>超级管理员</strong> 吗？（默认插槽承载富文本文案，缺省回退 text）
-    </ConfirmBox>
+    </SeedConfirmBox>
   - 交互：确定先派发 confirm 再关闭（业务侧动作依赖弹框目标状态，须在置空前执行）；取消 / 关闭按钮 / 遮罩点击 / Esc 关闭
   - 定位：Teleport 到 body + fixed 遮罩居中（弹窗内浮层规范）
 -->
@@ -21,7 +21,7 @@ export type { ConfirmType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'ConfirmBox' })
+defineOptions({ name: 'SeedConfirmBox' })
 
 
 import type { ConfirmType } from './types'
@@ -132,8 +132,8 @@ onBeforeUnmount(() => {
         </div>
         <!-- 底部操作区 -->
         <div class="senro-confirm-box__actions">
- <Button type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</Button>
- <Button :type="confirmButtonType" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
+ <SeedButton type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</SeedButton>
+ <SeedButton :type="confirmButtonType" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</SeedButton>
         </div>
       </div>
     </div>

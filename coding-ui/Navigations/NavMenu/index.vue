@@ -11,16 +11,16 @@
   - 全局适用性：不依赖任何业务组件；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <NavMenu :groups="groups" :active="active" :collapsed="rail" @select="onSelect">
+  <SeedNavMenu :groups="groups" :active="active" :collapsed="rail" @select="onSelect">
     <template #icon="{ item }"><i class="iconfont" :class="item.icon" /></template>
-  </NavMenu>
+  </SeedNavMenu>
 -->
 <script lang="ts">
 export type { NavMenuItem, NavMenuGroup } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'NavMenu' })
+defineOptions({ name: 'SeedNavMenu' })
 
 import type { NavMenuItem, NavMenuGroup } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -216,7 +216,7 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
       </span>
 
       <template v-if="isGroupOpen(group)">
-        <Tooltip
+        <SeedTooltip
           v-for="item in group.items"
           :key="item.key"
           :content="itemTip(item)"
@@ -236,7 +236,7 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
             </span>
             <span class="senro-nav-menu__item-label">{{ item.label }}</span>
           </button>
-        </Tooltip>
+        </SeedTooltip>
       </template>
     </div>
   </nav>

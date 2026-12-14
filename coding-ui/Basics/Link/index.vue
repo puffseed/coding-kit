@@ -5,16 +5,16 @@
   - 约定：渲染为 <a>；href 空串时 preventDefault，仅作可点击文字
 
   ========== 使用示例 ==========
-  <Link type="primary" href="https://example.com" target="_blank">官网</Link>
-  <Link type="danger" :underline="false" disabled>不可用</Link>
-  <Link type="success"><template #prefix>★</template>带图标</Link>
+  <SeedLink type="primary" href="https://example.com" target="_blank">官网</SeedLink>
+  <SeedLink type="danger" :underline="false" disabled>不可用</SeedLink>
+  <SeedLink type="success"><template #prefix>★</template>带图标</SeedLink>
 -->
 <script lang="ts">
 export type { LinkType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Link' })
+defineOptions({ name: 'SeedLink' })
 
 import type { LinkType } from './types'
 import { computed, useSlots } from 'vue'

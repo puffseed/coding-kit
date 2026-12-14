@@ -10,16 +10,16 @@
   - 约定：样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Tag type="primary" effect="plain" round closable @close="handleClose">计算器</Tag>
-  <Tag v-model="name" editable closable @close="remove" />
-  <Tag addable @add="(v) => tags.push(v)" />
+  <SeedTag type="primary" effect="plain" round closable @close="handleClose">计算器</SeedTag>
+  <SeedTag v-model="name" editable closable @close="remove" />
+  <SeedTag addable @add="(v) => tags.push(v)" />
 -->
 <script lang="ts">
 export type { TagType, TagEffect } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Tag' })
+defineOptions({ name: 'SeedTag' })
 
 
 import type { TagType, TagEffect } from './types'

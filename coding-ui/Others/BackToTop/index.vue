@@ -7,7 +7,7 @@
   - 固定定位在右下角，点击后平滑滚动到页面顶部
 -->
 <script setup lang="ts">
-defineOptions({ name: 'BackToTop' })
+defineOptions({ name: 'SeedBackToTop' })
 
 import { computed, onMounted, onUnmounted, ref, watch, type PropType } from 'vue'
 
@@ -85,7 +85,7 @@ onUnmounted(() => {
   <Teleport to="body">
     <Transition name="fade">
       <!-- 返回顶部：按钮组件圆角胶囊（Pearl 质感），图标与文字二选一渲染保证居中 -->
-      <Button
+      <SeedButton
         v-if="visible"
         type="primary"
         class="back-to-top"
@@ -112,7 +112,7 @@ onUnmounted(() => {
             />
           </svg>
         </template>
-      </Button>
+      </SeedButton>
     </Transition>
   </Teleport>
 </template>

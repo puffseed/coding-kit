@@ -11,14 +11,14 @@
   - 受控：v-model 正文；可选 v-model:title / language / theme
 
   ========== 使用示例 ==========
-  <CodeBlock
+  <seed-code-block
     v-model="code"
     language="JSON"
     :min-rows="3"
     :max-rows="20"
     placeholder="请输入代码"
   />
-  <CodeBlock :model-value="source" mode="preview" language="css" title="Animation.css" readonly :max-rows="0" />
+  <seed-code-block :model-value="source" mode="preview" language="css" title="Animation.css" readonly :max-rows="0" />
 -->
 <script lang="ts">
 export type {
@@ -47,7 +47,7 @@ import {
 import { useCodeBlockEditor } from './useCodeBlockEditor'
 import { useCodeBlockMenus } from './useCodeBlockMenus'
 
-defineOptions({ name: 'CodeBlock' })
+defineOptions({ name: 'SeedCodeBlock' })
 
 const props = withDefaults(
   defineProps<{
@@ -69,7 +69,10 @@ const props = withDefaults(
     placeholder?: string
     /** 名称输入占位 */
     titlePlaceholder?: string
-    /** 最小行数（空内容时的保底高度） */
+    /**
+     * 最小行数（仅空内容时的保底高度）
+     * - 有内容时高度按实际行数自适应，不再被本值强行撑高
+     */
     minRows?: number
     /**
      * 最大行数（未设 maxHeightPx 时生效；超出后内部滚动）
@@ -233,8 +236,11 @@ const layoutMetrics = computed(() => {
   // puffseed：上下 padding 各 --size-10（10px），计入可视高度
   const padY = 20
   const minRows = Math.max(1, props.minRows)
-  const minHeightPx = minRows * line + padY
-  const contentHeightPx = Math.max(lineCount.value, minRows) * line + padY
+  const empty = !(code.value || '')
+  // minRows 只保底空内容；有内容时按实际行数长高，避免一行代码下方大片留白
+  const rowsForHeight = empty ? minRows : Math.max(1, lineCount.value)
+  const minHeightPx = (empty ? minRows : 1) * line + padY
+  const contentHeightPx = rowsForHeight * line + padY
   // puffseed：maxHeightPx > 0 像素封顶；否则 maxRows>0 按行封顶；maxRows=0 随内容撑满不封顶
   const uncapped = props.maxHeightPx <= 0 && props.maxRows <= 0
   const capPx = uncapped

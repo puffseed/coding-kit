@@ -12,10 +12,10 @@
   - 尺寸：size 属性控制整机宽度（CSS 值），高度按实拍比例 1:1.475 自适应
 
   ========== 使用示例 ==========
-  <Clock size="180px" />
+  <SeedClock size="180px" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Clock' })
+defineOptions({ name: 'SeedClock' })
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 

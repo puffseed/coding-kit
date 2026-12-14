@@ -9,7 +9,7 @@
   - 悬停显示操作提示；SSR 安全：window/document 监听全部在 onMounted 建立
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Robot' })
+defineOptions({ name: 'SeedRobot' })
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 

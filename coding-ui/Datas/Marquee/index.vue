@@ -12,7 +12,7 @@
     · localStorage 不可用（隐私模式 / 配额满）时降级为「仅本次会话内不显示」，不抛错
 
   ========== 使用示例 ==========
-  <Marquee
+  <SeedMarquee
     :messages="['欢迎使用本站', '新功能已上线']"
     dismiss-key="senro:<project>:home-marquee:v1"
     speed="48"
@@ -22,7 +22,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-defineOptions({ name: 'Marquee' })
+defineOptions({ name: 'SeedMarquee' })
 
 const props = withDefaults(
   defineProps<{

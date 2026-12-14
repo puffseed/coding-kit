@@ -10,20 +10,20 @@
   - 插槽：#icon（basic，覆盖 icon）/ #chart（chart）/ #label / #value / #hint
 
   ========== 使用示例 ==========
-  <Statistic label="总用户" :value="3" hint="付费 1 人" icon="icon-user" />
-  <Statistic label="总用量" value="313MB" accent="var(--warning)" tint="var(--warning-bg)">
+  <SeedStatistic label="总用户" :value="3" hint="付费 1 人" icon="icon-user" />
+  <SeedStatistic label="总用量" value="313MB" accent="var(--warning)" tint="var(--warning-bg)">
     <template #icon>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">…</svg>
     </template>
-  </Statistic>
-  <Statistic type="chart" label="近 7 日调用" :value="1280" :data="[12, 18, 15, 22, 19, 28, 31]" hint="环比 +12%" />
+  </SeedStatistic>
+  <SeedStatistic type="chart" label="近 7 日调用" :value="1280" :data="[12, 18, 15, 22, 19, 28, 31]" hint="环比 +12%" />
 -->
 <script lang="ts">
 export type { StatisticType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Statistic' })
+defineOptions({ name: 'SeedStatistic' })
 
 import { computed, useSlots } from 'vue'
 import type { StatisticType } from './types'

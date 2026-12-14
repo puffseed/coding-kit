@@ -14,21 +14,21 @@
     （垂直列表：top=线上缘 before / bottom=线下缘 after）
 
   ========== 使用示例 ==========
-  <DragSort v-model="list" mode="handle" @reorder="notify('顺序已调整')">
+  <SeedDragSort v-model="list" mode="handle" @reorder="notify('顺序已调整')">
     <template #default="{ item, index, itemAttrs, handleAttrs, dragging, dropTarget }">
       <div v-bind="itemAttrs" :class="{ 'row--dragging': dragging, 'row--drop': dropTarget }">
         <span v-bind="handleAttrs" class="row__drag">⠿</span>
-        <Input v-model="item.name" />
+        <SeedInput v-model="item.name" />
       </div>
     </template>
-  </DragSort>
+  </SeedDragSort>
 -->
 <script lang="ts">
 export type { DragSortDropEdge, DragSortCanDrop } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'DragSort' })
+defineOptions({ name: 'SeedDragSort' })
 
 
 import type { DragSortDropEdge, DragSortCanDrop } from './types'

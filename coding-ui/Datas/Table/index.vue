@@ -9,22 +9,22 @@
     row 以 unknown 回传，业务侧自行收窄类型；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Table :columns="columns" :data="list" row-key="id" empty-text="暂无数据">
+  <SeedTable :columns="columns" :data="list" row-key="id" empty-text="暂无数据">
     <template #name="{ row }">{{ asItem(row).name }}</template>
     <template #actions="{ row }">
-      <Button type="secondary" size="small" @click="handleEdit(asItem(row))">编辑</Button>
+      <SeedButton type="secondary" size="small" @click="handleEdit(asItem(row))">编辑</SeedButton>
     </template>
-  </Table>
-  <Table sortable :sort-disabled="filtering" :can-drop="sameCategory" :columns="columns" :data="list" row-key="_id" @row-drop="onDrop">
+  </SeedTable>
+  <SeedTable sortable :sort-disabled="filtering" :can-drop="sameCategory" :columns="columns" :data="list" row-key="_id" @row-drop="onDrop">
     <template #title="{ row }">{{ asItem(row).title }}</template>
-  </Table>
+  </SeedTable>
 -->
 <script lang="ts">
 export type { TableColumn } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Table' })
+defineOptions({ name: 'SeedTable' })
 
 
 import type { TableColumn } from './types'
@@ -117,7 +117,7 @@ function handleRowDrop(payload: { from: number; to: number }) {
       </thead>
       <tbody>
         <!-- 可排序：DragSort display:contents，行直接参与 tbody 布局 -->
-        <DragSort
+        <SeedDragSort
           v-if="sortable && data.length"
           :model-value="data"
           mode="handle"
@@ -154,7 +154,7 @@ function handleRowDrop(payload: { from: number; to: number }) {
               </td>
             </tr>
           </template>
-        </DragSort>
+        </SeedDragSort>
         <template v-else>
           <tr v-for="(row, index) in data" :key="rowIdentity(row, index)">
             <td
@@ -169,7 +169,7 @@ function handleRowDrop(payload: { from: number; to: number }) {
         </template>
         <tr v-if="!data.length">
           <td :colspan="emptyColspan">
-            <Empty compact :description="emptyText" />
+            <SeedEmpty compact :description="emptyText" />
           </td>
         </tr>
       </tbody>

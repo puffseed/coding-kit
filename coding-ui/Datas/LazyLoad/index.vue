@@ -15,18 +15,18 @@
     本组件不关心卡片样式，只负责「分批 + 触底续载 + 到底反馈」
 
   ========== 使用示例 ==========
-  <LazyLoad :source="filteredItems" :batch-size="24" unit="项">
+  <SeedLazyLoad :source="filteredItems" :batch-size="24" unit="项">
     <template #default="{ items }">
       <div class="my-grid">
         <MyCard v-for="(item, index) in items" :key="index" :data="item" />
       </div>
     </template>
-  </LazyLoad>
+  </SeedLazyLoad>
 -->
 <script setup lang="ts" generic="T">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-defineOptions({ name: 'LazyLoad' })
+defineOptions({ name: 'SeedLazyLoad' })
 
 const props = withDefaults(
   defineProps<{
@@ -154,9 +154,9 @@ onBeforeUnmount(() => {
 
     <!-- 底部状态区：加载更多兜底按钮 / 到底提示 -->
     <div v-if="source.length" class="senro-lazy-load__more" aria-live="polite">
- <Button v-if="hasMore" variant="pearl" :loading="loadingMore" @click="loadMore">
+ <SeedButton v-if="hasMore" variant="pearl" :loading="loadingMore" @click="loadMore">
         {{ loadingMore ? '正在加载…' : '加载更多' }}
-      </Button>
+      </SeedButton>
       <span v-else class="senro-lazy-load__end">{{ endTextDisplay }}</span>
     </div>
   </div>

@@ -8,11 +8,11 @@
   - 尺寸：size=default 高 30px（缺省）/ small 高 24px（字号强制 12px）
 
   ========== 使用示例 ==========
-  <Input v-model="name" :maxlength="20" show-word-limit placeholder="最多 20 字" />
-  <Input v-model="keyword" size="small" placeholder="搜索" />
-  <Input v-model="url" placeholder="请输入内容">
+  <SeedInput v-model="name" :maxlength="20" show-word-limit placeholder="最多 20 字" />
+  <SeedInput v-model="keyword" size="small" placeholder="搜索" />
+  <SeedInput v-model="url" placeholder="请输入内容">
     <template #prepend>Http://</template>
-  </Input>
+  </SeedInput>
 -->
 
 
@@ -21,7 +21,7 @@ export type { InputSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Input' })
+defineOptions({ name: 'SeedInput' })
 
 
 import type { InputSize } from './types'

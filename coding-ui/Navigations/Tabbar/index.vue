@@ -6,8 +6,8 @@
   - 图标：item.icon 或 #icon 作用域插槽
 
   ========== 使用示例 ==========
-  <Tabbar :items="items" :active-key="activeKey" @change="handleChange" />
-  <Tabbar :items="[
+  <SeedTabbar :items="items" :active-key="activeKey" @change="handleChange" />
+  <SeedTabbar :items="[
     { key: 'home', label: '首页' },
     { key: 'scan', label: '二维码', featured: true },
     { key: 'me', label: '我的' },
@@ -18,7 +18,7 @@ export type { TabbarItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Tabbar' })
+defineOptions({ name: 'SeedTabbar' })
 
 
 

@@ -4,12 +4,12 @@
   - 约定：默认水平；垂直时请放在 flex 行内使用
 
   ========== 使用示例 ==========
-  <Divider />
-  <Divider content-position="left">章节</Divider>
-  <Divider direction="vertical" />
+  <SeedDivider />
+  <SeedDivider content-position="left">章节</SeedDivider>
+  <SeedDivider direction="vertical" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Divider' })
+defineOptions({ name: 'SeedDivider' })
 
 import { useSlots } from 'vue'
 

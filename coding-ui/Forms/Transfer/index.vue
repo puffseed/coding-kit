@@ -6,14 +6,14 @@
   - 约定：v-model 为右侧（目标）已选 key 数组；data 为全量选项
 
   ========== 使用示例 ==========
-  <Transfer v-model="chosen" :data="list" filterable />
+  <SeedTransfer v-model="chosen" :data="list" filterable />
 -->
 <script lang="ts">
 export type { TransferItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Transfer' })
+defineOptions({ name: 'SeedTransfer' })
 
 import type { TransferItem } from './types'
 import { computed, ref } from 'vue'
@@ -140,18 +140,18 @@ function moveToLeft() {
   <div class="senro-transfer" role="group" aria-label="穿梭框">
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
-        <Checkbox
+        <SeedCheckbox
           :model-value="isAllChecked(leftList, leftChecked)"
           :indeterminate="isPartialChecked(leftList, leftChecked)"
           :disabled="!allCheckable(leftList).length"
           @update:model-value="toggleAll('left')"
         >
           {{ leftTitle }}
-        </Checkbox>
+        </SeedCheckbox>
         <span class="senro-transfer__count">{{ leftList.length }}</span>
       </header>
       <div v-if="filterable" class="senro-transfer__filter">
-        <Input v-model="leftQuery" type="search" :placeholder="filterPlaceholder" />
+        <SeedInput v-model="leftQuery" type="search" :placeholder="filterPlaceholder" />
       </div>
       <ul class="senro-transfer__list">
         <li
@@ -163,20 +163,20 @@ function moveToLeft() {
             'senro-transfer__item--disabled': item.disabled,
           }"
         >
-          <Checkbox
+          <SeedCheckbox
             :model-value="leftChecked.includes(item.key)"
             :disabled="item.disabled"
             @update:model-value="toggleLeftCheck(item.key, item.disabled)"
           >
             {{ item.label }}
-          </Checkbox>
+          </SeedCheckbox>
         </li>
         <li v-if="!leftList.length" class="senro-transfer__empty">暂无数据</li>
       </ul>
     </section>
 
     <div class="senro-transfer__ops">
-      <Button
+      <SeedButton
         category="rounded"
         type="primary"
         :disabled="!leftChecked.length"
@@ -186,8 +186,8 @@ function moveToLeft() {
         <template #icon>
           <span aria-hidden="true">→</span>
         </template>
-      </Button>
-      <Button
+      </SeedButton>
+      <SeedButton
         category="rounded"
         type="primary"
         :disabled="!rightChecked.length"
@@ -197,23 +197,23 @@ function moveToLeft() {
         <template #icon>
           <span aria-hidden="true">←</span>
         </template>
-      </Button>
+      </SeedButton>
     </div>
 
     <section class="senro-transfer__panel">
       <header class="senro-transfer__header">
-        <Checkbox
+        <SeedCheckbox
           :model-value="isAllChecked(rightList, rightChecked)"
           :indeterminate="isPartialChecked(rightList, rightChecked)"
           :disabled="!allCheckable(rightList).length"
           @update:model-value="toggleAll('right')"
         >
           {{ rightTitle }}
-        </Checkbox>
+        </SeedCheckbox>
         <span class="senro-transfer__count">{{ rightList.length }}</span>
       </header>
       <div v-if="filterable" class="senro-transfer__filter">
-        <Input v-model="rightQuery" type="search" :placeholder="filterPlaceholder" />
+        <SeedInput v-model="rightQuery" type="search" :placeholder="filterPlaceholder" />
       </div>
       <ul class="senro-transfer__list">
         <li
@@ -225,13 +225,13 @@ function moveToLeft() {
             'senro-transfer__item--disabled': item.disabled,
           }"
         >
-          <Checkbox
+          <SeedCheckbox
             :model-value="rightChecked.includes(item.key)"
             :disabled="item.disabled"
             @update:model-value="toggleRightCheck(item.key, item.disabled)"
           >
             {{ item.label }}
-          </Checkbox>
+          </SeedCheckbox>
         </li>
         <li v-if="!rightList.length" class="senro-transfer__empty">暂无数据</li>
       </ul>

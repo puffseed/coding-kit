@@ -5,11 +5,11 @@
   - 约定：v-model 绑定 0～max 分值（步长 1，allowHalf 时 0.5）
 
   ========== 使用示例 ==========
-  <Rate v-model="score" />
-  <Rate v-model="score" colors show-text :texts="['极差','较差','一般','满意','惊喜']" />
+  <SeedRate v-model="score" />
+  <SeedRate v-model="score" colors show-text :texts="['极差','较差','一般','满意','惊喜']" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Rate' })
+defineOptions({ name: 'SeedRate' })
 
 import { computed, ref } from 'vue'
 

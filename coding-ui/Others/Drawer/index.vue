@@ -11,19 +11,19 @@
   - 约定：Teleport 到 body + fixed；样式走站点 Token；不写死业务
 
   ========== 使用示例 ==========
-  <Drawer v-model="open" title="管理类型" placement="right" :z-index="3300">
+  <SeedDrawer v-model="open" title="管理类型" placement="right" :z-index="3300">
     内容…
     <template #footer>
-      <Button @click="open = false">完成</Button>
+      <SeedButton @click="open = false">完成</SeedButton>
     </template>
-  </Drawer>
+  </SeedDrawer>
 -->
 <script lang="ts">
 export type { DrawerPlacement, DrawerMask } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Drawer' })
+defineOptions({ name: 'SeedDrawer' })
 
 
 import type { DrawerPlacement, DrawerMask } from './types'
@@ -161,7 +161,7 @@ onUnmounted(() => {
                   <h3 v-if="title" class="senro-drawer__title">{{ title }}</h3>
                 </slot>
               </div>
-              <CloseIcon
+              <SeedCloseIcon
                 v-if="showClose"
                 class="senro-drawer__close"
                 size="small"
@@ -176,7 +176,7 @@ onUnmounted(() => {
             <footer v-if="hasFooter" class="senro-drawer__foot">
               <slot name="footer" />
             </footer>
-            <CloseIcon
+            <SeedCloseIcon
               v-if="!hasHeader && showClose"
               class="senro-drawer__close senro-drawer__close--floating"
               size="small"

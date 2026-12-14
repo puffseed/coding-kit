@@ -6,7 +6,7 @@
   - 约定：不写死业务路由；调用方决定何时 play、传何方向；prefers-reduced-motion 降级短促淡雾
 
   ========== 使用示例 ==========
-  <BlurWipe ref="wipeRef" :duration="1700" />
+  <SeedBlurWipe ref="wipeRef" :duration="1700" />
   await wipeRef.play('ltr') // 左→右
   await wipeRef.play('rtl') // 右→左
 -->
@@ -37,7 +37,7 @@ export type { BlurWipeDirection } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'BlurWipe' })
+defineOptions({ name: 'SeedBlurWipe' })
 
 
 import type { BlurWipeDirection } from './types'

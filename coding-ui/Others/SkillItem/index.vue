@@ -6,16 +6,16 @@
   - 约定：链接走 props.href；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <SkillItem icon="/icons/figma.png" name="Figma 设计" href="https://figma.com" />
-  <SkillItem icon="icon-vue" name="Vue" label="Vue" />
-  <SkillItem name="自定义">
+  <SeedSkillItem icon="/icons/figma.png" name="Figma 设计" href="https://figma.com" />
+  <SeedSkillItem icon="icon-vue" name="Vue" label="Vue" />
+  <SeedSkillItem name="自定义">
     <template #icon>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">…</svg>
     </template>
-  </SkillItem>
+  </SeedSkillItem>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SkillItem' })
+defineOptions({ name: 'SeedSkillItem' })
 
 import { computed, useSlots } from 'vue'
 
@@ -72,7 +72,7 @@ const hasIconSlot = computed(() => Boolean(slots.icon))
 <template>
   <li class="senro-skill-item">
     <!-- 名称悬浮提示包裹整个图标（悬停显示完整名称） -->
-    <Tooltip :content="name" placement="bottom" :disabled="!(showTip && name)">
+    <SeedTooltip :content="name" placement="bottom" :disabled="!(showTip && name)">
       <a
         v-if="href"
         :href="href"
@@ -124,7 +124,7 @@ const hasIconSlot = computed(() => Boolean(slots.icon))
           {{ (label || name).slice(0, 2) }}
         </span>
       </span>
-    </Tooltip>
+    </SeedTooltip>
 
     <!-- 图标下方简称（可选，默认不展示） -->
     <span v-if="label" class="senro-skill-item__label">

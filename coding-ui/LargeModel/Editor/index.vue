@@ -10,12 +10,12 @@
   - 约定：SSR 场景由业务经 ClientOnly 挂载（编辑器依赖 DOM）
 
   ========== 使用示例 ==========
-  <Editor v-model:content="md" :uploader="upload" save-text="保存" @save="onSave" />
-  <Editor v-model:content="md" :editable="false" />
-  <Editor v-model:content="md">
-    <template #toolbar-extra><Button size="small" @click="askAi">AI</Button></template>
+  <SeedEditor v-model:content="md" :uploader="upload" save-text="保存" @save="onSave" />
+  <SeedEditor v-model:content="md" :editable="false" />
+  <SeedEditor v-model:content="md">
+    <template #toolbar-extra><SeedButton size="small" @click="askAi">AI</SeedButton></template>
     <template #ai>…AI 面板…</template>
-  </Editor>
+  </SeedEditor>
 -->
 <script lang="ts">
 /**
@@ -23,8 +23,8 @@
  * - 禁 ~ 代码围栏：避免空删除线 ~~~~ 被解析成代码块（块级代码仍用 ```）
  * - 预览区链接：另开浏览器窗口（target=_blank + noopener）
  * - 裁剪上传：本地 cropperjs，避免默认 unpkg CDN 加载失败导致「Cropper is undefined」
- * 注：Datas/MarkdownEditor.vue 持有同款内联配置，两份刻意保持一致——
- * 本组件直接封装 MdEditor / MdPreview，不渲染 MarkdownEditor，互不依赖
+ * 注：Datas/Markdown.vue 持有同款内联配置，两份刻意保持一致——
+ * 本组件直接封装 MdEditor / MdPreview，不渲染 Markdown，互不依赖
  */
 import Cropper from 'cropperjs'
 import { config } from 'md-editor-v3'
@@ -78,7 +78,7 @@ config({
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Editor' })
+defineOptions({ name: 'SeedEditor' })
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { MdEditor, MdPreview, NormalToolbar } from 'md-editor-v3'
@@ -274,7 +274,7 @@ function onKeydown(event: KeyboardEvent) {
       <div class="senro-editor__chrome-extra">
         <slot name="toolbar-extra" />
       </div>
-      <Button
+      <SeedButton
         v-if="saveText"
         type="primary"
         size="small"
@@ -283,7 +283,7 @@ function onKeydown(event: KeyboardEvent) {
         @click="emit('save')"
       >
         {{ saveText }}
-      </Button>
+      </SeedButton>
     </div>
 
     <!-- AI 拓展面板（业务注入：续写 / 润色 / 模型选择等） -->

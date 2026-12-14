@@ -14,7 +14,7 @@
   - 跳过开场：优先 `skip` / `routeName` + `skipRouteNames`；不强制依赖 vue-router
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SiteIntro' })
+defineOptions({ name: 'SeedSiteIntro' })
 
 import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
 

@@ -7,16 +7,16 @@
   - 约定：原生 input[type=checkbox] 隐藏承载语义与键盘操作，方框自绘统一样式；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Checkbox v-model="agree">同意协议</Checkbox>
-  <Checkbox v-model="ind" indeterminate>半选</Checkbox>
-  <Checkbox v-model="chosen" :options="[{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }]" />
+  <SeedCheckbox v-model="agree">同意协议</SeedCheckbox>
+  <SeedCheckbox v-model="ind" indeterminate>半选</SeedCheckbox>
+  <SeedCheckbox v-model="chosen" :options="[{ label: 'A', value: 'a' }, { label: 'B', value: 'b', disabled: true }]" />
 -->
 <script lang="ts">
 export type { CheckboxOption } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Checkbox' })
+defineOptions({ name: 'SeedCheckbox' })
 
 
 import type { CheckboxOption } from './types'

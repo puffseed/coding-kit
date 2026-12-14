@@ -12,7 +12,7 @@ export type { RadioOption } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Radio' })
+defineOptions({ name: 'SeedRadio' })
 
 
 import type { RadioOption } from './types'

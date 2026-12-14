@@ -13,7 +13,7 @@
      ActionBar … #actions 插槽放入导出按钮即可
 -->
 <script setup lang="ts">
-defineOptions({ name: 'ActionBar' })
+defineOptions({ name: 'SeedActionBar' })
 
 import { computed, useSlots } from 'vue'
 
@@ -74,7 +74,7 @@ function handleSelectAll(value: boolean | string[]) {
     <div class="senro-action-bar" role="toolbar" :aria-label="title || '底部功能栏'">
       <!-- 左侧：全选 + 功能标题 -->
       <div class="senro-action-bar__left">
-        <Checkbox
+        <SeedCheckbox
           :model-value="selectAll"
           :indeterminate="selectAllIndeterminate"
           :label="selectAllLabel"
@@ -94,8 +94,8 @@ function handleSelectAll(value: boolean | string[]) {
           class="senro-action-bar__divider"
           aria-hidden="true"
         />
-        <Button type="secondary" variant="pearl" size="small" @click="emit('cancel')">{{ cancelText }}</Button>
-        <Button
+        <SeedButton type="secondary" variant="pearl" size="small" @click="emit('cancel')">{{ cancelText }}</SeedButton>
+        <SeedButton
           :type="confirmType"
           size="small"
           variant="pearl"
@@ -104,7 +104,7 @@ function handleSelectAll(value: boolean | string[]) {
           @click="emit('confirm')"
         >
           {{ confirmText }}
-        </Button>
+        </SeedButton>
       </div>
     </div>
   </Teleport>

@@ -7,8 +7,8 @@
   - 按钮：取消 = 圆角按钮（次要）/ 确认 = 圆角按钮（主要），文案可配
 
   ========== 使用示例 ==========
-  <DeleteIcon label="删除奖品" @click="askRemove($event, prize)" />
-  <DeleteConfirm
+  <SeedDeleteIcon label="删除奖品" @click="askRemove($event, prize)" />
+  <SeedDeleteConfirm
     v-model="confirmVisible"
     :text="`确认删除奖品「${prize?.name ?? ''}」？`"
     :anchor="anchorEl"
@@ -16,7 +16,7 @@
   />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'DeleteConfirm' })
+defineOptions({ name: 'SeedDeleteConfirm' })
 
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
@@ -137,8 +137,8 @@ onBeforeUnmount(() => {
     >
       <p class="senro-delete-confirm__text">{{ text }}</p>
       <div class="senro-delete-confirm__actions">
- <Button type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</Button>
- <Button type="danger" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
+ <SeedButton type="secondary" size="small" variant="pearl" @click="onCancel">{{ cancelLabel }}</SeedButton>
+ <SeedButton type="danger" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</SeedButton>
       </div>
     </div>
   </Teleport>

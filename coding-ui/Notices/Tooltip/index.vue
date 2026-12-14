@@ -16,19 +16,19 @@
   - 约定：内容通过 content 属性传入，默认插槽为触发元素；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Tooltip content="点击查看原图" placement="bottom">
+  <SeedTooltip content="点击查看原图" placement="bottom">
     <button type="button">查看</button>
-  </Tooltip>
-  <Tooltip content="上传历史记录" placement="top-left">
-    <Button … />
-  </Tooltip>
+  </SeedTooltip>
+  <SeedTooltip content="上传历史记录" placement="top-left">
+    <SeedButton … />
+  </SeedTooltip>
 -->
 <script lang="ts">
 export type { TooltipPlacement, TooltipTrigger, TooltipEffect } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Tooltip' })
+defineOptions({ name: 'SeedTooltip' })
 
 
 import type { TooltipPlacement, TooltipTrigger, TooltipEffect } from './types'

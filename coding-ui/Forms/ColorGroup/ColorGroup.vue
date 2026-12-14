@@ -8,7 +8,7 @@
   - 草稿态：由父级 ColorPicker 在确认时提交
 -->
 <script setup lang="ts">
-defineOptions({ name: 'ColorGroup' })
+defineOptions({ name: 'SeedColorGroup' })
 
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import type { ColorGroupStop, ColorGroupValue } from './types'
@@ -541,7 +541,7 @@ const fillModeModel = computed({
 <template>
   <div class="senro-color-group" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp">
     <!-- puffseed：仅 switcher 显示类型切换；square / gradient 由 variant 锁定 -->
-    <Tabs
+    <SeedTabs
       v-if="showModeSwitch"
       v-model="fillModeModel"
       class="senro-color-group__modes"
@@ -608,7 +608,7 @@ const fillModeModel = computed({
     <template v-if="fillMode === 'solid'">
       <div class="senro-color-group__sliders">
         <!-- puffseed：吸管原子件；default 30×30 对齐图标钮规格 -->
-        <Eyedropper :disabled="disabled" @pick="applyEditColor" />
+        <SeedEyedropper :disabled="disabled" @pick="applyEditColor" />
         <div class="senro-color-group__slider-col">
           <div
             ref="hueRef"
@@ -694,7 +694,7 @@ const fillModeModel = computed({
           >
           <div class="senro-color-group__node-color" @click.stop>
             <!-- puffseed：节点色值使用圆盘取色器（default） -->
-            <ColorPicker
+            <SeedColorPicker
               variant="disc"
               :model-value="stop.color"
               :size="16"

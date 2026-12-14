@@ -10,14 +10,14 @@
   - 实时业务（live）：调整即时派发
 
   ========== 使用示例 ==========
-  <ColorPicker v-model="hex" aria-label="颜色" />
-  <ColorPicker variant="square" v-model="hex" aria-label="方块取色" />
-  <ColorPicker variant="gradient" v-model="gradient" aria-label="渐变取色" />
-  <ColorPicker variant="disc" inline v-model="hex" aria-label="圆盘直出" />
-  <ColorPicker variant="gradient" inline v-model="gradient" aria-label="渐变直出" />
+  <SeedColorPicker v-model="hex" aria-label="颜色" />
+  <SeedColorPicker variant="square" v-model="hex" aria-label="方块取色" />
+  <SeedColorPicker variant="gradient" v-model="gradient" aria-label="渐变取色" />
+  <SeedColorPicker variant="disc" inline v-model="hex" aria-label="圆盘直出" />
+  <SeedColorPicker variant="gradient" inline v-model="gradient" aria-label="渐变直出" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'ColorPicker' })
+defineOptions({ name: 'SeedColorPicker' })
 
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import type { ColorGradientValue, ColorGroupValue } from './types'
@@ -539,7 +539,7 @@ onBeforeUnmount(() => {
 
 <template>
   <span class="senro-color-picker" :class="{ 'senro-color-picker--inline': isInline }">
-    <Tooltip v-if="!isInline" :content="ariaLabel" placement="top">
+    <SeedTooltip v-if="!isInline" :content="ariaLabel" placement="top">
       <button
         ref="triggerRef"
         type="button"
@@ -551,7 +551,7 @@ onBeforeUnmount(() => {
       >
         <span v-if="disabled" class="senro-color-picker__mask" />
       </button>
-    </Tooltip>
+    </SeedTooltip>
 
     <!-- puffseed：inline 时 Teleport disabled，面板嵌在表单内直出 -->
     <Teleport to="body" :disabled="isInline">
@@ -568,7 +568,7 @@ onBeforeUnmount(() => {
         :aria-label="ariaLabel || '取色器'"
       >
         <!-- 方块纯色 / 渐变色面板 -->
-        <ColorGroup
+        <SeedColorGroup
           v-if="usesGroupPanel"
           :model-value="groupDraft"
           :panel="isSquare ? 'square' : 'gradient'"
@@ -639,8 +639,8 @@ onBeforeUnmount(() => {
 
         <!-- 取消 / 确认（实时 / 直出隐藏，调整即提交） -->
         <div v-if="!isLive" class="senro-color-picker__actions">
- <Button type="secondary" variant="pearl" size="small" @click="cancelColor">取消</Button>
- <Button variant="pearl" size="small" @click="confirmColor">确认</Button>
+ <SeedButton type="secondary" variant="pearl" size="small" @click="cancelColor">取消</SeedButton>
+ <SeedButton variant="pearl" size="small" @click="confirmColor">确认</SeedButton>
         </div>
       </div>
     </Teleport>

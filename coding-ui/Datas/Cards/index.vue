@@ -6,8 +6,8 @@
   - 约定：样式走 Token；跳转 / 弹窗由 @action 接管
 
   ========== 使用示例 ==========
-  <Cards type="text" variant="article" title="标题" description="摘要" date="2026-12-14" @action="go" />
-  <Cards type="media" variant="flip" title="翻转卡片" description="简介" cover-image="..." action-label="查看" @action="open" />
+  <SeedCards type="text" variant="article" title="标题" description="摘要" date="2026-12-14" @action="go" />
+  <SeedCards type="media" variant="flip" title="翻转卡片" description="简介" cover-image="..." action-label="查看" @action="open" />
 -->
 
 
@@ -16,7 +16,7 @@ export type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } fro
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Cards' })
+defineOptions({ name: 'SeedCards' })
 
 
 import type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } from './types'

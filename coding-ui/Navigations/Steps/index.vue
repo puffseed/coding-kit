@@ -5,15 +5,15 @@
   - 约定：v-model / active 为当前步骤下标（从 0 起）
 
   ========== 使用示例 ==========
-  <Steps v-model="step" :items="[{ title: '提交' }, { title: '审核' }, { title: '完成' }]" />
-  <Steps direction="vertical" :items="items" :active="1" />
+  <SeedSteps v-model="step" :items="[{ title: '提交' }, { title: '审核' }, { title: '完成' }]" />
+  <SeedSteps direction="vertical" :items="items" :active="1" />
 -->
 <script lang="ts">
 export type { StepStatus, StepItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Steps' })
+defineOptions({ name: 'SeedSteps' })
 
 import type { StepStatus, StepItem } from './types'
 import { computed } from 'vue'

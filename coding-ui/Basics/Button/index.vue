@@ -12,20 +12,20 @@
   - 约定：loading 与 disabled 时拦截 click；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Button type="secondary">默认</Button>
-  <Button type="primary">主要</Button>
-  <Button type="primary" variant="pearl">Pearl 主要</Button>
-  <Button type="primary" variant="plain">朴素主要</Button>
-  <Button type="secondary" category="circle" size="small" aria-label="更多">
+  <SeedButton type="secondary">默认</SeedButton>
+  <SeedButton type="primary">主要</SeedButton>
+  <SeedButton type="primary" variant="pearl">Pearl 主要</SeedButton>
+  <SeedButton type="primary" variant="plain">朴素主要</SeedButton>
+  <SeedButton type="secondary" category="circle" size="small" aria-label="更多">
     <template #icon>…</template>
-  </Button>
+  </SeedButton>
 -->
 <script lang="ts">
 export type { ButtonCategory, ButtonVariant, ButtonType, ButtonSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Button' })
+defineOptions({ name: 'SeedButton' })
 
 
 import type { ButtonCategory, ButtonVariant, ButtonType, ButtonSize } from './types'

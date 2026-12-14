@@ -5,10 +5,10 @@
   - 约定：v-model 双向绑定（数值）；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <Slider v-model="quality" :min="1" :max="100" label="压缩质量" show-value />
+  <SeedSlider v-model="quality" :min="1" :max="100" label="压缩质量" show-value />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Slider' })
+defineOptions({ name: 'SeedSlider' })
 
 import { computed } from 'vue'
 

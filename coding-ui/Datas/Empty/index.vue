@@ -6,15 +6,15 @@
   - 约定：样式统一走站点 Token，深浅色由语义 Token 自动适配
 
   ========== 使用示例 ==========
-  <Empty description="暂无作品" />
-  <Empty loading description="回收站加载中…" />
-  <Empty compact loading description="未找到匹配用户" />
-  <Empty description="暂无权限">
-    <Button type="primary" size="small" @click="handleCreate">去创建</Button>
-  </Empty>
+  <SeedEmpty description="暂无作品" />
+  <SeedEmpty loading description="回收站加载中…" />
+  <SeedEmpty compact loading description="未找到匹配用户" />
+  <SeedEmpty description="暂无权限">
+    <SeedButton type="primary" size="small" @click="handleCreate">去创建</SeedButton>
+  </SeedEmpty>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Empty' })
+defineOptions({ name: 'SeedEmpty' })
 
 withDefaults(
   defineProps<{

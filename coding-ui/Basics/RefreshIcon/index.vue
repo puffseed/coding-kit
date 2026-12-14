@@ -6,15 +6,15 @@
   - 约定：只派发 click 事件，重载 / 换图等具体行为由业务侧接管；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <RefreshIcon label="换一张验证图" @click="onRefresh" />
-  <RefreshIcon size="small" label="重新加载" :disabled="loading" @click="reload" />
+  <SeedRefreshIcon label="换一张验证图" @click="onRefresh" />
+  <SeedRefreshIcon size="small" label="重新加载" :disabled="loading" @click="reload" />
 -->
 <script lang="ts">
 export type { RefreshIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'RefreshIcon' })
+defineOptions({ name: 'SeedRefreshIcon' })
 
 
 import type { RefreshIconSize } from './types'
@@ -60,7 +60,7 @@ function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：组件根元素保持为按钮，业务侧 attrs 透传行为不变 -->
-    <Tooltip :content="label" placement="top">
+    <SeedTooltip :content="label" placement="top">
       <svg
         class="senro-refresh-icon__svg"
         viewBox="0 0 24 24"
@@ -74,7 +74,7 @@ function onClick(event: MouseEvent) {
         <path d="M20 12a8 8 0 1 1-2.6-5.9" />
         <path d="M20 4.6v4.2h-4.2" />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
   </button>
 </template>
 

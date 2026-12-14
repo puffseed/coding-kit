@@ -7,12 +7,12 @@
   - 全局适用性：宽度由业务容器决定（组件 width:100%），无业务依赖；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <SidebarMenu v-model:collapsed="collapsed" title="个人中心">
-    <NavMenu :groups="groups" :active="active" :collapsed="collapsed" @select="onSelect" />
-  </SidebarMenu>
+  <SeedSidebarMenu v-model:collapsed="collapsed" title="个人中心">
+    <SeedNavMenu :groups="groups" :active="active" :collapsed="collapsed" @select="onSelect" />
+  </SeedSidebarMenu>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SidebarMenu' })
+defineOptions({ name: 'SeedSidebarMenu' })
 
 import { computed } from 'vue'
 

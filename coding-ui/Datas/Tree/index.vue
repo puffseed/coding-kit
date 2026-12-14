@@ -10,16 +10,16 @@
   - 约定：data 为树；可用 v-model:expanded / v-model:checked 受控；递归见 TreeBranch.vue
 
   ========== 使用示例 ==========
-  <Tree :data="nodes" show-checkbox :default-expanded-keys="['src']" @node-click="onClick" />
-  <Tree :data="nodes" accordion />
-  <Tree :data="nodes" disabled />
+  <SeedTree :data="nodes" show-checkbox :default-expanded-keys="['src']" @node-click="onClick" />
+  <SeedTree :data="nodes" accordion />
+  <SeedTree :data="nodes" disabled />
 -->
 <script lang="ts">
 export type { TreeNode } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Tree' })
+defineOptions({ name: 'SeedTree' })
 
 import type { TreeNode } from './types'
 import { computed, ref, useSlots, watch } from 'vue'

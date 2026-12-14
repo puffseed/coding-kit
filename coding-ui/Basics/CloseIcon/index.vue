@@ -8,16 +8,16 @@
   - 约定：点击派发 click 事件；样式统一走站点 Token
 
   ========== 使用示例 ==========
-  <CloseIcon label="关闭对话框" @click="handleClose" />
-  <CloseIcon size="small" label="关闭" @click="handleClose" />
-  <CloseIcon size="small" label="关闭对话框" tooltip @click="handleClose" />
+  <SeedCloseIcon label="关闭对话框" @click="handleClose" />
+  <SeedCloseIcon size="small" label="关闭" @click="handleClose" />
+  <SeedCloseIcon size="small" label="关闭对话框" tooltip @click="handleClose" />
 -->
 <script lang="ts">
 export type { CloseIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'CloseIcon' })
+defineOptions({ name: 'SeedCloseIcon' })
 
 
 import type { CloseIconSize } from './types'
@@ -69,11 +69,11 @@ function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：组件根元素保持为按钮，业务侧 attrs 透传行为不变；tooltip=false 时仅渲染图形 -->
-    <Tooltip v-if="tooltip" :content="label" placement="top" :z-index="tooltipZIndex">
+    <SeedTooltip v-if="tooltip" :content="label" placement="top" :z-index="tooltipZIndex">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
       </svg>
-    </Tooltip>
+    </SeedTooltip>
     <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
     </svg>

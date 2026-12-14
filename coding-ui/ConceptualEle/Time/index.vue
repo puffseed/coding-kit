@@ -9,16 +9,16 @@
   - 动效：云朵旋转尊重 prefers-reduced-motion
 
   ========== 使用示例 ==========
-  <Time day="星期一" date="2026-12-14" time="20:54" @action="go" />
-  <Time day="星期一" date="2026-12-14" time="20:54" icon="icon-taiyang" />
-  <Time day="星期一" date="2026-12-14" time="20:54">
+  <SeedTime day="星期一" date="2026-12-14" time="20:54" @action="go" />
+  <SeedTime day="星期一" date="2026-12-14" time="20:54" icon="icon-taiyang" />
+  <SeedTime day="星期一" date="2026-12-14" time="20:54">
     <template #icon>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.44" aria-hidden="true">…</svg>
     </template>
-  </Time>
+  </SeedTime>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'Time' })
+defineOptions({ name: 'SeedTime' })
 
 withDefaults(
   defineProps<{

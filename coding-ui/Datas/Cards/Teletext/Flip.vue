@@ -116,7 +116,7 @@ const coverAlt = computed(() => (props.title ? `${props.title}封面` : '卡片�
         </p>
       </div>
       <div class="senro-cards-teletext-flip__footer">
-        <Button type="primary" size="small" @click.stop="emit('action')">{{ actionLabel }}</Button>
+        <SeedButton type="primary" size="small" @click.stop="emit('action')">{{ actionLabel }}</SeedButton>
       </div>
     </div>
   </div>

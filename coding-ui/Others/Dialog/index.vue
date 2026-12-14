@@ -13,11 +13,11 @@
     · 弹窗之上再叠弹窗传 3200；叠层之上的确认框（ConfirmBox 3300）由业务显式传
     · 弹窗内浮层（Tooltip 3200 / Select·ColorPicker 3600）档位不受本组件影响
   - 用法：
-    <Dialog v-model="visible" title="标题" :z-index="3100">
+    <SeedDialog v-model="visible" title="标题" :z-index="3100">
       内容…
       <template #footer>自定义操作按钮</template>
-    </Dialog>
-    <Dialog v-model="visible" title="新增" :z-index="3100" show-footer @confirm="save" />
+    </SeedDialog>
+    <SeedDialog v-model="visible" title="新增" :z-index="3100" show-footer @confirm="save" />
   - 定位：Teleport 到 body + fixed 遮罩居中（弹窗内浮层规范）
 -->
 <script lang="ts">
@@ -25,7 +25,7 @@ export type { DialogMask } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Dialog' })
+defineOptions({ name: 'SeedDialog' })
 
 
 import type { DialogMask } from './types'
@@ -192,7 +192,7 @@ onUnmounted(() => {
             <div v-if="slots.center" class="senro-dialog__head-center">
               <slot name="center" />
             </div>
-            <CloseIcon
+            <SeedCloseIcon
               v-if="showClose"
               class="senro-dialog__close"
               size="small"
@@ -208,12 +208,12 @@ onUnmounted(() => {
           <!-- 页脚：功能操作（业务插槽或缺省 取消/确定） -->
           <footer v-if="hasFooter" class="senro-dialog__foot">
             <slot name="footer">
- <Button type="secondary" size="small" variant="pearl" :disabled="closeDisabled" @click="onCancel">{{ cancelLabel }}</Button>
- <Button type="primary" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</Button>
+ <SeedButton type="secondary" size="small" variant="pearl" :disabled="closeDisabled" @click="onCancel">{{ cancelLabel }}</SeedButton>
+ <SeedButton type="primary" size="small" variant="pearl" @click="onConfirm">{{ confirmLabel }}</SeedButton>
             </slot>
           </footer>
           <!-- 无页头时：关闭按钮悬浮内容区右上角（适配纯内容弹窗） -->
-          <CloseIcon
+          <SeedCloseIcon
             v-if="!hasHeader && showClose"
             class="senro-dialog__close senro-dialog__close--floating"
             size="small"

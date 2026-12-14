@@ -6,17 +6,17 @@
   - spacing：默认 true 带块级底边距；行内传 false
 
   ========== 使用示例 ==========
-  <SectionTitle title="基本信息" />
-  <SectionTitle type="ears" title="软件技能" />
-  <SectionTitle type="underline" title="应用特性" subtitle="开箱即用…" />
-  <SectionTitle type="exquisite" :level="1" title="主要界面" subtitle="MAIN INTERFACE" index="02" />
+  <SeedSectionTitle title="基本信息" />
+  <SeedSectionTitle type="ears" title="软件技能" />
+  <SeedSectionTitle type="underline" title="应用特性" subtitle="开箱即用…" />
+  <SeedSectionTitle type="exquisite" :level="1" title="主要界面" subtitle="MAIN INTERFACE" index="02" />
 -->
 <script lang="ts">
 export type { SectionTitleAlign, SectionTitleLevel, SectionTitleType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SectionTitle' })
+defineOptions({ name: 'SeedSectionTitle' })
 
 import { computed } from 'vue'
 import type { SectionTitleAlign, SectionTitleLevel, SectionTitleType } from './types'

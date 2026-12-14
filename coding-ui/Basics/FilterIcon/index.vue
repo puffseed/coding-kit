@@ -10,8 +10,8 @@
   - 约定：仅派发筛选值，列表过滤由业务接管；样式走站点 Token
 
   ========== 使用示例 ==========
-  <FilterIcon v-model="categoryFilter" :options="filterOptions" />
-  <FilterIcon
+  <SeedFilterIcon v-model="categoryFilter" :options="filterOptions" />
+  <SeedFilterIcon
     v-model="categoryFilter"
     size="small"
     :options="[{ value: '', label: '全部分类' }, { value: '设计', label: '设计' }]"
@@ -24,7 +24,7 @@ export type { FilterIconSize, FilterIconOption } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'FilterIcon' })
+defineOptions({ name: 'SeedFilterIcon' })
 
 
 import type { FilterIconSize, FilterIconOption } from './types'
@@ -176,11 +176,11 @@ onBeforeUnmount(() => {
       :disabled="disabled"
       @click="toggle"
     >
-      <Tooltip :content="tipContent" placement="top">
+      <SeedTooltip :content="tipContent" placement="top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 3H2l8 9.5V19l4 2v-8.5Z" />
         </svg>
-      </Tooltip>
+      </SeedTooltip>
     </button>
     <!-- 下拉浮层 Teleport 至 body：fixed 定位跟随触发钮，规避玻璃卡片层叠上下文遮挡 -->
     <Teleport to="body">

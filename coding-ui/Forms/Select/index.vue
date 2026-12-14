@@ -6,9 +6,9 @@
   - 尺寸：size=default 高 30px（缺省）/ small 高 24px（字号强制 12px）
 
   ========== 使用示例 ==========
-  <Select v-model="val" :options="options" />
-  <Select v-model="val" size="small" :options="options" />
-  <Select v-model="val" clearable placement="top" :options="options" />
+  <SeedSelect v-model="val" :options="options" />
+  <SeedSelect v-model="val" size="small" :options="options" />
+  <SeedSelect v-model="val" clearable placement="top" :options="options" />
 -->
 
 <script lang="ts">
@@ -16,7 +16,7 @@ export type { SelectSize, SelectOption } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'Select' })
+defineOptions({ name: 'SeedSelect' })
 
 import type { SelectOption } from './types'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
