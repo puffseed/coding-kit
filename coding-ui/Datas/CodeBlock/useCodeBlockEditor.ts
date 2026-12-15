@@ -1,5 +1,7 @@
 /**
  * CodeBlock · contenteditable 读写 / 粘贴 / 缩进 / 滚动同步
+ * - displayValue：编辑区实际展示（可与 model 不同，如行折叠后的可见正文）
+ * - modelValue 变更仍回写展示；用户输入写回 setCode（全量 model）
  */
 import { nextTick, onMounted, ref, watch, type Ref } from 'vue'
 import type { CodeBlockIndentMode } from './types'
@@ -7,27 +9,32 @@ import type { CodeBlockIndentMode } from './types'
 export function useCodeBlockEditor(options: {
   getCode: () => string
   setCode: (value: string) => void
-  modelValue: Ref<string>
+  /** 写入编辑区的展示正文（折叠视图或全文） */
+  displayValue: Ref<string>
   readonly: Ref<boolean>
   disabled: Ref<boolean>
   indentMode: Ref<CodeBlockIndentMode>
   indentWidth: Ref<number>
   highlightActive: Ref<boolean>
+  /** 开始编辑前钩子（如清空行折叠）；返回 true 表示已改展示，需打断本次按键 */
+  beforeUserEdit?: () => boolean
 }) {
   const {
     getCode,
     setCode,
-    modelValue,
+    displayValue,
     readonly,
     disabled,
     indentMode,
     indentWidth,
     highlightActive,
+    beforeUserEdit,
   } = options
 
   const gutterRef = ref<HTMLElement | null>(null)
   const editorRef = ref<HTMLElement | null>(null)
   const highlightRef = ref<HTMLElement | null>(null)
+  const guidesRef = ref<HTMLElement | null>(null)
   let syncingFromModel = false
 
   function isEditorDomEmpty(el: HTMLElement): boolean {
@@ -75,6 +82,10 @@ export function useCodeBlockEditor(options: {
     const editor = editorRef.value
     if (!editor) return
     if (gutterRef.value) gutterRef.value.scrollTop = editor.scrollTop
+    if (guidesRef.value) {
+      guidesRef.value.scrollTop = editor.scrollTop
+      guidesRef.value.scrollLeft = editor.scrollLeft
+    }
     if (highlightRef.value) {
       highlightRef.value.scrollTop = editor.scrollTop
       highlightRef.value.scrollLeft = editor.scrollLeft
@@ -85,6 +96,10 @@ export function useCodeBlockEditor(options: {
     if (syncingFromModel) return
     const el = editorRef.value
     if (!el) return
+    if (beforeUserEdit?.()) {
+      writeEditorText(displayValue.value || '')
+      return
+    }
     const text = readEditorText(el)
     setCode(text)
     if (!text) clearEditorDom(el)
@@ -92,6 +107,11 @@ export function useCodeBlockEditor(options: {
 
   function handlePaste(event: ClipboardEvent) {
     if (readonly.value || disabled.value) return
+    if (beforeUserEdit?.()) {
+      event.preventDefault()
+      void nextTick(() => writeEditorText(displayValue.value || ''))
+      return
+    }
     event.preventDefault()
     const pasted = event.clipboardData?.getData('text/plain') ?? ''
     if (!pasted) return
@@ -111,6 +131,11 @@ export function useCodeBlockEditor(options: {
   function handleKeydown(event: KeyboardEvent) {
     if (readonly.value || disabled.value) return
     if (event.isComposing) return
+    if (beforeUserEdit?.()) {
+      event.preventDefault()
+      void nextTick(() => writeEditorText(displayValue.value || ''))
+      return
+    }
     if (event.key === 'Tab') {
       event.preventDefault()
       const indent = indentMode.value === 'tab' ? '\t' : ' '.repeat(indentWidth.value)
@@ -123,6 +148,12 @@ export function useCodeBlockEditor(options: {
       document.execCommand('insertText', false, '\n')
       handleEditorInput()
     }
+  }
+
+  function handleEditorFocus() {
+    if (readonly.value || disabled.value) return
+    if (!beforeUserEdit?.()) return
+    void nextTick(() => writeEditorText(displayValue.value || ''))
   }
 
   function handleAutoIndent(closeMenus?: () => void) {
@@ -146,14 +177,14 @@ export function useCodeBlockEditor(options: {
   }
 
   watch(
-    () => modelValue.value,
+    () => displayValue.value,
     (value) => {
       void nextTick(() => writeEditorText(value || ''))
     },
   )
 
   onMounted(() => {
-    writeEditorText(modelValue.value || '')
+    writeEditorText(displayValue.value || '')
   })
 
   watch(highlightActive, () => {
@@ -164,10 +195,12 @@ export function useCodeBlockEditor(options: {
     gutterRef,
     editorRef,
     highlightRef,
+    guidesRef,
     handleScroll,
     handleEditorInput,
     handlePaste,
     handleKeydown,
+    handleEditorFocus,
     handleAutoIndent,
     writeEditorText,
   }

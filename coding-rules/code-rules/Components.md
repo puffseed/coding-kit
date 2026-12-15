@@ -87,7 +87,7 @@
 | `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
 | `Pagination/` | 列表分页目录（`type` default / simple） | 总数 + 翻页 + 每页档位；simple 精简一体框 |
-| `ProgressBar` | 进度展示 | — |
+| `ProgressBar` | 进度展示（line / circle / dashboard；text-inside 内显） | 线形默认右侧百分比；环形 / 仪表盘中心百分比 |
 | `Table` | 数据表格（columns 配置 + 插槽单元格） | 长文本列省略方案：列设百分比 `width` + 插槽内块级元素 `contain: inline-size` + ellipsis + Tooltip；`sortable` 行拖拽经 `@row-drop`；`wrap` 仅用于需换行列 |
 | `LayoutSwitch` | 表格 / 卡片布局切换 | 仅 ≥1025px 显示；偏好持久化由业务接管（后端白名单需同步） |
 | `Empty` | 空态（整页 / 卡片 / 单元格内嵌 compact） | — |

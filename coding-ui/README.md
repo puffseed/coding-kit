@@ -133,7 +133,7 @@ coding-ui/
 | `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页+每页档位 / `simple` 精简翻页一体框 |
-| `ProgressBar` | 进度条。状态色 / 条纹 / `color` / `stroke-width`；百分比仅 `aria-valuenow`，无外置/内嵌文案 |
+| `ProgressBar` | 进度条。`type`：line / circle / dashboard；线形支持外置百分比 / `text-inside` 内显、`striped`、`color`、`status` |
 | `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
 | `Table` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（Empty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |

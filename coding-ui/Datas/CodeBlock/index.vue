@@ -8,6 +8,8 @@
   - 语言 / 风格 / 更多：悬停触发 Teleport + fixed 浮层（关闭延时防闪断）
   - 语法高亮：按所选语言叠加着色层；更多菜单可开关；主题同步 Token 色
   - 编辑区：contenteditable（plaintext-only），禁止原生 textarea，无右下角拖拽柄
+  - 行折叠：gutter 折叠图标按缩进嵌套折叠；编辑聚焦 / 输入前自动展开
+  - 缩进标线：代码区按缩进层级显示竖向位置标线
   - 受控：v-model 正文；可选 v-model:title / language / theme
 
   ========== 使用示例 ==========
@@ -36,6 +38,13 @@ import CodeBlockBody from './CodeBlockBody.vue'
 import CodeBlockHeader from './CodeBlockHeader.vue'
 import CodeBlockPanels from './CodeBlockPanels.vue'
 import { FONT_SIZE_OPTIONS, INDENT_WIDTH_OPTIONS } from './constants'
+import {
+  buildViewCode,
+  computeFoldRanges,
+  foldRangeMap,
+  getIndentLevelsForGuides,
+  getVisibleLineIndexes,
+} from './fold'
 import { highlightCodeToHtml, languageSupportsHighlight } from './highlight'
 import {
   SENRO_CODE_BLOCK_LANGUAGES,
@@ -205,30 +214,74 @@ const syntaxHighlight = ref(true)
 const fontSize = ref<(typeof FONT_SIZE_OPTIONS)[number]>(13)
 const indentMode = ref<CodeBlockIndentMode>('space')
 const indentWidth = ref<(typeof INDENT_WIDTH_OPTIONS)[number]>(2)
+/** 已折叠的锚点行（0-based）；编辑聚焦 / 输入前会清空 */
+const foldedStarts = ref<Set<number>>(new Set())
+
+const sourceLines = computed(() => {
+  const text = code.value || ''
+  return text ? text.split('\n') : ['']
+})
+
+const foldRanges = computed(() => computeFoldRanges(code.value || '', indentWidth.value))
+const foldEndsByStart = computed(() => foldRangeMap(foldRanges.value))
+
+const visibleLineIndexes = computed(() =>
+  getVisibleLineIndexes(sourceLines.value.length, foldRanges.value, foldedStarts.value),
+)
+
+/** 折叠后的展示正文（编辑区 / 高亮层共用） */
+const viewCode = computed(() =>
+  buildViewCode(code.value || '', foldRanges.value, foldedStarts.value),
+)
+
+const guideLevels = computed(() =>
+  getIndentLevelsForGuides(sourceLines.value, indentWidth.value),
+)
+
+const gutterRows = computed(() => {
+  const ends = foldEndsByStart.value
+  const folded = foldedStarts.value
+  const levels = guideLevels.value
+  return visibleLineIndexes.value.map((index) => ({
+    index,
+    lineNo: index + 1,
+    foldable: ends.has(index),
+    folded: folded.has(index),
+    indentLevel: levels[index] ?? 0,
+  }))
+})
+
+/** 有行号或存在可折叠区间时显示 gutter（折叠图标不依赖行号开关） */
+const showGutter = computed(
+  () => showLineNumbers.value || foldRanges.value.length > 0,
+)
+
+watch(
+  foldRanges,
+  (ranges) => {
+    if (!foldedStarts.value.size) return
+    const valid = new Set(ranges.map((range) => range.start))
+    const next = new Set([...foldedStarts.value].filter((start) => valid.has(start)))
+    if (next.size !== foldedStarts.value.size) foldedStarts.value = next
+  },
+  { flush: 'sync' },
+)
 
 /** 当前语言是否具备高亮语法态 */
 const languageHighlightReady = computed(() => languageSupportsHighlight(activeLanguage.value))
 
 /** 是否实际启用叠加高亮层 */
 const highlightActive = computed(
-  () => syntaxHighlight.value && languageHighlightReady.value && Boolean(code.value),
+  () => syntaxHighlight.value && languageHighlightReady.value && Boolean(viewCode.value),
 )
 
 /** 高亮 HTML（叠加层）；空串表示不渲染层 */
 const highlightedHtml = computed(() => {
   if (!syntaxHighlight.value || !languageHighlightReady.value) return ''
-  return highlightCodeToHtml(code.value || '', activeLanguage.value)
+  return highlightCodeToHtml(viewCode.value || '', activeLanguage.value)
 })
 
-const lineCount = computed(() => {
-  const text = code.value || ''
-  if (!text) return 1
-  return text.split('\n').length
-})
-
-const lineNumbers = computed(() =>
-  Array.from({ length: lineCount.value }, (_, index) => index + 1),
-)
+const lineCount = computed(() => Math.max(1, visibleLineIndexes.value.length))
 
 /** 行高 / 内边距 / 高度封顶（body 与 editor 共用口径） */
 const layoutMetrics = computed(() => {
@@ -237,7 +290,7 @@ const layoutMetrics = computed(() => {
   const padY = 20
   const minRows = Math.max(1, props.minRows)
   const empty = !(code.value || '')
-  // minRows 只保底空内容；有内容时按实际行数长高，避免一行代码下方大片留白
+  // minRows 只保底空内容；有内容时按可见行数长高（折叠后变矮）
   const rowsForHeight = empty ? minRows : Math.max(1, lineCount.value)
   const minHeightPx = (empty ? minRows : 1) * line + padY
   const contentHeightPx = rowsForHeight * line + padY
@@ -264,6 +317,7 @@ const bodyStyle = computed<CSSProperties>(() => {
     lineHeight: `${line}px`,
     height: `${heightPx}px`,
     minHeight: `${minHeightPx}px`,
+    ['--senro-cb-line' as string]: `${line}px`,
     ...(uncapped ? {} : { maxHeight: `${capPx}px` }),
   }
 })
@@ -298,6 +352,14 @@ const highlightStyle = computed<CSSProperties>(() => ({
   overflow: 'hidden',
 }))
 
+/** 缩进标线层：与编辑区同度量，自身不滚（scrollTop 同步） */
+const guidesStyle = computed<CSSProperties>(() => ({
+  fontSize: `${fontSize.value}px`,
+  lineHeight: `${layoutMetrics.value.line}px`,
+  tabSize: indentWidth.value,
+  ['--senro-cb-line' as string]: `${layoutMetrics.value.line}px`,
+}))
+
 const {
   rootFocused,
   openMenu,
@@ -327,26 +389,43 @@ const {
   blockTitle,
 })
 
+function clearLineFolds() {
+  if (!foldedStarts.value.size) return false
+  foldedStarts.value = new Set()
+  return true
+}
+
+function toggleLineFold(lineIndex: number) {
+  if (!foldEndsByStart.value.has(lineIndex)) return
+  const next = new Set(foldedStarts.value)
+  if (next.has(lineIndex)) next.delete(lineIndex)
+  else next.add(lineIndex)
+  foldedStarts.value = next
+}
+
 const {
   gutterRef,
   editorRef,
   highlightRef,
+  guidesRef,
   handleScroll,
   handleEditorInput,
   handlePaste,
   handleKeydown,
+  handleEditorFocus,
   handleAutoIndent,
 } = useCodeBlockEditor({
   getCode: () => code.value || '',
   setCode: (value) => {
     code.value = value
   },
-  modelValue: toRef(props, 'modelValue'),
+  displayValue: viewCode,
   readonly: toRef(props, 'readonly'),
   disabled: toRef(props, 'disabled'),
   indentMode,
   indentWidth,
   highlightActive,
+  beforeUserEdit: clearLineFolds,
 })
 
 function handleTitleInput(event: Event) {
@@ -446,23 +525,29 @@ function onAutoIndent() {
       v-model:gutter-ref="gutterRef"
       v-model:highlight-ref="highlightRef"
       v-model:editor-ref="editorRef"
+      v-model:guides-ref="guidesRef"
       :collapsed="collapsed"
       :body-style="bodyStyle"
+      :show-gutter="showGutter"
       :show-line-numbers="showLineNumbers"
-      :line-numbers="lineNumbers"
+      :gutter-rows="gutterRows"
       :highlight-active="highlightActive"
       :word-wrap="wordWrap"
       :highlight-style="highlightStyle"
       :highlighted-html="highlightedHtml"
-      :code="code"
+      :code="viewCode"
       :readonly="readonly"
       :disabled="disabled"
       :editor-style="editorStyle"
+      :guides-style="guidesStyle"
+      :indent-width="indentWidth"
       :placeholder="placeholder"
       @editor-input="handleEditorInput"
+      @editor-focus="handleEditorFocus"
       @scroll="handleScroll"
       @keydown="handleKeydown"
       @paste="handlePaste"
+      @toggle-line-fold="toggleLineFold"
     />
 
     <CodeBlockPanels

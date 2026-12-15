@@ -4,6 +4,7 @@
   --senro-cb-fg: var(--title);
   --senro-cb-muted: var(--secondary-text);
   --senro-cb-gutter: var(--secondary-text);
+  --senro-cb-guide: color-mix(in srgb, var(--senro-cb-gutter) 42%, transparent);
   --senro-cb-header-bg: var(--surface-secondary);
   --senro-cb-border: var(--border);
   /* 标题栏控件悬停底：浅色半透明黑 / 深色主题覆盖为半透明白 */
@@ -416,21 +417,88 @@
   box-sizing: border-box;
   min-width: var(--size-36);
   height: 100%;
-  padding: var(--size-10) var(--size-8);
+  padding: var(--size-10) 0 var(--size-10) var(--size-6);
   overflow: hidden;
   color: var(--senro-cb-gutter);
   font-family: var(--font-mono);
   font-size: inherit;
   line-height: inherit;
-  text-align: right;
   user-select: none;
   border-right: var(--border-1) solid transparent;
+
+  &.is-numbers-hidden {
+    min-width: var(--size-20);
+  }
+}
+
+.senro-code-block__gutter-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  min-height: var(--senro-cb-line, 1.55em);
+  height: var(--senro-cb-line, 1.55em);
+  line-height: inherit;
 }
 
 .senro-code-block__line-no {
   display: block;
+  flex: 1;
+  min-width: var(--size-20);
+  padding-right: var(--size-2);
   font-size: inherit;
   line-height: inherit;
+  text-align: right;
+}
+
+.senro-code-block__line-fold,
+.senro-code-block__line-fold-slot {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--size-16);
+  height: var(--size-16);
+  margin: 0;
+  padding: 0;
+}
+
+.senro-code-block__line-fold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-xs, 2px);
+  background: transparent;
+  color: var(--senro-cb-gutter);
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    color var(--dur-fast, 0.2s) var(--ease-apple, ease),
+    background var(--dur-fast, 0.2s) var(--ease-apple, ease),
+    opacity var(--dur-fast, 0.2s) var(--ease-apple, ease),
+    transform var(--dur-fast, 0.2s) var(--ease-apple, ease);
+
+  svg {
+    display: block;
+    transform: rotate(0deg);
+    transition: transform var(--dur-fast, 0.2s) var(--ease-apple, ease);
+  }
+
+  &.is-folded svg {
+    transform: rotate(-90deg);
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: var(--senro-cb-fg);
+    background: var(--senro-cb-control-hover);
+    outline: none;
+  }
+}
+
+.senro-code-block__line-fold-slot {
+  display: inline-block;
+  pointer-events: none;
 }
 
 .senro-code-block__code-pane {
@@ -441,10 +509,42 @@
   overflow: hidden;
 }
 
-.senro-code-block__highlight {
+.senro-code-block__guides {
   position: absolute;
   inset: 0;
   z-index: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--size-10) var(--size-12);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+  tab-size: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.senro-code-block__guide-row {
+  position: relative;
+  height: var(--senro-cb-line, 1.55em);
+  line-height: inherit;
+}
+
+.senro-code-block__guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--senro-cb-guide);
+  pointer-events: none;
+}
+
+.senro-code-block__highlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   box-sizing: border-box;
   margin: 0;
   padding: var(--size-10) var(--size-12);
@@ -520,7 +620,7 @@
 
 .senro-code-block__editor {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
