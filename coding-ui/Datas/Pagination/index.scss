@@ -28,8 +28,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--size-30);
-  height: var(--size-30);
+  width: var(--size-24);
+  height: var(--size-24);
   padding: 0;
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
@@ -74,13 +74,13 @@
   width: 108px;
 }
 
-/* ===== 精简：仅翻页一体框 `< 1 / 11 >` ===== */
+/* ===== 精简：仅翻页一体框 `< 1 / 11 >`（高 24 / 字 12） ===== */
 .senro-pagination--simple {
   gap: 0;
 
   .senro-pagination__nav {
     gap: 0;
-    height: var(--size-30);
+    height: var(--size-24);
     border: var(--solid);
     border-radius: var(--radius-md);
     background: var(--surface);
@@ -88,7 +88,7 @@
   }
 
   .senro-pagination__btn {
-    width: var(--size-30);
+    width: var(--size-24);
     height: 100%;
     border: none;
     border-radius: 0;
@@ -108,5 +108,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: var(--fs-12);
+    line-height: var(--lh-20);
   }
 }

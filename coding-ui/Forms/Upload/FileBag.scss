@@ -179,16 +179,17 @@
   padding: var(--size-12) 28px;
   border-radius: 15px 255px 15px 225px / 255px 15px 225px 15px;
   box-shadow: none;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* 悬停仅变色，不位移、不缩放 */
+  transform: none;
+  transition: background-color 0.2s ease;
   z-index: 3;
 }
 
 .btn-text {
   font-size: var(--fs-16);
-  color: var(--ink-color);
+  color: var(--white);
   letter-spacing: var(--border-1);
-  text-shadow: 2px 2px 0 var(--surface);
-  transition: all 0.3s ease;
+  text-shadow: 2px 2px 0 var(--ink-shadow);
 }
 
 .doodle-decor {
@@ -264,13 +265,8 @@
 
 .doodle-upload-container:hover .doodle-btn {
   background: var(--btn-hover);
-  transform: scale(1.08) rotate(-3deg) translateY(-4px);
+  transform: none;
   box-shadow: none;
-}
-
-.doodle-upload-container:hover .btn-text {
-  color: var(--white);
-  text-shadow: 2px 2px 0 var(--ink-shadow);
 }
 
 .doodle-upload-container:hover .doodle-decor {
@@ -290,7 +286,7 @@
 }
 
 .doodle-upload-container:active .doodle-btn {
-  transform: scale(0.95);
+  transform: none;
   box-shadow: none;
 }
 
@@ -361,25 +357,4 @@
 
 .files-echo__remove {
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-xs);
-  background: none;
-  color: var(--ink-color);
-  cursor: pointer;
-
-  svg {
-    width: var(--size-14);
-    height: var(--size-14);
-  }
-
-  &:hover:not(:disabled) {
-    color: var(--error);
-    background: color-mix(in srgb, var(--error) 12%, transparent);
-  }
 }

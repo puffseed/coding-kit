@@ -5,7 +5,7 @@
   - 视图层级：日视图 ⇄ 月视图（第一次触发切换）⇄ 年视图（第二次触发切换），层级头可逐级回退
   - 悬停：日格浅色圆形底反馈；选中日为主色圆形；今日描边标识
   - 交互：面板 Teleport 到 body（fixed 定位，空间不足自动上翻、横向收拢）；
-    外部点击 / Esc 关闭；底部自绘时 / 分列选择（非原生 time，避免浏览器粗黑焦点框），清除 / 今天快捷操作
+    外部点击 / Esc 关闭；底部时间以悬浮框选择时 / 分（默认展示当前系统时间），清除 / 今天快捷操作
   - 滚轮：悬停面板头部（年月行）上下滚动步进年份——上滚上一年 / 下滚下一年
     （年视图步进十年段）；日 / 月视图跨年时视图联动
   - 值格式：YYYY-MM-DDTHH:mm（datetime-local 标准值，可直接 new Date(value) 解析）
@@ -292,14 +292,21 @@ type PanelMode = 'day' | 'month' | 'year'
 
 const open = ref(false)
 const mode = ref<PanelMode>('day')
+/** 时间悬浮框开合（仅 datetime） */
+const timeOpen = ref(false)
 /** 日 / 月视图锚点年月（月：0-11） */
 const viewYear = ref(2000)
 const viewMonth = ref(0)
 /** 年视图十年段起点（如 2020 表示 2020 - 2029） */
 const decadeStart = ref(2020)
+/** 无绑定时的草稿时 / 分（默认跟系统时刻） */
+const draftHour = ref<number | null>(null)
+const draftMinute = ref<number | null>(null)
 
 const rootRef = ref<HTMLElement | null>(null)
 const panelRef = ref<HTMLElement | null>(null)
+const timeTriggerRef = ref<HTMLElement | null>(null)
+const timePopoverRef = ref<HTMLElement | null>(null)
 const panelStyle = ref<Record<string, string>>({})
 
 /* ===== 触发器展示 ===== */
@@ -351,19 +358,29 @@ function syncViewFromValue() {
   decadeStart.value = Math.floor(viewYear.value / 10) * 10
 }
 
+function syncDraftTimeFromNow() {
+  const now = new Date()
+  draftHour.value = now.getHours()
+  draftMinute.value = now.getMinutes()
+}
+
 async function openPanel() {
   if (props.disabled || open.value) return
   syncViewFromValue()
+  if (props.type === 'datetime' && !(props.modelValue && props.modelValue.includes('T'))) {
+    syncDraftTimeFromNow()
+  }
   // 年月类型：直入月视图（选中即提交）
   mode.value = props.type === 'month' ? 'month' : 'day'
+  timeOpen.value = false
   open.value = true
   await nextTick()
   placePanel()
-  if (props.type === 'datetime') scrollTimeIntoView()
 }
 
 function closePanel() {
   open.value = false
+  timeOpen.value = false
 }
 
 function togglePanel() {
@@ -378,6 +395,15 @@ function onDocPointerDown(event: PointerEvent) {
   if (rootRef.value?.contains(target)) return
   if (panelRef.value?.contains(target)) return
   closePanel()
+}
+
+/** 点在时间触发器 / 悬浮框外时收起时间框 */
+function onPanelPointerDown(event: PointerEvent) {
+  if (!timeOpen.value) return
+  const target = event.target as Node | null
+  if (timeTriggerRef.value?.contains(target)) return
+  if (timePopoverRef.value?.contains(target)) return
+  timeOpen.value = false
 }
 
 function onDocKeydown(event: KeyboardEvent) {
@@ -412,14 +438,17 @@ onBeforeUnmount(() => {
 
 /* ===== 取值辅助 ===== */
 
-/** 当前值的时间部分（HH:mm）；无值时回落到当前时刻 */
+const pad2 = (n: number) => String(n).padStart(2, '0')
+
+/** 当前值的时间部分（HH:mm）；无值时用草稿或当前系统时刻 */
 const timePart = computed(() => {
-  if (props.modelValue && props.modelValue.includes('T')) return props.modelValue.split('T')[1]
+  if (props.modelValue && props.modelValue.includes('T')) return props.modelValue.split('T')[1]!
   const now = new Date()
-  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+  const hour = draftHour.value ?? now.getHours()
+  const minute = draftMinute.value ?? now.getMinutes()
+  return `${pad2(hour)}:${pad2(minute)}`
 })
 
-const pad2 = (n: number) => String(n).padStart(2, '0')
 /** 日期键（YYYY-MM-DD），用于字符串比较 min / max 与选中态 */
 const dateKey = (y: number, m: number, d: number) => `${y}-${pad2(m + 1)}-${pad2(d)}`
 
@@ -622,8 +651,14 @@ const selectedMinute = computed(() => {
 })
 
 function commitTime(hour: number, minute: number) {
-  if (!props.modelValue) return
-  const value = `${props.modelValue.slice(0, 10)}T${pad2(hour)}:${pad2(minute)}`
+  draftHour.value = hour
+  draftMinute.value = minute
+  if (!props.modelValue || props.type !== 'datetime') return
+  const date = props.modelValue.includes('T')
+    ? props.modelValue.slice(0, 10)
+    : props.modelValue.slice(0, 10)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return
+  const value = `${date}T${pad2(hour)}:${pad2(minute)}`
   emit('update:modelValue', value)
   emit('change', value)
 }
@@ -636,10 +671,20 @@ function setMinute(minute: number) {
   commitTime(selectedHour.value, minute)
 }
 
-/** 打开面板后把选中时 / 分滚入可视区 */
+async function toggleTimePopover() {
+  if (props.disabled) return
+  timeOpen.value = !timeOpen.value
+  if (timeOpen.value) {
+    if (!(props.modelValue && props.modelValue.includes('T'))) syncDraftTimeFromNow()
+    await nextTick()
+    scrollTimeIntoView()
+  }
+}
+
+/** 时间悬浮框打开后把选中时 / 分滚入可视区 */
 function scrollTimeIntoView() {
   void nextTick(() => {
-    panelRef.value
+    timePopoverRef.value
       ?.querySelectorAll('.senro-datetime-panel__time-col')
       .forEach((col) => {
         col
@@ -705,7 +750,7 @@ defineExpose({
         :style="panelStyle"
         role="dialog"
         :aria-label="ariaLabel"
-        @pointerdown.stop
+        @pointerdown.stop="onPanelPointerDown"
         @wheel.prevent="onPanelWheel"
       >
         <!-- 日视图 -->
@@ -824,43 +869,73 @@ defineExpose({
           </div>
         </template>
 
-        <!-- 底部：快捷操作（datetime 自绘时/分列；date 仅清除 / 今天；年月类型无底部） -->
+        <!-- 底部：datetime 时间触发器（悬浮框选时/分，默认系统时刻）+ 清除 / 今天；date 仅清除 / 今天 -->
         <footer v-if="type !== 'month'" class="senro-datetime-panel__foot">
-          <div
-            v-if="type === 'datetime'"
-            class="senro-datetime-panel__time"
-            role="group"
-            aria-label="选择时间"
-          >
-            <div class="senro-datetime-panel__time-col" role="listbox" aria-label="时">
-              <button
-                v-for="hour in HOUR_OPTIONS"
-                :key="`h-${hour}`"
-                type="button"
-                role="option"
-                class="senro-datetime-panel__time-item"
-                :class="{ 'senro-datetime-panel__time-item--selected': hour === selectedHour }"
-                :aria-selected="hour === selectedHour"
-                :disabled="disabled"
-                @click="setHour(hour)"
-              >
-                {{ pad2(hour) }}
-              </button>
-            </div>
-            <div class="senro-datetime-panel__time-col" role="listbox" aria-label="分">
-              <button
-                v-for="minute in MINUTE_OPTIONS"
-                :key="`m-${minute}`"
-                type="button"
-                role="option"
-                class="senro-datetime-panel__time-item"
-                :class="{ 'senro-datetime-panel__time-item--selected': minute === selectedMinute }"
-                :aria-selected="minute === selectedMinute"
-                :disabled="disabled"
-                @click="setMinute(minute)"
-              >
-                {{ pad2(minute) }}
-              </button>
+          <div v-if="type === 'datetime'" class="senro-datetime-panel__time-wrap">
+            <button
+              ref="timeTriggerRef"
+              type="button"
+              class="senro-datetime-panel__time-trigger"
+              :class="{ 'is-open': timeOpen }"
+              :disabled="disabled"
+              aria-haspopup="dialog"
+              :aria-expanded="timeOpen"
+              aria-label="选择时间"
+              @click="toggleTimePopover"
+            >
+              <span>{{ timePart }}</span>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                <path
+                  d="M4 6.2 8 10l4-3.8"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div
+              v-if="timeOpen"
+              ref="timePopoverRef"
+              class="senro-datetime-panel__time-pop"
+              role="dialog"
+              aria-label="选择时分"
+              @pointerdown.stop
+              @wheel.stop
+            >
+              <div class="senro-datetime-panel__time" role="group" aria-label="选择时间">
+                <div class="senro-datetime-panel__time-col" role="listbox" aria-label="时">
+                  <button
+                    v-for="hour in HOUR_OPTIONS"
+                    :key="`h-${hour}`"
+                    type="button"
+                    role="option"
+                    class="senro-datetime-panel__time-item"
+                    :class="{ 'senro-datetime-panel__time-item--selected': hour === selectedHour }"
+                    :aria-selected="hour === selectedHour"
+                    :disabled="disabled"
+                    @click="setHour(hour)"
+                  >
+                    {{ pad2(hour) }}
+                  </button>
+                </div>
+                <div class="senro-datetime-panel__time-col" role="listbox" aria-label="分">
+                  <button
+                    v-for="minute in MINUTE_OPTIONS"
+                    :key="`m-${minute}`"
+                    type="button"
+                    role="option"
+                    class="senro-datetime-panel__time-item"
+                    :class="{ 'senro-datetime-panel__time-item--selected': minute === selectedMinute }"
+                    :aria-selected="minute === selectedMinute"
+                    :disabled="disabled"
+                    @click="setMinute(minute)"
+                  >
+                    {{ pad2(minute) }}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
           <span class="senro-datetime-panel__foot-space" />

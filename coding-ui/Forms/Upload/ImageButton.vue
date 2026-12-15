@@ -1,17 +1,24 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { StyleValue } from 'vue'
-import Button from '../../Basics/Button/index.vue'
+import type { UploadPreviewShape } from './types'
 
-const props = defineProps<{
-  files: File[]
-  disabled?: boolean
-  placeholder?: string
-  acceptLabel?: string
-  previewBoxStyle?: StyleValue
-  resolvedAria: string
-  acceptAttr: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    files: File[]
+    disabled?: boolean
+    placeholder?: string
+    acceptLabel?: string
+    previewBoxStyle?: StyleValue
+    /** 预览框形状：rounded 圆角 / circle 圆形 */
+    previewShape?: UploadPreviewShape
+    resolvedAria: string
+    acceptAttr: string
+  }>(),
+  {
+    previewShape: 'rounded',
+  },
+)
 
 const emit = defineEmits<{
   'add-files': [FileList | File[] | null]
@@ -86,7 +93,11 @@ onBeforeUnmount(() => {
     class="senro-files-upload senro-files-upload--image-btn"
     :class="{ 'senro-files-upload--disabled': disabled }"
   >
-    <span class="senro-image-btn__preview" :style="previewBoxStyle">
+    <span
+      class="senro-image-btn__preview"
+      :class="`senro-image-btn__preview--${previewShape}`"
+      :style="previewBoxStyle"
+    >
       <img
         v-if="showButtonPreview"
         :src="buttonPreviewUrl"
@@ -94,17 +105,19 @@ onBeforeUnmount(() => {
         @error="onPreviewError"
       />
       <span v-else class="senro-image-btn__placeholder">{{ placeholder }}</span>
+      <button
+        v-if="showButtonPreview"
+        type="button"
+        class="senro-image-btn__remove"
+        aria-label="移除图片"
+        :disabled="disabled"
+        @click.stop="emit('clear')"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m7 7 10 10M17 7 7 17" />
+        </svg>
+      </button>
     </span>
-    <SeedButton
-      v-if="showButtonPreview"
-      type="danger"
-      size="small"
-      variant="pearl"
-      :disabled="disabled"
-      @click="emit('clear')"
-    >
-      移除
-    </SeedButton>
     <button
       type="button"
       class="senro-image-btn__trigger"

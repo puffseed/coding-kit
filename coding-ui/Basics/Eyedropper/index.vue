@@ -5,6 +5,7 @@
   - 交互：默认边框线 + 主要文字色；悬停边框与文字接入外观色（--primary）
   - 能力：Tooltip 提示、禁用态；取色成功派发 pick(hex)
   - 约定：具体写回色板由业务侧 @pick 接管；样式走站点 Token
+  - 提示层级：默认 z-index 3800（高于取色面板 3600，避免「屏幕取色」被遮挡）
 
   ========== 使用示例 ==========
   <SeedEyedropper @pick="applyHex" />
@@ -27,11 +28,14 @@ const props = withDefaults(
     label?: string
     /** 禁用 */
     disabled?: boolean
+    /** Tooltip 浮层层级（默认 3800，高于 ColorPicker 面板） */
+    tooltipZIndex?: number
   }>(),
   {
     size: 'default',
     label: '屏幕取色',
     disabled: false,
+    tooltipZIndex: 3800,
   },
 )
 
@@ -80,7 +84,7 @@ async function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <!-- Tooltip 置于按钮内包裹图形：根元素保持为按钮，attrs 透传行为不变 -->
-    <SeedTooltip :content="label" placement="top">
+    <SeedTooltip :content="label" placement="top" :z-index="tooltipZIndex">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M15.75 3.75 20.25 8.25 8.25 20.25H3.75v-4.5l12-12zM12.75 6.75l4.5 4.5"

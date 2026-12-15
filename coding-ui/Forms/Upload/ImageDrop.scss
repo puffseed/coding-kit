@@ -103,6 +103,13 @@
   flex-direction: column;
   width: var(--size-72, 72px);
   gap: var(--size-4);
+
+  /* 删除钮默认隐藏，悬停 / 键盘聚焦时显示 */
+  &:hover .senro-image-echo__remove,
+  &:focus-within .senro-image-echo__remove {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .senro-image-echo__thumb {
@@ -139,6 +146,9 @@
   background: var(--surface);
   color: var(--main-text);
   cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
 
   svg {
     width: var(--size-12);

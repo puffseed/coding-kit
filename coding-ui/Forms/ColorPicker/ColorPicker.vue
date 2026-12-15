@@ -544,6 +544,7 @@ onBeforeUnmount(() => {
         ref="triggerRef"
         type="button"
         class="senro-color-picker__swatch"
+        :class="{ 'senro-color-picker__swatch--gradient': isGradient }"
         :style="{ ...swatchStyle, width: `${size}px`, height: `${size}px` }"
         :disabled="disabled"
         :aria-label="ariaLabel"

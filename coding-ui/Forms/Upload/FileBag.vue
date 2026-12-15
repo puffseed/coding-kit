@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Tag from '../../Datas/Tag/index.vue'
+import Button from '../../Basics/Button/index.vue'
 
 const props = defineProps<{
   files: File[]
@@ -145,17 +146,22 @@ function onDrop(event: DragEvent) {
         <SeedTag class="files-echo__kind" type="primary" effect="dark" round>{{ kindLabel(file.name) }}</SeedTag>
         <span class="files-echo__name" :title="file.name">{{ file.name }}</span>
         <span class="files-echo__size">{{ formatSize(file.size) }}</span>
-        <button
-          type="button"
+        <SeedButton
+          type="danger"
+          category="circle"
+          size="small"
+          variant="plain"
           class="files-echo__remove"
           aria-label="移除文件"
           :disabled="disabled"
           @click.stop="emit('remove', index)"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="m7 7 10 10M17 7 7 17" />
-          </svg>
-        </button>
+          <template #icon>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </template>
+        </SeedButton>
       </li>
     </ul>
   </div>

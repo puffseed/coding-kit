@@ -4,7 +4,7 @@
   - panel=gradient：渐变色预览块（翻转 / 旋转 90°）+ 节点；节点色用圆盘取色器
   - panel=switcher：顶栏可切换纯色 / 线性渐变（兼容旧色值组）
   - 色值文案：固定 HEX（色值 + %），无格式切换
-  - 屏幕取色：Basics/Eyedropper；色相 / 透明度轨道高度 8px
+  - 屏幕取色：Basics/Eyedropper；色相 / 透明度 / 渐变节点轨道高度 8px（滑钮 12px，按下可左右拖）
   - 草稿态：由父级 ColorPicker 在确认时提交
 -->
 <script setup lang="ts">
@@ -346,6 +346,15 @@ function onGradPointer(e: PointerEvent) {
   commitLinear(stops)
 }
 
+/** 节点滑钮按下：选中并进入左右拖动（与色相条交互一致） */
+function onGradThumbDown(index: number, e: PointerEvent) {
+  if (props.disabled) return
+  selectStop(index)
+  dragging = 'grad'
+  gradRef.value?.setPointerCapture(e.pointerId)
+  onGradPointer(e)
+}
+
 function bindDrag(kind: typeof dragging, handler: (e: PointerEvent) => void, e: PointerEvent) {
   if (props.disabled) return
   dragging = kind
@@ -582,33 +591,60 @@ const fillModeModel = computed({
             :key="index"
             class="senro-color-group__grad-thumb"
             :class="{ 'senro-color-group__grad-thumb--active': index === activeStop }"
-            :style="{ left: `${stop.position}%` }"
-            @pointerdown.stop="selectStop(index)"
+            :style="{ left: `${stop.position}%`, background: stop.color }"
+            @pointerdown.stop="onGradThumbDown(index, $event)"
           />
         </div>
-        <button type="button" class="senro-color-group__icon-btn" aria-label="翻转渐变" :disabled="disabled" @click="reverseStops">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M3 5h8M9 2l3 3-3 3M13 11H5M7 8l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-        <button type="button" class="senro-color-group__icon-btn" aria-label="旋转90度" :disabled="disabled" @click="rotateStops90">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M3 8a5 5 0 0 1 8.5-3.5M13 3v3.5H9.5M13 8a5 5 0 0 1-8.5 3.5M3 13v-3.5H6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-        <button type="button" class="senro-color-group__icon-btn" aria-label="重置渐变" :disabled="disabled" @click="resetStops">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M4 4h8v8H4zM6 6h4v4H6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-          </svg>
-        </button>
+        <SeedButton
+          type="secondary"
+          category="rounded"
+          size="small"
+          aria-label="翻转渐变"
+          :disabled="disabled"
+          @click="reverseStops"
+        >
+          <template #icon>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M3 5h8M9 2l3 3-3 3M13 11H5M7 8l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </template>
+        </SeedButton>
+        <SeedButton
+          type="secondary"
+          category="rounded"
+          size="small"
+          aria-label="旋转90度"
+          :disabled="disabled"
+          @click="rotateStops90"
+        >
+          <template #icon>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M3 8a5 5 0 0 1 8.5-3.5M13 3v3.5H9.5M13 8a5 5 0 0 1-8.5 3.5M3 13v-3.5H6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </template>
+        </SeedButton>
+        <SeedButton
+          type="secondary"
+          category="rounded"
+          size="small"
+          aria-label="重置渐变"
+          :disabled="disabled"
+          @click="resetStops"
+        >
+          <template #icon>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M4 4h8v8H4zM6 6h4v4H6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            </svg>
+          </template>
+        </SeedButton>
       </div>
     </div>
 
     <!-- 纯色：吸管 + 色相 + 透明度 -->
     <template v-if="fillMode === 'solid'">
       <div class="senro-color-group__sliders">
-        <!-- puffseed：吸管原子件；default 30×30 对齐图标钮规格 -->
-        <SeedEyedropper :disabled="disabled" @pick="applyEditColor" />
+        <!-- 吸管：small 24×24，对齐面板内紧凑控件 -->
+        <SeedEyedropper size="small" :disabled="disabled" @pick="applyEditColor" />
         <div class="senro-color-group__slider-col">
           <div
             ref="hueRef"

@@ -228,11 +228,67 @@
 /* ===== 底部 ===== */
 .senro-datetime-panel__foot {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--size-8);
   margin-top: var(--size-8);
   padding-top: var(--size-8);
   border-top: var(--border-1) solid var(--separator);
+}
+
+/* 时间触发器 + 悬浮框 */
+.senro-datetime-panel__time-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.senro-datetime-panel__time-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4);
+  height: var(--size-28, 28px);
+  padding: 0 var(--size-10);
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--title);
+  font-family: inherit;
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+
+  &:hover:not(:disabled),
+  &.is-open {
+    border-color: var(--primary-border);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.senro-datetime-panel__time-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--size-6));
+  z-index: 2;
+  padding: var(--size-8);
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
 }
 
 /* 自绘时 / 分列：替代原生 type=time，避免浏览器粗黑焦点框 */
@@ -247,7 +303,7 @@
   flex-direction: column;
   gap: var(--size-4);
   width: var(--size-36);
-  max-height: calc(var(--size-24) * 4 + var(--size-4) * 3);
+  max-height: calc(var(--size-24) * 5 + var(--size-4) * 4);
   overflow-y: auto;
   scrollbar-width: thin;
 }

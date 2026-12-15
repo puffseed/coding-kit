@@ -6,23 +6,25 @@
   - 图片上传 variant：
     · dropzone — 拖拽区（如图）+ 下方图片回显列表
     · button   — 轻量按钮形态（预览框「未上传」+ 圆形上传按钮）
+  - 轻量按钮 preview-shape：rounded 圆角（缺省）/ circle 圆形
   - 能力：点击 / 拖拽录入、类型与体积校验、回显与移除；上传动作由业务侧执行
   - 用法：v-model 绑定 File[]；校验失败经 @error 抛文案
 
   ========== 使用示例 ==========
   <SeedUpload type="image" v-model="images" multiple />
   <SeedUpload type="image" variant="button" v-model="icon" accept-label="上传图标" />
+  <SeedUpload type="image" variant="button" preview-shape="circle" v-model="avatar" />
   <SeedUpload type="file" v-model="files" />
 -->
 <script lang="ts">
-export type { UploadType, UploadVariant } from './types'
+export type { UploadType, UploadVariant, UploadPreviewShape } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'SeedUpload' })
 
 import { computed } from 'vue'
-import type { UploadType, UploadVariant } from './types'
+import type { UploadType, UploadVariant, UploadPreviewShape } from './types'
 import ImageDrop from './ImageDrop.vue'
 import ImageButton from './ImageButton.vue'
 import FileBag from './FileBag.vue'
@@ -59,6 +61,8 @@ const props = withDefaults(
     placeholder?: string
     /** 轻量按钮：预览框边长（CSS 值） */
     previewSize?: string
+    /** 轻量按钮：预览框形状 rounded 圆角（缺省）/ circle 圆形 */
+    previewShape?: UploadPreviewShape
   }>(),
   {
     type: 'file',
@@ -75,6 +79,7 @@ const props = withDefaults(
     ariaLabel: '',
     placeholder: '未上传',
     previewSize: '',
+    previewShape: 'rounded',
   },
 )
 
@@ -246,6 +251,7 @@ function kindLabel(name: string): string {
     :placeholder="placeholder"
     :accept-label="acceptLabel"
     :preview-box-style="previewBoxStyle"
+    :preview-shape="previewShape"
     :resolved-aria="resolvedAria"
     :accept-attr="acceptAttr"
     @add-files="addFiles"

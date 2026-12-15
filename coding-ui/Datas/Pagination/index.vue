@@ -134,6 +134,7 @@ function onSizeChange(value: string): void {
     <!-- 每页数量（精简类型不展示；向上展开避免贴底被裁） -->
     <div v-if="!isSimple" class="senro-pagination__size">
       <SeedSelect
+        size="small"
         placement="top"
         :model-value="String(pageSize)"
         :options="sizeOptions"
