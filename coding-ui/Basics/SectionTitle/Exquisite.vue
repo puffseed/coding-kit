@@ -36,12 +36,12 @@ const indexText = computed(() => {
 </script>
 
 <template>
-  <!-- 一级：序号水印 + 主副标题 + 底色条 + 右侧双圆 -->
+  <!-- 一级：序号水印 + 主副标题 + 底色条；双圆：居左在右、居右在左、居中不显示 -->
   <div v-if="level === 1" class="senro-st-exq senro-st-exq--l1" :class="`senro-st-exq--${align}`">
     <span v-if="indexText" class="senro-st-exq__index" aria-hidden="true">{{ indexText }}</span>
     <div class="senro-st-exq__l1-main">
       <span class="senro-st-exq__text">{{ title }}</span>
-      <span class="senro-st-exq__duo" aria-hidden="true">
+      <span v-if="align !== 'center'" class="senro-st-exq__duo" aria-hidden="true">
         <span class="senro-st-exq__duo-fill" />
         <span class="senro-st-exq__duo-ring" />
       </span>

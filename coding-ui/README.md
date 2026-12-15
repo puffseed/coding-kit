@@ -135,7 +135,7 @@ coding-ui/
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页+每页档位 / `simple` 精简翻页一体框 |
 | `ProgressBar` | 进度条。`type`：line / circle / dashboard；线形支持外置百分比 / `text-inside` 内显、`striped`、`color`、`status` |
 | `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
-| `Table` | 数据表。columns 列配置 + data 驱动，单元格插槽（插槽名 = 列 key）兜底渲染字段值，内置空态（Empty 紧凑形态）、`dense` 紧凑密度、可选 `sortable` 行拖拽（`@row-drop`）、窄屏横向滚动兜底 |
+| `Table` | 数据表。`type`：`bordered` 带边框（默认）/ `zebra` 斑马纹（仅表体行，表头不着色）；行悬停高亮；可选 `selectable` 多选（`v-model:selected`）；单元格插槽；`dense`；可选 `sortable`（`@row-drop`） |
 | `LayoutSwitch` | 布局切换。表格 / 卡片小图标组 + Tooltip，`v-model` 绑定 `table` \| `card`（默认表格）；仅 ≥1025px 显示，窄屏业务强制卡片 |
 | `Empty` | 缺省页。暂无数据空态（图标插画 + 描述文案 + 附加内容插槽）；`compact` 紧凑态用于表格单元格 / 卡片内嵌 |
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
@@ -145,6 +145,9 @@ coding-ui/
 | `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
 | `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon` / `#icon`；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
+| `Banner` | 横幅。标题 + 可选描述 / 按钮 / 图标；`icon` 支持阿里 iconfont 或 png/jpeg/webp/svg；`icon-position` 默认 right；`items`（≥2）轮播（`autoplay` / `interval` / `show-dots` / `show-arrows` 悬停显隐 / `pause-on-hover` / `v-model:index`）；`#icon` / `#action` 插槽优先 |
+| `ColorCard` | 颜色卡预览。横向色块条 · 悬停放大（邻项联动）· 点击复制色值；`colors` 可传色值或 `{ color, label }` |
+| `Terminal` | 终端设备框。`type`：`mobile`（仅竖版）/ `tablet`（竖·横）/ `web`（仅横版）；`orientation` 控制平板方向；默认插槽为屏幕内容；网页端 `animate` 开合动画（默认关） |
 | `Avatar` | 头像。circle/square · size default(--size-30)/large(--size-100) · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)`；预览含叠放头像组（+N） |
 
 ### FilePre · 文件预览
@@ -171,12 +174,12 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Tabbar` | 贴底导航。图标上 / 文案下；`featured` 中心凸起主操作；选中经 `@change`；桌面端（≥1025px）自动隐藏 |
+| `Tabbar` | 贴底导航。默认仅图标；可选 `label` 呈上图标、下文字；`featured` 中心凸起；选中经 `@change`；桌面 ≥1025px 自动隐藏 |
 | `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
-| `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip`；`v-model` 绑定 name |
+| `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### Notices · 反馈提示

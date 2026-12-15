@@ -23,6 +23,7 @@ import SeedAppearanceThemeDialog from './Others/Appearances/AppearanceThemeDialo
 import SeedAvatar from './Datas/Avatar/index.vue'
 import SeedBackToTop from './Others/BackToTop/index.vue'
 import SeedBadge from './Datas/Badge/index.vue'
+import SeedBanner from './Datas/Banner/index.vue'
 import SeedBlurWipe from './Animation/BlurWipe/index.vue'
 import SeedBoard from './Notices/Board/index.vue'
 import SeedBreadcrumb from './Navigations/Breadcrumb/index.vue'
@@ -37,6 +38,7 @@ import SeedClickPop from './Basics/ClickPop/index.vue'
 import SeedClock from './Others/Clock/index.vue'
 import SeedCloseIcon from './Basics/CloseIcon/index.vue'
 import SeedCodeBlock from './Datas/CodeBlock/index.vue'
+import SeedColorCard from './Datas/ColorCard/index.vue'
 import SeedColorGroup from './Forms/ColorGroup/ColorGroup.vue'
 import SeedColorPicker from './Forms/ColorPicker/ColorPicker.vue'
 import SeedConfirmBox from './Notices/ConfirmBox/index.vue'
@@ -101,6 +103,7 @@ import SeedTabbar from './Navigations/Tabbar/index.vue'
 import SeedTable from './Datas/Table/index.vue'
 import SeedTabs from './Navigations/Tabs/index.vue'
 import SeedTag from './Datas/Tag/index.vue'
+import SeedTerminal from './Datas/Terminal/index.vue'
 import SeedTextarea from './Forms/Textarea/index.vue'
 import SeedTextPre from './FilePreview/TextPre/index.vue'
 import SeedTime from './ConceptualEle/Time/index.vue'
@@ -120,6 +123,7 @@ const components = {
   SeedAvatar,
   SeedBackToTop,
   SeedBadge,
+  SeedBanner,
   SeedBlurWipe,
   SeedBoard,
   SeedBreadcrumb,
@@ -134,6 +138,7 @@ const components = {
   SeedClock,
   SeedCloseIcon,
   SeedCodeBlock,
+  SeedColorCard,
   SeedColorGroup,
   SeedColorPicker,
   SeedConfirmBox,
@@ -198,6 +203,7 @@ const components = {
   SeedTable,
   SeedTabs,
   SeedTag,
+  SeedTerminal,
   SeedTextarea,
   SeedTextPre,
   SeedTime,
@@ -244,6 +250,7 @@ export { default as SeedAppearanceThemeDialog } from './Others/Appearances/Appea
 export { default as SeedAvatar } from './Datas/Avatar/index.vue'
 export { default as SeedBackToTop } from './Others/BackToTop/index.vue'
 export { default as SeedBadge } from './Datas/Badge/index.vue'
+export { default as SeedBanner } from './Datas/Banner/index.vue'
 export { default as SeedBlurWipe } from './Animation/BlurWipe/index.vue'
 export { default as SeedBoard } from './Notices/Board/index.vue'
 export { default as SeedBreadcrumb } from './Navigations/Breadcrumb/index.vue'
@@ -258,6 +265,7 @@ export { default as SeedClickPop } from './Basics/ClickPop/index.vue'
 export { default as SeedClock } from './Others/Clock/index.vue'
 export { default as SeedCloseIcon } from './Basics/CloseIcon/index.vue'
 export { default as SeedCodeBlock } from './Datas/CodeBlock/index.vue'
+export { default as SeedColorCard } from './Datas/ColorCard/index.vue'
 export { default as SeedColorGroup } from './Forms/ColorGroup/ColorGroup.vue'
 export { default as SeedColorPicker } from './Forms/ColorPicker/ColorPicker.vue'
 export { default as SeedConfirmBox } from './Notices/ConfirmBox/index.vue'
@@ -322,6 +330,7 @@ export { default as SeedTabbar } from './Navigations/Tabbar/index.vue'
 export { default as SeedTable } from './Datas/Table/index.vue'
 export { default as SeedTabs } from './Navigations/Tabs/index.vue'
 export { default as SeedTag } from './Datas/Tag/index.vue'
+export { default as SeedTerminal } from './Datas/Terminal/index.vue'
 export { default as SeedTextarea } from './Forms/Textarea/index.vue'
 export { default as SeedTextPre } from './FilePreview/TextPre/index.vue'
 export { default as SeedTime } from './ConceptualEle/Time/index.vue'
@@ -358,3 +367,6 @@ export {
   isBrowserRoute,
   handleBrowserBack,
 } from './Datas/Browser/index.vue'
+export type { TerminalOrientation, TerminalType } from './Datas/Terminal/types'
+export type { TableColumn, TableType } from './Datas/Table/types'
+export type { BannerIconPosition, BannerItem } from './Datas/Banner/types'

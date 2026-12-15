@@ -1,3 +1,6 @@
+/** 表格类型：带边框（默认）/ 斑马纹 */
+export type TableType = 'bordered' | 'zebra'
+
 /** 表格列配置 */
 export interface TableColumn {
   /** 列标识（行数据字段名，同时也是单元格插槽名） */

@@ -95,10 +95,20 @@
 
     &.senro-st-exq--center {
       align-items: center;
+
+      /* 居中不展示右侧双圆装饰 */
+      .senro-st-exq__duo {
+        display: none;
+      }
     }
 
     &.senro-st-exq--right {
       align-items: flex-end;
+
+      /* 居右：双圆改到主标题左侧 */
+      .senro-st-exq__l1-main {
+        flex-direction: row-reverse;
+      }
     }
 
     .senro-st-exq__text {

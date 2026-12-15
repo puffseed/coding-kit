@@ -79,7 +79,7 @@ config({
 </script>
 
 <script setup lang="ts">
-import Tabs from '../../Navigations/Tabs/index.vue'
+import SeedTabs from '../../Navigations/Tabs/index.vue'
 defineOptions({ name: 'SeedMarkdown' })
 
 import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'

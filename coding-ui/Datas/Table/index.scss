@@ -1,9 +1,33 @@
-
 .senro-table {
   overflow-x: auto;
-  border: var(--border-1) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
+}
+
+/* ===== type=bordered（默认）：外框 + 行底部分隔 ===== */
+.senro-table--bordered {
+  border: var(--border-1) solid var(--border);
+}
+
+/* ===== type=zebra：斑马纹仅作用于表体行，表头不着色 ===== */
+.senro-table--zebra {
+  border: var(--border-1) solid transparent;
+
+  .senro-table__inner thead th {
+    background: transparent;
+  }
+
+  .senro-table__inner tbody tr:nth-child(odd):not(.senro-table__row--empty) td {
+    background: var(--surface);
+  }
+
+  .senro-table__inner tbody tr:nth-child(even):not(.senro-table__row--empty) td {
+    background: var(--surface-secondary, var(--fill));
+  }
+
+  .senro-table__inner tbody tr:last-child td {
+    border-bottom: none;
+  }
 }
 
 .senro-table__inner {
@@ -19,6 +43,7 @@
     vertical-align: middle;
     border-bottom: var(--border-1) solid var(--separator);
     white-space: nowrap;
+    transition: background-color var(--dur-fast, 0.15s) var(--ease-apple, ease);
   }
 
   th {
@@ -28,9 +53,18 @@
     font-weight: 500;
   }
 
+  /* 悬停：仅表体数据行 */
+  tbody tr.senro-table__row:hover td {
+    background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  }
+
   tbody tr:last-child td {
     border-bottom: none;
   }
+}
+
+.senro-table--zebra .senro-table__inner tbody tr.senro-table__row:hover td {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface-secondary, var(--fill)));
 }
 
 .senro-table__cell--center {
@@ -49,12 +83,23 @@
   vertical-align: top;
 }
 
-/* 拖拽手柄列 */
+/* 多选列 / 拖拽手柄列 */
+.senro-table__check-cell,
 .senro-table__drag-cell {
   width: var(--size-32);
-  padding-left: var(--size-8);
+  padding-left: var(--size-10);
   padding-right: 0;
   vertical-align: middle;
+}
+
+.senro-table__check-cell {
+  :deep(.senro-checkbox) {
+    display: inline-flex;
+  }
+
+  :deep(.senro-checkbox__label) {
+    display: none;
+  }
 }
 
 .senro-table__drag-handle {
@@ -86,13 +131,27 @@
   box-shadow: inset 0 2px 0 var(--primary);
 }
 
+.senro-table__row--selected td {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.senro-table--zebra .senro-table__row--selected td {
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+.senro-table__row--selected:hover td {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+
 /* 紧凑密度：多列数据表 */
 .senro-table--dense .senro-table__inner {
   font-size: var(--fs-12);
   line-height: var(--lh-20);
 }
 
-/* 空态行：内边距交给 Empty 自身控制 */
+/* 空态行：内边距交给 Empty 自身控制；不参与斑马 / 悬停 */
+.senro-table__inner tbody tr.senro-table__row--empty td,
 .senro-table__inner tbody tr:last-child td[colspan] {
   padding: 0;
+  background: transparent !important;
 }

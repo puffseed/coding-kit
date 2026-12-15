@@ -258,44 +258,42 @@ defineExpose({ show, hide, toggle })
     </div>
 
     <Teleport to="body">
-      <Transition name="senro-dropdown-fade">
-        <div
-          v-if="open"
-          ref="panelRef"
-          class="senro-dropdown__panel"
-          :style="panelStyle"
-          role="menu"
-          :aria-label="ariaLabel"
-          @mouseenter="onPanelEnter"
-          @mouseleave="onPanelLeave"
-          @pointerdown.stop
-        >
-          <slot name="dropdown">
-            <template v-for="item in items" :key="item.key">
-              <div
-                v-if="item.divided"
-                class="senro-dropdown__divider"
-                role="separator"
-              />
-              <button
-                type="button"
-                class="senro-dropdown__item"
-                :class="{ 'senro-dropdown__item--disabled': item.disabled }"
-                role="menuitem"
-                :disabled="item.disabled"
-                @click="onCommand(item)"
-              >
-                <span v-if="item.icon" class="senro-dropdown__item-icon" aria-hidden="true">
-                  <component :is="item.icon" />
-                </span>
-                <slot name="item" :item="item">
-                  <span class="senro-dropdown__item-label">{{ item.label }}</span>
-                </slot>
-              </button>
-            </template>
-          </slot>
-        </div>
-      </Transition>
+      <div
+        v-if="open"
+        ref="panelRef"
+        class="senro-dropdown__panel"
+        :style="panelStyle"
+        role="menu"
+        :aria-label="ariaLabel"
+        @mouseenter="onPanelEnter"
+        @mouseleave="onPanelLeave"
+        @pointerdown.stop
+      >
+        <slot name="dropdown">
+          <template v-for="item in items" :key="item.key">
+            <div
+              v-if="item.divided"
+              class="senro-dropdown__divider"
+              role="separator"
+            />
+            <button
+              type="button"
+              class="senro-dropdown__item"
+              :class="{ 'senro-dropdown__item--disabled': item.disabled }"
+              role="menuitem"
+              :disabled="item.disabled"
+              @click="onCommand(item)"
+            >
+              <span v-if="item.icon" class="senro-dropdown__item-icon" aria-hidden="true">
+                <component :is="item.icon" />
+              </span>
+              <slot name="item" :item="item">
+                <span class="senro-dropdown__item-label">{{ item.label }}</span>
+              </slot>
+            </button>
+          </template>
+        </slot>
+      </div>
     </Teleport>
   </div>
 </template>

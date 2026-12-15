@@ -88,13 +88,16 @@
 | `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
 | `Pagination/` | 列表分页目录（`type` default / simple） | 总数 + 翻页 + 每页档位；simple 精简一体框 |
 | `ProgressBar` | 进度展示（line / circle / dashboard；text-inside 内显） | 线形默认右侧百分比；环形 / 仪表盘中心百分比 |
-| `Table` | 数据表格（columns 配置 + 插槽单元格） | 长文本列省略方案：列设百分比 `width` + 插槽内块级元素 `contain: inline-size` + ellipsis + Tooltip；`sortable` 行拖拽经 `@row-drop`；`wrap` 仅用于需换行列 |
+| `Table` | 数据表格（`bordered` / `zebra`；可选多选） | `type` 默认 bordered；zebra 仅表体；行悬停；`selectable` + `v-model:selected` 需 `row-key`；长文本列省略见组件文档；`sortable` 经 `@row-drop` |
+| `Banner` | 横幅（标题 + 可选描述 / 按钮 / 图标；可轮播） | `icon`：iconfont 或 png/jpeg/webp/svg；`items`≥2 轮播；`show-arrows` 悬停显隐上一页/下一页；`#icon` / `#action` 插槽优先 |
 | `LayoutSwitch` | 表格 / 卡片布局切换 | 仅 ≥1025px 显示；偏好持久化由业务接管（后端白名单需同步） |
 | `Empty` | 空态（整页 / 卡片 / 单元格内嵌 compact） | — |
 | `LazyLoad` | 大列表懒加载 | 首批建议约一屏；触底续载参数见组件文档头 |
 | `ActionBar` | 批量操作吸底栏（默认批量删除；`#actions` 自定义操作 + 有内容才显示竖线） | `title` 是 prop（非原生 title） |
 | `Browser` | 另开窗口页 | 业务仓先 `configureBrowser({ routes })` |
 | `CodeBlock` | 代码 / JSON 展示与编辑（`Datas/CodeBlock/`） | `mode=edit\|preview`；预览标题只读、不可切语言、无「更多」；`maxRows=0` 随内容撑满 |
+| `ColorCard` | 色板预览 / 一键复制色值 | `colors` 色值或 `{ color, label }`；悬停放大 · 点击复制 |
+| `Terminal` | 终端设备框（mobile / tablet / web） | mobile 仅竖版；tablet 竖/横；web 仅横版；默认插槽为屏幕内容；`animate` 控制笔记本开合（默认关） |
 | `DragSort` | 拖拽排序（armed / gate 模式） | 排序确认后落库由业务接管 |
 | `Category` | 分类管理弹窗骨架 | 新增分类管理弹窗优先复用 |
 | `Markdown` | Markdown 编辑 | — |
@@ -125,9 +128,9 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Tabbar` | 移动端底部标签栏 | 桌面自动隐藏；选中态业务接管 |
+| `Tabbar` | 移动端底部标签栏 | 默认仅图标；`label` 可选上图标下文字；桌面自动隐藏；选中态业务接管 |
 | `Dropdown` | 下拉菜单（基础 / hover·click） | `items` 或 `#dropdown`；`@command` |
-| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 禁用） | `variant=basic\|slider\|chip`；`v-model` 绑定 name；basic 白滑块（含 sub/dot）/ slider·chip 默认紧凑档；禁用、面板插槽 |
+| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | — |
 

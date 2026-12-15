@@ -1,9 +1,8 @@
 /** 尺寸：default 30px / small 24px */
 export type TabsSize = 'default' | 'small'
 
-/** 形态：基础 / 滑块 / 芯片 */
-
-export type TabsVariant = 'basic' | 'slider' | 'chip'
+/** 形态：基础 / 滑块 / 芯片 / 精美标签 */
+export type TabsVariant = 'basic' | 'slider' | 'chip' | 'exquisite'
 
 /** 切换项 */
 export interface TabItem {
