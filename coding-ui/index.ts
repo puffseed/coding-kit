@@ -370,3 +370,10 @@ export {
 export type { TerminalOrientation, TerminalType } from './Datas/Terminal/types'
 export type { TableColumn, TableType } from './Datas/Table/types'
 export type { BannerIconPosition, BannerItem } from './Datas/Banner/types'
+export type { CategoryItem, CategoryDraftItem } from './Datas/Category/types'
+export type {
+  DragSortDropEdge,
+  DragSortCanDrop,
+  DragSortMode,
+  DragSortAxis,
+} from './Datas/DragSort/types'

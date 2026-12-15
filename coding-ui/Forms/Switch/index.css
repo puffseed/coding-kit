@@ -1,6 +1,13 @@
+/* 套件外壳：不继承 .switch，仅作行内对齐 */
+.senro-switch-suite {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
 .switch {
   --switch-width: 46px;
-  --switch-height: var(--wh-20);
+  --switch-height: var(--size-20);
   --switch-checked-bg: var(--primary, #0071e3);
   --switch-checked-bg-hover: var(--primary-hover, #0071e3);
   --switch-offset: calc((var(--switch-height) - var(--circle-diameter)) / 2);
@@ -21,7 +28,7 @@
 
 .switch--small {
   --switch-width: 37px;
-  --switch-height: var(--wh-16);
+  --switch-height: var(--size-16);
   --circle-diameter: 12px;
   --icon-cross-size: 5px;
   --icon-checkmark-size: 8px;

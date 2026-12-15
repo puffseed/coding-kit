@@ -1,39 +1,38 @@
 <!--
   业务说明：coding-ui · 全局【拖拽排序】组件（原生 HTML5 DnD）
-  - 用途：列表项拖拽重排（技能行 / 分类行 / 作品卡片等同构场景）
+  - 用途：列表项拖拽重排（台词行 / 分类行 / 表格行 / 卡片等同构场景）
   - 三种模式：
     · handle — 仅手柄可拖（整项接收 drop），避免与行内输入选文冲突
     · armed  — 按住手柄后整项才 draggable（输入框友好）
     · gate   — 项常开 draggable，仅手柄武装后 dragstart 放行
-              （避免 :draggable 绑 armed 时第二次拖拽失灵）
-  - 约定：默认原地 splice 重排（保持对象引用，便于业务 Map 登记）；
-    autoReorder=false 时仅派发 drop，由业务接管落库 / 复杂落点
-  - canDrop：可选同组校验（如仅允许相同分类落点；不通过则不 preventDefault，浏览器拒绝落点）
-  - 样式：拖拽态 class 由业务按 slot 标志自行挂载；手柄样式亦由业务控制
-  - 插入线：全模式暴露 drop-edge（top/bottom/left/right），业务在悬停行按 edge 渲染插入指示线
-    （垂直列表：top=线上缘 before / bottom=线下缘 after）
+  - 插入线（indicator，默认开）：容器级单线 overlay，落在目标与相邻项实测间隙中点
+    （closestCenter：指针过垂直/水平中点翻侧；首尾无邻项时用 fallback 半间距）
+    · 开启时根节点改为真实 flex 盒（不可再 display:contents）
+    · 表格等须保留 contents 布局时传 :indicator="false"
+  - indicator-target：测内层卡片（如台词行 `.script-editor__row`），默认测 item 根
+  - 约定：默认原地 splice；autoReorder=false 时仅派发 drop
+  - 插槽仍暴露 drop-edge / drop-target，便于业务自定义高亮
 
   ========== 使用示例 ==========
-  <SeedDragSort v-model="list" mode="handle" @reorder="notify('顺序已调整')">
-    <template #default="{ item, index, itemAttrs, handleAttrs, dragging, dropTarget }">
-      <div v-bind="itemAttrs" :class="{ 'row--dragging': dragging, 'row--drop': dropTarget }">
+  <SeedDragSort v-model="list" mode="handle" axis="y" @reorder="notify('顺序已调整')">
+    <template #default="{ item, itemAttrs, handleAttrs, dragging }">
+      <div v-bind="itemAttrs" :class="{ 'row--dragging': dragging }">
         <span v-bind="handleAttrs" class="row__drag">⠿</span>
         <SeedInput v-model="item.name" />
       </div>
     </template>
   </SeedDragSort>
+  <SeedDragSort :model-value="rows" mode="handle" :indicator="false" :auto-reorder="false" @drop="onDrop" />
 -->
 <script lang="ts">
-export type { DragSortDropEdge, DragSortCanDrop } from './types'
+export type { DragSortDropEdge, DragSortCanDrop, DragSortMode, DragSortAxis } from './types'
 </script>
 
 <script setup lang="ts">
 defineOptions({ name: 'SeedDragSort' })
 
-
-import type { DragSortDropEdge, DragSortCanDrop } from './types'
-import { ref } from 'vue'
-
+import { computed, ref } from 'vue'
+import type { DragSortAxis, DragSortCanDrop, DragSortDropEdge, DragSortMode } from './types'
 
 const props = withDefaults(
   defineProps<{
@@ -45,7 +44,7 @@ const props = withDefaults(
      * - armed：手柄 mousedown 后整项 draggable
      * - gate：整项常开 draggable，手柄武装后 dragstart 才放行
      */
-    mode?: 'handle' | 'armed' | 'gate'
+    mode?: DragSortMode
     /** 禁用拖拽（如批量操作态） */
     disabled?: boolean
     /** 是否由组件自动 splice 重排；false 时仅派发 drop */
@@ -59,10 +58,24 @@ const props = withDefaults(
     /**
      * 落点方位轴向：
      * - xy（默认）：四边最近侧（适合网格 / 横纵混排）
-     * - y：仅按垂直中点判 top/bottom（纵向列表，避免贴左右缘时误判 left/right）
+     * - y：仅按垂直中点判 top/bottom（纵向列表）
      * - x：仅按水平中点判 left/right
      */
-    axis?: 'xy' | 'y' | 'x'
+    axis?: DragSortAxis
+    /**
+     * 是否显示插入指示线（默认 true）
+     * - true：根节点为 flex 定位盒 + 间隙中点单线
+     * - false：display:contents（表格行等场景必关）
+     */
+    indicator?: boolean
+    /** 指示线测量目标（CSS 选择器，相对 item 根）；空则测 item 自身 */
+    indicatorTarget?: string
+    /** 指示线起点内边距（纵轴=left / 横轴=top） */
+    indicatorInsetStart?: string
+    /** 指示线终点内边距（纵轴=right / 横轴=bottom） */
+    indicatorInsetEnd?: string
+    /** 首/尾无邻项时，指示线相对外缘的半间距（px） */
+    indicatorFallbackGap?: number
   }>(),
   {
     mode: 'armed',
@@ -72,6 +85,11 @@ const props = withDefaults(
     handleTitle: '拖拽排序',
     canDrop: null,
     axis: 'xy',
+    indicator: true,
+    indicatorTarget: '',
+    indicatorInsetStart: '',
+    indicatorInsetEnd: '',
+    indicatorFallbackGap: 10,
   },
 )
 
@@ -84,14 +102,38 @@ const emit = defineEmits<{
   drop: [payload: { from: number; to: number; edge: DragSortDropEdge | '' }]
 }>()
 
+const rootRef = ref<HTMLElement | null>(null)
 /** 手柄已武装的下标（armed / gate） */
 const armedIndex = ref(-1)
 /** 拖拽源下标 */
 const dragFrom = ref(-1)
 /** 悬停落点下标 */
 const dropOver = ref(-1)
-/** 落点方位（gate 模式） */
+/** 落点方位 */
 const dropEdge = ref<DragSortDropEdge | ''>('')
+/** 插入线偏移（相对根节点；<0 隐藏） */
+const indicatorOffset = ref(-1)
+
+const indicatorAxis = computed(() => (props.axis === 'x' ? 'x' : 'y'))
+
+const rootStyle = computed((): Record<string, string> | undefined => {
+  if (!props.indicator) return undefined
+  const style: Record<string, string> = {}
+  if (props.indicatorInsetStart) {
+    style['--senro-drag-indicator-inset-start'] = props.indicatorInsetStart
+  }
+  if (props.indicatorInsetEnd) {
+    style['--senro-drag-indicator-inset-end'] = props.indicatorInsetEnd
+  }
+  return Object.keys(style).length ? style : undefined
+})
+
+const indicatorStyle = computed((): Record<string, string> => {
+  if (indicatorAxis.value === 'x') {
+    return { left: `${indicatorOffset.value}px` }
+  }
+  return { top: `${indicatorOffset.value}px` }
+})
 
 function resolveKey(item: any, index: number): string | number {
   if (props.itemKey && item && typeof item === 'object' && props.itemKey in item) {
@@ -106,17 +148,16 @@ function clearDrag() {
   dragFrom.value = -1
   dropOver.value = -1
   dropEdge.value = ''
+  indicatorOffset.value = -1
 }
 
 function resolveDropEdge(event: DragEvent, el: HTMLElement): DragSortDropEdge {
   const rect = el.getBoundingClientRect()
   const x = event.clientX - rect.left
   const y = event.clientY - rect.top
-  // 纵向列表：只按垂直中点判定，避免宽卡片贴左右缘时误判为 left/right
   if (props.axis === 'y') {
     return y < rect.height / 2 ? 'top' : 'bottom'
   }
-  // 横向列表：只按水平中点判定
   if (props.axis === 'x') {
     return x < rect.width / 2 ? 'left' : 'right'
   }
@@ -139,12 +180,69 @@ function resolveInsertIndex(from: number, to: number, edge: DragSortDropEdge | '
   return Math.max(0, Math.min(props.modelValue.length, dest))
 }
 
+function queryItemEls(): HTMLElement[] {
+  const root = rootRef.value
+  if (!root) return []
+  return Array.from(root.querySelectorAll<HTMLElement>('[data-senro-drag-item]'))
+}
+
+function resolveMeasureEl(itemEl: HTMLElement): HTMLElement {
+  if (!props.indicatorTarget) return itemEl
+  return (itemEl.querySelector(props.indicatorTarget) as HTMLElement | null) || itemEl
+}
+
+/** 间隙中点插入线（对齐 ScriptLinesEditor closestCenter 策略） */
+function updateIndicator(event: DragEvent, toIndex: number, edge: DragSortDropEdge | '') {
+  if (!props.indicator || toIndex < 0 || !edge || dragFrom.value === toIndex) {
+    indicatorOffset.value = -1
+    return
+  }
+  const root = rootRef.value
+  const items = queryItemEls()
+  const itemEl = items[toIndex]
+  if (!root || !itemEl) {
+    indicatorOffset.value = -1
+    return
+  }
+  const targetEl = resolveMeasureEl(itemEl)
+  const targetRect = targetEl.getBoundingClientRect()
+  const gap = props.indicatorFallbackGap
+  const horizontal = edge === 'left' || edge === 'right'
+
+  let boundary: number
+  if (horizontal) {
+    if (edge === 'left') {
+      const prev = toIndex > 0 ? items[toIndex - 1] : null
+      const prevRect = prev ? resolveMeasureEl(prev).getBoundingClientRect() : null
+      boundary = prevRect ? (prevRect.right + targetRect.left) / 2 : targetRect.left - gap
+    } else {
+      const next = toIndex < items.length - 1 ? items[toIndex + 1] : null
+      const nextRect = next ? resolveMeasureEl(next).getBoundingClientRect() : null
+      boundary = nextRect ? (targetRect.right + nextRect.left) / 2 : targetRect.right + gap
+    }
+    const rootRect = root.getBoundingClientRect()
+    indicatorOffset.value = boundary - rootRect.left + root.scrollLeft
+    return
+  }
+
+  if (edge === 'top') {
+    const prev = toIndex > 0 ? items[toIndex - 1] : null
+    const prevRect = prev ? resolveMeasureEl(prev).getBoundingClientRect() : null
+    boundary = prevRect ? (prevRect.bottom + targetRect.top) / 2 : targetRect.top - gap
+  } else {
+    const next = toIndex < items.length - 1 ? items[toIndex + 1] : null
+    const nextRect = next ? resolveMeasureEl(next).getBoundingClientRect() : null
+    boundary = nextRect ? (targetRect.bottom + nextRect.top) / 2 : targetRect.bottom + gap
+  }
+  const rootRect = root.getBoundingClientRect()
+  indicatorOffset.value = boundary - rootRect.top + root.scrollTop
+}
+
 function onDragStart(index: number, event: DragEvent) {
   if (props.disabled) {
     event.preventDefault()
     return
   }
-  // gate：未武装则取消，避免误拖整项
   if (props.mode === 'gate' && armedIndex.value !== index) {
     event.preventDefault()
     return
@@ -156,7 +254,6 @@ function onDragStart(index: number, event: DragEvent) {
   }
 }
 
-/** 目标下标是否允许作为落点（同组 canDrop 等） */
 function acceptsDrop(toIndex: number): boolean {
   const from = dragFrom.value
   if (from < 0 || from === toIndex) return false
@@ -170,16 +267,30 @@ function acceptsDrop(toIndex: number): boolean {
 }
 
 function onDragOver(index: number, event: DragEvent) {
-  if (props.disabled || dragFrom.value < 0 || dragFrom.value === index) return
+  if (props.disabled || dragFrom.value < 0 || dragFrom.value === index) {
+    if (dragFrom.value === index) {
+      dropOver.value = -1
+      dropEdge.value = ''
+      indicatorOffset.value = -1
+    }
+    return
+  }
   if (!acceptsDrop(index)) {
     dropOver.value = -1
     dropEdge.value = ''
+    indicatorOffset.value = -1
     return
   }
   dropOver.value = index
-  // puffseed：全模式计算落点方位（top/bottom → 插入线显示在目标行上缘 / 下缘）
   const el = event.currentTarget
-  if (el instanceof HTMLElement) dropEdge.value = resolveDropEdge(event, el)
+  const measureHost = el instanceof HTMLElement ? el : null
+  const measureEl =
+    measureHost && props.indicatorTarget
+      ? (measureHost.querySelector(props.indicatorTarget) as HTMLElement | null) || measureHost
+      : measureHost
+  if (measureEl) dropEdge.value = resolveDropEdge(event, measureEl)
+  else dropEdge.value = ''
+  updateIndicator(event, index, dropEdge.value)
 }
 
 function onDrop(index: number) {
@@ -189,7 +300,6 @@ function onDrop(index: number) {
   clearDrag()
   if (props.disabled || from < 0 || from === index || !allowed) return
 
-  // puffseed：全模式统一按落点方位折算插入下标（上/左=目标前，下/右=目标后）
   const to = resolveInsertIndex(from, index, edge)
   if (from === to) return
 
@@ -198,7 +308,6 @@ function onDrop(index: number) {
     return
   }
 
-  // puffseed：原地 splice，保持元素引用（业务侧 Map 登记按引用映射）
   const list = props.modelValue
   const [moved] = list.splice(from, 1)
   list.splice(to, 0, moved)
@@ -215,10 +324,33 @@ function disarmIfIdle() {
   if (dragFrom.value < 0) armedIndex.value = -1
 }
 
+/** 根节点 dragover：统一从 data 项解析落点（含项内子节点冒泡） */
+function onRootDragOver(event: DragEvent) {
+  if (!props.indicator || props.disabled || dragFrom.value < 0) return
+  const hit = (event.target as HTMLElement | null)?.closest?.('[data-senro-drag-item]') as HTMLElement | null
+  if (!hit) return
+  const index = Number(hit.getAttribute('data-senro-drag-item'))
+  if (Number.isNaN(index)) return
+  if (dragFrom.value === index) {
+    dropOver.value = -1
+    dropEdge.value = ''
+    indicatorOffset.value = -1
+    return
+  }
+  if (!acceptsDrop(index)) return
+  event.preventDefault()
+  dropOver.value = index
+  const measureEl = props.indicatorTarget
+    ? (hit.querySelector(props.indicatorTarget) as HTMLElement | null) || hit
+    : hit
+  dropEdge.value = resolveDropEdge(event, measureEl)
+  updateIndicator(event, index, dropEdge.value)
+}
+
 function getItemAttrs(index: number) {
   const base = {
+    'data-senro-drag-item': String(index),
     onDragover: (event: DragEvent) => {
-      // puffseed：仅同组可落点时才 preventDefault，否则浏览器拒绝 drop
       if (props.disabled || dragFrom.value < 0) return
       if (dragFrom.value !== index && !acceptsDrop(index)) {
         onDragOver(index, event)
@@ -246,7 +378,6 @@ function getItemAttrs(index: number) {
     }
   }
 
-  // gate：draggable 常开，武装闸门在 dragstart
   return {
     ...base,
     draggable: !props.disabled,
@@ -266,7 +397,6 @@ function getHandleAttrs(index: number) {
     }
   }
 
-  // armed / gate：手柄只负责武装
   return {
     ...label,
     onMousedown: () => arm(index),
@@ -277,11 +407,16 @@ function getHandleAttrs(index: number) {
 </script>
 
 <template>
-  <!--
-    display: contents：外壳不生成盒模型，子项直接参与父级布局
-    （如 Grid 多列），业务仍通过作用域插槽决定行 / 卡片结构
-  -->
-  <div class="senro-drag-sort">
+  <div
+    ref="rootRef"
+    class="senro-drag-sort"
+    :class="{
+      'senro-drag-sort--box': indicator,
+      'senro-drag-sort--axis-x': indicator && indicatorAxis === 'x',
+    }"
+    :style="rootStyle"
+    @dragover="onRootDragOver"
+  >
     <slot
       v-for="(item, index) in modelValue"
       :key="resolveKey(item, index)"
@@ -292,6 +427,13 @@ function getHandleAttrs(index: number) {
       :dragging="dragFrom === index"
       :drop-target="dropOver === index && dragFrom !== index"
       :drop-edge="dropOver === index ? dropEdge : ''"
+    />
+    <div
+      v-if="indicator && indicatorOffset >= 0"
+      class="senro-drag-sort__indicator"
+      :class="`senro-drag-sort__indicator--${indicatorAxis}`"
+      :style="indicatorStyle"
+      aria-hidden="true"
     />
   </div>
 </template>

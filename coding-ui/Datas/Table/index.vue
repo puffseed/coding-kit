@@ -27,7 +27,7 @@ defineOptions({ name: 'SeedTable' })
 
 import type { TableColumn, TableType } from './types'
 import { computed } from 'vue'
-import type { DragSortCanDrop } from '@/coding-ui/Datas/DragSort/index.vue'
+import type { DragSortCanDrop } from '../DragSort/types'
 import Checkbox from '../../Forms/Checkbox/index.vue'
 
 const selected = defineModel<Array<string | number>>('selected', { default: () => [] })
@@ -194,6 +194,7 @@ function handleRowDrop(payload: { from: number; to: number }) {
           :item-key="rowKey"
           :disabled="sortDisabled"
           :auto-reorder="false"
+          :indicator="false"
           :can-drop="canDrop"
           handle-title="拖拽排序"
           @drop="handleRowDrop"

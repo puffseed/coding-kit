@@ -5,7 +5,7 @@
   - 视图层级：日视图 ⇄ 月视图（第一次触发切换）⇄ 年视图（第二次触发切换），层级头可逐级回退
   - 悬停：日格浅色圆形底反馈；选中日为主色圆形；今日描边标识
   - 交互：面板 Teleport 到 body（fixed 定位，空间不足自动上翻、横向收拢）；
-    外部点击 / Esc 关闭；底部时间行（时:分）独立编辑，清除 / 今天快捷操作
+    外部点击 / Esc 关闭；底部自绘时 / 分列选择（非原生 time，避免浏览器粗黑焦点框），清除 / 今天快捷操作
   - 滚轮：悬停面板头部（年月行）上下滚动步进年份——上滚上一年 / 下滚下一年
     （年视图步进十年段）；日 / 月视图跨年时视图联动
   - 值格式：YYYY-MM-DDTHH:mm（datetime-local 标准值，可直接 new Date(value) 解析）
@@ -359,6 +359,7 @@ async function openPanel() {
   open.value = true
   await nextTick()
   placePanel()
+  if (props.type === 'datetime') scrollTimeIntoView()
 }
 
 function closePanel() {
@@ -605,14 +606,47 @@ function isSelectedYear(y: number): boolean {
   return Boolean(props.modelValue) && Number(props.modelValue.slice(0, 4)) === y
 }
 
-/* ===== 底部：时间行 / 清除 / 今天 ===== */
+/* ===== 底部：自绘时 / 分列 / 清除 / 今天 ===== */
 
-function onTimeChange(event: Event) {
-  const time = (event.target as HTMLInputElement).value
-  if (!time || !props.modelValue) return
-  const value = `${props.modelValue.slice(0, 10)}T${time}`
+const HOUR_OPTIONS = Array.from({ length: 24 }, (_, i) => i)
+const MINUTE_OPTIONS = Array.from({ length: 60 }, (_, i) => i)
+
+const selectedHour = computed(() => {
+  const n = Number(timePart.value.slice(0, 2))
+  return Number.isFinite(n) ? Math.min(23, Math.max(0, n)) : 0
+})
+
+const selectedMinute = computed(() => {
+  const n = Number(timePart.value.slice(3, 5))
+  return Number.isFinite(n) ? Math.min(59, Math.max(0, n)) : 0
+})
+
+function commitTime(hour: number, minute: number) {
+  if (!props.modelValue) return
+  const value = `${props.modelValue.slice(0, 10)}T${pad2(hour)}:${pad2(minute)}`
   emit('update:modelValue', value)
   emit('change', value)
+}
+
+function setHour(hour: number) {
+  commitTime(hour, selectedMinute.value)
+}
+
+function setMinute(minute: number) {
+  commitTime(selectedHour.value, minute)
+}
+
+/** 打开面板后把选中时 / 分滚入可视区 */
+function scrollTimeIntoView() {
+  void nextTick(() => {
+    panelRef.value
+      ?.querySelectorAll('.senro-datetime-panel__time-col')
+      .forEach((col) => {
+        col
+          .querySelector('.senro-datetime-panel__time-item--selected')
+          ?.scrollIntoView({ block: 'nearest' })
+      })
+  })
 }
 
 /** 回到今天（保留已选时间部分） */
@@ -790,17 +824,45 @@ defineExpose({
           </div>
         </template>
 
-        <!-- 底部：快捷操作（datetime 含时间行；date 仅清除 / 今天；年月类型无底部） -->
+        <!-- 底部：快捷操作（datetime 自绘时/分列；date 仅清除 / 今天；年月类型无底部） -->
         <footer v-if="type !== 'month'" class="senro-datetime-panel__foot">
-          <input
+          <div
             v-if="type === 'datetime'"
             class="senro-datetime-panel__time"
-            type="time"
-            :value="timePart"
-            :disabled="disabled"
+            role="group"
             aria-label="选择时间"
-            @change="onTimeChange"
           >
+            <div class="senro-datetime-panel__time-col" role="listbox" aria-label="时">
+              <button
+                v-for="hour in HOUR_OPTIONS"
+                :key="`h-${hour}`"
+                type="button"
+                role="option"
+                class="senro-datetime-panel__time-item"
+                :class="{ 'senro-datetime-panel__time-item--selected': hour === selectedHour }"
+                :aria-selected="hour === selectedHour"
+                :disabled="disabled"
+                @click="setHour(hour)"
+              >
+                {{ pad2(hour) }}
+              </button>
+            </div>
+            <div class="senro-datetime-panel__time-col" role="listbox" aria-label="分">
+              <button
+                v-for="minute in MINUTE_OPTIONS"
+                :key="`m-${minute}`"
+                type="button"
+                role="option"
+                class="senro-datetime-panel__time-item"
+                :class="{ 'senro-datetime-panel__time-item--selected': minute === selectedMinute }"
+                :aria-selected="minute === selectedMinute"
+                :disabled="disabled"
+                @click="setMinute(minute)"
+              >
+                {{ pad2(minute) }}
+              </button>
+            </div>
+          </div>
           <span class="senro-datetime-panel__foot-space" />
           <button type="button" class="senro-datetime-panel__foot-btn" @click="onClear(); closePanel()">清除</button>
           <button type="button" class="senro-datetime-panel__foot-btn" @click="goToday">今天</button>

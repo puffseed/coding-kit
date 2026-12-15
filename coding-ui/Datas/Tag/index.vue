@@ -173,8 +173,10 @@ function handleClose(event: MouseEvent) {
 
     <template v-else-if="addable">
       <button type="button" class="senro-tag__add" @click="startEdit">
-        <span class="senro-tag__add-icon" aria-hidden="true">+</span>
-        <span>{{ addLabel }}</span>
+        <svg class="senro-tag__add-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+          <path d="M6 2.5v7M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="senro-tag__add-label">{{ addLabel }}</span>
       </button>
     </template>
 

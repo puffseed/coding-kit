@@ -1,2 +1,2 @@
-/** 本组件暂无独立对外类型（props 均为基础字面量 / 插槽） */
-export {}
+/** Search 尺寸：default 30px / small 24px（字号强制 12px） */
+export type SearchSize = 'default' | 'small'

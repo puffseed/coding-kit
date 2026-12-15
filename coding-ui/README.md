@@ -115,7 +115,7 @@ coding-ui/
 | `Input` | 输入框。尺寸 `default` 30px / `small` 24px；单行 / 密码 / 复合型（`#prepend` · `#append`）· 输入长度限制 · 清空（多行用 Textarea） |
 | `Textarea` | 多行文本域（原 Input 文本域样式）。基础（清空在字数左）· 字数与自适应 · 禁用 |
 | `Select` | 选择器。尺寸 `default` 30px / `small` 24px；自绘下拉（Teleport）· 分组 / 键盘导航 / 清空；`placement="top"` 向上展开 |
-| `Search` | 搜索框。折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
+| `Search` | 搜索框。尺寸 default 30px / small 24px；折叠图标芯片 ↔ 展开搜索框，展开宽度可用 `--senro-search-expand` 覆盖 |
 | `Slider` | 滑块。进度填充轨道 + 圆形拇指 |
 | `Counter/` | 计数器目录。尺寸 `default` 30px / `small` 24px；`[-] 输入 [+]` 步进器，min/max/step 钳制 |
 | `ColorPicker` | 颜色选择器（目录 `Forms/ColorPicker/`，色值类型 `types.ts` 同目录；`ColorGroupValue` 等经根入口导出） |
@@ -149,6 +149,9 @@ coding-ui/
 | `ColorCard` | 颜色卡预览。横向色块条 · 悬停放大（邻项联动）· 点击复制色值；`colors` 可传色值或 `{ color, label }` |
 | `Terminal` | 终端设备框。`type`：`mobile`（仅竖版）/ `tablet`（竖·横）/ `web`（仅横版）；`orientation` 控制平板方向；默认插槽为屏幕内容；网页端 `animate` 开合动画（默认关） |
 | `Avatar` | 头像。circle/square · size default(--size-30)/large(--size-100) · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)`；预览含叠放头像组（+N） |
+| `Category` | 分类管理（`Datas/Category/`）。入口图标默认打开内置 CRUD 弹窗（增 / 改名称·可选标识 / 删确认 / 拖拽排序 / 保存）；`v-model:categories` + `@save` 落库；`trigger-only` 时仅派发 `@click` |
+| `DragSort` | 拖拽排序（`Datas/DragSort/`）。`mode`：handle / armed / gate；默认主题色插入线（间隙中点）；`axis` y/x/xy；表格行传 `:indicator="false"` 保留 contents；`indicator-target` 可测内层卡片 |
+| `ActionBar` | 吸底批量操作栏。默认标题「批量操作」；`#title` 自定义标题区；`#actions` 自定义功能（有内容才出竖线）+ 取消 / 确认 |
 
 ### FilePre · 文件预览
 

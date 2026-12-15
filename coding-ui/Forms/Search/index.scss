@@ -5,6 +5,7 @@
   --senro-radius: var(--radius-sm);
   --senro-fs: var(--fs-14);
   --senro-lh: var(--lh-22);
+  --senro-clear: var(--size-20);
   /* Pearl 玻璃质感（同主要按钮色体系；随外观主题联动） */
   --senro-search-bg: var(--primary);
   --senro-search-bg-hover: var(--primary-hover);
@@ -80,6 +81,15 @@
       inset 0 -2px 4px rgba(255, 255, 255, 0.5),
       0 2px 8px rgba(0, 0, 0, 0.22),
       0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+
+  /* small：高 24px，字号强制 12px（与 Input / Select 同档） */
+  &--small {
+    --senro-box: var(--size-24);
+    --senro-fs: var(--fs-12);
+    --senro-lh: var(--lh-20);
+    --senro-clear: var(--size-16);
+    --senro-expand: 240px;
   }
 }
 
@@ -164,8 +174,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--size-20);
-  height: var(--size-20);
+  width: var(--senro-clear);
+  height: var(--senro-clear);
   padding: 0;
   border: none;
   border-radius: var(--radius-pill);
@@ -173,6 +183,11 @@
   color: #fff;
   cursor: pointer;
   transition: background var(--dur-fast) ease;
+
+  svg {
+    width: calc(var(--senro-clear) - var(--size-6));
+    height: calc(var(--senro-clear) - var(--size-6));
+  }
 
   &:hover {
     background: rgba(255, 255, 255, 0.4);

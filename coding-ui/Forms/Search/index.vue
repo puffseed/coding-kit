@@ -5,22 +5,30 @@
     · 展开：聚焦或已有内容 → 约 0.36s 仅根节点 width 展开为完整主色胶囊（避免内部双重布局动画卡顿），
       白色文字 / 半透明白 placeholder，图标白色浮于左侧
   - 交互保留：悬停输入框 → 图标旋转 360°（0.2s）；悬停光斑上浮 / 光泽淡出（按钮悬停同构）；cursor: none
-  - 能力：v-model、可清空、回车搜索、禁用
+  - 能力：v-model、可清空、回车搜索、禁用；尺寸 default 30px / small 24px
   - 外观接入：主色走 --primary / --primary-hover（随浅 / 深外观与五特色主题联动）
   - 约定：展开宽度可用 CSS 变量 --senro-search-expand 覆盖（如 100% 随容器）
 
   ========== 使用示例 ==========
   <SeedSearch v-model="keyword" placeholder="搜索轻工具，如：计算器 / 抽奖" @enter="handleSearch" />
+  <SeedSearch v-model="keyword" size="small" placeholder="搜索" />
 -->
+<script lang="ts">
+export type { SearchSize } from './types'
+</script>
+
 <script setup lang="ts">
 defineOptions({ name: 'SeedSearch' })
 
 import { computed, ref } from 'vue'
+import type { SearchSize } from './types'
 
 const props = withDefaults(
   defineProps<{
     /** 绑定值 */
     modelValue?: string
+    /** 尺寸：default 30px / small 24px（字号强制 12px） */
+    size?: SearchSize
     /** 占位提示 */
     placeholder?: string
     /** 禁用 */
@@ -36,6 +44,7 @@ const props = withDefaults(
   }>(),
   {
     modelValue: '',
+    size: 'default',
     placeholder: '搜索',
     disabled: false,
     readonly: false,
@@ -133,6 +142,7 @@ function clear() {
     :class="{
       'senro-search--expanded': isExpanded,
       'senro-search--disabled': disabled,
+      'senro-search--small': size === 'small',
     }"
     :style="wrapStyle"
   >

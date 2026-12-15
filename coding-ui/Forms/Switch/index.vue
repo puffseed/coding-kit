@@ -42,14 +42,15 @@ function handleChange(event: Event) {
 </script>
 
 <template>
-  <!-- 精美套件 -->
-  <Exquisite
-    v-if="type === 'exquisite'"
-    v-model="model"
-    :size="size"
-    :disabled="disabled"
-    :aria-label="ariaLabel"
-  />
+  <!-- 精美套件：外包一层避免入口 .switch scoped 样式落到 Exquisite 根节点 -->
+  <span v-if="type === 'exquisite'" class="senro-switch-suite">
+    <Exquisite
+      v-model="model"
+      :size="size"
+      :disabled="disabled"
+      :aria-label="ariaLabel"
+    />
+  </span>
 
   <!-- 经典 default -->
   <label

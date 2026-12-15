@@ -228,26 +228,66 @@
 /* ===== 底部 ===== */
 .senro-datetime-panel__foot {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--size-8);
   margin-top: var(--size-8);
   padding-top: var(--size-8);
   border-top: var(--border-1) solid var(--separator);
 }
 
+/* 自绘时 / 分列：替代原生 type=time，避免浏览器粗黑焦点框 */
 .senro-datetime-panel__time {
-  height: var(--size-30);
-  padding: 0 var(--size-8);
-  border: var(--border-1) solid var(--border);
+  display: flex;
+  gap: var(--size-4);
+  min-width: 0;
+}
+
+.senro-datetime-panel__time-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  width: var(--size-36);
+  max-height: calc(var(--size-24) * 4 + var(--size-4) * 3);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.senro-datetime-panel__time-item {
+  flex: 0 0 auto;
+  width: 100%;
+  height: var(--size-24);
+  padding: 0;
+  border: var(--border-1) solid transparent;
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: transparent;
   color: var(--main-text);
   font-family: inherit;
   font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  cursor: pointer;
   outline: none;
 
-  &:focus {
-    border-color: var(--primary-border);
+  &:hover:not(:disabled):not(&--selected) {
+    background: var(--primary-bg);
+  }
+
+  &:focus-visible {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+
+  &--selected {
+    background: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    color: var(--white);
+
+    &:focus-visible {
+      border-color: color-mix(in srgb, var(--primary) 70%, white);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 }
 

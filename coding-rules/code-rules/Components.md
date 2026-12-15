@@ -69,7 +69,7 @@
 | `Input` | 一切单行输入（含 password / number / tel / email；多行用 Textarea） | 输入长度限制：`maxlength` + `show-word-limit`；复合型 `#prepend` / `#append`；**「文本框 + 密码框」须 `guard-autofill`** |
 | `Textarea` | 多行文本（描述 / 简介 / 逐行清单；承接原 Input 文本域样式） | 基础默认清空（在字数左）· 字数与自适应 · 禁用（含 Form 上下文） |
 | `Select` | 下拉单选（自绘下拉，Teleport 到 body） | 分组 / 键盘 / 清空；展开间距统一；贴近视口底部时 `placement="top"` 向上展开防遮挡 |
-| `Search` | 搜索框（折叠图标芯片 ↔ 展开输入） | 展开宽度可用 `--senro-search-expand` 覆盖；Pearl 主色质感随主题 |
+| `Search` | 搜索框（折叠图标芯片 ↔ 展开输入） | 尺寸 `default` 30px / `small` 24px；展开宽度可用 `--senro-search-expand` 覆盖 |
 | `Slider` | 数值滑杆（百分比 / 范围） | `unit` 后缀展示 |
 | `Counter` | 步进计数（min / max / step） | 与 Slider 二选一，小空间用 Counter |
 | `ColorPicker` | 取色（disc / square / gradient 变体） | 表单内直出（inline）或触发弹层 |
@@ -93,13 +93,13 @@
 | `LayoutSwitch` | 表格 / 卡片布局切换 | 仅 ≥1025px 显示；偏好持久化由业务接管（后端白名单需同步） |
 | `Empty` | 空态（整页 / 卡片 / 单元格内嵌 compact） | — |
 | `LazyLoad` | 大列表懒加载 | 首批建议约一屏；触底续载参数见组件文档头 |
-| `ActionBar` | 批量操作吸底栏（默认批量删除；`#actions` 自定义操作 + 有内容才显示竖线） | `title` 是 prop（非原生 title） |
+| `ActionBar` | 批量操作吸底栏（默认标题「批量操作」；`#title` / `#actions` 自定义） | `title` 是 prop；`#actions` 有内容才显示竖线 |
 | `Browser` | 另开窗口页 | 业务仓先 `configureBrowser({ routes })` |
 | `CodeBlock` | 代码 / JSON 展示与编辑（`Datas/CodeBlock/`） | `mode=edit\|preview`；预览标题只读、不可切语言、无「更多」；`maxRows=0` 随内容撑满 |
 | `ColorCard` | 色板预览 / 一键复制色值 | `colors` 色值或 `{ color, label }`；悬停放大 · 点击复制 |
 | `Terminal` | 终端设备框（mobile / tablet / web） | mobile 仅竖版；tablet 竖/横；web 仅横版；默认插槽为屏幕内容；`animate` 控制笔记本开合（默认关） |
-| `DragSort` | 拖拽排序（armed / gate 模式） | 排序确认后落库由业务接管 |
-| `Category` | 分类管理弹窗骨架 | 新增分类管理弹窗优先复用 |
+| `DragSort` | 拖拽排序（handle / armed / gate）；默认插入线 | 表格行传 `:indicator="false"` 保留 contents；`indicator-target` 测内层卡片 |
+| `Category` | 分类管理入口 + CRUD 弹窗骨架（`Datas/Category/`） | 默认内置增删改排；`trigger-only` 仅 `@click`；落库由 `@save` / `v-model:categories` 接管 |
 | `Markdown` | Markdown 编辑 | — |
 
 ### FilePre · 文件预览

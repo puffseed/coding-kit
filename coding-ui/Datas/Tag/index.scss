@@ -61,20 +61,27 @@
 .senro-tag__add {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--size-4);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--size-8);
   border: none;
   background: transparent;
   color: inherit;
   font: inherit;
-  line-height: inherit;
+  line-height: 1;
   cursor: pointer;
 }
 
 .senro-tag__add-icon {
-  font-size: var(--fs-14);
-  font-weight: 600;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.senro-tag__add-label {
   line-height: 1;
 }
 
@@ -148,13 +155,18 @@
   border-color: transparent;
 }
 
-/* ===== 新增入口：虚线描边 ===== */
+/* ===== 新增入口：虚线描边；内边距交给按钮以垂直居中 ===== */
 .senro-tag--addable {
   border-style: dashed;
   background: transparent;
+  padding: 0;
 
   &.senro-tag--light {
     border-color: var(--senro-tag-border);
+  }
+
+  &.senro-tag--editing {
+    padding: 0 var(--size-8);
   }
 }
 
