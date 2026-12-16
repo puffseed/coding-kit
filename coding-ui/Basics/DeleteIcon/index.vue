@@ -13,10 +13,11 @@ export type { DeleteIconSize } from './types'
 </script>
 
 <script setup lang="ts">
+import type { DeleteIconSize } from './types'
+
 defineOptions({ name: 'SeedDeleteIcon' })
 
 
-import type { DeleteIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

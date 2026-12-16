@@ -15,11 +15,12 @@ export { SENRO_COLOR_CARD_DEFAULTS } from './constants'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedColorCard' })
-
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { SENRO_COLOR_CARD_DEFAULTS } from './constants'
 import type { ColorCardItem } from './types'
+
+defineOptions({ name: 'SeedColorCard' })
+
 
 const props = withDefaults(
   defineProps<{

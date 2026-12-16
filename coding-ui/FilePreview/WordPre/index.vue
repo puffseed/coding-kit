@@ -11,9 +11,10 @@
   <SeedWordPre :src="docxUrl" height="70dvh" @error="notify" />
 -->
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedWordPre' })
 
-import { computed, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

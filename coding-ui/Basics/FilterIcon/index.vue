@@ -24,11 +24,12 @@ export type { FilterIconSize, FilterIconOption } from './types'
 </script>
 
 <script setup lang="ts">
+import type { FilterIconSize, FilterIconOption } from './types'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedFilterIcon' })
 
 
-import type { FilterIconSize, FilterIconOption } from './types'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 
 

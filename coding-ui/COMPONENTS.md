@@ -91,13 +91,16 @@
 ## 6. 组件编写规范（强制）
 
 1. **文档头**：每个 `.vue` 顶部必须有 `<!-- 业务说明 -->` 块：职责、能力清单、约定，附 **使用示例**（含必填 props 与事件）
-2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）
+2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）；模板用到的 props **必须**经 `defineProps` / `withDefaults` 声明（禁止模板引用未声明标识）
 2.1 **类型文件（强制）**：每个组件目录必须有同级 `types.ts`（对外 `export type` / `export interface` 放此处）；`index.vue` 再导出：若已有普通 `<script>`（组合式 / 模块配置），把 `export type { … } from './types'` 写进**同一块**；否则可单独一块普通 `<script>` + `<script setup>`（**禁止两个普通 `<script>`**）；`<script setup>` 内 `import type` 引用；暂无对外类型时保留空模块：`export {}`
+2.2 **`<script setup>` 语句序（强制 · 防 TS1232）**：所有 `import` / `import type` **必须排在文件顶**，其后再写 `defineOptions` / `defineProps` / `defineModel` 等；**禁止** `defineOptions` 夹在 import 中间或写在 import 前。双 `<script>` 时：普通块与 setup 块**勿重复**导入同名绑定（如 Toast：`ref` / 类型只在普通块导入，setup 复用）。
+2.3 **类型完整（强制）**：`types.ts` 使用 `Component` 须 `import type { Component } from 'vue'`；`size` 等枚举须 `import type` 进 setup；模板绑定数字用 `:speed="40"` 勿写 `speed="40"`；函数式 `ref` 参数用 `unknown` 再收窄为 `HTMLElement`；递归树插槽用 `defineSlots<{ … }>()` 显式作用域类型；第三方 API 以当前类型定义为准（如 md-editor `toggleHtmlPreview`）。
+2.4 **收尾门禁**：改 / 增组件后跑 `npm run typecheck`（或 `vue-tsc --noEmit`）；需要产物时再 `npm run build`；本地 / UUMit 生产托管用 `npm start`（须已有 `dist/`，云端勿现编）。禁止引入未使用的 `defineAsyncComponent` 仅「防循环」却模板走全局注册名（会触发 Vite 动静混用告警）。
 3. **v-model**：输入型组件用 `defineModel` / `update:modelValue` + `change` 事件组合（参照 Input / Select / Slider）；行为型组件用显式事件（如 Cards 的 `@action`）
 4. **副作用**：`window` / `document` 访问必须在 `onMounted` 之后（SSR 安全），监听器在 `onBeforeUnmount` / 浮层关闭时成对移除
 5. **无障碍**：可交互元素提供 `aria-label`、`:focus-visible` 焦点环（`outline: 2px solid var(--primary)`）、键盘可达（Enter/Space/方向键参照 Select / DeleteConfirm）
 6. **图标**：内联 SVG（`currentColor` 描边、`aria-hidden="true"`）或 iconfont 类；独立图标封装为 `*Icon.vue` 原子件放 `Basics/`
-7. **禁止事项**：✗ 业务文案 / 业务路由 / 业务数据结构写死为必选依赖 ✗ 从 `@/config`·`@/api`·业务 `components/` 硬导入 ✗ 在组件内请求业务接口
+7. **禁止事项**：✗ 业务文案 / 业务路由 / 业务数据结构写死为必选依赖 ✗ 从 `@/config`·`@/api`·业务 `components/` 硬导入 ✗ 在组件内请求业务接口 ✗ `defineOptions` 写在 `import` 之前
 8. **库内组合**：允许相对 / `@/coding-ui/...` 引用同库组件与 utils（Nuxt 亦可依赖 pathPrefix 自动导入）；跨库禁止倒依赖业务仓
 
 ---
@@ -120,4 +123,4 @@
 
 ---
 
-*普菲森德开源 coding-ui · 与 AGENTS.md / coding-rules 配套 · 2026-11-18*
+*普菲森德开源 coding-ui · 与 AGENTS.md / coding-rules 配套 · 2026-12-16*

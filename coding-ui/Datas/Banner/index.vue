@@ -20,11 +20,12 @@ export type { BannerIconPosition, BannerItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedBanner' })
-
 import type { BannerIconPosition, BannerItem } from './types'
 import { computed, onBeforeUnmount, onMounted, ref, useSlots, watch } from 'vue'
 import Button from '../../Basics/Button/index.vue'
+
+defineOptions({ name: 'SeedBanner' })
+
 
 const activeIndex = defineModel<number>('index', { default: 0 })
 

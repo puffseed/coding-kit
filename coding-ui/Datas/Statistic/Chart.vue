@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { computed, useSlots } from 'vue'
+
 defineOptions({ name: 'StatisticChart' })
 
-import { computed, useSlots } from 'vue'
 
 const props = withDefaults(
   defineProps<{

@@ -51,14 +51,18 @@ const fontSize = defineModel<CodeBlockFontSize>('fontSize', { default: 13 })
 const indentMode = defineModel<CodeBlockIndentMode>('indentMode', { default: 'space' })
 const indentWidth = defineModel<CodeBlockIndentWidth>('indentWidth', { default: 2 })
 
-function setMenuPanelRef(el: Element | null) {
-  menuPanelRef.value = (el as HTMLElement | null) || null
+function asHtmlEl(el: unknown): HTMLElement | null {
+  return el instanceof HTMLElement ? el : null
 }
-function setSubmenuPanelRef(el: Element | null) {
-  submenuPanelRef.value = (el as HTMLElement | null) || null
+function setMenuPanelRef(el: unknown) {
+  menuPanelRef.value = asHtmlEl(el)
 }
-function setLanguageSearchRef(el: Element | null) {
-  languageSearchRef.value = (el as HTMLInputElement | null) || null
+function setSubmenuPanelRef(el: unknown) {
+  submenuPanelRef.value = asHtmlEl(el)
+}
+function setLanguageSearchRef(el: unknown) {
+  const node = asHtmlEl(el)
+  languageSearchRef.value = node instanceof HTMLInputElement ? node : null
 }
 </script>
 

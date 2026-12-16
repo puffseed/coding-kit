@@ -12,9 +12,10 @@
   <SeedCalendar month="2026-10" :default-expanded="true" />
 -->
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedCalendar' })
 
-import { computed, ref, watch } from 'vue'
 
 const model = defineModel<string>({ default: '' })
 

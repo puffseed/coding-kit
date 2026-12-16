@@ -23,12 +23,13 @@ export type { StatisticType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedStatistic' })
-
 import { computed, useSlots } from 'vue'
 import type { StatisticType } from './types'
 import Basic from './Basic.vue'
 import Chart from './Chart.vue'
+
+defineOptions({ name: 'SeedStatistic' })
+
 
 const props = withDefaults(
   defineProps<{

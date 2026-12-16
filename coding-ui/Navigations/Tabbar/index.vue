@@ -20,9 +20,10 @@ export type { TabbarItem } from './types'
 </script>
 
 <script setup lang="ts">
+import type { TabbarItem } from './types'
+
 defineOptions({ name: 'SeedTabbar' })
 
-import type { TabbarItem } from './types'
 
 const props = withDefaults(
   defineProps<{

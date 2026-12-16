@@ -19,11 +19,12 @@ export type { TreeNode } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedTree' })
-
 import type { TreeNode } from './types'
 import { computed, ref, useSlots, watch } from 'vue'
 import TreeBranch from './TreeBranch.vue'
+
+defineOptions({ name: 'SeedTree' })
+
 
 const props = withDefaults(
   defineProps<{

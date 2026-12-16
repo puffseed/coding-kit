@@ -22,11 +22,12 @@ export type { PaginationType } from './types'
 </script>
 
 <script setup lang="ts">
+import type { PaginationType } from './types'
+import { computed, watch } from 'vue'
+
 defineOptions({ name: 'SeedPagination' })
 
 
-import type { PaginationType } from './types'
-import { computed, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

@@ -18,10 +18,11 @@ export type { SearchSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedSearch' })
-
 import { computed, ref } from 'vue'
 import type { SearchSize } from './types'
+
+defineOptions({ name: 'SeedSearch' })
+
 
 const props = withDefaults(
   defineProps<{

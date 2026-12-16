@@ -14,10 +14,11 @@ export type { HelpIconSize } from './types'
 </script>
 
 <script setup lang="ts">
+import type { HelpIconSize } from './types'
+
 defineOptions({ name: 'SeedHelpIcon' })
 
 
-import type { HelpIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

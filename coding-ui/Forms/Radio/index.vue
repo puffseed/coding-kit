@@ -12,11 +12,12 @@ export type { RadioOption } from './types'
 </script>
 
 <script setup lang="ts">
+import type { RadioOption } from './types'
+import { computed } from 'vue'
+
 defineOptions({ name: 'SeedRadio' })
 
 
-import type { RadioOption } from './types'
-import { computed } from 'vue'
 
 
 

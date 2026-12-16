@@ -18,9 +18,10 @@
   </ClientOnly>
 -->
 <script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedHtmlPre' })
 
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 /** 拉取上限（超过直接判失败，防内存与卡顿） */
 const MAX_BYTES = 5 * 1024 * 1024

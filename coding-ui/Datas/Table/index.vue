@@ -23,12 +23,13 @@ export type { TableColumn, TableType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedTable' })
-
 import type { TableColumn, TableType } from './types'
 import { computed } from 'vue'
 import type { DragSortCanDrop } from '../DragSort/types'
 import Checkbox from '../../Forms/Checkbox/index.vue'
+
+defineOptions({ name: 'SeedTable' })
+
 
 const selected = defineModel<Array<string | number>>('selected', { default: () => [] })
 

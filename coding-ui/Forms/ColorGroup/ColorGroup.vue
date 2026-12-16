@@ -8,14 +8,11 @@
   - 草稿态：由父级 ColorPicker 在确认时提交
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedColorGroup' })
-
-import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { ColorGroupStop, ColorGroupValue } from './types'
 import Tabs from '../../Navigations/Tabs/index.vue'
 
-/** 异步引入避免与 ColorPicker 循环依赖；节点色用圆盘类型 */
-const ColorPicker = defineAsyncComponent(() => import('../ColorPicker/ColorPicker.vue'))
+defineOptions({ name: 'SeedColorGroup' })
 
 const props = withDefaults(
   defineProps<{

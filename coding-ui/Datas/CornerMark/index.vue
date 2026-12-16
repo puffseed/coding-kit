@@ -16,13 +16,14 @@ export type { CornerMarkCorner, CornerMarkType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedCornerMark' })
-
 import { computed } from 'vue'
 import type { CornerMarkCorner, CornerMarkType } from './types'
 import Basic from './Basic.vue'
 import Ribbon from './Ribbon.vue'
 import Hang from './Hang.vue'
+
+defineOptions({ name: 'SeedCornerMark' })
+
 
 const props = withDefaults(
   defineProps<{

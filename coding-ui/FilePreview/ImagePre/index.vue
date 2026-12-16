@@ -13,11 +13,12 @@ export type { ViewerImage, ViewerRatio } from './types'
 </script>
 
 <script setup lang="ts">
+import type { ViewerImage, ViewerRatio } from './types'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedImagePre' })
 
 
-import type { ViewerImage, ViewerRatio } from './types'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 
 

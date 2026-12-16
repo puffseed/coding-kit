@@ -11,9 +11,10 @@
   <SeedAnswerLoading text="回答中" :size="16" />
 -->
 <script setup lang="ts">
+import { computed } from 'vue'
+
 defineOptions({ name: 'SeedAnswerLoading' })
 
-import { computed } from 'vue'
 
 const props = withDefaults(
   defineProps<{

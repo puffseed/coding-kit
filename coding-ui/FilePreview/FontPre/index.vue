@@ -11,9 +11,10 @@
   <SeedFontPre :src="fontUrl" :sample-lines="['品牌样张', 'The quick brown fox']" />
 -->
 <script setup lang="ts">
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedFontPre' })
 
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 /** 默认中英文 pangram 样张（无品牌硬编码；业务可经 sampleLines 全量覆盖） */
 const DEFAULT_SAMPLE_LINES: readonly string[] = [

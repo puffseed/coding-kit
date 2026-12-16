@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { useSlots } from 'vue'
+
 defineOptions({ name: 'StatisticBasic' })
 
-import { useSlots } from 'vue'
 
 withDefaults(
   defineProps<{

@@ -1,10 +1,15 @@
-
-/* 定位；按钮本体样式（胶囊、玻璃光影、悬停、按压）全部由 Button 组件提供 */
+/* 定位在视口右下（滚动条内侧）；按钮本体样式由 Button 提供 */
 .back-to-top {
   position: fixed;
+  left: auto;
   right: var(--size-12);
   bottom: 66px;
   z-index: 90;
+  pointer-events: none;
+
+  :deep(.senro-button) {
+    pointer-events: auto;
+  }
 }
 
 .back-to-top__text {

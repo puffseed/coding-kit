@@ -13,10 +13,11 @@ export type { BadgeType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedBadge' })
-
 import type { BadgeType } from './types'
 import { computed } from 'vue'
+
+defineOptions({ name: 'SeedBadge' })
+
 
 const props = withDefaults(
   defineProps<{

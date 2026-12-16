@@ -14,9 +14,10 @@ export type { TimelineStatus, TimelineItem } from './types'
 </script>
 
 <script setup lang="ts">
+import type { TimelineStatus, TimelineItem } from './types'
+
 defineOptions({ name: 'SeedTimeline' })
 
-import type { TimelineStatus, TimelineItem } from './types'
 withDefaults(
   defineProps<{
     /** 活动列表 */

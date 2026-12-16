@@ -13,11 +13,12 @@ export type { MediaKind } from './types'
 </script>
 
 <script setup lang="ts">
+import type { MediaKind } from './types'
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedMediaPre' })
 
 
-import type { MediaKind } from './types'
-import { computed, ref, watch } from 'vue'
 
 
 const props = withDefaults(

@@ -16,9 +16,10 @@
   <SeedSlideCaptcha wallpaper-url="https://cdn.example.com/captcha-bg.jpg" @success="onVerified" />
 -->
 <script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+
 defineOptions({ name: 'SeedSlideCaptcha' })
 
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 /* ===== 底图绘制：程序化草丛底图（内联，纯 Canvas，无图片资源依赖、离线可用） ===== */
 

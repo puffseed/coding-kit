@@ -9,8 +9,6 @@
   </SeedFormItem>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedFormItem' })
-
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   FORM_CONTEXT_KEY,
@@ -19,6 +17,9 @@ import {
   type FormRule,
   type FormValidateError,
 } from './types'
+
+defineOptions({ name: 'SeedFormItem' })
+
 
 const props = withDefaults(
   defineProps<{

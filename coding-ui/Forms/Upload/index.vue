@@ -21,13 +21,14 @@ export type { UploadType, UploadVariant, UploadPreviewShape } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedUpload' })
-
 import { computed } from 'vue'
 import type { UploadType, UploadVariant, UploadPreviewShape } from './types'
 import ImageDrop from './ImageDrop.vue'
 import ImageButton from './ImageButton.vue'
 import FileBag from './FileBag.vue'
+
+defineOptions({ name: 'SeedUpload' })
+
 
 const model = defineModel<File[]>({ default: () => [] })
 

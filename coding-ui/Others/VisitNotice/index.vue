@@ -10,9 +10,10 @@
   - props 注入站点名与目标链接，跨项目可复用
 -->
 <script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedVisitNotice' })
 
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

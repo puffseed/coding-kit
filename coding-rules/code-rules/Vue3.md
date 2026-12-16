@@ -20,13 +20,25 @@ alwaysApply: false
 
 - **SFC**：强制 `<script setup lang="ts">`；组件文件名 PascalCase（`HomePanel.vue`）。
 - **区块顺序**：`<script>` → `<template>` → `<style lang="scss" scoped>`；仅复杂业务文件在文件头留一句业务说明注释（遵循 `CodeConduct.md` §5，默认不写）。
-- **Props / Emits**：`defineProps` / `defineEmits` 字面类型或 interface；`defineModel` 用于 v-model；避免无注解的宽松 any。
+- **`<script setup>` 顶序（防 TS1232）**：全部 `import` / `import type` 在最前 → 再 `defineOptions` / `defineProps` / `defineModel`；**禁止** `defineOptions` 写在 import 前或夹在 import 中间。双 script 勿重复导入同名绑定。
+- **Props / Emits**：`defineProps` / `defineEmits` 字面类型或 interface；模板用到的 props 必须声明；`defineModel` 用于 v-model；避免无注解的宽松 any。
 - **对外事件**：模板内 kebab-case（`@row-drop`）；业务处理函数 `handle` 前缀。
-- **类型门禁**：提交前 `vue-tsc` / 仓库约定 typecheck 须通过。
+- **类型门禁**：提交前 `vue-tsc` / 仓库约定 typecheck 须通过；coding-ui 另见 `coding-ui/COMPONENTS.md` §6.2～6.4。
 
 ```ts
-const props = defineProps<{ title: string; disabled?: boolean }>()
+// ✅ import 在前，宏在后
+import { computed } from 'vue'
+import type { FooSize } from './types'
+
+defineOptions({ name: 'SeedFoo' })
+const props = defineProps<{ title: string; disabled?: boolean; size?: FooSize }>()
 const emit = defineEmits<{ change: [value: string] }>()
+```
+
+```ts
+// ❌ TS1232：defineOptions 在 import 前
+defineOptions({ name: 'SeedFoo' })
+import { computed } from 'vue'
 ```
 
 ---
@@ -68,7 +80,7 @@ const emit = defineEmits<{ change: [value: string] }>()
 
 ## 6. 自检清单
 
-- [ ] `<script setup lang="ts">`；props / emits 有字面类型；typecheck 通过
+- [ ] `<script setup lang="ts">`；**import 全部在 defineOptions 之前**；props / emits 有字面类型；typecheck 通过
 - [ ] 副作用已清理；watch 依据显式
 - [ ] scoped 样式 + Token 合法；`--fs-*` / `--lh-*` 成对
 - [ ] 列表稳定 key；条件渲染得当
@@ -77,4 +89,4 @@ const emit = defineEmits<{ change: [value: string] }>()
 
 ---
 
-*普菲森德开源 · code-rules 插槽 · Vue3+TS+SCSS 主栈 · 2026-12-09*
+*普菲森德开源 · code-rules 插槽 · Vue3+TS+SCSS 主栈 · 2026-12-16*

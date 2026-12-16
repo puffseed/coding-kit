@@ -5,9 +5,10 @@
   - 类名独立 senro-switch-exq*，避免入口 default 的 .switch scoped 样式落到子根节点后串味
 -->
 <script setup lang="ts">
+import type { SwitchSize } from './types'
+
 defineOptions({ name: 'SwitchExquisite' })
 
-import type { SwitchSize } from './types'
 
 const model = defineModel<boolean>({ default: false })
 

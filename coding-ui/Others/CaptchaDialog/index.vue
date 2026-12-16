@@ -17,9 +17,10 @@
   />
 -->
 <script setup lang="ts">
+import { onUnmounted, watch } from 'vue'
+
 defineOptions({ name: 'SeedCaptchaDialog' })
 
-import { onUnmounted, watch } from 'vue'
 
 const visible = defineModel<boolean>({ default: false })
 

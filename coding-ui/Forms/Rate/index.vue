@@ -9,9 +9,10 @@
   <SeedRate v-model="score" colors show-text :texts="['极差','较差','一般','满意','惊喜']" />
 -->
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+
 defineOptions({ name: 'SeedRate' })
 
-import { computed, ref } from 'vue'
 
 const model = defineModel<number>({ default: 0 })
 

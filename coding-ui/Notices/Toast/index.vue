@@ -44,10 +44,10 @@ export function useToast(): ToastApi {
 </script>
 
 <script setup lang="ts">
+import { computed, onBeforeUnmount, watch } from 'vue'
+
 defineOptions({ name: 'SeedToast' })
 
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import type { ToastPosition } from './types'
 
 const props = withDefaults(
   defineProps<{

@@ -10,9 +10,10 @@
   <SeedPdfPre :src="pdfUrl" height="70dvh" :show-toolbar="true" @error="notify" />
 -->
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedPdfPre' })
 
-import { computed, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

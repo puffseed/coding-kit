@@ -13,10 +13,11 @@
   <SeedTextarea model-value="不可编辑" disabled />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedTextarea' })
-
 import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
 import { FORM_CONTEXT_KEY, type FormContext } from '../Form/types'
+
+defineOptions({ name: 'SeedTextarea' })
+
 
 const props = withDefaults(
   defineProps<{

@@ -21,12 +21,13 @@ export type { InputSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedInput' })
-
-
 import type { InputSize } from './types'
 import { computed, inject, ref, useSlots } from 'vue'
 import { FORM_CONTEXT_KEY, type FormContext } from '../Form/types'
+
+defineOptions({ name: 'SeedInput' })
+
+
 
 const props = withDefaults(
   defineProps<{

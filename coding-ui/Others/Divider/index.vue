@@ -9,9 +9,10 @@
   <SeedDivider direction="vertical" />
 -->
 <script setup lang="ts">
+import { useSlots } from 'vue'
+
 defineOptions({ name: 'SeedDivider' })
 
-import { useSlots } from 'vue'
 
 withDefaults(
   defineProps<{

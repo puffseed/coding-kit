@@ -24,8 +24,6 @@ export type { DropdownTrigger, DropdownPlacement, DropdownItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedDropdown' })
-
 import type { DropdownTrigger, DropdownPlacement, DropdownItem } from './types'
 import {
   nextTick,
@@ -35,6 +33,9 @@ import {
   type Component,
   type CSSProperties,
 } from 'vue'
+
+defineOptions({ name: 'SeedDropdown' })
+
 
 const props = withDefaults(
   defineProps<{

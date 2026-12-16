@@ -15,9 +15,10 @@
   <SeedKeyboard :pressed-codes="['KeyA', 'Space']" />
 -->
 <script setup lang="ts">
+import { computed } from 'vue'
+
 defineOptions({ name: 'SeedKeyboard' })
 
-import { computed } from 'vue'
 
 /** 键位定义：t 键帽文案 / m 宽度与形态修饰 / code 对应 KeyboardEvent.code（无实体键可缺省） */
 interface KeyDef {

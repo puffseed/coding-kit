@@ -28,11 +28,12 @@ export type { TooltipPlacement, TooltipTrigger, TooltipEffect } from './types'
 </script>
 
 <script setup lang="ts">
+import type { TooltipPlacement, TooltipTrigger, TooltipEffect } from './types'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedTooltip' })
 
 
-import type { TooltipPlacement, TooltipTrigger, TooltipEffect } from './types'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 
 const props = withDefaults(

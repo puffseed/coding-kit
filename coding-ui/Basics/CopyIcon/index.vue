@@ -18,12 +18,13 @@ export type { CopyIconSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedCopyIcon' })
-
-
 import type { CopyIconSize } from './types'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useToast } from '@/coding-ui/Notices/Toast/index.vue'
+
+defineOptions({ name: 'SeedCopyIcon' })
+
+
 
 
 const props = withDefaults(

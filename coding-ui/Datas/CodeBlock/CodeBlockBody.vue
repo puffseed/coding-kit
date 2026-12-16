@@ -53,17 +53,20 @@ const highlightRef = defineModel<HTMLElement | null>('highlightRef', { default: 
 const editorRef = defineModel<HTMLElement | null>('editorRef', { default: null })
 const guidesRef = defineModel<HTMLElement | null>('guidesRef', { default: null })
 
-function setGutterRef(el: Element | null) {
-  gutterRef.value = (el as HTMLElement | null) || null
+function asHtmlEl(el: unknown): HTMLElement | null {
+  return el instanceof HTMLElement ? el : null
 }
-function setHighlightRef(el: Element | null) {
-  highlightRef.value = (el as HTMLElement | null) || null
+function setGutterRef(el: unknown) {
+  gutterRef.value = asHtmlEl(el)
 }
-function setEditorRef(el: Element | null) {
-  editorRef.value = (el as HTMLElement | null) || null
+function setHighlightRef(el: unknown) {
+  highlightRef.value = asHtmlEl(el)
 }
-function setGuidesRef(el: Element | null) {
-  guidesRef.value = (el as HTMLElement | null) || null
+function setEditorRef(el: unknown) {
+  editorRef.value = asHtmlEl(el)
+}
+function setGuidesRef(el: unknown) {
+  guidesRef.value = asHtmlEl(el)
 }
 </script>
 

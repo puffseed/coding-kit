@@ -7,6 +7,8 @@
 html,
 body {
   height: 100%;
+  /* 文档级不滚：滚动条只出现在各页主内容容器（如 .home__scroll），避免窗口右侧原生条 */
+  overflow: hidden;
   /* 文字风格 Sans-serif 各笔画粗细相同，Serif 笔画粗细不同，monospace 等宽体，cursive草书，fantasy梦幻 */
   font-family: 'Microsoft YaHei', sans-serif, 'Helvetica Neue', Helvetica, Arial,
     '黑体', '宋体', Arial;

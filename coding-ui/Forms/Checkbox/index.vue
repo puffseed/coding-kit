@@ -16,11 +16,12 @@ export type { CheckboxOption } from './types'
 </script>
 
 <script setup lang="ts">
+import type { CheckboxOption } from './types'
+import { computed } from 'vue'
+
 defineOptions({ name: 'SeedCheckbox' })
 
 
-import type { CheckboxOption } from './types'
-import { computed } from 'vue'
 
 
 

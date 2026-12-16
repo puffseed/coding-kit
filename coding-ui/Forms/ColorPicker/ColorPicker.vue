@@ -17,11 +17,12 @@
   <SeedColorPicker variant="gradient" inline v-model="gradient" aria-label="渐变直出" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedColorPicker' })
-
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import type { ColorGradientValue, ColorGroupValue } from './types'
 import ColorGroup from '../ColorGroup/ColorGroup.vue'
+
+defineOptions({ name: 'SeedColorPicker' })
+
 
 type PickerVariant = 'disc' | 'square' | 'gradient' | 'default' | 'group'
 type PickerValue = string | ColorGradientValue | ColorGroupValue

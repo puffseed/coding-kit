@@ -18,9 +18,10 @@
   </SeedActionBar>
 -->
 <script setup lang="ts">
+import { computed, useSlots } from 'vue'
+
 defineOptions({ name: 'SeedActionBar' })
 
-import { computed, useSlots } from 'vue'
 
 const props = withDefaults(
   defineProps<{

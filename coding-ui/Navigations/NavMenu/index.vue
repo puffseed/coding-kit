@@ -20,10 +20,11 @@ export type { NavMenuItem, NavMenuGroup } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedNavMenu' })
-
 import type { NavMenuItem, NavMenuGroup } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+
+defineOptions({ name: 'SeedNavMenu' })
+
 
 const props = withDefaults(
   defineProps<{

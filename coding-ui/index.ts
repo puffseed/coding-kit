@@ -225,7 +225,7 @@ export interface CodingUIPluginOptions {
 const codingUI = {
   install(app: App, options: CodingUIPluginOptions = {}) {
     for (const [name, component] of Object.entries(components)) {
-      app.component(name, component)
+      app.component(name, component as Parameters<App['component']>[1])
     }
     /* 友好 kebab：seed-pdf-pre */
     if ('SeedPdfPre' in components) {

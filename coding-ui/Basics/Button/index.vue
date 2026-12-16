@@ -25,11 +25,12 @@ export type { ButtonCategory, ButtonVariant, ButtonType, ButtonSize } from './ty
 </script>
 
 <script setup lang="ts">
+import type { ButtonCategory, ButtonVariant, ButtonType, ButtonSize } from './types'
+import { computed, useSlots } from 'vue'
+
 defineOptions({ name: 'SeedButton' })
 
 
-import type { ButtonCategory, ButtonVariant, ButtonType, ButtonSize } from './types'
-import { computed, useSlots } from 'vue'
 
 
 const props = withDefaults(

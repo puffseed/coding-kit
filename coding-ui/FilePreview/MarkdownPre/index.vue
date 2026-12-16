@@ -12,12 +12,13 @@
   </ClientOnly>
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedMarkdownPre' })
-
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { MdPreview } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import 'md-editor-v3/lib/preview.css'
+
+defineOptions({ name: 'SeedMarkdownPre' })
+
 
 /** 拉取上限（超过直接判失败，防内存与卡顿） */
 const MAX_BYTES = 5 * 1024 * 1024

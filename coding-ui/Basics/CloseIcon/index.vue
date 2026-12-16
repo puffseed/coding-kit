@@ -17,10 +17,11 @@ export type { CloseIconSize } from './types'
 </script>
 
 <script setup lang="ts">
+import type { CloseIconSize } from './types'
+
 defineOptions({ name: 'SeedCloseIcon' })
 
 
-import type { CloseIconSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

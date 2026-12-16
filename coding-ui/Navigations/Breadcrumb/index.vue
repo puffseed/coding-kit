@@ -23,9 +23,6 @@ export type { BreadcrumbDropdownOption, BreadcrumbItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedBreadcrumb' })
-
-
 import type { BreadcrumbDropdownOption, BreadcrumbItem } from './types'
 import {
   computed,
@@ -35,6 +32,10 @@ import {
   type Component,
   type CSSProperties,
 } from 'vue'
+
+defineOptions({ name: 'SeedBreadcrumb' })
+
+
 
 
 

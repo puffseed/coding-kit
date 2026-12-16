@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+
 /** 下拉菜单项 */
 export interface BreadcrumbDropdownOption {
   /** 唯一键 */

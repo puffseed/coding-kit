@@ -18,11 +18,12 @@ export type { FilePreType } from './types'
 </script>
 
 <script setup lang="ts">
+import type { FilePreType } from './types'
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedFilePre' })
 
 
-import type { FilePreType } from './types'
-import { computed, ref, watch } from 'vue'
 
 
 const props = withDefaults(

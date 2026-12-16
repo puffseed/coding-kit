@@ -29,10 +29,11 @@ export type { DragSortDropEdge, DragSortCanDrop, DragSortMode, DragSortAxis } fr
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedDragSort' })
-
 import { computed, ref } from 'vue'
 import type { DragSortAxis, DragSortCanDrop, DragSortDropEdge, DragSortMode } from './types'
+
+defineOptions({ name: 'SeedDragSort' })
+
 
 const props = withDefaults(
   defineProps<{

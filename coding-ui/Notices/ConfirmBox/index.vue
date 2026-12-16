@@ -21,11 +21,12 @@ export type { ConfirmType } from './types'
 </script>
 
 <script setup lang="ts">
+import type { ConfirmType } from './types'
+import { computed, onBeforeUnmount, watch } from 'vue'
+
 defineOptions({ name: 'SeedConfirmBox' })
 
 
-import type { ConfirmType } from './types'
-import { computed, onBeforeUnmount, watch } from 'vue'
 
 
 const props = withDefaults(

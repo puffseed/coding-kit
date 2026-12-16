@@ -16,10 +16,11 @@ export type { AvatarShape, AvatarSize } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedAvatar' })
-
 import type { AvatarShape, AvatarSize } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+
+defineOptions({ name: 'SeedAvatar' })
+
 
 const model = defineModel<string>({ default: '' })
 

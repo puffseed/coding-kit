@@ -17,10 +17,11 @@ export type { ProgressType, ProgressStatus } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedProgressBar' })
-
 import type { ProgressType, ProgressStatus } from './types'
 import { computed } from 'vue'
+
+defineOptions({ name: 'SeedProgressBar' })
+
 
 const props = withDefaults(
   defineProps<{

@@ -5,8 +5,6 @@
   - 不请求接口、不写死业务文案依赖；hint / title / 上限均可配
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedCategoryDialog' })
-
 import { computed, ref, watch } from 'vue'
 import type { CategoryDraftItem, CategoryItem } from './types'
 import SeedButton from '../../Basics/Button/index.vue'
@@ -17,6 +15,9 @@ import SeedConfirmBox from '../../Notices/ConfirmBox/index.vue'
 import SeedTooltip from '../../Notices/Tooltip/index.vue'
 import { useToast } from '../../Notices/Toast/index.vue'
 import SeedDialog from '../../Others/Dialog/index.vue'
+
+defineOptions({ name: 'SeedCategoryDialog' })
+
 
 const CATEGORY_KEY_RE = /^[a-z][a-z0-9_-]*$/
 

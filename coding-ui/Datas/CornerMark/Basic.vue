@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { CornerMarkCorner } from './types'
+
 defineOptions({ name: 'CornerMarkBasic' })
 
-import type { CornerMarkCorner } from './types'
 
 defineProps<{
   text: string

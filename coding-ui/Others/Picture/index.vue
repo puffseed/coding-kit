@@ -12,10 +12,11 @@ export type { PictureFit } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedPicture' })
-
 import type { PictureFit } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+
+defineOptions({ name: 'SeedPicture' })
+
 
 const props = withDefaults(
   defineProps<{

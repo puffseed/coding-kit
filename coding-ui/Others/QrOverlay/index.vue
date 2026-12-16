@@ -9,9 +9,10 @@
   <SeedQrOverlay v-model="open" :src="qr.src" :tip="qr.tip" :aria-label="qr.ariaLabel" />
 -->
 <script setup lang="ts">
+import { onUnmounted, watch } from 'vue'
+
 defineOptions({ name: 'SeedQrOverlay' })
 
-import { onUnmounted, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

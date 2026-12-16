@@ -9,9 +9,10 @@
   - SSR 安全：document 监听全部在 onMounted 建立
 -->
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted } from 'vue'
+
 defineOptions({ name: 'SeedClickPop' })
 
-import { onBeforeUnmount, onMounted } from 'vue'
 
 const props = withDefaults(
   defineProps<{

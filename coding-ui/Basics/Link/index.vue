@@ -14,10 +14,11 @@ export type { LinkType } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedLink' })
-
 import type { LinkType } from './types'
 import { computed, useSlots } from 'vue'
+
+defineOptions({ name: 'SeedLink' })
+
 
 const props = withDefaults(
   defineProps<{

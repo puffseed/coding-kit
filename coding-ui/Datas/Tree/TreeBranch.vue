@@ -5,11 +5,12 @@
   - 禁用：treeDisabled 整树禁用，或 node.disabled 单节点禁用
 -->
 <script setup lang="ts">
-defineOptions({ name: 'TreeBranch' })
-
 import { useSlots } from 'vue'
 import Checkbox from '../../Forms/Checkbox/index.vue'
 import type { TreeNode } from './types'
+
+defineOptions({ name: 'TreeBranch' })
+
 
 const props = withDefaults(
   defineProps<{
@@ -39,6 +40,11 @@ const emit = defineEmits<{
 }>()
 
 const slots = useSlots()
+
+defineSlots<{
+  icon?(props: { node: TreeNode; open: boolean; isLeaf: boolean }): unknown
+  tag?(props: { node: TreeNode }): unknown
+}>()
 
 function hasChildren(node: TreeNode) {
   return !!(node.children && node.children.length) && !node.isLeaf
@@ -158,11 +164,11 @@ function isDisabled(node: TreeNode) {
             @toggle-check="emit('toggle-check', $event)"
             @node-click="emit('node-click', $event)"
           >
-            <template v-if="slots.icon" #icon="slotProps">
-              <slot name="icon" v-bind="slotProps" />
+            <template v-if="slots.icon" #icon="iconProps">
+              <slot name="icon" v-bind="iconProps" />
             </template>
-            <template v-if="slots.tag" #tag="slotProps">
-              <slot name="tag" v-bind="slotProps" />
+            <template v-if="slots.tag" #tag="tagProps">
+              <slot name="tag" v-bind="tagProps" />
             </template>
           </TreeBranch>
         </div>

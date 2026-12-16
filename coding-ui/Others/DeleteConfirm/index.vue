@@ -16,9 +16,10 @@
   />
 -->
 <script setup lang="ts">
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedDeleteConfirm' })
 
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

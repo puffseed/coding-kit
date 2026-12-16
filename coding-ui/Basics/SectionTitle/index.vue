@@ -16,11 +16,12 @@ export type { SectionTitleAlign, SectionTitleLevel, SectionTitleType } from './t
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedSectionTitle' })
-
 import { computed } from 'vue'
 import type { SectionTitleAlign, SectionTitleLevel, SectionTitleType } from './types'
 import Exquisite from './Exquisite.vue'
+
+defineOptions({ name: 'SeedSectionTitle' })
+
 
 const props = withDefaults(
   defineProps<{

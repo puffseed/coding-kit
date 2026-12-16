@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+
 /** 尺寸：default 30px / small 24px */
 export type TabsSize = 'default' | 'small'
 

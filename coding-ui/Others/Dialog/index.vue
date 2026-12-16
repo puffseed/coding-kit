@@ -25,11 +25,12 @@ export type { DialogMask } from './types'
 </script>
 
 <script setup lang="ts">
+import type { DialogMask } from './types'
+import { computed, onUnmounted, useSlots, watch } from 'vue'
+
 defineOptions({ name: 'SeedDialog' })
 
 
-import type { DialogMask } from './types'
-import { computed, onUnmounted, useSlots, watch } from 'vue'
 
 
 const props = withDefaults(

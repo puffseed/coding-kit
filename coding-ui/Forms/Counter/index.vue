@@ -17,11 +17,12 @@ export type { CounterSize } from './types'
 </script>
 
 <script setup lang="ts">
+import type { CounterSize } from './types'
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedCounter' })
 
 
-import type { CounterSize } from './types'
-import { computed, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

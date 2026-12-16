@@ -16,14 +16,15 @@ export type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } fro
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedCards' })
-
-
 import type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } from './types'
 import { computed, type Component } from 'vue'
 import CardsTextArticle from './Text/Article.vue'
 import CardsTextGo from './Text/Go.vue'
 import CardsTeletextFlip from './Teletext/Flip.vue'
+
+defineOptions({ name: 'SeedCards' })
+
+
 
 const props = withDefaults(
   defineProps<{

@@ -14,10 +14,23 @@ export type { LayoutMode } from './types'
 </script>
 
 <script setup lang="ts">
+import type { LayoutMode } from './types'
+
 defineOptions({ name: 'SeedLayoutSwitch' })
 
+withDefaults(
+  defineProps<{
+    /** 无障碍标签 */
+    ariaLabel?: string
+    /** 禁用 */
+    disabled?: boolean
+  }>(),
+  {
+    ariaLabel: '布局切换',
+    disabled: false,
+  },
+)
 
-import type { LayoutMode } from './types'
 const model = defineModel<LayoutMode>({ default: 'table' })
 
 function handleSelect(mode: LayoutMode) {

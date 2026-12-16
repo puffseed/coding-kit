@@ -13,13 +13,14 @@ export type { TransferItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedTransfer' })
-
 import type { TransferItem } from './types'
 import { computed, ref } from 'vue'
 import Button from '../../Basics/Button/index.vue'
 import Checkbox from '../Checkbox/index.vue'
 import Input from '../Input/index.vue'
+
+defineOptions({ name: 'SeedTransfer' })
+
 
 const model = defineModel<(string | number)[]>({ default: () => [] })
 

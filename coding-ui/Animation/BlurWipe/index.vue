@@ -37,11 +37,12 @@ export type { BlurWipeDirection } from './types'
 </script>
 
 <script setup lang="ts">
+import type { BlurWipeDirection } from './types'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+
 defineOptions({ name: 'SeedBlurWipe' })
 
 
-import type { BlurWipeDirection } from './types'
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 
 
 const props = withDefaults(

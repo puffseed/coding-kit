@@ -19,11 +19,12 @@ export type { TagType, TagEffect } from './types'
 </script>
 
 <script setup lang="ts">
+import type { TagType, TagEffect } from './types'
+import { computed, nextTick, ref } from 'vue'
+
 defineOptions({ name: 'SeedTag' })
 
 
-import type { TagType, TagEffect } from './types'
-import { computed, nextTick, ref } from 'vue'
 
 
 const model = defineModel<string>({ default: '' })

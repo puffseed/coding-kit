@@ -13,10 +13,11 @@ export type { StepStatus, StepItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedSteps' })
-
 import type { StepStatus, StepItem } from './types'
 import { computed } from 'vue'
+
+defineOptions({ name: 'SeedSteps' })
+
 
 const model = defineModel<number>({ default: 0 })
 

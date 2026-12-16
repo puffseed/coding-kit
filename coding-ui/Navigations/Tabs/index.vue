@@ -24,8 +24,6 @@ export type { TabsSize, TabsVariant, TabItem } from './types'
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: 'SeedTabs' })
-
 import type { TabItem, TabsSize, TabsVariant } from './types'
 import {
   computed,
@@ -36,6 +34,9 @@ import {
   watch,
   type Component,
 } from 'vue'
+
+defineOptions({ name: 'SeedTabs' })
+
 
 const model = defineModel<string>({ default: '' })
 

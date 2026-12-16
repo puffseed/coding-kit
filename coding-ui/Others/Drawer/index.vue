@@ -23,11 +23,12 @@ export type { DrawerPlacement, DrawerMask } from './types'
 </script>
 
 <script setup lang="ts">
+import type { DrawerPlacement, DrawerMask } from './types'
+import { computed, onUnmounted, useSlots, watch } from 'vue'
+
 defineOptions({ name: 'SeedDrawer' })
 
 
-import type { DrawerPlacement, DrawerMask } from './types'
-import { computed, onUnmounted, useSlots, watch } from 'vue'
 
 
 const props = withDefaults(

@@ -21,9 +21,10 @@
   <SeedDatetime v-model="startMonth" type="month" clearable aria-label="开始年月" />
 -->
 <script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedDatetime' })
 
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 /* ===== 农历换算（内联）：农历月日（lunarInfo 位表 1900–2100，含闰月）+
  * 节气（寿星公式近似）+ 节日（公历 / 农历 / 除夕推算），供日格副标签使用 ===== */

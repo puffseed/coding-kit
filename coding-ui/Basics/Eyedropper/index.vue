@@ -16,10 +16,11 @@ export type { EyedropperSize } from './types'
 </script>
 
 <script setup lang="ts">
+import type { EyedropperSize } from './types'
+
 defineOptions({ name: 'SeedEyedropper' })
 
 
-import type { EyedropperSize } from './types'
 const props = withDefaults(
   defineProps<{
     /** 尺寸：default 30×30 / small 24×24 */

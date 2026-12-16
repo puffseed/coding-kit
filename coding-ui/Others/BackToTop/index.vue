@@ -7,9 +7,10 @@
   - 固定定位在右下角，点击后平滑滚动到页面顶部
 -->
 <script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, watch, type PropType } from 'vue'
+
 defineOptions({ name: 'SeedBackToTop' })
 
-import { computed, onMounted, onUnmounted, ref, watch, type PropType } from 'vue'
 
 /** 滚动监听目标：缺省监听 window（整页滚动）；传入滚动容器元素时改为容器内滚动 */
 const props = defineProps({
@@ -84,35 +85,39 @@ onUnmounted(() => {
 <template>
   <Teleport to="body">
     <Transition name="fade">
-      <!-- 返回顶部：按钮组件圆角胶囊（Pearl 质感），图标与文字二选一渲染保证居中 -->
-      <SeedButton
+      <!--
+        外层壳承载 fixed 定位：Teleport 到 body 后，若把 class 写在 SeedButton 上，
+        父组件 scoped 定位样式可能挂不到子根节点，按钮会落在文档流末尾（表现为左下角）。
+      -->
+      <div
         v-if="visible"
-        type="primary"
         class="back-to-top"
         :style="right ? { right } : undefined"
-        aria-label="返回顶部"
-        @click="scrollToTop"
-        @mouseenter="hovering = true"
-        @mouseleave="hovering = false"
-        variant="pearl"
       >
-        <!-- 悬停 / 触屏：文字态 -->
-        <template v-if="showText" #default>
-          <span class="back-to-top__text">置顶</span>
-        </template>
-        <!-- 默认：图标态（内联 SVG，16px 定界精确居中） -->
-        <template v-else #icon>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-            <path
-              d="M12 19V5m0 0-6 6m6-6 6 6"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </template>
-      </SeedButton>
+        <SeedButton
+          type="primary"
+          aria-label="返回顶部"
+          variant="pearl"
+          @click="scrollToTop"
+          @mouseenter="hovering = true"
+          @mouseleave="hovering = false"
+        >
+          <template v-if="showText" #default>
+            <span class="back-to-top__text">置顶</span>
+          </template>
+          <template v-else #icon>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path
+                d="M12 19V5m0 0-6 6m6-6 6 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </template>
+        </SeedButton>
+      </div>
     </Transition>
   </Teleport>
 </template>

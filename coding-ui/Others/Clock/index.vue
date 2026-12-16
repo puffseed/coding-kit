@@ -15,9 +15,10 @@
   <SeedClock size="180px" />
 -->
 <script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+
 defineOptions({ name: 'SeedClock' })
 
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{

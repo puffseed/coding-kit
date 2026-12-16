@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+
 /** 触发方式 */
 export type DropdownTrigger = 'hover' | 'click'
 /** 弹出位置 */

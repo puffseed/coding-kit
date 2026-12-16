@@ -16,10 +16,11 @@ export type { SelectSize, SelectOption } from './types'
 </script>
 
 <script setup lang="ts">
+import type { SelectOption, SelectSize } from './types'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedSelect' })
 
-import type { SelectOption } from './types'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

@@ -8,12 +8,13 @@
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedPromptBar' })
-
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Button from '../../Basics/Button/index.vue'
 import Tooltip from '../../Notices/Tooltip/index.vue'
 import { AI_ACTIVE_CHANGED_EVENT, fetchAiActive } from '~/utils/aiProviders'
+
+defineOptions({ name: 'SeedPromptBar' })
+
 
 const props = withDefaults(
   defineProps<{

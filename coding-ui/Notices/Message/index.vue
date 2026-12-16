@@ -32,11 +32,12 @@ export type { MessageType } from './types'
 </script>
 
 <script setup lang="ts">
+import type { MessageType } from './types'
+import { computed, ref } from 'vue'
+
 defineOptions({ name: 'SeedMessage' })
 
 
-import type { MessageType } from './types'
-import { computed, ref } from 'vue'
 
 
 const props = withDefaults(

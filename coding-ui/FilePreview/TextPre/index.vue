@@ -9,9 +9,10 @@
   <SeedTextPre src="https://example.com/page.html" height="60dvh" @error="notify" />
 -->
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'SeedTextPre' })
 
-import { computed, ref, watch } from 'vue'
 
 /** 拉取上限（超过直接判失败，防内存与卡顿） */
 const MAX_BYTES = 2 * 1024 * 1024

@@ -2,9 +2,10 @@
   业务说明：Cards · Teletext · flip（悬停翻转内容；可配封面）
 -->
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
 defineOptions({ name: 'CardsTeletextFlip' })
 
-import { computed, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{

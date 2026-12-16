@@ -80,13 +80,14 @@ config({
 
 <script setup lang="ts">
 import SeedTabs from '../../Navigations/Tabs/index.vue'
-defineOptions({ name: 'SeedMarkdown' })
-
 import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { MdEditor, MdPreview, NormalToolbar } from 'md-editor-v3'
 import type { ExposeParam, ToolbarNames } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import 'md-editor-v3/lib/preview.css'
+
+defineOptions({ name: 'SeedMarkdown' })
+
 
 /** 内容（Markdown 源文本；存量 HTML 内容可正常预览渲染，编辑建议重写为 Markdown） */
 const content = defineModel<string>({ default: '' })
@@ -148,7 +149,7 @@ async function syncComparePreview(mode: MarkdownViewMode) {
   await nextTick()
   const editor = editorRef.value
   if (!editor) return
-  editor.toggleHtmlPre(false)
+  editor.toggleHtmlPreview(false)
   editor.togglePreview(mode === 'compare')
 }
 
