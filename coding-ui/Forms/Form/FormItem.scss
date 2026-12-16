@@ -2,7 +2,7 @@
   display: flex;
   margin-bottom: var(--size-16, 16px);
 
-  &--top {
+  &--vertical {
     flex-direction: column;
     align-items: stretch;
     gap: var(--size-4, 4px);
@@ -16,7 +16,17 @@
     }
   }
 
-  &--right .senro-form-item__label {
+  &--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  &--label-left .senro-form-item__label {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  &--label-right.senro-form-item--horizontal .senro-form-item__label {
     justify-content: flex-end;
     text-align: right;
   }

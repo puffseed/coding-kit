@@ -80,6 +80,7 @@ import SeedMarquee from './Datas/Marquee/index.vue'
 import SeedMediaPre from './FilePreview/MediaPre/index.vue'
 import SeedMessage from './Notices/Message/index.vue'
 import SeedNavMenu from './Navigations/NavMenu/index.vue'
+import SeedPageHeader from './Navigations/PageHeader/index.vue'
 import SeedPagination from './Datas/Pagination/index.vue'
 import SeedPdfPre from './FilePreview/PDFPre/index.vue'
 import SeedPicture from './Others/Picture/index.vue'
@@ -99,6 +100,7 @@ import SeedSiteIntro from './Others/SiteIntro/index.vue'
 import SeedSkillItem from './Others/SkillItem/index.vue'
 import SeedSlideCaptcha from './Others/SlideCaptcha/index.vue'
 import SeedSlider from './Forms/Slider/index.vue'
+import SeedSocialMedia from './Datas/SocialMedia/index.vue'
 import SeedStatistic from './Datas/Statistic/index.vue'
 import SeedSteps from './Navigations/Steps/index.vue'
 import SeedSwitch from './Forms/Switch/index.vue'
@@ -183,6 +185,7 @@ const components = {
   SeedMediaPre,
   SeedMessage,
   SeedNavMenu,
+  SeedPageHeader,
   SeedPagination,
   SeedPdfPre,
   SeedPicture,
@@ -202,6 +205,7 @@ const components = {
   SeedSkillItem,
   SeedSlideCaptcha,
   SeedSlider,
+  SeedSocialMedia,
   SeedStatistic,
   SeedSteps,
   SeedSwitch,
@@ -313,6 +317,7 @@ export { default as SeedMarquee } from './Datas/Marquee/index.vue'
 export { default as SeedMediaPre } from './FilePreview/MediaPre/index.vue'
 export { default as SeedMessage } from './Notices/Message/index.vue'
 export { default as SeedNavMenu } from './Navigations/NavMenu/index.vue'
+export { default as SeedPageHeader } from './Navigations/PageHeader/index.vue'
 export { default as SeedPagination } from './Datas/Pagination/index.vue'
 export { default as SeedPdfPre } from './FilePreview/PDFPre/index.vue'
 export { default as SeedPicture } from './Others/Picture/index.vue'
@@ -332,6 +337,7 @@ export { default as SeedSiteIntro } from './Others/SiteIntro/index.vue'
 export { default as SeedSkillItem } from './Others/SkillItem/index.vue'
 export { default as SeedSlideCaptcha } from './Others/SlideCaptcha/index.vue'
 export { default as SeedSlider } from './Forms/Slider/index.vue'
+export { default as SeedSocialMedia } from './Datas/SocialMedia/index.vue'
 export { default as SeedStatistic } from './Datas/Statistic/index.vue'
 export { default as SeedSteps } from './Navigations/Steps/index.vue'
 export { default as SeedSwitch } from './Forms/Switch/index.vue'

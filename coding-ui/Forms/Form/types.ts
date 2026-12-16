@@ -1,5 +1,11 @@
 import type { InjectionKey, Ref } from 'vue'
 
+/** 表单布局：左右 · 上下 */
+export type FormLayout = 'horizontal' | 'vertical'
+
+/** 标题对齐：居左 · 居右（上下布局固定居左） */
+export type FormLabelAlign = 'left' | 'right'
+
 /** 单条校验规则 */
 export interface FormRule {
   /** 必填 */
@@ -44,7 +50,8 @@ export interface FormItemContext {
 export interface FormContext {
   model: Ref<Record<string, unknown>>
   rules: Ref<FormRules>
-  labelPosition: Ref<'right' | 'top'>
+  layout: Ref<FormLayout>
+  labelAlign: Ref<FormLabelAlign>
   labelWidth: Ref<string>
   /** 整表禁用（子控件应合并自身 disabled） */
   disabled: Ref<boolean>

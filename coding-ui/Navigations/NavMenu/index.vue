@@ -1,26 +1,22 @@
 <!--
-  业务说明：coding-ui · 全局【导航菜单】组件（Navigations · 分组手风琴导航菜单）
-  - 用途：后台管理 / 个人中心等侧栏菜单（分组标题 + 菜单项 + 激活态）
-  - 能力：
-    · 分组手风琴：分组标题右侧小图标触发开合；任何时刻至多展开一个分组面板
-      （default-collapsed=true 时初始全收起，false 时首个分组默认展开）
-    · 收起态（collapsed）：隐藏分组标题与菜单文字，仅呈现 1:1 图标命中盒，
-      悬停经 Tooltip 右侧气泡显示菜单名
-    · 激活态 / 禁用态 / 无障碍（aria-current / aria-expanded）
-  - 图标：经 #icon 作用域插槽由业务注入；仅收起态展示（展开态只留文案）
-  - 全局适用性：不依赖任何业务组件；样式统一走站点 Token
+  业务说明：coding-ui · 全局【导航菜单】组件（Navigations）
+  - 类型：top 顶部导航（胶囊横排）· side 侧边导航（分组手风琴，可搭配 SidebarMenu）
+  - 侧边能力：分组手风琴 · 收起态图标栏 + Tooltip / 首字徽标悬浮 · 激活 / 禁用
+  - 顶部能力：拍平 groups / items 为横排胶囊；激活浅蓝底
+  - 图标：#icon 作用域插槽；侧边仅收起态展示
 
   ========== 使用示例 ==========
-  <SeedNavMenu :groups="groups" :active="active" :collapsed="rail" @select="onSelect">
+  <SeedNavMenu variant="top" :items="topItems" :active="active" @select="onSelect" />
+  <SeedNavMenu variant="side" :groups="groups" :active="active" :collapsed="rail" @select="onSelect">
     <template #icon="{ item }"><i class="iconfont" :class="item.icon" /></template>
   </SeedNavMenu>
 -->
 <script lang="ts">
-export type { NavMenuItem, NavMenuGroup } from './types'
+export type { NavMenuItem, NavMenuGroup, NavMenuVariant } from './types'
 </script>
 
 <script setup lang="ts">
-import type { NavMenuItem, NavMenuGroup } from './types'
+import type { NavMenuItem, NavMenuGroup, NavMenuVariant } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 defineOptions({ name: 'SeedNavMenu' })
@@ -28,11 +24,15 @@ defineOptions({ name: 'SeedNavMenu' })
 
 const props = withDefaults(
   defineProps<{
-    /** 分组菜单数据 */
-    groups: NavMenuGroup[]
+    /** 形态：顶部 / 侧边 */
+    variant?: NavMenuVariant
+    /** 分组菜单数据（侧边；顶部未传 items 时拍平） */
+    groups?: NavMenuGroup[]
+    /** 顶部导航扁平项（优先于 groups 拍平） */
+    items?: NavMenuItem[]
     /** 当前激活菜单项 key */
     active?: string
-    /** 收起态（图标栏）：隐藏分组标题与文字，仅 1:1 图标 + Tooltip */
+    /** 收起态（仅侧边）：隐藏分组标题与文字，仅 1:1 图标 + Tooltip */
     collapsed?: boolean
     /** 初始分组是否全部收起（false = 首个分组默认展开） */
     defaultCollapsed?: boolean
@@ -42,7 +42,9 @@ const props = withDefaults(
     ariaLabel?: string
   }>(),
   {
+    variant: 'side',
     groups: () => [],
+    items: () => [],
     active: '',
     collapsed: false,
     defaultCollapsed: false,
@@ -161,11 +163,41 @@ function handleFlyoutSelect(item: NavMenuItem) {
 onBeforeUnmount(() => window.clearTimeout(flyoutCloseTimer))
 
 const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
+
+/** 顶部导航：优先 items；否则拍平 groups */
+const topItems = computed<NavMenuItem[]>(() => {
+  if (props.items.length) return props.items
+  return props.groups.flatMap((g) => g.items)
+})
+
+const isTop = computed(() => props.variant === 'top')
 </script>
 
 <template>
+  <!-- 顶部导航：胶囊横排 -->
   <nav
-    class="senro-nav-menu"
+    v-if="isTop"
+    class="senro-nav-menu senro-nav-menu--top"
+    :aria-label="resolvedAriaLabel"
+  >
+    <button
+      v-for="item in topItems"
+      :key="item.key"
+      type="button"
+      class="senro-nav-menu__pill"
+      :class="{ 'is-active': isItemActive(item), 'is-disabled': item.disabled }"
+      :aria-current="isItemActive(item) ? 'page' : undefined"
+      :disabled="item.disabled || undefined"
+      @click="handleSelect(item)"
+    >
+      {{ item.label }}
+    </button>
+  </nav>
+
+  <!-- 侧边导航：分组手风琴 -->
+  <nav
+    v-else
+    class="senro-nav-menu senro-nav-menu--side"
     :class="{ 'senro-nav-menu--collapsed': collapsed }"
     :aria-label="resolvedAriaLabel"
   >
@@ -245,7 +277,7 @@ const resolvedAriaLabel = computed(() => props.ariaLabel || '导航菜单')
   <!-- 收起态分组悬浮菜单列表（Teleport 到 body：宿主侧栏 overflow hidden 会裁剪内嵌浮层） -->
   <Teleport to="body">
     <div
-      v-if="flyoutGroup"
+      v-if="!isTop && flyoutGroup"
       class="senro-nav-menu__flyout"
       :style="flyoutStyle"
       role="menu"

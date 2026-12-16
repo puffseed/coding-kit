@@ -77,7 +77,7 @@
 | `Switch/` | 布尔开关目录（经典 Pearl + 精美套件） | `index.vue` 经典；`Exquisite.vue` 精美（success 绿胶囊 + 左侧状态圆点）；尺寸 default 20px / small 16px |
 | `Upload/` | 上传目录（`type`：image / file） | `ImageDrop` / `ImageButton` / `FileBag`；`v-model` File[]；`maxCount` / `maxSizeMB`；`@error`；预览见 FilePre |
 | `Checkbox` / `Radio` | 多选 / 单选原子件 | 表单分组时配合 label |
-| `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | rules 校验；`disabled` 经上下文下传 Input 等 |
+| `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | `layout` 左右/上下；左右 `labelAlign` 居左/居右；rules 校验；`disabled` 下传 |
 
 ### Datas · 数据展示
 
@@ -103,6 +103,7 @@
 | `DragSort` | 拖拽排序（handle / armed / gate）；默认插入线 | 表格行传 `:indicator="false"` 保留 contents；`indicator-target` 测内层卡片 |
 | `Category` | 分类管理入口 + CRUD 弹窗骨架（`Datas/Category/`） | 默认内置增删改排；`trigger-only` 仅 `@click`；落库由 `@save` / `v-model:categories` 接管 |
 | `Markdown` | Markdown 编辑 | — |
+| `SocialMedia` | 社交媒体图标组 | 默认微信 / CNB / UUMit / 小红书；`items` 可自定义 |
 
 ### FilePre · 文件预览
 
@@ -123,7 +124,7 @@
 | `Tooltip` | **一切悬停提示（强制，见第二节）** | 空内容不弹泡；弹窗内传 `:z-index="3200"`；触发元素经默认插槽；`placement` 支持 12 向（`top` / `top-left` / `top-right` / `bottom*` / `left*` / `right*`） |
 | `Toast` + `useToast` | 一切操作结果反馈（成功 / 失败 / 校验提示） | 根节点挂 `<seed-toast />`；`position`：顶部 / 底部 / 左上 / 右上 / 左下 / 右下（默认）/ 居中；`notify(文案, position?)` 可临时覆盖 |
 | `ConfirmBox` | 危险 / 重要操作二次确认 | 破坏性操作 `type="danger"`；弹窗内 `:z-index="3300"` |
-| `Loading` | 全屏加载 | `siteName` 业务注入 |
+| `Loading` | 加载层（默认 brand） | `type`：brand / dots / squares / wifi / bar / orbit / bike / heart / keyboard；`siteName` 业务注入 |
 | `Message` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
 
 ### Navigations · 导航
@@ -135,6 +136,8 @@
 | `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | 仅图标项用圆形按钮（SeedButton circle） |
+| `PageHeader` | 详情页头（返回 + 分隔 + 标题） | `@back` |
+| `NavMenu` | 导航菜单（top 顶部胶囊 / side 侧边手风琴） | 侧边可搭配 SidebarMenu；`@select` |
 
 ### Others · 组合交互件
 

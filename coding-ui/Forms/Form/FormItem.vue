@@ -1,6 +1,6 @@
 <!--
   业务说明：coding-ui · 【FormItem 表单项】（配合 Form）
-  - 能力：标签 · 必填星号 · 错误文案 · 与 Form 对齐方式继承
+  - 能力：标签 · 必填星号 · 错误文案 · 继承 Form 的 layout / labelAlign
   - 约定：prop 对应 model 字段名；自定义规则可写在 Form rules 或本项 rules
 
   ========== 使用示例 ==========
@@ -48,7 +48,11 @@ const form = inject<FormContext | null>(FORM_CONTEXT_KEY, null)
 const validateState = ref<'' | 'error' | 'success'>('')
 const validateMessage = ref('')
 
-const labelAlign = computed(() => form?.labelPosition.value ?? 'right')
+const layout = computed(() => form?.layout.value ?? 'horizontal')
+const labelAlign = computed(() => {
+  if (layout.value === 'vertical') return 'left'
+  return form?.labelAlign.value ?? 'right'
+})
 const width = computed(() => props.labelWidth || form?.labelWidth.value || '100px')
 
 function collectRules(): FormRule[] {
@@ -189,7 +193,8 @@ defineExpose({ validate: runValidate, clearValidate })
   <div
     class="senro-form-item"
     :class="[
-      `senro-form-item--${labelAlign}`,
+      `senro-form-item--${layout}`,
+      `senro-form-item--label-${labelAlign}`,
       {
         'senro-form-item--error': validateState === 'error',
       },
@@ -198,7 +203,7 @@ defineExpose({ validate: runValidate, clearValidate })
     <label
       v-if="label || $slots.label"
       class="senro-form-item__label"
-      :style="labelAlign !== 'top' ? { width } : undefined"
+      :style="layout === 'horizontal' ? { width } : undefined"
     >
       <span v-if="required" class="senro-form-item__star" aria-hidden="true">*</span>
       <slot name="label">{{ label }}</slot>

@@ -79,7 +79,7 @@ coding-ui/
 ├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · Browser）
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
-├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · Dropdown）
+├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · PageHeader · Dropdown）
 ├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 Toast/index.vue）
 ├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePre）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
@@ -132,6 +132,7 @@ coding-ui/
 |------|------|
 | `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
+| `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义数量与链接；hover 品牌色升起填充 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
 | `AudioPlayer/` | 紧凑音频播放器。播放/暂停 + 波形条 + 已播时长；`src`；`@play` / `@pause` / `@ended` |
@@ -183,7 +184,8 @@ coding-ui/
 | `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；仅图标项用圆形按钮；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
-| `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
+| `NavMenu` | 导航菜单。`variant=top` 顶部胶囊横排；`variant=side` 侧边分组手风琴（收起态图标栏 + Tooltip / 首字徽标悬浮）+ 激活态；`#icon` 插槽，`@select` 交业务接管 |
+| `PageHeader` | 页头。返回 + 分隔 + 标题；`@back` |
 | `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
@@ -193,7 +195,7 @@ coding-ui/
 |------|------|
 | `Tooltip` | 气泡提示（Teleport + fixed；12 向定位：上/下/左/右 × 左中右或上中下；视口边界自适应） |
 | `Toast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useToast` |
-| `Loading` | 全屏加载（目录 `Notices/Loading/`）。`siteName` 由业务注入；时效函数 `resolveLoadingTiming` 经根入口 / 目录 barrel 导出 |
+| `Loading` | 加载层（`Notices/Loading/`）。默认 `type=brand`（站名 + 加载中…）；另有 dots / squares / wifi / bar / orbit / bike / heart / keyboard；`local` 铺满父容器；时效函数 `resolveLoadingTiming` 经 barrel 导出 |
 | `Message` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
 | `Board` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 关闭钮默认隐藏、悬停显示；艺术色经组件 Token 接入外观换肤） |
 

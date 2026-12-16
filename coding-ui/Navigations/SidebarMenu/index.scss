@@ -9,11 +9,9 @@
   border-radius: var(--radius-lg);
   background: var(--surface);
 
-  /* 收起态：56px 图标栏（与后台侧栏同口径）——左右内边距精确收敛为 12px − 1px，
-     内容宽 = 56 − 2(边框) − 22 = 32px：切换钮 / 菜单项（32×32 命中块）天然占满即严格 1:1 居中，
-     不依赖 align / justify 对齐推导 */
+  /* 收起态：窄图标栏；内容居左（切换钮 / 菜单项贴左侧） */
   &--collapsed {
-    align-items: center;
+    align-items: stretch;
     padding: var(--size-8) calc(var(--size-12) - 1px);
   }
 }
@@ -43,7 +41,7 @@
   flex: 1;
 }
 
-/* 收起切换（32×32 命中方盒，与菜单项激活块同口径；collapsed 态整行居中） */
+/* 收起切换（命中方盒；收起态居左） */
 .senro-sidebar-menu__toggle {
   display: inline-flex;
   align-items: center;
@@ -77,13 +75,21 @@
 }
 
 .senro-sidebar-menu--collapsed .senro-sidebar-menu__head {
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0 0 var(--size-8);
+  margin-bottom: var(--size-4);
 }
 
-/* 收起态标题隐藏，其弹性占位符一并隐藏——否则把切换钮推向右缘，图标列无法水平居中 */
+/* 收起态标题隐藏，占位符一并隐藏，切换钮贴左 */
 .senro-sidebar-menu--collapsed .senro-sidebar-menu__title-spacer {
   display: none;
+}
+
+.senro-sidebar-menu--collapsed .senro-sidebar-menu__toggle {
+  width: var(--size-24);
+  height: var(--size-24);
+  border: var(--border-1) solid var(--border);
+  background: var(--fill);
 }
 
 .senro-sidebar-menu__body {
@@ -102,5 +108,5 @@
 
 .senro-sidebar-menu--collapsed .senro-sidebar-menu__foot {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }

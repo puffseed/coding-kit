@@ -1,21 +1,24 @@
 <!--
   业务说明：coding-ui · 【Form 表单】
-  - 能力：典型/行内布局 · 标签右对齐/顶部对齐 · 校验（含自定义 validator）· 动态项 · 整表禁用
-  - 约定：配合 FormItem；model 为响应式对象；rules 按字段名配置；disabled 经上下文下传给 Input 等控件
+  - 布局：horizontal 左右（左标题 + 右控件）· vertical 上下（上标题居左 + 下控件）
+  - 左右布局标题对齐：labelAlign left 居左 / right 居右
+  - 能力：校验（含自定义 validator）· 动态项 · 整表禁用 · 行内 inline
   - 方法：validate / validateField / clearValidate / resetFields（defineExpose）
 
   ========== 使用示例 ==========
-  <SeedForm ref="formRef" :model="form" :rules="rules" label-position="right" @submit="onSubmit">
+  <SeedForm ref="formRef" :model="form" :rules="rules" layout="horizontal" label-align="right" @submit="onSubmit">
     <SeedFormItem label="密码" prop="password" required>
       <SeedInput v-model="form.password" type="password" />
     </SeedFormItem>
-    <SeedFormItem label="确认" prop="confirm">
-      <SeedInput v-model="form.confirm" type="password" />
-    </SeedFormItem>
+  </SeedForm>
+  <SeedForm :model="form" layout="vertical">
+    <SeedFormItem label="昵称" prop="name"><SeedInput v-model="form.name" /></SeedFormItem>
   </SeedForm>
 -->
 <script lang="ts">
 export type {
+  FormLayout,
+  FormLabelAlign,
   FormRule,
   FormRules,
   FormValidateError,
@@ -31,6 +34,8 @@ import {
   FORM_CONTEXT_KEY,
   type FormContext,
   type FormItemContext,
+  type FormLabelAlign,
+  type FormLayout,
   type FormRules,
   type FormValidateError,
 } from './types'
@@ -43,9 +48,11 @@ const props = withDefaults(
     model: Record<string, unknown>
     /** 校验规则 */
     rules?: FormRules
-    /** 标签对齐：right 右对齐 / top 顶部对齐 */
-    labelPosition?: 'right' | 'top'
-    /** 标签宽度（右对齐时生效） */
+    /** 布局：左右 / 上下 */
+    layout?: FormLayout
+    /** 标题对齐（左右布局生效；上下布局固定居左） */
+    labelAlign?: FormLabelAlign
+    /** 标签宽度（左右布局生效） */
     labelWidth?: string
     /** 行内表单（水平排列表单项） */
     inline?: boolean
@@ -54,7 +61,8 @@ const props = withDefaults(
   }>(),
   {
     rules: () => ({}),
-    labelPosition: 'right',
+    layout: 'horizontal',
+    labelAlign: 'right',
     labelWidth: '100px',
     inline: false,
     disabled: false,
@@ -81,7 +89,8 @@ function removeField(field: FormItemContext) {
 provide(FORM_CONTEXT_KEY, {
   model: toRef(props, 'model') as FormContext['model'],
   rules: toRef(props, 'rules') as FormContext['rules'],
-  labelPosition: toRef(props, 'labelPosition') as FormContext['labelPosition'],
+  layout: toRef(props, 'layout') as FormContext['layout'],
+  labelAlign: toRef(props, 'labelAlign') as FormContext['labelAlign'],
   labelWidth: toRef(props, 'labelWidth') as FormContext['labelWidth'],
   disabled: toRef(props, 'disabled') as FormContext['disabled'],
   addField,
@@ -128,6 +137,7 @@ async function onSubmit(event: Event) {
 const formClass = computed(() => ({
   'senro-form--inline': props.inline,
   'senro-form--disabled': props.disabled,
+  [`senro-form--${props.layout}`]: true,
 }))
 
 defineExpose({ validate, validateField, clearValidate, resetFields })
