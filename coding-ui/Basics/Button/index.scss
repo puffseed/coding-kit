@@ -348,3 +348,26 @@
   align-items: center;
   justify-content: center;
 }
+
+/* ===== 外圈闪动（可选 pulse） ===== */
+.senro-button--pulse {
+  animation: senro-button-pulse 3s ease-out infinite;
+}
+
+@keyframes senro-button-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--senro-btn-bg, var(--primary)) 42%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .senro-button--pulse {
+    animation: none;
+  }
+}

@@ -51,7 +51,7 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic 扁平悬停（默认）/ pearl 玻璃质感 / plain 浅底悬停填充；语义色 primary/secondary/danger 等；禁用态解释见悬停提示标准 |
+| `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic / pearl / plain；可选 `pulse` 外圈闪动；语义色 primary/secondary/danger 等 |
 | `FilterIcon` | 列表筛选（漏斗 + 下拉单选） | 尺寸两档 default 30×30 / small 24×24；空串 = 全部；与搜索关键词叠加过滤 |
 | `SectionTitle/` | 章节标题目录（`type` classic/ears/underline/exquisite · `level` 1/2/3 · `align`） | 经典族在 `index.vue`；精美套件拆 `Exquisite.vue`（后续套件同目录扩展）；字号 20/16/14 |
 | `CopyIcon` | 一键复制场景 | 尺寸两档 default 30×30 / small 24×24；库内 clipboard；可选 `notify` 抛 Toast |
@@ -86,7 +86,9 @@
 | `Cards/` | 卡片目录（`Text/` 文字 · `Teletext/` 图文） | `type` + `variant`；新增模板按子目录扩展；`@action` 业务接管 |
 | `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
-| `Pagination/` | 列表分页目录（`type` default / simple） | 总数 + 翻页 + 每页档位；simple 精简一体框 |
+| `Pagination/` | 列表分页目录（`type` default / simple / background） | 总数 + 翻页 + 每页档位；simple 精简一体框；background 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
+| `Skeleton/` | 骨架屏占位（`type` table / card） | table 行条；card 封面+文案；默认脉冲动画 |
+| `AudioPlayer/` | 紧凑音频播放器（播放/暂停 + 波形 + 时长） | `src` 音频地址；`@play` / `@pause` / `@ended` |
 | `ProgressBar` | 进度展示（line / circle / dashboard；text-inside 内显） | 线形默认右侧百分比；环形 / 仪表盘中心百分比 |
 | `Table` | 数据表格（`bordered` / `zebra`；可选多选） | `type` 默认 bordered；zebra 仅表体；行悬停；`selectable` + `v-model:selected` 需 `row-key`；长文本列省略见组件文档；`sortable` 经 `@row-drop` |
 | `Banner` | 横幅（标题 + 可选描述 / 按钮 / 图标；可轮播） | `icon`：iconfont 或 png/jpeg/webp/svg；`items`≥2 轮播；`show-arrows` 悬停显隐上一页/下一页；`#icon` / `#action` 插槽优先 |
@@ -132,7 +134,7 @@
 | `Dropdown` | 下拉菜单（基础 / hover·click） | `items` 或 `#dropdown`；`@command` |
 | `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
-| `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | — |
+| `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | 仅图标项用圆形按钮（SeedButton circle） |
 
 ### Others · 组合交互件
 
@@ -155,6 +157,7 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Robot` | IP 形象装饰（单击气泡 / 双击变形） | 不承载业务语义 |
+| `Background` | 细密方格背景纹（首页同款） | 父级需 `position: relative`；`masked` 顶部径向渐隐；可选装饰 |
 
 ### utils · 库内纯工具
 
@@ -170,8 +173,8 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `AnswerLoading` | 对话流式生成中的「回答中」指示（贴在 AI 内容末尾） | `text` / `size`（默认 16）；字色 `--title`，扫光斑 `color-mix(--primary, --bg)` 随外观主题联动；支持 `prefers-reduced-motion` |
-| `PromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 附件 + 发送/停止） | 发送中 `loading` 时发送位变停止；模型探测与上传由业务接管 |
-| `Editor` | Markdown 长文编辑 / 只读预览（LargeModel） | `v-model:content` 为 Markdown 源；插槽 `#toolbar-extra` / `#ai` / `#footer` 预留 AI；保存 / 插图由业务事件接管 |
+| `PromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 联网搜索 + 附件 + 发送/停止） | `v-model:webSearch`；发送中 `loading` 时发送位变停止；模型探测与上传由业务接管 |
+| `LikeUnlike` | 回答点赞 / 点踩反馈 | `v-model`：`like` / `unlike` / `''`；文案可覆写 |
 
 ---
 

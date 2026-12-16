@@ -309,21 +309,25 @@ const layoutMetrics = computed(() => {
 /**
  * puffseed：高度封顶落在 body —— gutter 与编辑区同高，避免行号把整块撑开后右侧留白、看不到滚动条
  * uncapped 时不写 maxHeight，高度完全跟内容走
+ * 自动换行时按内容撑高（逻辑行估算会矮于视觉折行，固定 height 会裁掉底行）
  */
 const bodyStyle = computed<CSSProperties>(() => {
-  const { line, minHeightPx, heightPx, capPx, uncapped } = layoutMetrics.value
+  const { line, minHeightPx, heightPx, capPx, uncapped, capped } = layoutMetrics.value
+  const wrapGrow = wordWrap.value && !capped
   return {
     fontSize: `${fontSize.value}px`,
     lineHeight: `${line}px`,
-    height: `${heightPx}px`,
+    height: wrapGrow ? 'auto' : `${heightPx}px`,
     minHeight: `${minHeightPx}px`,
     ['--senro-cb-line' as string]: `${line}px`,
-    ...(uncapped ? {} : { maxHeight: `${capPx}px` }),
+    ...(uncapped || wrapGrow ? {} : { maxHeight: `${capPx}px` }),
+    ...(wordWrap.value && capped ? { maxHeight: `${capPx}px` } : {}),
   }
 })
 
 const editorStyle = computed<CSSProperties>(() => {
   const { capped } = layoutMetrics.value
+  const wrapGrow = wordWrap.value && !capped
   return {
     fontSize: `${fontSize.value}px`,
     lineHeight: `${layoutMetrics.value.line}px`,
@@ -331,26 +335,29 @@ const editorStyle = computed<CSSProperties>(() => {
     whiteSpace: wordWrap.value ? 'pre-wrap' : 'pre',
     overflowWrap: wordWrap.value ? 'anywhere' : 'normal',
     wordBreak: wordWrap.value ? 'break-word' : 'normal',
-    // 填满 body；纵向滚动交给 editor，gutter 经 scrollTop 同步
-    height: '100%',
-    maxHeight: '100%',
+    // 换行且未封顶：随内容增高；否则填满 body，纵向滚动交给 editor
+    height: wrapGrow ? 'auto' : '100%',
+    maxHeight: wrapGrow ? 'none' : '100%',
     overflowX: wordWrap.value ? 'hidden' : 'auto',
-    overflowY: capped || wordWrap.value ? 'auto' : 'hidden',
+    overflowY: capped ? 'auto' : wrapGrow ? 'visible' : 'hidden',
   }
 })
 
 /** 高亮层与编辑区同字号 / 换行，但自身不滚动（跟随 editor scrollTop） */
-const highlightStyle = computed<CSSProperties>(() => ({
-  fontSize: `${fontSize.value}px`,
-  lineHeight: `${layoutMetrics.value.line}px`,
-  tabSize: indentWidth.value,
-  whiteSpace: wordWrap.value ? 'pre-wrap' : 'pre',
-  overflowWrap: wordWrap.value ? 'anywhere' : 'normal',
-  wordBreak: wordWrap.value ? 'break-word' : 'normal',
-  height: '100%',
-  maxHeight: '100%',
-  overflow: 'hidden',
-}))
+const highlightStyle = computed<CSSProperties>(() => {
+  const wrapGrow = wordWrap.value && !layoutMetrics.value.capped
+  return {
+    fontSize: `${fontSize.value}px`,
+    lineHeight: `${layoutMetrics.value.line}px`,
+    tabSize: indentWidth.value,
+    whiteSpace: wordWrap.value ? 'pre-wrap' : 'pre',
+    overflowWrap: wordWrap.value ? 'anywhere' : 'normal',
+    wordBreak: wordWrap.value ? 'break-word' : 'normal',
+    height: wrapGrow ? 'auto' : '100%',
+    maxHeight: wrapGrow ? 'none' : '100%',
+    overflow: 'hidden',
+  }
+})
 
 /** 缩进标线层：与编辑区同度量，自身不滚（scrollTop 同步） */
 const guidesStyle = computed<CSSProperties>(() => ({

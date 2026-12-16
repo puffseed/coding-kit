@@ -33,15 +33,15 @@
 |------|------|------|
 | `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | 各组件均为 `Component/index.vue`（+ 同名 `.scss`）；**SectionTitle/** 另含 `Exquisite.vue` |
 | `Forms/` | 表单录入：一切带 v-model 的输入型组件 | 各组件目录化；**Switch/** / **Upload/** / **Form/** / **Datetime/** / **Counter/** / ColorPicker · ColorGroup |
-| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`）· CodeBlock 等 |
+| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Skeleton/** · **AudioPlayer/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`）· CodeBlock 等 |
 | `Navigations/` | 导航类：底部标签栏、下拉菜单、面包屑、侧栏菜单、分组导航、标签页、步骤条 | 各组件目录化（含 **Tabs/**） |
 | `Notices/` | 反馈提示：浮层提示、加载、轻切换 | 各组件目录化；**Loading/**（组件 + loadingTiming） |
 | `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | 各组件目录化；另 `Others/Appearances/` |
 | `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览 | 各组件目录化 |
-| `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time（目录化） |
+| `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time · Background（目录化） |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
 | `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
-| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、Markdown 编辑器 | AnswerLoading · PromptBar · Editor（目录化） |
+| `LargeModel/` | 大模型对话：回答加载指示、提问输入条、点赞点踩 | AnswerLoading · PromptBar · LikeUnlike（目录化） |
 | `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe（目录化） |
 
 归类原则：**按职责归类，不按使用页面归类**。一个组件只属于一个目录；拿不准时归 `Others/` 并在使用者确认后调整。
@@ -94,7 +94,7 @@
 2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）；模板用到的 props **必须**经 `defineProps` / `withDefaults` 声明（禁止模板引用未声明标识）
 2.1 **类型文件（强制）**：每个组件目录必须有同级 `types.ts`（对外 `export type` / `export interface` 放此处）；`index.vue` 再导出：若已有普通 `<script>`（组合式 / 模块配置），把 `export type { … } from './types'` 写进**同一块**；否则可单独一块普通 `<script>` + `<script setup>`（**禁止两个普通 `<script>`**）；`<script setup>` 内 `import type` 引用；暂无对外类型时保留空模块：`export {}`
 2.2 **`<script setup>` 语句序（强制 · 防 TS1232）**：所有 `import` / `import type` **必须排在文件顶**，其后再写 `defineOptions` / `defineProps` / `defineModel` 等；**禁止** `defineOptions` 夹在 import 中间或写在 import 前。双 `<script>` 时：普通块与 setup 块**勿重复**导入同名绑定（如 Toast：`ref` / 类型只在普通块导入，setup 复用）。
-2.3 **类型完整（强制）**：`types.ts` 使用 `Component` 须 `import type { Component } from 'vue'`；`size` 等枚举须 `import type` 进 setup；模板绑定数字用 `:speed="40"` 勿写 `speed="40"`；函数式 `ref` 参数用 `unknown` 再收窄为 `HTMLElement`；递归树插槽用 `defineSlots<{ … }>()` 显式作用域类型；第三方 API 以当前类型定义为准（如 md-editor `toggleHtmlPreview`）。
+2.3 **类型完整（强制）**：`types.ts` 使用 `Component` 须 `import type { Component } from 'vue'`；`size` 等枚举须 `import type` 进 setup；模板绑定数字用 `:speed="40"` 勿写 `speed="40"`；函数式 `ref` 参数用 `unknown` 再收窄为 `HTMLElement`；递归树插槽用 `defineSlots<{ … }>()` 显式作用域类型；第三方 API 以当前类型定义为准。
 2.4 **收尾门禁**：改 / 增组件后跑 `npm run typecheck`（或 `vue-tsc --noEmit`）；需要产物时再 `npm run build`；本地 / UUMit 生产托管用 `npm start`（须已有 `dist/`，云端勿现编）。禁止引入未使用的 `defineAsyncComponent` 仅「防循环」却模板走全局注册名（会触发 Vite 动静混用告警）。
 3. **v-model**：输入型组件用 `defineModel` / `update:modelValue` + `change` 事件组合（参照 Input / Select / Slider）；行为型组件用显式事件（如 Cards 的 `@action`）
 4. **副作用**：`window` / `document` 访问必须在 `onMounted` 之后（SSR 安全），监听器在 `onBeforeUnmount` / 浮层关闭时成对移除

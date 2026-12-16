@@ -2,7 +2,8 @@
   业务说明：coding-ui · 【Breadcrumb 面包屑】
   - 类型：基础 · 带图标 · 带下拉菜单 · 自定义分隔符（/ 或 > 等）
   - items：层级列表；末项为当前页（不可点，主色文案）；前序可链接 / 下拉
-  - icon：item.icon 为 Vue 组件，或 #icon 作用域插槽
+  - icon：item.icon 为 Vue 组件，或 #icon 作用域插槽；
+    仅图标（无 label）项用 SeedButton 圆形按钮（category=circle · size=small · secondary）
   - dropdown：项右侧小三角展开菜单；@dropdown-select 回传
   - separator：分隔符字符，默认 '/'
   - divided：前置竖线（页头 Logo 后场景）
@@ -29,7 +30,7 @@ import {
   nextTick,
   onBeforeUnmount,
   ref,
-  type Component,
+  useSlots,
   type CSSProperties,
 } from 'vue'
 
@@ -70,6 +71,8 @@ const emit = defineEmits<{
   'dropdown-select': [option: BreadcrumbDropdownOption, item: BreadcrumbItem, index: number]
 }>()
 
+const slots = useSlots()
+
 /** 归一化列表：items 优先；否则 module/current 简写 */
 const resolvedItems = computed<BreadcrumbItem[]>(() => {
   if (props.items.length) return props.items
@@ -92,6 +95,11 @@ function canNavigate(item: BreadcrumbItem, index: number): boolean {
   return Boolean(item.href) || !item.dropdown?.length
 }
 
+/** 仅图标（无文案）：走圆形按钮 */
+function isIconOnly(item: BreadcrumbItem): boolean {
+  return !item.label && Boolean(item.icon || slots.icon)
+}
+
 function onItemClick(item: BreadcrumbItem, index: number, event: MouseEvent) {
   if (isLast(index) || item.disabled) {
     event.preventDefault()
@@ -99,6 +107,18 @@ function onItemClick(item: BreadcrumbItem, index: number, event: MouseEvent) {
   }
   if (item.dropdown?.length) return
   emit('click', item, index)
+}
+
+/** 圆形按钮点击：派发 click；有 href 时同步跳转 */
+function onIconButtonClick(item: BreadcrumbItem, index: number, event: MouseEvent) {
+  if (isLast(index) || item.disabled) {
+    event.preventDefault()
+    return
+  }
+  emit('click', item, index)
+  if (item.href && typeof window !== 'undefined') {
+    window.location.assign(item.href)
+  }
 }
 
 /* ===== 下拉浮层 ===== */
@@ -209,9 +229,28 @@ const openItem = computed(() => {
           aria-hidden="true"
         >{{ separator }}</span>
 
+        <!-- 仅图标：圆形按钮（对齐 SeedButton circle） -->
+        <SeedButton
+          v-if="isIconOnly(item) && !item.dropdown?.length"
+          class="senro-breadcrumb__icon-btn"
+          category="circle"
+          size="small"
+          type="secondary"
+          :disabled="item.disabled || isLast(index)"
+          :aria-label="item.label || item.key || '首页'"
+          :aria-current="isLast(index) ? 'page' : undefined"
+          @click="onIconButtonClick(item, index, $event)"
+        >
+          <template #icon>
+            <slot name="icon" :item="item" :index="index">
+              <component :is="item.icon" v-if="item.icon" />
+            </slot>
+          </template>
+        </SeedButton>
+
         <!-- 末项：当前页 -->
         <span
-          v-if="isLast(index)"
+          v-else-if="isLast(index)"
           class="senro-breadcrumb__item senro-breadcrumb__item--current"
           aria-current="page"
         >

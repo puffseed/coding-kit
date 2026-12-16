@@ -83,7 +83,7 @@ coding-ui/
 ├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 Toast/index.vue）
 ├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePre）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
-├── LargeModel/      大模型对话（回答加载 · 提问条 · Markdown 编辑器）
+├── LargeModel/      大模型对话（回答加载 · 提问条 · 点赞点踩）
 ├── Animation/       过渡动画件（全屏模糊扫过等，行为型 play API）
 ├── COMPONENTS.md    ★ 组件库规则（唯一规则入口）
 └── README.md        本文件
@@ -97,7 +97,7 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Button` | 按钮。分类 rounded/circle · 风格 basic（扁平悬停）/ pearl（Pearl 玻璃质感）/ plain（浅底悬停填充）· 六语义色 · 尺寸三档（36/30/24） |
+| `Button` | 按钮。分类 rounded/circle · 风格 basic / pearl / plain · 可选 `pulse` 外圈闪动 · 六语义色 · 尺寸三档（36/30/24） |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `FilterIcon` | 筛选图标。漏斗小图标 + 下拉单选；尺寸两档 default 30×30 / small 24×24；`v-model` 绑定筛选值（空串 = 全部） |
 | `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
@@ -132,7 +132,9 @@ coding-ui/
 |------|------|
 | `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
-| `Pagination/` | 分页目录。`type`：`default` 总数+翻页+每页档位 / `simple` 精简翻页一体框 |
+| `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
+| `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
+| `AudioPlayer/` | 紧凑音频播放器。播放/暂停 + 波形条 + 已播时长；`src`；`@play` / `@pause` / `@ended` |
 | `ProgressBar` | 进度条。`type`：line / circle / dashboard；线形支持外置百分比 / `text-inside` 内显、`striped`、`color`、`status` |
 | `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
 | `Table` | 数据表。`type`：`bordered` 带边框（默认）/ `zebra` 斑马纹（仅表体行，表头不着色）；行悬停高亮；可选 `selectable` 多选（`v-model:selected`）；单元格插槽；`dense`；可选 `sortable`（`@row-drop`） |
@@ -164,7 +166,7 @@ coding-ui/
 | `MediaPre` | 音频 / 视频预览（原生 audio / video，移动端手势与全屏原生支持）；失败缺省 + 新窗口兜底 |
 | `FontPre` | 字体预览（FontFace；默认中英文 pangram，可用 `sampleLines` 注入品牌样张）；失败缺省 |
 | `TextPre` | 文本预览（txt / csv / rtf 等宽换行展示；上限 2MB） |
-| `MarkdownPre` | Markdown 渲染预览（md-editor-v3 MdPreview，github 主题，深浅色跟随站点外观；上限 5MB） |
+| `MarkdownPre` | Markdown 渲染预览（同源手写 renderMarkdown；深浅色跟随站点 CSS 变量；上限 5MB） |
 | `HtmlPre` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载，页内交互 / 锚点 / 重载可用；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
 
 ```vue
@@ -178,7 +180,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Tabbar` | 贴底导航。默认仅图标；可选 `label` 呈上图标、下文字；`featured` 中心凸起；选中经 `@change`；桌面 ≥1025px 自动隐藏 |
-| `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
+| `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；仅图标项用圆形按钮；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。分组手风琴（分组右侧小图标触发、任何时刻至多展开一个；`default-collapsed` 初始全收起）+ 收起态图标栏（1:1 图标命中盒 + Tooltip 气泡；分组呈首字徽标，悬停弹出本组菜单列表悬浮框）+ 激活态；`#icon` 作用域插槽注入业务图标，`@select` 交业务接管 |
@@ -228,14 +230,15 @@ coding-ui/
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
 | `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
+| `Background` | **可选方格背景纹**（首页同款）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
 
 ### LargeModel · 大模型对话
 
 | 组件 | 说明 |
 |------|------|
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
-| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 图片附件 + 发送/停止；`loading` 时发送位变停止 |
-| `Editor` | Markdown 编辑器（md-editor-v3）。编辑 / 只读预览；`#toolbar-extra` / `#ai` / `#footer` 预留 AI 拓展；保存 / 插图经事件交业务 |
+| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
 
 ---
 

@@ -60,6 +60,16 @@
   }
 }
 
+/* 仅图标圆形按钮：图标尺寸收敛进 small 圆钮 */
+.senro-breadcrumb__icon-btn {
+  flex-shrink: 0;
+
+  :deep(.senro-button__icon svg) {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
+}
+
 .senro-breadcrumb__label {
   min-width: 0;
   overflow: hidden;

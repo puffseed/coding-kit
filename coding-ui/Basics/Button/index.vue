@@ -9,6 +9,7 @@
     · plain：浅底 + 语义描边与文字；悬停变为实色填充（白字）
   - 语义色 type：primary（默认）/ success / info / warning / danger / secondary（默认描边钮）
   - 尺寸 size：large 36px / default 30px / small 24px
+  - 动效 pulse：可选外圈闪动（box-shadow 脉冲）；disabled / reduced-motion 时关闭
   - 约定：loading 与 disabled 时拦截 click；样式统一走站点 Token
 
   ========== 使用示例 ==========
@@ -16,6 +17,7 @@
   <SeedButton type="primary">主要</SeedButton>
   <SeedButton type="primary" variant="pearl">Pearl 主要</SeedButton>
   <SeedButton type="primary" variant="plain">朴素主要</SeedButton>
+  <SeedButton type="primary" pulse>闪动强调</SeedButton>
   <SeedButton type="secondary" category="circle" size="small" aria-label="更多">
     <template #icon>…</template>
   </SeedButton>
@@ -49,6 +51,8 @@ const props = withDefaults(
     loading?: boolean
     /** 撑满父容器宽度 */
     block?: boolean
+    /** 外圈闪动脉冲（可选） */
+    pulse?: boolean
     /** 原生 button 的 type */
     nativeType?: 'button' | 'submit' | 'reset'
   }>(),
@@ -60,6 +64,7 @@ const props = withDefaults(
     disabled: false,
     loading: false,
     block: false,
+    pulse: false,
     nativeType: 'button',
   },
 )
@@ -110,6 +115,7 @@ function onClick(event: MouseEvent) {
         'senro-button--secondary-tone': type === 'secondary',
         'senro-button--icon-square': isIconSquare,
         'senro-button--block': block,
+        'senro-button--pulse': pulse && !isDisabled,
         'senro-button--disabled': isDisabled,
       },
     ]"

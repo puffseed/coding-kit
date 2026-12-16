@@ -1,10 +1,11 @@
 <!--
   业务说明：coding-ui · AI 提问输入条（WorkMate 创作空间 · im 对话框形态）
   - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（点击前往密钥管理）、
-    右侧附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
+    右侧联网搜索（可选）+ 附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
   - 模型徽章经 fetchAiActive('text') 探测生效厂商（未接入时展示引导态）
   - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
+  - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮，由业务决定是否带检索上下文
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
@@ -36,6 +37,12 @@ const props = withDefaults(
     hasAttachment?: boolean
     /** 是否显示附件按钮（业务自建参考文档入口时可关闭，回显卡片经插槽自绘） */
     showAttach?: boolean
+    /** 是否显示联网搜索按钮 */
+    showWebSearch?: boolean
+    /** 联网搜索是否开启 */
+    webSearch?: boolean
+    /** 联网搜索悬停提示 */
+    webSearchTip?: string
     /** 业务侧发送前置未就绪（如必选字段未选择）：发送按钮禁用置灰，悬停/Enter 均不触发 send */
     sendDisabled?: boolean
     /** 空输入也视为可发送（业务必选校验在组件外完成、输入域本身可选的场景，如专家模式其他补充） */
@@ -51,6 +58,9 @@ const props = withDefaults(
     attachMax: 3,
     hasAttachment: false,
     showAttach: true,
+    showWebSearch: true,
+    webSearch: false,
+    webSearchTip: '联网搜索',
     sendDisabled: false,
     sendOnEmpty: false,
   },
@@ -58,6 +68,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
+  'update:webSearch': [value: boolean]
   /** 发送（Enter 或点击发送按钮） */
   send: []
   /** 停止回答（生成中点击发送位按钮） */
@@ -179,6 +190,12 @@ function onImageChange(event: Event) {
   input.value = ''
   if (files.length) emit('attach', files)
 }
+
+/** 切换联网搜索 */
+function toggleWebSearch() {
+  if (props.loading) return
+  emit('update:webSearch', !props.webSearch)
+}
 </script>
 
 <template>
@@ -210,7 +227,28 @@ function onImageChange(event: Event) {
       <!-- 附件回显卡片插槽（业务自绘：文件名 / 大小 / 删除等） -->
       <slot name="attach-card" />
 
-      <!-- 右侧：附件（图片识图 / 文档上传按业务 prop 定制）+ 发送 -->
+      <!-- 右侧：联网搜索 + 附件 + 发送 -->
+      <SeedTooltip v-if="showWebSearch" :content="webSearchTip" placement="top">
+        <SeedButton
+          :type="webSearch ? 'primary' : 'secondary'"
+          :variant="webSearch ? 'plain' : 'basic'"
+          category="circle"
+          size="small"
+          :aria-label="webSearchTip"
+          :aria-pressed="webSearch"
+          :disabled="loading"
+          @click="toggleWebSearch"
+        >
+          <template #icon>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a14 14 0 0 1 0 18" />
+              <path d="M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </template>
+        </SeedButton>
+      </SeedTooltip>
       <SeedTooltip v-if="showAttach" :title="attachTitle" :content="attachTip" placement="top">
         <!-- 附件：Button 圆形按钮（category=circle） -->
         <SeedButton

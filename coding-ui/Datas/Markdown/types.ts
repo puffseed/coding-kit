@@ -1,2 +1,2 @@
-/** 本组件暂无独立对外类型（props 均为基础字面量 / 插槽） */
-export {}
+/** 编辑器视图：编辑 / 对比 / 预览 */
+export type MarkdownViewMode = 'edit' | 'compare' | 'preview'

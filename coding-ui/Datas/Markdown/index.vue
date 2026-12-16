@@ -1,111 +1,39 @@
 <!--
-  业务说明：coding-ui · 全局【Markdown 编辑器】组件（md-editor-v3 封装）
-  - 形态：顶部模式条（Tabs slider：编辑 / 对比 / 预览）+ 编辑器 / 预览主体
-  - 三态：编辑 = 仅内容区；对比 = 左编辑右实时预览；预览 = 单独预览区（MdPreview）
-  - 工具栏：格式 / 列表 / 插入 / 保存 / 撤销重做 / 预览 + 自定义导入 / 导出小图标（defToolbars）
-  - 快捷键：md-editor-v3 内置（Ctrl+B 加粗 / Ctrl+I 斜体 / Ctrl+1~6 标题 /
-    Ctrl+Shift+S 删除线 / Ctrl+U 无序列表 / Ctrl+O 有序列表 / Ctrl+S 保存 等）
-  - 删除线：空选时内置会插入 ~~~~，CommonMark 会把 ≥3 个连续 ~ 解析成代码围栏；
-    本组件用自定义工具栏 + 禁 ~ 围栏，保证预览为删除线而非代码块
-  - 预览链接：点击后另开浏览器窗口（target=_blank + rel=noopener noreferrer）
-  - 图片下拉三态：添加链接（URL 插图弹窗）/ 上传图片 / 裁剪上传（本地 cropperjs）；
-    后两者经 uploadImage prop 直传云存储，2MB 上限；失败 / 超限 / 未配置经 upload-error 提示
-  - 云端联动：v-model 双向绑定内容（由业务经云函数落文档型数据库），save 事件供业务提交落库
-  - 深浅色：优先 props.theme；未传则读 html[data-theme] / prefers-color-scheme（无业务 composable 依赖）
-  - 约定：SSR 场景由业务经 ClientOnly 挂载（编辑器依赖 DOM）
+  业务说明：coding-ui · 全局【Markdown 编辑器】（纯手写，零 md-editor-v3）
+  - 形态：顶部模式条（Tabs slider：编辑 / 对比 / 预览）+ 工具栏 + 主体
+  - 编辑区：原生 textarea；预览：本目录 renderMarkdown 轻量渲染
+  - 工具栏：加粗 / 斜体 / 删除线 / 标题 / 引用 / 列表 / 代码 / 链接 / 图片 /
+    表格 / 保存 / 导入 / 导出（选区改写参考 cm-md-editor / SimpleMDE 思路）
+  - 快捷键：Ctrl/Cmd+B 加粗 · Ctrl/Cmd+I 斜体 · Ctrl/Cmd+S 保存
+  - 图片：本地选择经 uploadImage 上传后插入；未配置时提示 upload-error
+  - v-model 双向绑定 Markdown 源；theme 可选，缺省跟随站点外观
 
   ========== 使用示例 ==========
   <SeedMarkdown v-model="content" placeholder="请输入…" :height="420" :upload-image="uploadImage" @save="onSave" @upload-error="notify" />
-  <SeedMarkdown v-model="content" theme="dark" class="page__editor" />
+  <SeedMarkdown v-model="content" theme="dark" />
 -->
 <script lang="ts">
-/**
- * md-editor-v3 全局配置（内联于本组件普通 <script> 块，模块加载时执行一次）
- * - 禁 ~ 代码围栏：避免空删除线 ~~~~ 被解析成代码块（块级代码仍用 ```）
- * - 预览区链接：另开浏览器窗口（target=_blank + noopener）
- * - 裁剪上传：本地 cropperjs，避免默认 unpkg CDN 加载失败导致「Cropper is undefined」
- * 注：LargeModel/Editor.vue（独立封装 MdEditor）持有同款内联配置，
- * 两份刻意保持一致——各自单文件自包含、互不依赖
- */
-import Cropper from 'cropperjs'
-import { config } from 'md-editor-v3'
-import type markdownit from 'markdown-it'
-import 'cropperjs/dist/cropper.css'
-
-/** 预览链接统一新窗口打开 */
-function patchPreviewLinks(md: markdownit) {
-  const defaultOpen =
-    md.renderer.rules.link_open ||
-    ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
-
-  md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
-    const token = tokens[idx]
-    const targetIdx = token.attrIndex('target')
-    if (targetIdx < 0) token.attrPush(['target', '_blank'])
-    else token.attrs![targetIdx][1] = '_blank'
-
-    const relIdx = token.attrIndex('rel')
-    const relValue = 'noopener noreferrer'
-    if (relIdx < 0) token.attrPush(['rel', relValue])
-    else token.attrs![relIdx][1] = relValue
-
-    return defaultOpen(tokens, idx, options, env, self)
-  }
-}
-
-config({
-  editorExtensions: {
-    cropper: {
-      instance: Cropper,
-    },
-  },
-  markdownItConfig(md) {
-    patchPreviewLinks(md)
-
-    const rules = (
-      md.block.ruler as unknown as { __rules__: Array<{ name: string; fn: (...args: never[]) => boolean }> }
-    ).__rules__
-    const fence = rules?.find((rule) => rule.name === 'fence')
-    if (!fence) return
-    const originalFence = fence.fn
-    md.block.ruler.at('fence', (state, startLine, endLine, silent) => {
-      const pos = state.bMarks[startLine] + state.tShift[startLine]
-      if (pos < state.eMarks[startLine] && state.src.charCodeAt(pos) === 0x7e) return false
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (originalFence as any)(state, startLine, endLine, silent)
-    })
-  },
-})
+export type { MarkdownViewMode } from './types'
 </script>
 
 <script setup lang="ts">
 import SeedTabs from '../../Navigations/Tabs/index.vue'
-import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
-import { MdEditor, MdPreview, NormalToolbar } from 'md-editor-v3'
-import type { ExposeParam, ToolbarNames } from 'md-editor-v3'
-import 'md-editor-v3/lib/style.css'
-import 'md-editor-v3/lib/preview.css'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { renderMarkdown } from './renderMarkdown'
+import { insertSnippet, prefixLine, wrapSelection } from './useMarkdownToolbar'
+import type { MarkdownViewMode } from './types'
 
 defineOptions({ name: 'SeedMarkdown' })
 
-
-/** 内容（Markdown 源文本；存量 HTML 内容可正常预览渲染，编辑建议重写为 Markdown） */
 const content = defineModel<string>({ default: '' })
 
 const props = withDefaults(
   defineProps<{
-    /** 占位提示 */
     placeholder?: string
-    /**
-     * 编辑器高度（px）；不传则撑满父容器（需父级有明确高度，如 flex:1）
-     */
+    /** 编辑器高度（px）；不传则撑满父容器 */
     height?: number
-    /**
-     * 图片上传业务链路（云存储直传，返回公网可读 URL）
-     * 未传时工具栏保留图片按钮但不执行上传（由业务决定是否传入）
-     */
+    /** 图片上传（返回公网 URL）；未传则本地选图会 upload-error */
     uploadImage?: (file: File) => Promise<string>
-    /** 编辑器主题；不传则跟随 html[data-theme] / 系统偏好 */
     theme?: 'light' | 'dark'
   }>(),
   {
@@ -116,99 +44,33 @@ const props = withDefaults(
   },
 )
 
-/** 固定高度用 px；未传 height 时不写内联高度，由 --fill 的 flex 撑满 */
+const emit = defineEmits<{
+  save: []
+  'upload-error': [message: string]
+}>()
+
+const viewMode = ref<MarkdownViewMode>('compare')
+const viewModeOptions = [
+  { name: 'edit', label: '编辑' },
+  { name: 'compare', label: '对比' },
+  { name: 'preview', label: '预览' },
+]
+
+const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const importInput = ref<HTMLInputElement | null>(null)
+const imageInput = ref<HTMLInputElement | null>(null)
+
+const IMAGE_SIZE_LIMIT = 2 * 1024 * 1024
+
 const editorBodyStyle = computed(() =>
   props.height != null ? { height: `${props.height}px` } : undefined,
 )
 
-const emit = defineEmits<{
-  /** 工具栏保存按钮 / Ctrl+S（业务提交落库） */
-  save: []
-  /** 图片上传失败 / 超限（业务 toast 提示） */
-  'upload-error': [message: string]
-}>()
+const previewHtml = computed(() => renderMarkdown(content.value || ''))
 
-/* ===== 编辑 / 对比 / 预览 三态（Tabs slider） ===== */
-type MarkdownViewMode = 'edit' | 'compare' | 'preview'
+const charCount = computed(() => (content.value || '').length)
 
-const viewMode = ref<MarkdownViewMode>('compare')
-
-const viewModeOptions = [
-  { value: 'edit', label: '编辑' },
-  { value: 'compare', label: '对比' },
-  { value: 'preview', label: '预览' },
-]
-
-/**
- * md-editor 的 preview prop 仅作初始值，切换不生效；
- * 对比态需调实例 togglePreview(true) 激活工具栏「预览」并打开右侧实时预览
- */
-const editorRef = ref<ExposeParam>()
-
-async function syncComparePreview(mode: MarkdownViewMode) {
-  await nextTick()
-  const editor = editorRef.value
-  if (!editor) return
-  editor.toggleHtmlPreview(false)
-  editor.togglePreview(mode === 'compare')
-}
-
-watch(viewMode, (mode) => {
-  void syncComparePreview(mode)
-})
-
-onMounted(async () => {
-  await nextTick()
-  void syncComparePreview(viewMode.value)
-  // 工具栏「预览」眼睛与分类按钮双向同步：点眼睛开/关 ↔ 对比 / 编辑
-  editorRef.value?.on('preview', (status: boolean) => {
-    if (status && viewMode.value !== 'compare') viewMode.value = 'compare'
-    else if (!status && viewMode.value === 'compare') viewMode.value = 'edit'
-  })
-})
-
-/* ===== 工具栏（格式 / 列表 / 代码 / 插入 / 保存 / 撤销重做 / 预览 + 导入0 / 导出1 / 删除线2） ===== */
-const toolbarItems: ToolbarNames[] = [
-  'bold',
-  'italic',
-  'title',
-  2,
-  '-',
-  'quote',
-  'unorderedList',
-  'orderedList',
-  'task',
-  '-',
-  'codeRow',
-  'code',
-  '-',
-  'link',
-  'image',
-  'table',
-  '-',
-  'save',
-  'revoke',
-  'next',
-  '-',
-  'preview',
-  0,
-  1,
-]
-
-/** 自定义删除线：空选插入 ~~文本~~（选中「文本」），避免内置 ~~~~ 被解析成代码围栏 */
-function handleStrikeThrough() {
-  editorRef.value?.insert((selectedText) => {
-    const body = selectedText || '文本'
-    return {
-      targetValue: `~~${body}~~`,
-      select: true,
-      deviationStart: 2,
-      deviationEnd: -2,
-    }
-  })
-}
-
-/* ===== 深浅色：优先 props.theme；否则读 html[data-theme] / 系统偏好 ===== */
+/* ===== 主题 ===== */
 function readDomTheme(): 'light' | 'dark' {
   if (typeof document === 'undefined') return 'light'
   const attr = document.documentElement.getAttribute('data-theme')
@@ -218,6 +80,8 @@ function readDomTheme(): 'light' | 'dark' {
 
 const autoTheme = ref<'light' | 'dark'>('light')
 let themeObserver: MutationObserver | null = null
+
+const editorTheme = computed(() => props.theme ?? autoTheme.value)
 
 onMounted(() => {
   autoTheme.value = readDomTheme()
@@ -236,10 +100,91 @@ onBeforeUnmount(() => {
   themeObserver = null
 })
 
-const editorTheme = computed(() => props.theme ?? autoTheme.value)
+/* ===== 选区改写 ===== */
+async function applyEdit(result: { value: string; selectionStart: number; selectionEnd: number }) {
+  content.value = result.value
+  await nextTick()
+  const el = textareaRef.value
+  if (!el) return
+  el.focus()
+  el.setSelectionRange(result.selectionStart, result.selectionEnd)
+}
 
-/* ===== 导入 / 导出（纯前端文本流，内容仍由业务落库） ===== */
-const importInput = ref<HTMLInputElement | null>(null)
+function withSelection(
+  mutate: (value: string, start: number, end: number) => { value: string; selectionStart: number; selectionEnd: number },
+) {
+  const el = textareaRef.value
+  if (!el) return
+  void applyEdit(mutate(el.value, el.selectionStart, el.selectionEnd))
+}
+
+function onBold() {
+  withSelection((v, s, e) => wrapSelection(v, s, e, '**', '**', '加粗文本'))
+}
+function onItalic() {
+  withSelection((v, s, e) => wrapSelection(v, s, e, '*', '*', '斜体文本'))
+}
+function onStrike() {
+  withSelection((v, s, e) => wrapSelection(v, s, e, '~~', '~~', '删除线'))
+}
+function onHeading() {
+  withSelection((v, s, e) => prefixLine(v, s, e, '## '))
+}
+function onQuote() {
+  withSelection((v, s, e) => prefixLine(v, s, e, '> '))
+}
+function onUl() {
+  withSelection((v, s, e) => prefixLine(v, s, e, '- '))
+}
+function onOl() {
+  withSelection((v, s, e) => prefixLine(v, s, e, '1. '))
+}
+function onInlineCode() {
+  withSelection((v, s, e) => wrapSelection(v, s, e, '`', '`', 'code'))
+}
+function onCodeBlock() {
+  withSelection((v, s, e) =>
+    insertSnippet(v, s, e, `\n\`\`\`\n${v.slice(s, e) || 'code'}\n\`\`\`\n`, 5),
+  )
+}
+function onLink() {
+  withSelection((v, s, e) => {
+    const selected = v.slice(s, e) || '链接文案'
+    return wrapSelection(v, s, e, '[', '](https://)', selected)
+  })
+}
+function onTable() {
+  withSelection((v, s, e) =>
+    insertSnippet(v, s, e, '\n| 列1 | 列2 |\n| --- | --- |\n| 内容 | 内容 |\n'),
+  )
+}
+
+function triggerImage() {
+  imageInput.value?.click()
+}
+
+async function handleImageFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  if (!props.uploadImage) {
+    emit('upload-error', '当前未配置图片上传，请手动插入 ![说明](图片地址)')
+    return
+  }
+  if (file.size > IMAGE_SIZE_LIMIT) {
+    emit('upload-error', `图片 ${file.name} 超过 2MB，已跳过`)
+    return
+  }
+  try {
+    const url = await props.uploadImage(file)
+    if (!url) return
+    withSelection((v, s, e) => insertSnippet(v, s, e, `![${file.name}](${url})`))
+  } catch (err) {
+    const message = err instanceof Error && err.message ? err.message : `图片 ${file.name} 上传失败`
+    emit('upload-error', message)
+  }
+}
 
 function triggerImport() {
   importInput.value?.click()
@@ -248,7 +193,6 @@ function triggerImport() {
 async function handleImportFile(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
-  // 重置以便连续导入同一文件
   input.value = ''
   if (!file) return
   content.value = await file.text()
@@ -264,37 +208,35 @@ function handleExport() {
   URL.revokeObjectURL(url)
 }
 
-/* ===== 图片上传：2MB 上限 + 业务云存储链路 ===== */
-const IMAGE_SIZE_LIMIT = 2 * 1024 * 1024
+function onSave() {
+  emit('save')
+}
 
-async function handleUploadImg(files: File[], callback: (urls: string[]) => void) {
-  const urls: string[] = []
-  if (!props.uploadImage) {
-    emit('upload-error', '当前未配置图片上传，请使用「添加链接」插入图片地址')
-    callback(urls)
-    return
+function onKeydown(event: KeyboardEvent) {
+  const mod = event.metaKey || event.ctrlKey
+  if (!mod) return
+  const key = event.key.toLowerCase()
+  if (key === 'b') {
+    event.preventDefault()
+    onBold()
+  } else if (key === 'i') {
+    event.preventDefault()
+    onItalic()
+  } else if (key === 's') {
+    event.preventDefault()
+    onSave()
   }
-  for (const file of files) {
-    if (file.size > IMAGE_SIZE_LIMIT) {
-      emit('upload-error', `图片 ${file.name} 超过 2MB，已跳过`)
-      continue
-    }
-    try {
-      const url = await props.uploadImage(file)
-      if (url) urls.push(url)
-    } catch (err) {
-      console.error('[Markdown] 图片上传失败：', err)
-      const message = err instanceof Error && err.message ? err.message : `图片 ${file.name} 上传失败，已跳过`
-      emit('upload-error', message)
-    }
-  }
-  callback(urls)
 }
 </script>
 
 <template>
-  <div class="senro-md-editor" :class="{ 'senro-md-editor--fill': height == null }">
-    <!-- 模式条：分类按钮切换编辑 / 对比 / 预览 -->
+  <div
+    class="senro-md-editor"
+    :class="{
+      'senro-md-editor--fill': height == null,
+      'senro-md-editor--dark': editorTheme === 'dark',
+    }"
+  >
     <div class="senro-md-editor__bar">
       <SeedTabs
         v-model="viewMode"
@@ -303,75 +245,66 @@ async function handleUploadImg(files: File[], callback: (urls: string[]) => void
         aria-label="编辑器视图模式"
         :items="viewModeOptions"
       />
-      <!-- 隐藏文件选择：由工具栏「导入」图标触发 -->
-      <input ref="importInput" type="file" accept=".md,.markdown,.txt" hidden @change="handleImportFile" />
+      <input ref="importInput" type="file" accept=".md,.markdown,.txt" hidden @change="handleImportFile">
+      <input ref="imageInput" type="file" accept="image/*" hidden @change="handleImageFile">
     </div>
 
-    <!-- 编辑 / 对比：md-editor 主体（对比态经 togglePreview 激活右侧实时预览；v-show 保留编辑态） -->
-    <MdEditor
-      ref="editorRef"
-      v-show="viewMode !== 'preview'"
-      v-model="content"
-      class="senro-md-editor__body"
-      :theme="editorTheme"
-      :preview="false"
-      :html-preview="false"
-      :toolbars="toolbarItems"
-      :footers="['markdownTotal']"
-      :placeholder="placeholder"
-      :no-prettier="true"
-      :style="editorBodyStyle"
-      @on-upload-img="handleUploadImg"
-      @on-save="emit('save')"
-    >
-      <!-- 自定义工具栏：0=导入、1=导出、2=删除线（避免内置空选 ~~~~ → 代码围栏） -->
-      <template #defToolbars>
-        <NormalToolbar title="导入" @onClick="triggerImport">
-          <svg class="md-editor-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 3v10m0 0 3.5-3.5M12 13 8.5 9.5M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </NormalToolbar>
-        <NormalToolbar title="导出" @onClick="handleExport">
-          <svg class="md-editor-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 14V4m0 0 3.5 3.5M12 4 8.5 7.5M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </NormalToolbar>
-        <NormalToolbar title="删除线" @onClick="handleStrikeThrough">
-          <svg class="md-editor-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path d="M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-          </svg>
-        </NormalToolbar>
-      </template>
-    </MdEditor>
-
-    <!-- 预览：单独预览区（仅渲染，无编辑工具栏） -->
     <div
-      v-show="viewMode === 'preview'"
-      class="senro-md-editor__preview"
-      :style="editorBodyStyle"
+      v-show="viewMode !== 'preview'"
+      class="senro-md-editor__toolbar"
+      role="toolbar"
+      aria-label="Markdown 工具栏"
     >
-      <MdPreview :model-value="content" :theme="editorTheme" preview-theme="github" />
+      <button type="button" class="senro-md-editor__tool" title="加粗" @click="onBold">B</button>
+      <button type="button" class="senro-md-editor__tool" title="斜体" @click="onItalic"><i>I</i></button>
+      <button type="button" class="senro-md-editor__tool" title="删除线" @click="onStrike"><s>S</s></button>
+      <span class="senro-md-editor__sep" />
+      <button type="button" class="senro-md-editor__tool" title="标题" @click="onHeading">H</button>
+      <button type="button" class="senro-md-editor__tool" title="引用" @click="onQuote">“</button>
+      <button type="button" class="senro-md-editor__tool" title="无序列表" @click="onUl">•</button>
+      <button type="button" class="senro-md-editor__tool" title="有序列表" @click="onOl">1.</button>
+      <span class="senro-md-editor__sep" />
+      <button type="button" class="senro-md-editor__tool" title="行内代码" @click="onInlineCode">Code</button>
+      <button type="button" class="senro-md-editor__tool" title="代码块" @click="onCodeBlock">Block</button>
+      <button type="button" class="senro-md-editor__tool" title="链接" @click="onLink">Link</button>
+      <button type="button" class="senro-md-editor__tool" title="图片" @click="triggerImage">Img</button>
+      <button type="button" class="senro-md-editor__tool" title="表格" @click="onTable">Table</button>
+      <span class="senro-md-editor__sep" />
+      <button type="button" class="senro-md-editor__tool" title="保存" @click="onSave">保存</button>
+      <button type="button" class="senro-md-editor__tool" title="导入" @click="triggerImport">导入</button>
+      <button type="button" class="senro-md-editor__tool" title="导出" @click="handleExport">导出</button>
+    </div>
+
+    <div class="senro-md-editor__main" :style="editorBodyStyle">
+      <div
+        v-show="viewMode !== 'preview'"
+        class="senro-md-editor__pane senro-md-editor__pane--edit"
+        :class="{ 'senro-md-editor__pane--half': viewMode === 'compare' }"
+      >
+        <textarea
+          ref="textareaRef"
+          v-model="content"
+          class="senro-md-editor__textarea"
+          :placeholder="placeholder"
+          spellcheck="false"
+          @keydown="onKeydown"
+        />
+      </div>
+
+      <div
+        v-show="viewMode !== 'edit'"
+        class="senro-md-editor__pane senro-md-editor__pane--preview"
+        :class="{ 'senro-md-editor__pane--half': viewMode === 'compare' }"
+      >
+        <div class="senro-md-html" v-html="previewHtml" />
+      </div>
+    </div>
+
+    <div class="senro-md-editor__footer">
+      <span>{{ charCount }} 字符</span>
     </div>
   </div>
 </template>
 
 <style lang="scss" scoped src="./index.scss"></style>
+<style lang="scss" src="./mdHtml.scss"></style>
