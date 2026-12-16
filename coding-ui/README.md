@@ -132,7 +132,7 @@ coding-ui/
 |------|------|
 | `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
-| `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义数量与链接；hover 品牌色升起填充 + Tooltip |
+| `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义；图标：`#icon` 插槽 / `item.svg` / `item.icon`（阿里 iconfont）/ `item.path`（SVG path）；hover 品牌色升起 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
 | `AudioPlayer/` | 紧凑音频播放器。播放/暂停 + 波形条 + 已播时长；`src`；`@play` / `@pause` / `@ended` |

@@ -1,11 +1,18 @@
 <!--
   业务说明：coding-ui · 【SocialMedia 社交媒体】
   - 默认四项：微信 · CNB · UUMit · 小红书；经 items 自定义数量与链接
+  - 图标（优先级）：#icon 作用域插槽 → item.svg（Vue SVG 组件）→ item.icon（阿里 iconfont）→ item.path（SVG path）→ 内置 path
   - 交互：圆形图标 + hover 品牌色升起填充 + Tooltip 标签
 
   ========== 使用示例 ==========
   <SeedSocialMedia />
-  <SeedSocialMedia :items="customList" />
+  <SeedSocialMedia :items="[{ key: 'gh', label: 'GitHub', href: '…', icon: 'icon-github', color: '#333' }]" />
+  <SeedSocialMedia :items="[{ key: 'x', label: 'X', href: '…', svg: IconX, color: '#000' }]" />
+  <SeedSocialMedia :items="list">
+    <template #icon="{ item }">
+      <svg v-if="item.key === 'custom'" viewBox="0 0 24 24"><path d="…" /></svg>
+    </template>
+  </SeedSocialMedia>
 -->
 <script lang="ts">
 export type { SocialMediaItem } from './types'
@@ -34,6 +41,13 @@ const list = computed(() => (props.items?.length ? props.items : DEFAULT_SOCIAL_
 function itemStyle(item: SocialMediaItem) {
   return { '--social-color': item.color || 'var(--primary)' }
 }
+
+function fallbackPath(item: SocialMediaItem): string {
+  if (item.path) return item.path
+  const hit = DEFAULT_SOCIAL_ITEMS.find((d) => d.key === item.key)
+  return hit?.path || DEFAULT_SOCIAL_ITEMS[0].path || ''
+}
+
 </script>
 
 <template>
@@ -53,9 +67,28 @@ function itemStyle(item: SocialMediaItem) {
         rel="noopener noreferrer"
       >
         <span class="senro-social__filled" aria-hidden="true" />
-        <svg class="senro-social__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path :d="item.path || DEFAULT_SOCIAL_ITEMS[0].path" />
-        </svg>
+        <!-- 图标：#icon → svg 组件 → iconfont → path -->
+        <span class="senro-social__glyph" aria-hidden="true">
+          <slot name="icon" :item="item">
+            <component
+              :is="item.svg"
+              v-if="item.svg"
+              class="senro-social__icon senro-social__icon--svg"
+            />
+            <i
+              v-else-if="item.icon"
+              class="iconfont senro-social__icon senro-social__icon--font"
+              :class="item.icon"
+            />
+            <svg
+              v-else
+              class="senro-social__icon senro-social__icon--path"
+              viewBox="0 0 24 24"
+            >
+              <path :d="fallbackPath(item)" />
+            </svg>
+          </slot>
+        </span>
       </a>
       <div class="senro-social__tip">{{ item.label }}</div>
     </li>

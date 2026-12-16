@@ -103,7 +103,7 @@
 | `DragSort` | 拖拽排序（handle / armed / gate）；默认插入线 | 表格行传 `:indicator="false"` 保留 contents；`indicator-target` 测内层卡片 |
 | `Category` | 分类管理入口 + CRUD 弹窗骨架（`Datas/Category/`） | 默认内置增删改排；`trigger-only` 仅 `@click`；落库由 `@save` / `v-model:categories` 接管 |
 | `Markdown` | Markdown 编辑 | — |
-| `SocialMedia` | 社交媒体图标组 | 默认微信 / CNB / UUMit / 小红书；`items` 可自定义 |
+| `SocialMedia` | 社交媒体图标组 | 默认四项；图标：`#icon` / `svg` / `icon`（阿里 iconfont）/ `path`；`items` 可自定义 |
 
 ### FilePre · 文件预览
 
