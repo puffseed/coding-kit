@@ -63,6 +63,12 @@
       outline: 2px solid var(--primary);
       outline-offset: 1px;
     }
+
+    svg {
+      display: block;
+      width: var(--size-16);
+      height: var(--size-16);
+    }
   }
 
   &__sep {
