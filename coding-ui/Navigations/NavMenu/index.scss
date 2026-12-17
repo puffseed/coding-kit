@@ -15,6 +15,61 @@
   gap: var(--size-12);
 }
 
+/* 顶部导航 underline 形态：上下结构——文字（上）+ 短横线（下，居中） */
+.senro-nav-menu__underline {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4);
+  margin: 0;
+  padding: 0 var(--size-12);
+  border: none;
+  background: none;
+  color: var(--main-text);
+  font: inherit;
+  font-size: var(--fs-12);
+  line-height: var(--lh-20, 20px);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+
+  &::after {
+    content: '';
+    width: var(--size-20, 20px);
+    height: 2px;
+    border-radius: var(--radius-pill, 2px);
+    background: transparent;
+    transition: background var(--dur-fast) ease;
+  }
+
+  &:hover:not(.is-disabled):not(.is-active) {
+    color: var(--primary);
+
+    &::after {
+      background: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+  }
+
+  &.is-active {
+    color: var(--primary);
+    font-weight: 600;
+
+    &::after {
+      background: var(--primary);
+    }
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
 .senro-nav-menu__pill {
   display: inline-flex;
   align-items: center;

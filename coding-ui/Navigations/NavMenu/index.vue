@@ -1,12 +1,14 @@
 <!--
   业务说明：coding-ui · 全局【导航菜单】组件（Navigations）
-  - 类型：top 顶部导航（胶囊横排）· side 侧边导航（分组手风琴，可搭配 SidebarMenu）
+  - 类型：top 顶部导航（胶囊横排 / underline 上下结构）· side 侧边导航（分组手风琴，可搭配 SidebarMenu）
+  - 顶部样式：topShape = pill 胶囊（默认）| underline 文字上 + 短横线下（居中，激活 / 悬停显横线）
   - 侧边能力：分组手风琴 · 收起态图标栏 + Tooltip / 首字徽标悬浮 · 激活 / 禁用
-  - 顶部能力：拍平 groups / items 为横排胶囊；激活浅蓝底
+  - 顶部能力：拍平 groups / items 为横排；激活浅蓝底（pill）或主色 + 短横线（underline）
   - 图标：#icon 作用域插槽；侧边仅收起态展示
 
   ========== 使用示例 ==========
   <SeedNavMenu variant="top" :items="topItems" :active="active" @select="onSelect" />
+  <SeedNavMenu variant="top" top-shape="underline" :items="topItems" :active="active" @select="onSelect" />
   <SeedNavMenu variant="side" :groups="groups" :active="active" :collapsed="rail" @select="onSelect">
     <template #icon="{ item }"><i class="iconfont" :class="item.icon" /></template>
   </SeedNavMenu>
@@ -16,7 +18,7 @@ export type { NavMenuItem, NavMenuGroup, NavMenuVariant } from './types'
 </script>
 
 <script setup lang="ts">
-import type { NavMenuItem, NavMenuGroup, NavMenuVariant } from './types'
+import type { NavMenuItem, NavMenuGroup, NavMenuVariant, NavMenuTopShape } from './types'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 defineOptions({ name: 'SeedNavMenu' })
@@ -26,6 +28,8 @@ const props = withDefaults(
   defineProps<{
     /** 形态：顶部 / 侧边 */
     variant?: NavMenuVariant
+    /** 顶部导航样式：pill 胶囊横排（默认）/ underline 上下结构（文字上 + 短横线下居中） */
+    topShape?: NavMenuTopShape
     /** 分组菜单数据（侧边；顶部未传 items 时拍平） */
     groups?: NavMenuGroup[]
     /** 顶部导航扁平项（优先于 groups 拍平） */
@@ -43,6 +47,7 @@ const props = withDefaults(
   }>(),
   {
     variant: 'side',
+    topShape: 'pill',
     groups: () => [],
     items: () => [],
     active: '',
@@ -174,24 +179,40 @@ const isTop = computed(() => props.variant === 'top')
 </script>
 
 <template>
-  <!-- 顶部导航：胶囊横排 -->
+  <!-- 顶部导航：胶囊横排（pill）/ 上下结构（underline：文字上 + 短横线下居中） -->
   <nav
     v-if="isTop"
     class="senro-nav-menu senro-nav-menu--top"
     :aria-label="resolvedAriaLabel"
   >
-    <button
-      v-for="item in topItems"
-      :key="item.key"
-      type="button"
-      class="senro-nav-menu__pill"
-      :class="{ 'is-active': isItemActive(item), 'is-disabled': item.disabled }"
-      :aria-current="isItemActive(item) ? 'page' : undefined"
-      :disabled="item.disabled || undefined"
-      @click="handleSelect(item)"
-    >
-      {{ item.label }}
-    </button>
+    <template v-if="topShape === 'underline'">
+      <button
+        v-for="item in topItems"
+        :key="item.key"
+        type="button"
+        class="senro-nav-menu__underline"
+        :class="{ 'is-active': isItemActive(item), 'is-disabled': item.disabled }"
+        :aria-current="isItemActive(item) ? 'page' : undefined"
+        :disabled="item.disabled || undefined"
+        @click="handleSelect(item)"
+      >
+        {{ item.label }}
+      </button>
+    </template>
+    <template v-else>
+      <button
+        v-for="item in topItems"
+        :key="item.key"
+        type="button"
+        class="senro-nav-menu__pill"
+        :class="{ 'is-active': isItemActive(item), 'is-disabled': item.disabled }"
+        :aria-current="isItemActive(item) ? 'page' : undefined"
+        :disabled="item.disabled || undefined"
+        @click="handleSelect(item)"
+      >
+        {{ item.label }}
+      </button>
+    </template>
   </nav>
 
   <!-- 侧边导航：分组手风琴 -->

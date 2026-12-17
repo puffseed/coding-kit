@@ -1,6 +1,9 @@
 /** 导航形态：顶部导航 · 侧边导航 */
 export type NavMenuVariant = 'top' | 'side'
 
+/** 顶部导航样式：pill 胶囊横排（默认）· underline 上下结构（文字上 + 短横线下居中） */
+export type NavMenuTopShape = 'pill' | 'underline'
+
 /** 菜单项 */
 export interface NavMenuItem {
   key: string

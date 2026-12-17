@@ -136,8 +136,8 @@
 | `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | 仅图标项用圆形按钮（SeedButton circle） |
-| `PageHeader` | 详情页头（返回 + 分隔 + 标题） | `@back` |
-| `NavMenu` | 导航菜单（top 顶部胶囊 / side 侧边手风琴） | 侧边可搭配 SidebarMenu；`@select` |
+| `PageHeader` | 详情页头（返回 + 分隔 + 标题） | 返回默认「图标+文字」；`back-shape="icon"` 可选仅图标（SeedButton 圆形按钮，文案转 aria-label）；`@back` |
+| `NavMenu` | 导航菜单（top 胶囊 / top underline 上下结构 · side 侧边手风琴） | 顶部 `top-shape="underline"` 文字上+短横线下居中；侧边可搭配 SidebarMenu；`@select` |
 
 ### Others · 组合交互件
 
