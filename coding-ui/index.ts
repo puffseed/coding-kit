@@ -27,7 +27,6 @@ import SeedBackground from './ConceptualEle/Background/index.vue'
 import SeedBadge from './Datas/Badge/index.vue'
 import SeedBanner from './Datas/Banner/index.vue'
 import SeedBlurWipe from './Animation/BlurWipe/index.vue'
-import SeedBoard from './Notices/Board/index.vue'
 import SeedBreadcrumb from './Navigations/Breadcrumb/index.vue'
 import SeedBrowser from './Datas/Browser/index.vue'
 import SeedButton from './Basics/Button/index.vue'
@@ -77,6 +76,7 @@ import SeedLoading from './Notices/Loading/Loading.vue'
 import SeedMarkdown from './Datas/Markdown/index.vue'
 import SeedMarkdownPre from './FilePreview/MarkdownPre/index.vue'
 import SeedMarquee from './Datas/Marquee/index.vue'
+import SeedMusicPlayer from './Datas/MusicPlayer/index.vue'
 import SeedMediaPre from './FilePreview/MediaPre/index.vue'
 import SeedMessage from './Notices/Message/index.vue'
 import SeedNavMenu from './Navigations/NavMenu/index.vue'
@@ -132,7 +132,6 @@ const components = {
   SeedBadge,
   SeedBanner,
   SeedBlurWipe,
-  SeedBoard,
   SeedBreadcrumb,
   SeedBrowser,
   SeedButton,
@@ -182,6 +181,7 @@ const components = {
   SeedMarkdown,
   SeedMarkdownPre,
   SeedMarquee,
+  SeedMusicPlayer,
   SeedMediaPre,
   SeedMessage,
   SeedNavMenu,
@@ -264,7 +264,6 @@ export { default as SeedBackground } from './ConceptualEle/Background/index.vue'
 export { default as SeedBadge } from './Datas/Badge/index.vue'
 export { default as SeedBanner } from './Datas/Banner/index.vue'
 export { default as SeedBlurWipe } from './Animation/BlurWipe/index.vue'
-export { default as SeedBoard } from './Notices/Board/index.vue'
 export { default as SeedBreadcrumb } from './Navigations/Breadcrumb/index.vue'
 export { default as SeedBrowser } from './Datas/Browser/index.vue'
 export { default as SeedButton } from './Basics/Button/index.vue'
@@ -314,6 +313,7 @@ export { default as SeedLoading } from './Notices/Loading/Loading.vue'
 export { default as SeedMarkdown } from './Datas/Markdown/index.vue'
 export { default as SeedMarkdownPre } from './FilePreview/MarkdownPre/index.vue'
 export { default as SeedMarquee } from './Datas/Marquee/index.vue'
+export { default as SeedMusicPlayer } from './Datas/MusicPlayer/index.vue'
 export { default as SeedMediaPre } from './FilePreview/MediaPre/index.vue'
 export { default as SeedMessage } from './Notices/Message/index.vue'
 export { default as SeedNavMenu } from './Navigations/NavMenu/index.vue'

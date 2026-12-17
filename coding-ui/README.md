@@ -33,7 +33,8 @@
   <SectionTitle type="underline" title="应用特性" subtitle="开箱即用…" />
   <SectionTitle type="exquisite" :level="1" title="主要界面" subtitle="MAIN INTERFACE" index="02" />
   <Input v-model="keyword" placeholder="搜索" clearable />
-  <Cards type="media" variant="flip" title="翻转卡片" description="简介" cover-image="..." action-label="查看" @action="openDetail" />
+  <Cards type="media" variant="image" title="图片卡" description="简介" cover-image="..." @action="openDetail" />
+  <Cards type="media" variant="cover" title="封面卡" description="简介" cover-image="..." @action="open" />
   <Loading :site-name="pageSet.header.title" />
   <SiteIntro :logo="pageSet.header.logo" :site-name="pageSet.header.title" slogan="一人公司 · AI 与设计" />
 </template>
@@ -130,12 +131,13 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（flip）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
+| `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（image 封面图卡：上图区封面/占位图标 + 单行标题 + 三行摘要，悬停上浮 · cover 封面卡：封面图/渐变底正面，悬停白色内容板淡入盖满整卡）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
 | `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义；图标：`#icon` 插槽 / `item.svg` / `item.icon`（阿里 iconfont）/ `item.path`（SVG path）；hover 品牌色升起 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
 | `AudioPlayer/` | 紧凑音频播放器。播放/暂停 + 波形条 + 已播时长；`src`；`@play` / `@pause` / `@ended` |
+| `MusicPlayer` | 黑色播放卡音乐播放器（参考 Apple Music 风格）。渐变封面 + 曲名/歌手 + 跳动音量条 + m:ss 计时 + 渐变进度条；`title` / `artist` / `duration`；`v-model:playing` 播放态（暂停冻结动效与计时）；`@prev` / `@next` / `@radar` 业务接管；封面/强调渐变经组件 Token 换肤 |
 | `ProgressBar` | 进度条。`type`：line / circle / dashboard；线形支持外置百分比 / `text-inside` 内显、`striped`、`color`、`status` |
 | `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
 | `Table` | 数据表。`type`：`bordered` 带边框（默认）/ `zebra` 斑马纹（仅表体行，表头不着色）；行悬停高亮；可选 `selectable` 多选（`v-model:selected`）；单元格插槽；`dense`；可选 `sortable`（`@row-drop`） |
@@ -145,7 +147,7 @@ coding-ui/
 | `Browser` | 浏览器窗口（可复用）。`<Browser to>` 另开标签；业务仓 `configureBrowser({ routes })` 注入返回关标签路径。API：`openBrowser` / `closeBrowser` / `isBrowserRoute` / `handleBrowserBack` |
 | `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
 | `CornerMark/` | 卡片角标目录。`type`：`basic` / `ribbon` / `hang`；模块 Basic / Ribbon / Hang；`color` / `corner` |
-| `Marquee` | 横向滚动屏（电子屏 / LED 走字屏）。版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色经组件 Token 接入外观换肤（特色主题已按主题色覆写 LED 字色） |
+| `Marquee` | 跑马灯双形态。`type=bar`（默认）横向滚动公告屏：版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`type=board` 公告海报：多彩描边 + 活页纸 + 手绘眼睛装饰；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色 / 海报艺术色经组件 Token 接入外观换肤（特色主题已按主题色覆写） |
 | `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon` / `#icon`；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
 | `Banner` | 横幅。标题 + 可选描述 / 按钮 / 图标；`icon` 支持阿里 iconfont 或 png/jpeg/webp/svg；`icon-position` 默认 right；`items`（≥2）轮播（`autoplay` / `interval` / `show-dots` / `show-arrows` 悬停显隐 / `pause-on-hover` / `v-model:index`）；`#icon` / `#action` 插槽优先 |
@@ -180,7 +182,7 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Tabbar` | 贴底导航。默认仅图标；可选 `label` 呈上图标、下文字；`featured` 中心凸起；选中经 `@change`；桌面 ≥1025px 自动隐藏 |
+| `Tabbar` | 苹果玻璃风格悬浮胶囊导航（毛玻璃底 + 顶部高光 + 选中玻璃药丸）。默认仅图标；可选 `label` 呈上图标、下文字；`featured` 中心凸起玻璃钮；选中经 `@change`；桌面 ≥1025px 自动隐藏 |
 | `Breadcrumb` | 面包屑。`items`（label / href / icon / dropdown）；仅图标项用圆形按钮；`separator` 默认 `/` 可设 `>`；末项当前页；兼容 `module`/`current`；`divided` 前置竖线 |
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
@@ -197,7 +199,6 @@ coding-ui/
 | `Toast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useToast` |
 | `Loading` | 加载层（`Notices/Loading/`）。默认 `type=brand`（站名 + 加载中…）；另有 dots / squares / wifi / bar / orbit / bike / heart / keyboard；`local` 铺满父容器；时效函数 `resolveLoadingTiming` 经 barrel 导出 |
 | `Message` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
-| `Board` | 站点维护公告板（海报样式：多彩描边外框 + 青绿板面 + 马克笔标题高亮 + 活页打孔纸 + 手绘装饰；`closable` 关闭钮默认隐藏、悬停显示；艺术色经组件 Token 接入外观换肤） |
 
 ### Others · 组合交互件
 
@@ -209,7 +210,7 @@ coding-ui/
 | `CoverCurtain` | 封面幕布。壁纸 + 标题 + 进入；`syncFooter` + `useCoverCurtainVisible` 藏页脚（跨项目可关） |
 | `CaptchaDialog` + `SlideCaptcha` | 滑块验证码；`remoteWallpaper` / `wallpaperUrl` 可关远程底图或自定义图 |
 | `DeleteConfirm` | 删除确认气泡 |
-| `BackToTop` | 返回顶部 |
+| `BackToTop` | 返回顶部。滚动超 300px 显示；`target` 监听滚动容器；`inline` 锚定容器内右下角（默认 Teleport 视口右下） |
 | `SiteIntro` | 进站开场。`logo` / `siteName` / `slogan` / `skip` / `routeName` / `skipRouteNames` 由业务注入（不强制 vue-router） |
 | `SkillItem` | 软件技能图标项。`icon` 支持阿里 iconfont 与 jpeg/png/webp/svg 地址；`#icon` 插槽传内联 SVG；内置 Tooltip 全名 |
 | `QrOverlay` | 二维码弹窗。自建 Teleport 壳；`src` / `tip` 由业务传入 |
@@ -232,7 +233,7 @@ coding-ui/
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
 | `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
-| `Background` | **可选方格背景纹**（首页同款）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
+| `Background` | **可选背景纹**（`type=grid` 细密网格首页同款 / `type=checker` 棋盘格）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
 
 ### LargeModel · 大模型对话
 

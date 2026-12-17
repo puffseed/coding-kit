@@ -1,2 +1,2 @@
-/** 本组件暂无独立联合类型（props 为基础字面量） */
-export {}
+/** 背景纹类型：细密网格（默认）/ 棋盘格 */
+export type BackgroundType = 'grid' | 'checker'

@@ -4,7 +4,9 @@
  - 复用全局 Button 组件圆角胶囊（variant="pearl" + primary，Pearl 玻璃质感；纯图标 1:1）
   - 图标 / 「置顶」文字二选一渲染（悬停切换，触屏端文字常显），
     确保按钮内任意时刻只有一个 flex 子项，图标恒居圆心（不依赖 display:none 级联）
-  - 固定定位在右下角，点击后平滑滚动到页面顶部
+  - 默认 Teleport 到 body 固定于视口右下角，点击后平滑滚动到页面顶部
+  - inline：容器内锚定模式——不 Teleport，绝对定位在滚动容器内右下角
+    （容器需 position: relative；适合弹层 / 演示等局部滚动场景）
 -->
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch, type PropType } from 'vue'
@@ -17,6 +19,8 @@ const props = defineProps({
   target: { type: Object as PropType<HTMLElement | null>, default: null },
   /** 右侧定位偏移（可选）：页面存在右侧固定栏（如帮助文档目录栏）时让位，避免按钮压在固定栏上 */
   right: { type: String, default: '' },
+  /** 容器内锚定模式：不 Teleport 到 body，绝对定位在滚动容器内右下角 */
+  inline: { type: Boolean, default: false },
 })
 
 /** 是否显示按钮 */
@@ -83,15 +87,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :disabled="inline">
     <Transition name="fade">
       <!--
-        外层壳承载 fixed 定位：Teleport 到 body 后，若把 class 写在 SeedButton 上，
+        外层壳承载定位：Teleport 到 body 后，若把 class 写在 SeedButton 上，
         父组件 scoped 定位样式可能挂不到子根节点，按钮会落在文档流末尾（表现为左下角）。
       -->
       <div
         v-if="visible"
         class="back-to-top"
+        :class="{ 'back-to-top--inline': inline }"
         :style="right ? { right } : undefined"
       >
         <SeedButton

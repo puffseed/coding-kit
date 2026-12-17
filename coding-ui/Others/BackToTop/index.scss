@@ -25,6 +25,14 @@
   }
 }
 
+/* 容器内锚定模式：绝对定位在滚动容器内右下角（容器需 position: relative） */
+.back-to-top.back-to-top--inline {
+  position: absolute;
+  right: var(--size-12);
+  bottom: var(--size-12);
+  z-index: 5;
+}
+
 /* 淡入淡出过渡 */
 .fade-enter-active,
 .fade-leave-active {

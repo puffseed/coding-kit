@@ -131,7 +131,7 @@
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
-| `Tabbar` | 移动端底部标签栏 | 默认仅图标；`label` 可选上图标下文字；桌面自动隐藏；选中态业务接管 |
+| `Tabbar` | 移动端底部标签栏（苹果玻璃风格悬浮胶囊） | 毛玻璃底 + 顶部高光 + 选中态玻璃药丸；默认仅图标；`label` 可选上图标下文字；`featured` 中心凸起玻璃钮；桌面自动隐藏；选中态业务接管 |
 | `Dropdown` | 下拉菜单（基础 / hover·click） | `items` 或 `#dropdown`；`@command` |
 | `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
@@ -148,7 +148,7 @@
 | `CoverCurtain` | 频道封面幕布（壁纸 + 进入） | 藏页脚用 `useCoverCurtainVisible` |
 | `CaptchaDialog` + `SlideCaptcha` | 滑块验证码 | — |
 | `DeleteConfirm` | 轻量删除确认气泡 | 重量级确认用 ConfirmBox |
-| `BackToTop` | 返回顶部 | — |
+| `BackToTop` | 返回顶部 | 默认 Teleport 视口右下；`target` 监听滚动容器；`inline` 锚定容器内右下角（容器需 `position: relative`） |
 | `SiteIntro` | 进站开场动画 | props 业务注入 |
 | `SkillItem` | 软件技能图标项 | 内置 Tooltip 全名 |
 | `QrOverlay` | 二维码弹窗 | 自建 Teleport 壳 |

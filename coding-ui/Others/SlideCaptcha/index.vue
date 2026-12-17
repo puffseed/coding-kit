@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【拼图滑块验证】组件（SlideCaptcha）
   - 用途：轻量人机校验场景（防刷 / 敏感入口验证），纯前端实现，不作为安全加密手段
-  - 结构：画布舞台（底图 + 镂空缺口 + 可拖动拼图块）+ 滑块 + 帮助 / 换图操作
+  - 结构：画布舞台（底图 + 镂空缺口 + 可拖动拼图块）+ 滑块 + 换图操作
   - 底图：默认尝试远程壁纸（可用 wallpaperUrl / remoteWallpaper 配置），失败回退程序化草丛底图
   - 交互：按住滑块拖动 → 拼图块同步水平位移；松开后与缺口水平误差 ≤ 6px 即通过
   - 通过：拼图块吸附缺口、滑块转绿显示对勾，短暂停留后 emit('success')
@@ -273,8 +273,6 @@ function drawImageCover(
 
 const props = withDefaults(
   defineProps<{
-    /** 操作说明文案（业务可传入场景化提示） */
-    helpText?: string
     /**
      * 是否加载远程壁纸叠底（默认 true）
      * - false：仅用程序化底图（离线 / 内网 / 禁外链场景）
@@ -287,7 +285,6 @@ const props = withDefaults(
     wallpaperUrl?: string
   }>(),
   {
-    helpText: '按住绿色滑块向右拖动，让拼图块与缺口完全对齐后松开即可通过。',
     remoteWallpaper: true,
     wallpaperUrl: '',
   },
@@ -333,7 +330,6 @@ const trackRef = ref<HTMLDivElement | null>(null)
 const knobRef = ref<HTMLButtonElement | null>(null)
 
 const status = ref<CaptchaStatus>('idle')
-const helpVisible = ref(false)
 
 /** 拼图块水平位移（CSS px） */
 const pieceLeft = ref(0)
@@ -668,7 +664,6 @@ function onRefresh(): void {
   clearTimers()
   dragging = false
   removeDragListeners()
-  helpVisible.value = false
   rebuild()
 }
 
@@ -816,20 +811,10 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <!-- 辅助操作：帮助 / 换一张（Basics 图标原子件，显隐与换图行为仍由本组件接管） -->
+    <!-- 辅助操作：换一张（Basics 图标原子件，换图行为由本组件接管） -->
     <div class="senro-captcha-actions">
-      <SeedHelpIcon
-        size="small"
-        label="查看操作说明"
-        :aria-expanded="helpVisible"
-        @click="helpVisible = !helpVisible"
-      />
       <SeedRefreshIcon size="small" label="换一张验证图" @click="onRefresh" />
     </div>
-
-    <p v-if="helpVisible" class="senro-captcha-help">
-      {{ helpText }}
-    </p>
   </div>
 </template>
 

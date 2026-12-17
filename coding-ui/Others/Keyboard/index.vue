@@ -3,7 +3,7 @@
   - 用途：个人站 Hero / 概念装饰区的键盘元素，以及打字练习等需要「键位实时高亮」的业务
   - 造型：Mac 键盘六行布局 —— 功能键行（esc / F1~F12 / ⏏）、数字行、QWERTY 行、
     caps lock / return 行、双 shift 行、底部 fn / ctrl / ⌥ / ⌘ / 空格 / 方向键行
-  - 视觉：底座浅灰 + 键帽浅面立体投影，配色全部走站点 Token，深浅色外观自动适配；
+  - 视觉：银灰金属底座 + 键帽立体投影（参考 Mac 实体键盘），
     键帽保留按压手感（悬浮上浮 / 按下下沉），user-select 禁用避免误选中
   - 键位联动：可选传入 pressedCodes（KeyboardEvent.code 列表），命中的键帽渲染按压高亮态
     （不传时保持纯装饰）；键位 code 映射见 KeyDef.code，左右修饰键（shift / alt / ⌘）分开映射
