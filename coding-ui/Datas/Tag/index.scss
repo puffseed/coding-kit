@@ -178,3 +178,91 @@
 .senro-tag--round {
   border-radius: var(--radius-pill);
 }
+
+/* ===== 下拉选择形态 ===== */
+.senro-tag--selectable {
+  cursor: pointer;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--senro-tag-color);
+    outline-offset: var(--border-1);
+  }
+}
+
+.senro-tag--select-open {
+  border-color: var(--senro-tag-color);
+}
+
+.senro-tag__caret {
+  display: block;
+  flex: 0 0 auto;
+  margin-left: calc(var(--size-4) * -1 / 2);
+  transition: transform var(--dur-fast) ease;
+}
+
+.senro-tag--select-open .senro-tag__caret {
+  transform: rotate(180deg);
+}
+
+/* 浮层已 Teleport 至 body：仅尺寸配色在此声明，定位（fixed/top/left/z-index）由 JS 内联写入 */
+.senro-tag__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  min-width: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--size-6) var(--size-4);
+  border: var(--border-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+}
+
+.senro-tag__menu-item {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: var(--border-1);
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* 选项以标签胶囊形态展示：随机语义色浅底彩字，选中项反白高亮 */
+.senro-tag__option-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: var(--size-24);
+  padding: 0 var(--size-8);
+  border: var(--border-1) solid var(--senro-tag-border);
+  border-radius: var(--radius-pill);
+  background: var(--senro-tag-bg);
+  color: var(--senro-tag-color);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: var(--lh-20);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.senro-tag__menu-item:hover .senro-tag__option-tag {
+  border-color: var(--senro-tag-color);
+}
+
+.senro-tag__menu-item--active .senro-tag__option-tag {
+  border-color: var(--senro-tag-color);
+  background: var(--senro-tag-color);
+  color: var(--white);
+  font-weight: 600;
+}

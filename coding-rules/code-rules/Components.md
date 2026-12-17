@@ -84,7 +84,7 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Cards/` | 卡片目录（`Text/` 文字 · `Teletext/` 图文） | `type` + `variant`；新增模板按子目录扩展；`@action` 业务接管 |
-| `Tag` | 状态 / 分类标签（格式徽标、语义状态） | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
+| `Tag` | 状态 / 分类标签（格式徽标、语义状态）；带选项的状态切换 | 高度统一 24px；五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 / `options`+v-model 下拉单选（玻璃浮层 Teleport，`@change` 派发） |
 | `Avatar` | 用户 / 角色头像 | 图片/字符/图标；editable 上传更换 · closable 清除 · `@change(File)` 业务可接云上传 |
 | `Pagination/` | 列表分页目录（`type` default / simple / background） | 总数 + 翻页 + 每页档位；simple 精简一体框；background 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏占位（`type` table / card） | table 行条；card 封面+文案；默认脉冲动画 |

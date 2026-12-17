@@ -132,7 +132,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（image 封面图卡：上图区封面/占位图标 + 单行标题 + 三行摘要，悬停上浮 · cover 封面卡：封面图/渐变底正面，悬停白色内容板淡入盖满整卡）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
-| `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增 |
+| `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增；`options`+v-model 下拉单选标签（玻璃浮层，`@change`） |
 | `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义；图标：`#icon` 插槽 / `item.svg` / `item.icon`（阿里 iconfont）/ `item.path`（SVG path）；hover 品牌色升起 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
