@@ -39,7 +39,7 @@ yield* all(
 
 ## Agent 要点
 
-1. **与 Vue 业务仓解耦**：Motion Canvas 通常是单独 repo/package，不要硬塞进 OratorBuddy 渲染进程当依赖跑全量编辑器。
+1. **与 Vue 业务仓解耦**：Motion Canvas 通常是单独 repo/package，不要硬塞进 LocalOrator 渲染进程当依赖跑全量编辑器。
 2. 文档/营销动画资产：源码进 Git，导出 mp4/webm 再被 Vue 站引用。
 3. 复杂音画同步可导出后再用 ffmpeg；实时互动声优先 Tone.js。
 4. 编码前先读当前模板的官方快速入门（API 随大版本变化）。

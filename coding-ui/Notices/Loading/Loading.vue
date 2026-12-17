@@ -7,7 +7,7 @@
   - 时效函数经 `@/coding-ui` 或目录 barrel 导出
 
   ========== 使用示例 ==========
-  <SeedLoading v-if="loading" site-name="OratorBuddy" />
+  <SeedLoading v-if="loading" site-name="LocalOrator" />
   <SeedLoading type="dots" local />
   <SeedLoading type="wifi" text="Searching" />
 -->
