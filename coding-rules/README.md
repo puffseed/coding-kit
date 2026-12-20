@@ -58,12 +58,11 @@
 
 ## 4. 与其它资产的关系
 
-**三件套**：`coding-rules`（本目录）+ `coding-tools` + `coding-ui`；**编码入口**：`AGENTS.md`。
+**编码资产**：`coding-rules`（本目录）+ `coding-ui`；**编码入口**：`AGENTS.md`。
 
 | 资产 | 路径 | 说明 |
 |------|------|------|
 | 编码入口 | `AGENTS.md` | 场景 → 必载 / 禁载；声明 Vue3+TS+SCSS / Nuxt / CloudBase 专属 |
-| 开源工具手册 | `coding-tools/` | Vue3/TS/SCSS · Nuxt 工具选型；按需加载，不替代本规则库 |
 | 可复用 UI | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件实现与速查；接入标准见 code-rules 插槽 `Components.md` |
 | 本仓专项 | `.cursor/rules/` | 权限、云存储清理等命中再载 |
 | 变量同步脚本 | `scripts/sync-ui-variables.mjs` | `npm run sync:vars`（`--check` 检测漂移可挂 pre-commit） |

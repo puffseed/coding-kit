@@ -119,7 +119,7 @@ const FILE_TYPES: Record<string, readonly string[]> = {
   音频: ['mp3', 'wav', 'flac', 'aac', 'm4a', 'ogg', 'wma'],
   字体: ['ttf', 'otf', 'woff', 'woff2', 'eot'],
   图片: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico', 'avif'],
-  文档: ['doc', 'docx', 'pdf', 'ppt', 'pptx', 'xls', 'xlsx', 'md', 'html', 'htm', 'txt', 'csv', 'rtf'],
+  文档: ['doc', 'docx', 'pdf', 'ppt', 'pptx', 'xls', 'xlsx', 'md', 'markdown', 'html', 'htm', 'txt', 'csv', 'rtf'],
   视频: ['mp4', 'mov', 'avi', 'mkv', 'wmv', 'flv', 'webm', 'm4v'],
   压缩包: ['zip'],
 }

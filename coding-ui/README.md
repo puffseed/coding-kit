@@ -44,7 +44,7 @@
 
 ### 迁到其他项目
 
-1. 拷贝三件套 `coding-rules/` + `coding-tools/` + `coding-ui/`（**缺一不可**）+ 编码入口 `AGENTS.md`
+1. 拷贝 `coding-rules/` + `coding-ui/`（**缺一不可**）+ 编码入口 `AGENTS.md`
 2. `main.ts` 三行接入根入口（组件注册 + ui-variables 五件套样式 + 外观初始化一步完成）：
 
    ```ts
@@ -240,7 +240,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
-| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章 + 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章（桌面端展开「接入API_Key / 本机离线模型」）+ 接入SKILL（`v-model:skill`，回显 `#skill-card` 插槽）+ 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
 
 ---

@@ -14,14 +14,12 @@
 > - **兼容说明**：`Vanilla.md` 仅用于静态无框架碎片，**不是**本库主交付栈。
 
 规则资产库说明见 [`coding-rules/README.md`](./coding-rules/README.md)（**插槽可拔插规则库**）。  
-工具手册说明见 [`coding-tools/README.md`](./coding-tools/README.md)（**按场景选用的开源工具速查**，默认不加载）。  
-**原则：按场景最小加载，禁止一次性读完全部规范 / 工具手册。** 冲突以目标业务仓库已定稿实现为准。
+**原则：按场景最小加载，禁止一次性读完全部规范。** 冲突以目标业务仓库已定稿实现为准。
 
-> ⚠️ **三件套 + 编码入口（缺一不可）**  
-> - **三件套**：`coding-rules`（规则与 ui-variables Token 底座）、`coding-tools`（Vue3/TS/SCSS · Nuxt 工具选型手册）、`coding-ui`（Vue 3 / Nuxt + SCSS 组件库 · 根入口 `index.ts`）——三者**相辅相成**，新项目复制使用时**必须一同携带**；仅复制其一无法开箱完整使用。  
+> ⚠️ **2（coding-rules、coding-ui）+ 1（AGENTS.md）资产（缺一不可）**
+> - **两件套**：`coding-rules`（规则与 ui-variables Token 底座）、`coding-ui`（Vue 3 / Nuxt + SCSS 组件库 · 根入口 `index.ts`）——迁移新项目时两者**必须一同携带**。
 > - **编码入口**：本文件 `AGENTS.md`（唯一入口与加载调度表）。  
-> - **运行时接入**：`coding-ui/index.ts` 插件装载时**自动引入** `coding-rules/ui-variables` 五件套样式（含外观特色主题 `AppearanceVariable.css`）；Vue 3 业务仓 `main.ts` 仅需 `app.use(codingUI)`；Nuxt 可用插件 / `css` 数组等效接入。  
-> - **按需加载**：`coding-tools` 属三件套资产（随仓携带），但 Agent **仅在命中工具场景**时读其 README/单份 md，未命中时**禁止**通读灌入上下文。
+> - **运行时接入**：`coding-ui/index.ts` 插件装载时**自动引入** `coding-rules/ui-variables` 五件套样式（含外观特色主题 `AppearanceVariable.css`）；Vue 3 业务仓 `main.ts` 仅需 `app.use(codingUI)`；Nuxt 可用插件 / `css` 数组等效接入。
 
 协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 普菲森德开源。  
 **Git 提交说明 / 右侧润色提交说明：必须简体中文**（见 `.cursor/rules/git-commit-zh.mdc`）。
@@ -34,8 +32,7 @@
 2. **code-rules 插槽只加载命中的框架文件**（默认 Vue3 → `Vue3.md`；Nuxt → `Nuxt.md`；仅静态无框架 → `Vanilla.md`），禁止通读插槽全部文件。  
 3. **ui-variables 插槽**：改色值 / 间距时只读 `VariableRegistry.md` 对应表格节或相关 CSS，禁止整目录灌入；改值后 `npm run sync:vars` 同步。  
 4. **`.cursor/rules` / `coding-rules/cloudbase/` / `coding-rules/ai-integration/`**：仅当任务命中该插槽时再加载（见场景表）。  
-5. **`coding-tools/`**：仅当任务需要**引入或实现**对应开源能力时加载——先读 `coding-tools/README.md` 索引，再只打开命中的 **1～3** 个工具 md；**禁止**通读分类目录或把工具库当默认上下文。优先复用本仓已有实现（`coding-ui` / `src/api` / `src/utils` 等）。  
-6. 简单问答 / 纯解释、不改代码：通常 **只读本文件摘要即可**。
+5. 简单问答 / 纯解释、不改代码：通常 **只读本文件摘要即可**。
 
 ### 场景 → 最小加载矩阵
 
@@ -53,7 +50,6 @@
 | 本仓：改后台菜单 / 路由权限 | + `.cursor/rules/roles-permission.mdc` + `docs/deploy/roles.md` | 无关存储清理 |
 | **API Key 密钥业务**（跨项目） | + `coding-rules/ai-integration/API-Key.md`；**A · CloudBase** 再叠 `cloudbase/`（改云函数叠 `CloudFunctionDeploy.md`）；**B · 纯端侧（Key 仅浏览器持久化，主动清缓存才清空）** 只叠 Vue3 / Nuxt 框架文件 | 先定 A/B，禁止混用；掩码；Key 不进 Git / `*_PUBLIC_*` / `NUXT_PUBLIC_*` 密钥 |
 | 本仓：后台管理 admin | + `coding-rules/cloudbase/`（改云函数叠 CloudFunctionDeploy.md）；易变插槽 `api/admin/`；云函数 `admin-core`（鉴权/落库/清理） | 新增业务先 ROUTES 再 defineAdminSlot；`api/relay/*Api` 仅薄转发 |
-| **开源工具选型 / 接入**（**前端动画** · 生成艺术 · 物理 · 噪声 · 声音 · 剪辑 · 图表 · 3D/2D · 地图 · 编辑器 · 拖拽 · 端侧 ML/OCR 等） | + `coding-tools/README.md`（只查索引）→ 动画场景可先扫 `coding-tools/animation/README.md` → **仅打开命中工具 md**（如 `animation/animejs.md` / `creative/gsap.md`）；实现时仍叠 CodeConduct + Vue3.md 或 Nuxt.md | 禁止通读 `coding-tools/**`；未涉及新工具能力时整目录禁载；有本仓现成工具则先复用 |
 | 深浅色 / Token 视觉验收 | 运行时切换外观（`coding-ui` Appearances）或打开帮助「视觉组件」预览 | 勿通读 Token CSS 全文 |
 | 界面变量改动收尾 | 运行 `npm run sync:vars`（或 `-- --check` 验漂移）+ 运行时切换浅 / 深色与特色外观验收 | — |
 | 只问答不改代码 | 本文件（可选 CodeConduct） | 其余规范默认不加载 |
@@ -77,7 +73,6 @@
 | **根入口（插件接入）** | `coding-ui/index.ts`（Vue 插件 install：组件注册 + 五件套样式 + 外观初始化；选项 `appearanceStorageKey` / `appearanceAutoCalibrate`） | 业务仓接入 / 调整全局注册清单 |
 | **外观业务（弹窗 + 共享状态）** | `coding-ui/Others/Appearances/`（index.ts 出口 / appearance.ts 登记 / useAppearance.ts / AppearanceThemeDialog.vue） | 外观接入 / 新增主题 / 存储键配置 |
 | 官方 CloudBase Skill | https://docs.cloudbase.net/skill.md | 安装 Plugin·MCP·CLI、登录选环境（按需打开） |
-| **开源工具手册（三件套）** | `coding-tools/README.md` + 各分类下单工具 md | 随仓携带；仅场景命中时按需打开（动画/Anime/GSAP 等或 p5/D3/ECharts/Tiptap…）；动画分类见 `coding-tools/animation/` |
 
 ---
 
@@ -106,6 +101,7 @@
 - **云函数部署**：改动后提示「确认提交"xx"云函数更新部署吗？」；用户「确认」→ CLI 推送；未确认 → 挂账并**在每一次任务收尾（含不改云函数的任务）原样重复提示，直至用户答复「确认」，不得只提示一次**  
 - **API Key**：先定 A（CloudBase）或 B（纯端侧浏览器持久化，不清缓存一直保留）；禁止同产品线混用  
 - **Token**：Theme → Appearance → System → Reset → Animation → 业务；禁止业务重复定义核心 Token；改值先改 `VariableRegistry.md` 再 `npm run sync:vars`
+- **2+1 资产镜像同步**：改动本仓 `AGENTS.md` / `coding-rules/` / `coding-ui/` 任一路径，同回合收尾前必须镜像到 `F:/普菲森德顶级组织/senro/coding-kit` 同名路径（增删改全覆盖，`diff -rq` 核对一致）；仅 `src/` 业务代码变更无需同步。详见 `.cursor/rules/sync-coding-kit.mdc`
 
 细节仍以按需打开的规范文件为准。
 
@@ -118,10 +114,11 @@
 - [ ] CodeConduct 已遵守（若改了代码）
 - [ ] 门禁 / 分层 / 接口文档 / `vue-tsc`（若改了业务代码）
 - [ ] UI 任务：Token 档位合法；coding-ui 未写死业务；变量改动已同步（`sync:vars`）且登记表一致
+- [ ] `coding-rules` / `coding-ui` / `AGENTS.md` 变更已镜像到 `F:/普菲森德顶级组织/senro/coding-kit` 并 `diff -rq` 核对一致（仅 `src/` 变更免同步）
 - [ ] 本仓专项（存储 / 权限）若相关已同步
 - [ ] CloudBase 任务已载 `cloudbase/` 插槽（编码规范 + 资源点节省；改云函数含部署确认规则）；接入步骤以官方 skill 为准
 - [ ] 云函数有改动：已提示确认部署；若已确认则已 CLI 推送并验证；未确认则已挂账且本轮收尾已重复提示（每轮持续，直至确认）
-- [ ] 若引入开源能力：已按 `coding-tools` 索引只加载命中手册，且未与本仓现有工具/组件重复造轮子
+- [ ] 若引入开源能力：优先复用 `coding-ui` 与本仓已有实现，不重复造轮子
 
 ---
 

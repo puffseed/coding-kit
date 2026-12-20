@@ -1,14 +1,13 @@
-# coding-kit · 普菲森德开源三件套 + 编码入口
+# coding-kit · 普菲森德开源 2+1 编码资产
 
 > **专属定位**：**Vue 3 + TypeScript + SCSS** · **Nuxt.js** · **腾讯云 CloudBase** 定制的 AI 编码规则与组件资产库。  
 > 不做 React / Next 等非 Vue 生态主规范。
 
-独立维护副本。业务仓（如 `OratorBuddy`）内同名路径为使用副本；**在业务仓改动下列任一资产后，须同步回本目录**（见 `open/.cursor/rules/sync-coding-kit.mdc`）。
+独立维护副本。业务仓（如 `OratorBuddy`、`LocalOrator`）内同名路径为使用副本；**在业务仓改动下列任一资产后，须同步回本目录**（OratorBuddy 见 `open/.cursor/rules/sync-coding-kit.mdc`；LocalOrator 见 `webseed/LocalOrator/.cursor/rules/sync-coding-kit.mdc`）。
 
 | 路径 | 说明 |
 |------|------|
 | `coding-rules/` | 规则与 ui-variables Token 底座（含 CloudBase 插槽） |
-| `coding-tools/` | Vue3/TS/SCSS · Nuxt 开源工具选型手册 |
 | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`） |
 | `AGENTS.md` | 编码入口与按需加载调度表 |
 
@@ -18,24 +17,22 @@
 
 ## 新手指引：从零用起来
 
-### 1. 先搞清四件东西各干什么
+### 1. 先搞清 2+1 资产各干什么
 
 | 资产 | 一句话 | 你什么时候碰它 |
 |------|--------|----------------|
 | **`AGENTS.md`** | **唯一入口**：告诉 AI「这个任务该读哪些规范」 | 每次改代码前扫一眼场景表；不要通读整库 |
 | **`coding-rules/`** | Vue3/TS/SCSS · Nuxt 怎么写；Token；CloudBase / API Key | 改业务逻辑、样式、云能力时按场景打开对应文件 |
 | **`coding-ui/`** | Vue 3 / Nuxt + SCSS 可复用组件 + 自动挂 Token | 页面里用按钮/弹窗/表单等；`main.ts` 一次 `app.use` |
-| **`coding-tools/`** | 「缺能力时」查开源库怎么选、怎么接 | 需要动画 / 图表 / 编辑器等新能力时才打开；默认不读 |
 
-**硬原则**：三件套必须**整套携带**；只拷其中一个无法开箱使用。`coding-tools` 随仓携带，但 **Agent 未命中工具场景时禁止通读**。
+**硬原则**：`coding-rules` + `coding-ui` + `AGENTS.md`（2+1）必须**整套携带**；只拷其中一个无法开箱使用。
 
 ---
 
 ### 2. 拷进新项目（5 分钟）
 
-1. 从本目录（或已同步的业务仓）复制这四项到 **Vue 3 + TS + SCSS** 或 **Nuxt** 目标仓库：
+1. 从本目录（或已同步的业务仓）复制这三项到 **Vue 3 + TS + SCSS** 或 **Nuxt** 目标仓库：
    - `coding-rules/`
-   - `coding-tools/`
    - `coding-ui/`
    - `AGENTS.md`
 2. Vue 3 业务仓在 `main.ts` 接入组件库（会自动引入 `ui-variables` 五件套样式与外观初始化）：
@@ -65,7 +62,7 @@ app.use(codingUI, {
   → 打开 AGENTS.md，对照「场景 → 最小加载矩阵」
   → 只读「必载」列里的文件（通常 1～4 个）
   → 写代码 / 改 UI
-  → 未命中的插槽、整本 coding-tools 一律不读
+  → 未命中的插槽一律不读
 ```
 
 **最常见起步组合**：
@@ -78,7 +75,7 @@ app.use(codingUI, {
 
 **只改 UI / Token**：`Design.md` + `ui-variables/VariableRegistry.md` 对应节（改完跑 `sync:vars`）。  
 **查组件怎么用**：`coding-ui/README.md` + `coding-rules/code-rules/Components.md`。  
-**要接新开源库**：先 `coding-tools/README.md` 索引 → 只开命中的 1～3 个工具 md。
+**要接新开源库**：优先复用 `coding-ui` 与仓内已有实现，不重复造轮子。
 
 完整矩阵与禁载列表以 [`AGENTS.md`](./AGENTS.md) 为准。
 
@@ -110,14 +107,6 @@ app.use(codingUI, {
 | `COMPONENTS.md` | 改组件实现时的规范 |
 | `Others/Appearances/` | 主题切换弹窗与外观状态 |
 
-#### `coding-tools/`
-
-| 步骤 | 做什么 |
-|------|--------|
-| 1 | 读本目录 `README.md` 的场景 → 工具索引 |
-| 2 | 只打开命中的单份工具 md（如 `animation/animejs.md`） |
-| 3 | 优先复用仓内已有工具 / `coding-ui`，手册用于补缺 |
-
 ---
 
 ### 5. 第一条业务页建议路径（Vue 3 + TS + SCSS）
@@ -136,19 +125,20 @@ app.use(codingUI, {
 | 动作 | 约定 |
 |------|------|
 | 在本目录演进规范 / 组件 | 独立维护源；合并进业务仓时整套覆盖同名路径 |
-| 在 `OratorBuddy` 改了三件套或 `AGENTS.md` | 必须镜像同步回本目录 |
-| Issue 修复 | 默认**不要**为修业务 Issue 改三件套 / `AGENTS.md` |
+| 在 `OratorBuddy` 改了编码资产或 `AGENTS.md` | 必须镜像同步回本目录（见 `open/.cursor/rules/sync-coding-kit.mdc`） |
+| 在 `LocalOrator` 改了编码资产或 `AGENTS.md` | 必须镜像同步回本目录（见 `webseed/LocalOrator/.cursor/rules/sync-coding-kit.mdc`） |
+| Issue 修复 | 默认**不要**为修业务 Issue 改编码资产 / `AGENTS.md` |
 
 ---
 
 ### 7. 新手自检清单
 
 - [ ] 目标栈是 Vue 3 + TS + SCSS 或 Nuxt（可选 CloudBase）  
-- [ ] 四项齐全：`coding-rules` + `coding-tools` + `coding-ui` + `AGENTS.md`  
+- [ ] 2+1 资产齐全：`coding-rules` + `coding-ui` + `AGENTS.md`  
 - [ ] 已 `app.use(codingUI, { appearanceStorageKey })`（或 Nuxt 等效接入）  
 - [ ] 改代码前先看 `AGENTS.md`，只加载 `Vue3.md` 或 `Nuxt.md`  
 - [ ] 改 Token 走 `VariableRegistry.md` → `sync:vars`  
 - [ ] CloudBase 任务已叠 cloudbase 必载文件  
-- [ ] 新开源能力先查 `coding-tools` 索引  
+- [ ] 新开源能力优先复用 `coding-ui` 与仓内已有实现  
 
 更细的调度与硬约束：**始终以 [`AGENTS.md`](./AGENTS.md) 为唯一权威入口。**

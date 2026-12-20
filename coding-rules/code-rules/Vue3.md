@@ -48,7 +48,7 @@ import { computed } from 'vue'
 - 基础类型 `ref`；对象场景 `reactive` / `ref` 按仓库习惯，同一仓内保持一致。
 - **复用**：跨组件逻辑抽 Composables（`useXxx.ts`）；过大则拆子组件，勿堆「万能 use」。
 - **副作用清理**：`onBeforeUnmount` 中清理定时器 / 监听 / 观察器 / 请求取消；watch 依据数组显式声明。
-- **生态**：`vue-router@4`、Pinia、Vite 以仓库为准；工具选型见 `coding-tools/`（按需）。
+- **生态**：`vue-router@4`、Pinia、Vite 以仓库为准。
 
 ---
 
