@@ -80,6 +80,20 @@
   white-space: nowrap;
 }
 
+.ai-prompt-bar__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4);
+  flex-shrink: 0;
+}
+
+.ai-prompt-bar__mode-label {
+  color: var(--secondary-text);
+  font-size: var(--fs-11, 11px);
+  line-height: var(--lh-20);
+  white-space: nowrap;
+}
+
 .ai-prompt-bar__file {
   display: none;
 }

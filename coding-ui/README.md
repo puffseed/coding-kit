@@ -240,7 +240,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
-| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章（桌面端展开「接入API_Key / 本机离线模型」）+ 接入SKILL（`v-model:skill`，回显 `#skill-card` 插槽）+ 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `PromptBar` | AI 提问输入条。多行输入 + 模型徽章（下拉列出密钥/离线模型供选择，桌面端含模式切换开关与模型管理入口）+ 接入SKILL（`v-model:skill`，回显 `#skill-card` 插槽）+ 联网搜索（`v-model:webSearch`，桌面端本机离线模型模式自动隐藏）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
 
 ---

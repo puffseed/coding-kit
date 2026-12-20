@@ -176,7 +176,7 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `AnswerLoading` | 对话流式生成中的「回答中」指示（贴在 AI 内容末尾） | `text` / `size`（默认 16）；字色 `--title`，扫光斑 `color-mix(--primary, --bg)` 随外观主题联动；支持 `prefers-reduced-motion` |
-| `PromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 接入SKILL + 联网搜索 + 附件 + 发送/停止） | `v-model:skill`（回显 `#skill-card` 插槽）/ `v-model:webSearch`；发送中 `loading` 时发送位变停止；模型探测与上传由业务接管；桌面端模型徽章展开「接入API_Key / 本机离线模型」并派发全局事件 |
+| `PromptBar` | 创作空间等对话底栏（输入 + 模型徽章 + 接入SKILL + 联网搜索 + 附件 + 发送/停止） | `v-model:skill`（回显 `#skill-card` 插槽）/ `v-model:webSearch`；发送中 `loading` 时发送位变停止；模型探测与上传由业务接管；模型徽章下拉列出密钥/离线模型供快捷选择，桌面端提供模式切换开关并保留「模型管理」入口；本机离线模型生效时隐藏联网搜索开关 |
 | `LikeUnlike` | 回答点赞 / 点踩反馈 | `v-model`：`like` / `unlike` / `''`；文案可覆写 |
 
 ---

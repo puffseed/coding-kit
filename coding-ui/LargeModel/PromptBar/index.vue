@@ -1,30 +1,37 @@
 <!--
   业务说明：coding-ui · AI 提问输入条（WorkMate 创作空间 · im 对话框形态）
-  - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（桌面端展开「接入API_Key / 本机离线模型」；网页端点击前往密钥管理）、
+  - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（桌面端展开当前模式对应的模型列表：
+    密钥模式列密钥模型、离线模式列本机离线模型，模式经输入条旁开关切换；模型管理入口仅右上角设置；
+    网页端点击徽章直达模型管理）、
     右侧接入SKILL（可选）+ 联网搜索（可选）+ 附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
   - 模型徽章经 fetchAiActive('text') 探测生效厂商（未接入时展示引导态）
   - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
   - 接入SKILL：v-model:skill 开关；开启时图标主色高亮，由业务决定是否携带技能上下文；
     回显卡片经 #skill-card 插槽由业务自绘（对齐 #attach-card）
-  - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮，由业务决定是否带检索上下文
+  - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮，由业务决定是否带检索上下文；桌面端启用本机离线模型时自动隐藏并清零开关
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Button from '../../Basics/Button/index.vue'
+import Switch from '../../Forms/Switch/index.vue'
 import Dropdown from '../../Navigations/Dropdown/index.vue'
 import Tooltip from '../../Notices/Tooltip/index.vue'
-import { OPEN_OFFLINE_MODEL_EVENT } from '~/config/pendingSignals'
+import { useLocalApiKey } from '~/composables/useLocalApiKey'
+import {
+  OFFLINE_MODELS,
+  getActiveOfflineModelId,
+  isLocalModelActive,
+  readOfflineModelPath,
+  setActiveOfflineModel,
+} from '~/config/offlineModels'
+import { findVendor } from '~/config/vendors'
 import { AI_ACTIVE_CHANGED_EVENT, fetchAiActive } from '~/utils/aiProviders'
 
 defineOptions({ name: 'SeedPromptBar' })
 
 const isDesktop = Boolean(window.desktop)
-const modelMenuItems = [
-  { key: 'api-key', label: '接入API_Key' },
-  { key: 'offline-model', label: '本机离线模型' },
-]
 
 const props = withDefaults(
   defineProps<{
@@ -94,17 +101,41 @@ const emit = defineEmits<{
   stop: []
   /** 追加图片附件（业务负责上传与清空登记） */
   attach: [files: File[]]
-  /** 前往密钥管理（模型徽章点击） */
+  /** 前往模型管理（模型徽章点击） */
   'manage-key': []
 }>()
 
-/** 桌面端模型徽章菜单：API_Key 走既有密钥弹窗，离线模型经全局事件唤起全局弹窗 */
-function handleModelCommand(key: string) {
-  if (key === 'offline-model') {
-    window.dispatchEvent(new CustomEvent(OPEN_OFFLINE_MODEL_EVENT))
-  } else {
-    emit('manage-key')
+const { items: keyItems, activeId: activeKeyId, select: selectKey } = useLocalApiKey()
+const modelMenuItems = ref<Array<{ key: string; label: string }>>([])
+
+function availableOfflineIds() {
+  return OFFLINE_MODELS.filter((item) => readOfflineModelPath(item.id)).map((item) => item.id)
+}
+
+function refreshModelMenu() {
+  /* 列表按当前模式过滤：离线模式只列本机离线模型，密钥模式只列密钥模型（模式切换经输入条旁开关） */
+  if (isDesktop && isLocalModelActive()) {
+    const activeOfflineId = getActiveOfflineModelId()
+    modelMenuItems.value = availableOfflineIds().map((id) => ({
+      key: `offline:${id}`,
+      label: `本机离线 · ${id}${id === activeOfflineId ? '（当前）' : ''}`,
+    }))
+    return
   }
+  modelMenuItems.value = keyItems.value.map((item) => ({
+    key: `key:${item.id}`,
+    label: `${findVendor(item.vendorId)?.name || '自定义'} · ${item.model}${item.id === activeKeyId.value ? '（当前）' : ''}`,
+  }))
+}
+
+function handleModelCommand(key: string) {
+  if (key.startsWith('key:')) {
+    selectKey(key.slice(4))
+    setActiveOfflineModel('')
+  } else if (key.startsWith('offline:')) {
+    setActiveOfflineModel(key.slice(8))
+  }
+  window.dispatchEvent(new CustomEvent(AI_ACTIVE_CHANGED_EVENT))
 }
 
 /* ===== 输入（自动增高） ===== */
@@ -171,12 +202,38 @@ function onSendClick() {
 const providerName = ref('')
 const model = ref('')
 const aiReady = ref(false)
+const localModelActive = ref(false)
+const showWebSearchButton = computed(() => props.showWebSearch && !localModelActive.value)
+const offlineSwitch = computed({
+  get: () => localModelActive.value,
+  set: (enabled: boolean) => {
+    if (enabled) {
+      const ids = availableOfflineIds()
+      if (!ids.length) {
+        emit('manage-key')
+        return
+      }
+      setActiveOfflineModel(ids[0])
+    } else {
+      if (!keyItems.value.length) {
+        emit('manage-key')
+        return
+      }
+      selectKey(keyItems.value[0].id)
+      setActiveOfflineModel('')
+    }
+    window.dispatchEvent(new CustomEvent(AI_ACTIVE_CHANGED_EVENT))
+  },
+})
 
 async function refreshActive() {
   const active = await fetchAiActive('text')
   providerName.value = active.providerName
   model.value = active.model
   aiReady.value = active.ready
+  localModelActive.value = isDesktop && isLocalModelActive()
+  if (localModelActive.value && props.webSearch) emit('update:webSearch', false)
+  refreshModelMenu()
 }
 
 function onAiActiveChanged() {
@@ -227,7 +284,7 @@ function toggleSkill() {
 
 /** 切换联网搜索 */
 function toggleWebSearch() {
-  if (props.loading) return
+  if (props.loading || localModelActive.value) return
   emit('update:webSearch', !props.webSearch)
 }
 </script>
@@ -244,7 +301,7 @@ function toggleWebSearch() {
       @keydown="onKeydown"
     />
     <div class="ai-prompt-bar__actions">
-      <!-- 左侧：生效模型徽章（桌面端展开接入方式；网页端点击前往密钥管理） -->
+      <!-- 左侧：生效模型徽章（桌面端展开当前模式的模型列表：密钥 / 离线；网页端点击直达模型管理） -->
       <SeedDropdown
         trigger="click"
         placement="bottom-start"
@@ -264,6 +321,16 @@ function toggleWebSearch() {
           <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
       </SeedDropdown>
+
+      <div v-if="isDesktop" class="ai-prompt-bar__mode">
+        <SeedTooltip
+          :content="localModelActive ? '当前离线模型，点击切换密钥模型' : '当前密钥模型，点击切换离线模型'"
+          placement="top"
+        >
+          <SeedSwitch v-model="offlineSwitch" size="small" aria-label="切换密钥模型与离线模型" />
+        </SeedTooltip>
+        <span class="ai-prompt-bar__mode-label">{{ localModelActive ? '离线' : '密钥' }}</span>
+      </div>
 
       <span class="ai-prompt-bar__flex" aria-hidden="true" />
 
@@ -292,7 +359,7 @@ function toggleWebSearch() {
           </template>
         </SeedButton>
       </SeedTooltip>
-      <SeedTooltip v-if="showWebSearch" :content="webSearchTip" placement="top">
+      <SeedTooltip v-if="showWebSearchButton" :content="webSearchTip" placement="top">
         <SeedButton
           :type="webSearch ? 'primary' : 'secondary'"
           :variant="webSearch ? 'plain' : 'basic'"
