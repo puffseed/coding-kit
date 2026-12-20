@@ -24,6 +24,7 @@ import { useLocalApiKey } from '~/composables/useLocalApiKey'
 import {
   OFFLINE_MODELS,
   getActiveOfflineModelId,
+  filterCachedOfflineModelIds,
   isLocalModelActive,
   readOfflineModelPath,
   readOfflineModelParams,
@@ -121,11 +122,19 @@ function availableOfflineIds() {
   return OFFLINE_MODELS.map((item) => item.id)
 }
 
-function refreshModelMenu() {
-  /* 列表按当前模式过滤：离线模式只列本机离线模型，密钥模式只列密钥模型（模式切换经输入条旁开关） */
+/** 菜单刷新世代：网页端离线清单是异步缓存查询，快速连续切换（selectKey / setActiveOfflineModel 各触发一次事件）
+ *  时旧查询会晚于新状态返回——不加世代守卫会把「密钥清单」覆盖回「本机离线清单」 */
+let menuRefreshToken = 0
+
+async function refreshModelMenu() {
+  const token = ++menuRefreshToken
+  /* 列表按当前模式过滤：离线模式只列已下载可用的本机离线模型（桌面端按本机路径、网页端按浏览器缓存），
+     密钥模式只列密钥模型（模式切换经输入条旁开关） */
   if (isLocalModelActive()) {
     const activeOfflineId = getActiveOfflineModelId()
-    modelMenuItems.value = availableOfflineIds().map((id) => ({
+    const ids = isDesktop ? availableOfflineIds() : await filterCachedOfflineModelIds(availableOfflineIds())
+    if (token !== menuRefreshToken) return
+    modelMenuItems.value = ids.map((id) => ({
       key: `offline:${id}`,
       label: `本机离线 · ${id}${id === activeOfflineId ? '（当前）' : ''}`,
     }))
@@ -209,24 +218,34 @@ function onSendClick() {
 
 /* ===== 生效模型探测（徽章展示；同步计算，切换模式即时更新） ===== */
 const localModelActive = ref(isLocalModelActive())
-/* 生效离线模型 ID：响应式镜像（localStorage 非响应式，直接读会导致徽章切换后不刷新） */
-const activeOfflineId = ref(isDesktop ? getActiveOfflineModelId() : '')
+/* 生效离线模型 ID：响应式镜像（localStorage 非响应式，直接读会导致徽章切换后不刷新）；桌面端与网页端同源 */
+const activeOfflineId = ref(getActiveOfflineModelId())
 
 function syncActiveState() {
   localModelActive.value = isLocalModelActive()
-  activeOfflineId.value = isDesktop ? getActiveOfflineModelId() : ''
+  activeOfflineId.value = getActiveOfflineModelId()
 }
 const showWebSearchButton = computed(() => props.showWebSearch)
 const offlineSwitch = computed({
   get: () => localModelActive.value,
-  set: (enabled: boolean) => {
+  set: async (enabled: boolean) => {
     if (enabled) {
       const ids = availableOfflineIds()
       if (!ids.length) {
         emit('manage-key')
         return
       }
-      setActiveOfflineModel(ids[0])
+      /* 网页端：模型存于浏览器缓存，仅已下载的可启用（无缓存模型时引导至模型管理离线页） */
+      if (isDesktop) {
+        setActiveOfflineModel(ids[0])
+      } else {
+        const cachedIds = await filterCachedOfflineModelIds(ids)
+        if (!cachedIds.length) {
+          emit('manage-key')
+          return
+        }
+        setActiveOfflineModel(cachedIds[0])
+      }
     } else {
       if (!keyItems.value.length) {
         emit('manage-key')
@@ -247,9 +266,9 @@ function shortModelName(raw: string): string {
   return name.length > 14 ? `${name.slice(0, 14)}…` : name
 }
 
-/** 徽章文案：由当前模式 + 本机数据源同步推导（离线=激活离线模型名；密钥=激活密钥的模型名） */
+/** 徽章文案：由当前模式 + 本机数据源同步推导（离线=激活离线模型名；密钥=激活密钥的模型名；未配置展示「未接入模型」） */
 const modelBadge = computed(() => {
-  if (isDesktop && localModelActive.value) {
+  if (localModelActive.value) {
     return activeOfflineId.value ? shortModelName(activeOfflineId.value) : '未接入模型'
   }
   const item = keyItems.value.find((i) => i.id === activeKeyId.value)

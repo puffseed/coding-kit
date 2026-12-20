@@ -242,7 +242,7 @@ coding-ui/
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
 | `PromptBar` | 问答输入框。多行输入 + 模型徽章（下拉列出密钥/离线模型供选择，向上弹出；网页端 / 客户端均含模式切换开关与模型管理入口）+ 模型参数面板（思考强度三档 / 上下文窗口 4K-300K 四档 / 上下文用量统计——大字百分比 + 已用/总量 + 四色渐变用量条）+ 接入SKILL（`v-model:skill`，回显 `#skill-card` 插槽）+ 联网搜索（`v-model:webSearch`，桌面端本机离线模型模式自动隐藏）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
-| `ModelManager` | 模型管理弹窗。密钥列表（使用中标记 + 删除，二次确认）/ 新增密钥（服务商推荐徽标 / base_url / model / api_key + 连接测试）/ 清除全部；`v-model` 显隐；桌面端经 `#offline` 插槽注入本机离线面板成 API Key + 离线双页签（`offline-downloading` 传入下载态拦截关闭；`force-offline` 供示例预览 / 演示无视运行端强制启用离线页签）；接入教程经 `open-guide` 事件由宿主承接；嵌套子弹层 z-index 3300 / 3400 |
+| `ModelManager` | 模型管理弹窗。密钥列表（使用中标记 + 编辑 / 删除，二次确认）/ 新增密钥（服务商推荐徽标 / base_url / model / api_key + 连接测试）/ 清除全部；`v-model` 显隐；宿主经 `#offline` 插槽注入本机离线面板成 API Key + 离线双页签（桌面端 / 网页端均生效，`offline-downloading` 传入下载态拦截关闭）；接入教程经 `open-guide` 事件由宿主承接；嵌套子弹层 z-index 3300 / 3400 |
 
 ---
 

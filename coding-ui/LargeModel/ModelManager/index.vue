@@ -21,7 +21,7 @@
       <h3 class="ai-settings__title">模型管理</h3>
       <span class="ai-settings__head-flex" aria-hidden="true" />
       <!-- 清除全部密钥：仅 API Key 模式（桌面端 API Key 页 / 网页端）显示 -->
-      <SeedTooltip v-if="(!isDesktop || activeTab === 'api-key') && hasSaved" content="清除全部密钥" placement="bottom" :z-index="3300">
+      <SeedTooltip v-if="activeTab === 'api-key' && hasSaved" content="清除全部密钥" placement="bottom" :z-index="3300">
         <button type="button" class="ai-settings__clear" aria-label="清除全部密钥" @click="confirmVisible = true">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M6 6v13a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6" /><path d="M4.5 6h11" /><path d="M18 4h4" /><path d="M18 8h4" /><path d="M18 12h4" /></svg>
         </button>
@@ -98,7 +98,7 @@
       <div class="ai-settings__list-head">
         <span class="ai-settings__section-title">密钥列表</span>
         <span class="ai-settings__head-flex" aria-hidden="true" />
-        <SeedTooltip v-if="hasSaved" content="清除全部密钥" placement="bottom" :z-index="3300">
+        <SeedTooltip v-if="activeTab === 'api-key' && hasSaved" content="清除全部密钥" placement="bottom" :z-index="3300">
           <button type="button" class="ai-settings__clear" aria-label="清除全部密钥" @click="confirmVisible = true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M6 6v13a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6" /><path d="M4.5 6h11" /><path d="M18 4h4" /><path d="M18 8h4" /><path d="M18 12h4" /></svg>
           </button>
@@ -248,18 +248,14 @@ const props = withDefaults(
   defineProps<{
     /** 宿主离线面板下载中（禁用关闭 / Esc / 遮罩，防止下载被弹窗关闭打断） */
     offlineDownloading?: boolean
-    /** 强制启用离线页签（组件示例预览 / 演示用：无视运行端形态，仅当 #offline 插槽已注入时生效） */
-    forceOffline?: boolean
     /** 内嵌形态（聚合「设置」弹窗页签等宿主）：无弹窗壳，仅渲染标题行 + 页签 + 密钥区 + 离线插槽 */
     embedded?: boolean
-    /** 宿主指定激活页签（聚合设置左侧「接入密钥 / 离线模型」导航联动；网页端请求 offline 时忽略） */
+    /** 宿主指定激活页签（聚合设置左侧「接入密钥 / 离线模型」导航联动） */
     tab?: 'api-key' | 'offline'
   }>(),
   {
     offlineDownloading: false,
     embedded: false,
-    tab: undefined,
-    forceOffline: false,
   },
 )
 
@@ -270,14 +266,13 @@ const emit = defineEmits<{
 
 const isDesktop = Boolean(window.desktop)
 const slots = useSlots()
-/** 双页签启用条件：桌面端运行时随 #offline 插槽启用；示例预览经 force-offline 无视运行端强制启用 */
-const offlineSlotReady = computed(() => (isDesktop || props.forceOffline) && Boolean(slots.offline))
+/** 双页签启用条件：宿主注入 #offline 插槽即启用（离线推理现已支持桌面端与网页端，不再以运行端形态做门控） */
+const offlineSlotReady = computed(() => Boolean(slots.offline))
 const activeTab = ref<'api-key' | 'offline'>('api-key')
-/* 宿主页签联动（聚合设置左侧「接入密钥 / 离线模型」导航）：网页端请求 offline 时忽略（无离线能力） */
+/* 宿主页签联动（聚合设置左侧「接入密钥 / 离线模型」导航） */
 watch(
   () => props.tab,
   (tab) => {
-    if (tab === 'offline' && !offlineSlotReady.value) return
     if (tab === 'api-key' || tab === 'offline') activeTab.value = tab
   },
 )
