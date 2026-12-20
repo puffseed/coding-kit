@@ -16,7 +16,7 @@ alwaysApply: false
 
 <!-- !!!API Key 密钥业务 · 普菲森德开源 · 按需加载 -->
 
-# API Key 密钥业务规范（普菲森德开源）
+# 🧩 API Key 密钥业务规范（普菲森德开源）
 
 > **定位**：本文件是 **API Key 密钥业务** 的唯一规则入口，**同一套规范覆盖两种落地形态**（项目立项时二选一，或按产品线拆分标明）。  
 > **何时加载**：涉及 Key 的录入、存储、激活、调用、清除时加载。  
@@ -31,7 +31,7 @@ alwaysApply: false
 
 ---
 
-## 0. 共用铁律（A / B 均强制）
+## 📌 0. 共用铁律（A / B 均强制）
 
 1. UI **仅掩码**展示已存 Key；复制 / 导出须二次确认或禁止。  
 2. **禁止**把 Key 写入 Git、构建产物明文、`NUXT_PUBLIC_*` / 任何可公开配置。  
@@ -41,11 +41,11 @@ alwaysApply: false
 
 ---
 
-## A. 腾讯云 CloudBase 生态
+## 📌 A. 腾讯云 CloudBase 生态
 
 > 需要云开发能力时选用。叠加：`../cloudbase/CloudBase.md` + `ResourceSaving.md`；改云函数再叠 `CloudFunctionDeploy.md`。
 
-### A.1 架构边界
+### ⚠️ A.1 架构边界
 
 | 能力层 | 职责 | 发布 | 推荐落点 |
 |--------|------|------|----------|
@@ -58,7 +58,7 @@ alwaysApply: false
 
 **变更原则**：改厂商 / 文案 / 消毒 → 只改前端插槽。**仅当**加解密、信封、出站协议变更才部署密钥 / 代理云函数。
 
-### A.2 安全（形态 A 追加）
+### 🔹 A.2 安全（形态 A 追加）
 
 | 禁止 | 说明 |
 |------|------|
@@ -70,7 +70,7 @@ alwaysApply: false
 - `AES_MASTER_KEY`：**恰好 32 字节**；密钥函数与代理函数**同钥**。  
 - `Buffer.from(process.env.AES_MASTER_KEY, 'utf8').length !== 32` → 启动失败。
 
-### A.3 目录 · 模态 · 用量
+### 📁 A.3 目录 · 模态 · 用量
 
 | 项 | 要求 |
 |----|------|
@@ -86,7 +86,7 @@ if (!(await fetchAiReady('text'))) throw new Error(formatAiSetupError())
 const text = await chatCompletion([{ role: 'user', content: '你好' }], { maxTokens: 256 })
 ```
 
-### A.4 落点示例（非强制命名）
+### 🔹 A.4 落点示例（非强制命名）
 
 | 能力 | 路径 |
 |------|------|
@@ -96,12 +96,12 @@ const text = await chatCompletion([{ role: 'user', content: '你好' }], { maxTo
 
 ---
 
-## B. 纯端侧：网页 / 平板 / 移动（不依赖 CloudBase）
+## 📌 B. 纯端侧：网页 / 平板 / 移动（不依赖 CloudBase）
 
 > 适用：**后续或不需要腾讯云 CloudBase** 的项目——运行在桌面浏览器、平板浏览器、手机浏览器或 App 内 WebView。  
 > **不**部署密钥 / 代理云函数；**无** `AES_MASTER_KEY` 业务依赖；Key **永不**写入自有云库 / 自有后端。
 
-### B.1 持久化语义（产品硬约束）
+### 🔹 B.1 持久化语义（产品硬约束）
 
 | 行为 | 期望 |
 |------|------|
@@ -114,7 +114,7 @@ const text = await chatCompletion([{ role: 'user', content: '你好' }], { maxTo
 **不要**用 `sessionStorage` 作为默认落库——标签关闭即丢，违背「不清缓存就一直在」的语义。  
 移动端 / 平板：以系统浏览器或 WebView 的同源持久化存储为准；勿假设可跨 App 共享。
 
-### B.2 边界
+### ⚠️ B.2 边界
 
 | 允许 | 禁止 |
 |------|------|
@@ -122,7 +122,7 @@ const text = await chatCompletion([{ role: 'user', content: '你好' }], { maxTo
 | 掩码展示；可选产品内一键清除 | 把 Key 打进 URL、分享卡片、服务端日志 |
 | 浏览器直连厂商（HTTPS） | 为规避 CORS 而把 Key 上传到自有云「临时转发」却仍对外宣称形态 B |
 
-### B.3 实现注意
+### ⚠️ B.3 实现注意
 
 1. UI 仍掩码；设置页提供「清除本机 Key」。  
 2. 仅客户端读写存储（Nuxt：`<ClientOnly>` / `onMounted`；原生：模块内判 `window` 存在）；SSR 禁止序列化 Key。  
@@ -138,7 +138,7 @@ components/.../ApiKeyForm.vue   # 录入 UI（不直接操作 storage）
 
 ---
 
-## 叠加与自检
+## 📌 叠加与自检
 
 | 任务 | 另载 |
 |------|------|
@@ -147,7 +147,7 @@ components/.../ApiKeyForm.vue   # 录入 UI（不直接操作 storage）
 | 形态 B（网页 / 平板 / 移动，无 CloudBase） | 本文件 + 前端框架文件；**勿**载 CloudBase 密钥云函数与部署确认（除非项目另有无关云函数） |
 | AI 出站耗资源点（仅形态 A） | + `../cloudbase/ResourceSaving.md` |
 
-### 自检
+### 🔹 自检
 
 - [ ] 已标明形态 A 或 B，未混用存储语义  
 - [ ] 共用铁律（掩码 / 不进仓 / 日志脱敏 / 节流）已满足  

@@ -1,4 +1,4 @@
-# 插槽二 · 前端界面变量（ui-variables）
+# 📖 插槽二 · 前端界面变量（ui-variables）
 
 本插槽是 **普菲森德开源** 前端 **设计 Token 唯一维护处**（**Apple 风格**）。业务组件只引用 `var(--*)`，不复制色板。  
 **按需加载**：改主题色 → `VariableRegistry.md` §二；改间距 / 字号 / 圆角 / 阴影 / 动效曲线 → §一；**新增外观特色主题** → §三 + `AppearanceVariable.css`；**禁止**一次读入本目录全部 CSS 文件。  
@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 目录里有什么
+## 📁 1. 目录里有什么
 
 | 文件 | 职责 | 谁改 |
 |------|------|------|
@@ -27,7 +27,7 @@ ThemeVariable.css → AppearanceVariable.css → SystemVariable.css → ProjectR
 
 ---
 
-## 2. 核心工作流：一次更新，实时同步
+## 📌 2. 核心工作流：一次更新，实时同步
 
 ```text
 编辑 VariableRegistry.md 表格
@@ -42,7 +42,7 @@ npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / System
 - 脚本只覆盖 **:root**（浅色）块；深色块 / 外观主题块不受影响。
 - 报告三类结果：已同步 / 待新增（表里有 CSS 无）/ 未登记（CSS 有表里无，防漂移）。
 
-### 2.1 表格结构
+### 📁 2.1 表格结构
 
 `VariableRegistry.md` 分为：
 
@@ -58,11 +58,11 @@ npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / System
 
 ---
 
-## 3. 如何对 Agent 说明（推荐话术）
+## 📌 3. 如何对 Agent 说明（推荐话术）
 
 在编辑器中 `@VariableRegistry.md`，并视情况 `@ThemeVariable.css` `@SystemVariable.css`，然后使用下列指令。
 
-### 3.1 全量同步（改完表格后）
+### 🔹 3.1 全量同步（改完表格后）
 
 ```text
 请根据 @VariableRegistry.md 对 ui-variables 下的 ThemeVariable.css、SystemVariable.css 进行更新同步：
@@ -72,7 +72,7 @@ npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / System
 4. 同步后列出变更的变量清单。
 ```
 
-### 3.2 只改主题色 / 品牌色（团队换肤）
+### 🎨 3.2 只改主题色 / 品牌色（团队换肤）
 
 ```text
 我们团队要统一品牌色。请先把 @VariableRegistry.md §二「标准色」与相关功能色改成：
@@ -82,14 +82,14 @@ npm run sync:vars           # 脚本读表 → 覆盖 ThemeVariable.css / System
 不要改系统间距与字号，除非我另附尺寸表。
 ```
 
-### 3.3 只改间距 / 字号（系统变量）
+### 🔹 3.3 只改间距 / 字号（系统变量）
 
 ```text
 请按我提供的尺寸表更新 @VariableRegistry.md §一对应行，再同步到 SystemVariable.css。
 ThemeVariable.css 保持不动。同步后列出变更项。
 ```
 
-### 3.4 用团队规范整体替换当前默认
+### 🧩 3.4 用团队规范整体替换当前默认
 
 适用于：fork 本仓库后，把 senro 默认 Token **整体换成团队设计系统**。
 
@@ -103,7 +103,7 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 5. 同步完成后给出：变更摘要 + 运行时外观验收提示 + 业务侧是否需要改引用。
 ```
 
-### 3.5 扩展套件（不改核心表，追加风格）
+### 🔹 3.5 扩展套件（不改核心表，追加风格）
 
 ```text
 请在 ui-variables 同级新增 BrandTheme.css（或指定文件名），
@@ -113,26 +113,26 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 
 ---
 
-## 4. 团队定制化路径（选一种）
+## 📌 4. 团队定制化路径（选一种）
 
-### 路径 A：改权威表（推荐 · 团队统一规范）
+### 🧩 路径 A：改权威表（推荐 · 团队统一规范）
 
 1. 编辑 `VariableRegistry.md` 色值与尺寸 → 2. `npm run sync:vars` 同步 CSS → 3. 运行时切换外观验收 → 4. 业务仓继续引用同一变量名。
 
-### 路径 B：扩展 CSS 拔插
+### 🔹 路径 B：扩展 CSS 拔插
 
 1. 新增 `BrandTheme.css`（或 `Extensions/Xxx.css`）；
 2. 入口在核心五件套**之后**再 `import`；
 3. 用同名变量覆盖，或新增带前缀变量（如 `--brand-primary`）；
 4. **明确要求前**，AI 不得擅自改核心文件、不得私自加扩展。
 
-### 路径 C：仅业务仓覆盖（不推荐作长期方案）
+### 🔹 路径 C：仅业务仓覆盖（不推荐作长期方案）
 
 在应用入口之后的本地 CSS 覆盖 `var`。易漂移，难以与权威表对齐；仅作临时演示。
 
 ---
 
-## 5. 验收清单
+## 🧪 5. 验收清单
 
 - [ ] `VariableRegistry.md` 与 CSS **数值一致**（`npm run sync:vars -- --check` 通过）
 - [ ] 变量名未无故破坏性重命名
@@ -143,7 +143,7 @@ ThemeVariable.css 保持不动。同步后列出变更项。
 
 ---
 
-## 6. 常见问题
+## ⚠️ 6. 常见问题
 
 **Q：能不能直接改 CSS？**  
 A：紧急热修可以，但必须立刻回写 `VariableRegistry.md`，否则下次同步会覆盖你的热修。
@@ -159,7 +159,7 @@ A：Token **色值与尺寸以本插槽（VariableRegistry → CSS）为准**；
 
 ---
 
-## 7. 一句话原则
+## 📌 7. 一句话原则
 
 > **表是权威，CSS 是产物；先改 `VariableRegistry.md`，再 `npm run sync:vars` 同步，最后用运行时外观验收。**
 

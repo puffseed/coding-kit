@@ -10,7 +10,7 @@ alwaysApply: false
 
 <!-- !!!原生 Web 编码规范 · 普菲森德开源 -->
 
-# 原生 HTML5 / CSS / CSS3 / JavaScript 编码规范（普菲森德开源）
+# 🧩 原生 HTML5 / CSS / CSS3 / JavaScript 编码规范（普菲森德开源）
 
 > **地位**：**兼容层，非本规则库主栈**。主栈为 Vue 3 + TypeScript + SCSS / Nuxt.js。  
 > **何时加载**：仅仓库无框架信号（`index.html` + 原生 JS）或明确的无框架碎片任务时加载。Vue / Nuxt 业务**禁止**默认加载本文件。  
@@ -19,7 +19,7 @@ alwaysApply: false
 
 ---
 
-## 1. 结构 · HTML5
+## 📁 1. 结构 · HTML5
 
 - **语义化标签**：`header` / `main` / `nav` / `section` / `article` / `footer`，禁止全 `div` 布局。
 - **无障碍**：交互元素补 `aria-label` / `role`；图片有 `alt`；表单控件配 `label`。
@@ -28,7 +28,7 @@ alwaysApply: false
 
 ---
 
-## 2. 样式 · CSS / CSS3 / SCSS
+## 📌 2. 样式 · CSS / CSS3 / SCSS
 
 - **引入顺序（强制）**：`ThemeVariable.css` → `AppearanceVariable.css` → `SystemVariable.css` → `ProjectReset.css` → `Animation.css` → 应用级 CSS（见 `../ui-variables/README.md`）。
 - **Token 强制**：颜色 / 间距 / 字号 / 圆角 / 阴影 / 动效一律 `var(--*)`；禁止业务内硬编码整套色板；禁止重复定义已在 ui-variables 中的 Token。
@@ -39,7 +39,7 @@ alwaysApply: false
 
 ---
 
-## 3. 脚本 · JavaScript
+## 🧩 3. 脚本 · JavaScript
 
 - **模块化**：优先原生 ES Module（`import` / `export`）；jQuery 仅用于存量或明确要求的 DOM 场景，新代码勿无故新增 jQuery 依赖。
 - **严格模式 / 作用域**：默认模块作用域；避免隐式全局变量。
@@ -50,7 +50,7 @@ alwaysApply: false
 
 ---
 
-## 4. 目录建议
+## 📁 4. 目录建议
 
 ```
 index.html
@@ -63,7 +63,7 @@ assets/img/          # 静态资源
 
 ---
 
-## 5. 自检清单
+## 📁 5. 自检清单
 
 - [ ] 语义化标签与无障碍属性到位
 - [ ] Token 引用合法；CSS 引入顺序正确；无未登记 keyframes

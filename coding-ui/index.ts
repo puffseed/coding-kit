@@ -24,6 +24,7 @@ import SeedAudioPlayer from './Datas/AudioPlayer/index.vue'
 import SeedAvatar from './Datas/Avatar/index.vue'
 import SeedBackToTop from './Others/BackToTop/index.vue'
 import SeedBackground from './ConceptualEle/Background/index.vue'
+import SeedBallerina from './ConceptualEle/Ballerina/index.vue'
 import SeedBadge from './Datas/Badge/index.vue'
 import SeedBanner from './Datas/Banner/index.vue'
 import SeedBlurWipe from './Animation/BlurWipe/index.vue'
@@ -197,6 +198,7 @@ const components = {
   SeedRadio,
   SeedRate,
   SeedRefreshIcon,
+  SeedBallerina,
   SeedRobot,
   SeedSearch,
   SeedSectionTitle,
@@ -263,6 +265,7 @@ export { default as SeedAudioPlayer } from './Datas/AudioPlayer/index.vue'
 export { default as SeedAvatar } from './Datas/Avatar/index.vue'
 export { default as SeedBackToTop } from './Others/BackToTop/index.vue'
 export { default as SeedBackground } from './ConceptualEle/Background/index.vue'
+export { default as SeedBallerina } from './ConceptualEle/Ballerina/index.vue'
 export { default as SeedBadge } from './Datas/Badge/index.vue'
 export { default as SeedBanner } from './Datas/Banner/index.vue'
 export { default as SeedBlurWipe } from './Animation/BlurWipe/index.vue'

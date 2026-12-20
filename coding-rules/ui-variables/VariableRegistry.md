@@ -7,7 +7,7 @@ alwaysApply: false
 
 <!-- !!!界面变量权威源 · 普菲森德开源 · ui-variables 插槽 -->
 
-# 变量维护权威源（VariableRegistry · 普菲森德开源）
+# 📖 变量维护权威源（VariableRegistry · 普菲森德开源）
 
 > **定位**：本文件是前端界面变量（主题变量 / 系统变量）的**唯一维护权威源**——修改本文件的表格，再执行一次同步，即可让全部界面变量 CSS 文件更新到位，**一次更新，实时同步，解放双手**。
 > **同步目标**：`ThemeVariable.css`（主题变量 · :root 浅色块）与 `SystemVariable.css`（系统变量 · :root 块）。
@@ -16,7 +16,7 @@ alwaysApply: false
 
 ---
 
-## 0. 同步工作流（先改表，再同步，最后验收）
+## 🧪 0. 同步工作流（先改表，再同步，最后验收）
 
 ```text
 ① 编辑本文件表格（只改「值」，变量名保持稳定）
@@ -47,9 +47,9 @@ alwaysApply: false
 
 ---
 
-## 一、系统变量（〔同步〕→ SystemVariable.css）
+## 📌 一、系统变量（〔同步〕→ SystemVariable.css）
 
-### 1.1 元素尺寸
+### 🔹 1.1 元素尺寸
 
 > `--size-*` 为通用尺寸 Token；仅允许用于：`width`、`height`、`border-radius`、`line-height`、`gap`、`padding`、`inset`、`right`、`left`、`top`、`bottom`、`margin`、`flex-shrink`、`opacity`、`flex`。禁止用于字阶、图标宽高、边框宽度、边框线型、阴影、以及页头/页脚/侧栏/版心等已有专用变量的场景。**业务代码禁止出现档位外的重复 px**（档位外的一次性布局值除外，需注释说明）。
 
@@ -72,7 +72,7 @@ alwaysApply: false
 |单元间距|48px|--size-48|
 |大尺寸通用|100px|--size-100|
 
-### 1.2 布局尺寸
+### 🧩 1.2 布局尺寸
 
 > `--layout-*` 为页面骨架布局 Token：页头/页脚用于 `height` / `min-height`，侧边栏用于 `width` / `min-width`，版心用于 `width` / `max-width`。禁止当作间距刻度 `--size-*` 使用。
 
@@ -84,7 +84,7 @@ alwaysApply: false
 |版心|1200px|--layout-content|
 |底部标签栏最大宽度|520px|--layout-tabbar|
 
-### 1.3 图标尺寸
+### 🔹 1.3 图标尺寸
 
 > `--wh-*` 为宽度和高度的结合体；`width` / `height` 二者相辅相成缺一不可，仅在图标尺寸场景使用。
 
@@ -95,7 +95,7 @@ alwaysApply: false
 |表格图标|20px|--wh-20|
 |卡片小图标操作|24px|--wh-24|
 
-### 1.4 字阶
+### 🔹 1.4 字阶
 
 > 仅在 `font-size: var(--fs-*)` 场景使用；每个字阶必须配对同行场景的行高（见 1.5）。
 
@@ -113,7 +113,7 @@ alwaysApply: false
 |展示标题：数据大屏主标题|56px|--fs-56|
 |展示标题：数据大屏超大标题|68px|--fs-68|
 
-### 1.5 行高（与字阶强制成对）
+### 🔹 1.5 行高（与字阶强制成对）
 
 > 凡使用 `--fs-*`，必须同步设置对应 `--lh-*`；禁止只设字阶或错配行高。
 
@@ -131,7 +131,7 @@ alwaysApply: false
 |展示标题（配 --fs-56）|64px|--lh-64|
 |展示标题（配 --fs-68）|76px|--lh-76|
 
-### 1.6 字体栈
+### 🔹 1.6 字体栈
 
 > `--font-*` 为字体族 Token；仅允许用于 `font-family`。业务组件不得自定义整套字体栈。
 
@@ -140,7 +140,7 @@ alwaysApply: false
 |正文字体栈（SF Pro → 苹方 → 系统兜底）|-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Roboto, Arial, sans-serif|--font-sans|
 |等宽字体栈（代码 / 数据）|ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace|--font-mono|
 
-### 1.7 边框尺寸
+### 🔹 1.7 边框尺寸
 
 > `--border-*` 为边框宽度 Token；仅允许用于 `border-width`（及单边宽度），或作为复合边框 Token 的宽度分量。
 
@@ -149,7 +149,7 @@ alwaysApply: false
 |边框线|0.5px|--border-fine|
 |常规线|1px|--border-1|
 
-### 1.8 边框线
+### 🔹 1.8 边框线
 
 > `--line` / `--solid` / `--dashed` 为边框线型复合 Token（含 style、width、color）。仅允许以完整值写入 `border`（或 `border-top` 等单边属性），禁止拆开单独用于 `border-style` / `border-width` / `border-color`。
 
@@ -159,7 +159,7 @@ alwaysApply: false
 |常规实线|solid var(--border-1) var(--border)|--solid|
 |常规虚线|dashed 2px var(--border)|--dashed|
 
-### 1.9 圆角（Apple 连续曲率）
+### 🔹 1.9 圆角（Apple 连续曲率）
 
 > `--radius-*` 仅用于 `border-radius`。控件小、卡片中、容器大；胶囊用于分段控件 / 徽标。
 
@@ -172,7 +172,7 @@ alwaysApply: false
 |大容器 / 卡片组|24px|--radius-xl|
 |胶囊（分段控件 / 徽标）|999px|--radius-pill|
 
-### 1.10 阴影（Apple：大扩散、低透明度、外扩柔和）
+### 🔹 1.10 阴影（Apple：大扩散、低透明度、外扩柔和）
 
 > `--shadow*` 仅用于 `box-shadow`，禁止用于 `text-shadow`、`filter`、`border` 等场景。深色外观取值在 `ThemeVariable.css` 的 `[data-theme='dark']` 中覆盖。
 
@@ -187,7 +187,7 @@ alwaysApply: false
 |左阴影|-20px 0px 40px 0px rgba(0, 0, 0, 0.05)|--shadow-left|
 |右阴影|20px 0px 40px 0px rgba(0, 0, 0, 0.05)|--shadow-right|
 
-### 1.11 动效（Apple 缓动与时长）
+### 🔹 1.11 动效（Apple 缓动与时长）
 
 > `--ease-*` 仅用于 `transition-timing-function` / `animation-timing-function`；`--dur-*` 仅用于 `transition-duration` / `animation-duration`。禁止业务组件自定义整套缓动曲线。
 
@@ -201,11 +201,11 @@ alwaysApply: false
 
 ---
 
-## 二、主题变量（〔同步〕→ ThemeVariable.css · :root 浅色块）
+## 🎨 二、主题变量（〔同步〕→ ThemeVariable.css · :root 浅色块）
 
 > 本节为 **浅色外观（:root）** 权威表；深色外观（`[data-theme='dark']`）为同名变量的覆盖集，直接维护在 `ThemeVariable.css` 中（取值沿用 Apple Dark 系统色），不在表中重复罗列。
 
-### 2.1 标准色
+### 🔹 2.1 标准色
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -215,7 +215,7 @@ alwaysApply: false
 |背景色|#eaf3ff|--primary-bg|
 |边框色|#cfe3ff|--primary-border|
 
-### 2.2 灵动色 · 系统色（图形 / 链接 / 高亮）
+### 🔹 2.2 灵动色 · 系统色（图形 / 链接 / 高亮）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -224,7 +224,7 @@ alwaysApply: false
 |链接色（浅底）|#0066cc|--link|
 |链接悬停|#0071e3|--link-hover|
 
-### 2.3 功能色 - 成功色（macOS systemGreen）
+### 🔹 2.3 功能色 - 成功色（macOS systemGreen）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -234,7 +234,7 @@ alwaysApply: false
 |背景色|#eaf9ee|--success-bg|
 |边框色|#c4efd1|--success-border|
 
-### 2.4 功能色 - 警告色（macOS systemOrange）
+### 🔹 2.4 功能色 - 警告色（macOS systemOrange）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -244,7 +244,7 @@ alwaysApply: false
 |背景色|#fff6e9|--warning-bg|
 |边框色|#ffe2b8|--warning-border|
 
-### 2.5 功能色 - 信息色（macOS systemGray）
+### 🔹 2.5 功能色 - 信息色（macOS systemGray）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -254,7 +254,7 @@ alwaysApply: false
 |背景色|#f2f2f7|--info-bg|
 |边框色|#e5e5ea|--info-border|
 
-### 2.6 功能色 - 错误色（macOS systemRed）
+### 🔹 2.6 功能色 - 错误色（macOS systemRed）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -264,7 +264,7 @@ alwaysApply: false
 |背景色|#fff0ef|--error-bg|
 |边框色|#ffd3cf|--error-border|
 
-### 2.7 辅助色
+### 🔹 2.7 辅助色
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -275,7 +275,7 @@ alwaysApply: false
 |白色|#ffffff|--white|
 |黑色|#000000|--black|
 
-### 2.8 表面色（随外观变化）
+### 🎨 2.8 表面色（随外观变化）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -283,7 +283,7 @@ alwaysApply: false
 |次级表面（嵌套区块 / 表头）|#f5f5f7|--surface-secondary|
 |浮层表面（弹窗 / 抽屉，比卡片高一档）|#ffffff|--surface-raised|
 
-### 2.9 文本色 - 浅色背景
+### 🔹 2.9 文本色 - 浅色背景
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -292,7 +292,7 @@ alwaysApply: false
 |次要文本|#6e6e73|--secondary-text|
 |禁用文本|#a1a1a6|--disabled-text|
 
-### 2.10 文本色 - 深色背景
+### 🔹 2.10 文本色 - 深色背景
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -301,7 +301,7 @@ alwaysApply: false
 |次要文本|#a1a1a6|--secondary-text-dark|
 |禁用文本|#6e6e73|--disabled-text-dark|
 
-### 2.11 材质 · 液态玻璃（Liquid Glass）
+### 🔹 2.11 材质 · 液态玻璃（Liquid Glass）
 
 > `--glass-*` 仅用于页头、卡片、弹窗等半透明玻璃材质场景（配合 `backdrop-filter` 模糊与饱和度）。
 
@@ -316,7 +316,7 @@ alwaysApply: false
 |薄玻璃模糊半径|12px|--glass-blur-thin|
 |玻璃饱和度提升（Apple 玻璃特征）|180%|--glass-saturate|
 
-### 2.12 分隔线 / 填充 / 聚焦环 / 滚动条
+### 🔹 2.12 分隔线 / 填充 / 聚焦环 / 滚动条
 
 |场景名称|值|变量|
 |---|---|---|
@@ -328,7 +328,7 @@ alwaysApply: false
 |遮罩层（弹窗 / 浮层全屏遮罩）|rgba(0, 0, 0, 0.45)|--overlay|
 |轻遮罩层（毛玻璃弹窗 / 轻量浮层）|rgba(0, 0, 0, 0.24)|--overlay-thin|
 
-### 2.13 文本选中色（::selection）
+### 🔹 2.13 文本选中色（::selection）
 
 |场景名称|颜色|变量|
 |---|---|---|
@@ -339,17 +339,17 @@ alwaysApply: false
 
 ---
 
-## 三、外观特色主题登记（〔登记〕→ AppearanceVariable.css）
+## 🎨 三、外观特色主题登记（〔登记〕→ AppearanceVariable.css）
 
 > 外观特色主题（森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪等浅色系）**继承 :root 浅色底座，仅覆盖外观相关 Token**；每个主题为独立的 `[data-theme='<key>']` 块，**不进同步脚本**（多主题取值差异大，按主题手工维护）。
 
-### 3.1 主题登记表
+### 🎨 3.1 主题登记表
 
 | 主题键（data-theme） | 主题名 | 说明 |
 |---|---|---|
 | （以 `AppearanceVariable.css` 现有主题块为准） | 森林 / 普菲森德开源AI生态 / 蝉鸣 / 枫叶 / 冰雪 等 | 浅色系特色外观 |
 
-### 3.2 新增外观主题三步
+### 🎨 3.2 新增外观主题三步
 
 1. 在 `AppearanceVariable.css` 追加 `[data-theme='<key>'] { ... }` 块（继承浅色底座，仅覆盖外观相关 Token）；
 2. 同步外观切换逻辑（外观清单常量 + `<html data-theme>` 写入，如仓库 `utils/appearance.ts`）与后端白名单（若有云端外观配置）；
@@ -359,7 +359,7 @@ alwaysApply: false
 
 ---
 
-## 四、动画登记（〔登记〕→ Animation.css）
+## 🧩 四、动画登记（〔登记〕→ Animation.css）
 
 > 动画工具类与 `@keyframes` 为**结构型内容**（非变量值），不在表格登记数值；此处登记「类名 → 效果」目录，新增动效先在 `Animation.css` 增补类名与 keyframes（文件头有示例），再在业务组件引用类名。
 
@@ -375,13 +375,13 @@ alwaysApply: false
 
 ---
 
-## 五、重置规则（〔登记〕→ ProjectReset.css）
+## 🧩 五、重置规则（〔登记〕→ ProjectReset.css）
 
 > 浏览器重置与 `html` / `body` 基础样式**不走变量表格**：仅在确有全局需求时直接修改 `ProjectReset.css`，并在提交说明写明动机；禁止把业务级样式塞入重置文件。
 
 ---
 
-## 六、同步自检
+## 📌 六、同步自检
 
 - [ ] 本表与两个 CSS **数值一致**（`npm run sync:vars -- --check` 无漂移）
 - [ ] 变量名未无故破坏性重命名

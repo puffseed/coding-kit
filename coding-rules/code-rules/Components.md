@@ -1,4 +1,4 @@
-# UI 组件接入标准（coding-ui）
+# 🧩 UI 组件接入标准（coding-ui）
 
 > **定位**：`coding-ui/` 全量组件的**接入标准与复用规则**——AI 开发时「选组件、接组件」的唯一依据。  
 > **加载时机**：编写 / 修改业务代码需要选用或接入 coding-ui 组件时，按需载入本文件（速查表可整读，禁通读组件源码）。  
@@ -7,7 +7,7 @@
 
 ---
 
-## 一、通用接入标准（总则）
+## 📌 一、通用接入标准（总则）
 
 1. **复用优先**：业务中需要 UI 能力时，**先查本标准与 `coding-ui/README.md` 速查表**，已有组件直接复用；确认无适配组件才允许新封装。
 2. **自动导入**：采用自动导入的仓库（如 Nuxt `nuxt.config.ts` 配置，`pathPrefix: false`）模板内**直接用文件名调用**，无需 import；类型（如 `ViewerImage`、`LayoutMode`）经 `import type { ... } from '.../coding-ui/<目录>/<组件>.vue'` 引入。关闭自动导入的仓库按路径显式 import。
@@ -18,7 +18,7 @@
 
 ---
 
-## 二、悬停提示标准（强制）
+## 📌 二、悬停提示标准（强制）
 
 业务中一切「鼠标悬停显示提示文字」的场景，**统一使用 `coding-ui/Notices/Tooltip/index.vue`**：
 
@@ -43,11 +43,11 @@
 
 ---
 
-## 三、组件接入标准清单
+## 📁 三、组件接入标准清单
 
 > 「接入标准」= 何时必须复用该组件 + 接入注意点；实现细节见各组件文档头与 `coding-ui/README.md`。
 
-### Basics · 基础元素
+### 🔹 Basics · 基础元素
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -62,7 +62,7 @@
 | `ClickPop` | 首页彩蛋装饰 | 不承载业务语义 |
 | `Grid` | 卡片 / 列表响应式栅格 | `:mobile/:tablet/:desktop/:wide` 四档列数 |
 
-### Forms · 表单录入
+### 🔹 Forms · 表单录入
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -79,7 +79,7 @@
 | `Checkbox` / `Radio` | 多选 / 单选原子件 | 表单分组时配合 label |
 | `Form/` | 表单容器 + 表单项（`Form/index.vue` · `Form/FormItem.vue`） | `layout` 左右/上下；左右 `labelAlign` 居左/居右；rules 校验；`disabled` 下传 |
 
-### Datas · 数据展示
+### 🔹 Datas · 数据展示
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -105,7 +105,7 @@
 | `Markdown` | Markdown 编辑 | — |
 | `SocialMedia` | 社交媒体图标组 | 默认四项；图标：`#icon` / `svg` / `icon`（阿里 iconfont）/ `path`；`items` 可自定义 |
 
-### FilePre · 文件预览
+### 📁 FilePre · 文件预览
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -117,7 +117,7 @@
 | `FontPre` | 字体样张（FontFace；`sampleLines` 可注入） | 卸载自动移除注册 |
 | `TextPre` | 文本 / 网页（fetch / iframe sandbox） | src 须可跨域拉取；2MB 上限 |
 
-### Notices · 反馈提示
+### 🔹 Notices · 反馈提示
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -127,7 +127,7 @@
 | `Loading` | 加载层（默认 brand） | `type`：brand / dots / squares / wifi / bar / orbit / bike / heart / keyboard；`siteName` 业务注入 |
 | `Message` | 页内静态提示条（四类语义色） | 不自动消失（区别于 Toast） |
 
-### Navigations · 导航
+### 🔹 Navigations · 导航
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -139,7 +139,7 @@
 | `PageHeader` | 详情页头（返回 + 分隔 + 标题） | 返回默认「图标+文字」；`back-shape="icon"` 可选仅图标（SeedButton 圆形按钮，文案转 aria-label）；`@back` |
 | `NavMenu` | 导航菜单（top 胶囊 / top underline 上下结构 · side 侧边手风琴） | 顶部 `top-shape="underline"` 文字上+短横线下居中；侧边可搭配 SidebarMenu；`@select` |
 
-### Others · 组合交互件
+### 🔹 Others · 组合交互件
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -155,14 +155,15 @@
 | `VisitNotice` | 外链访问提示缺省页（跳转第三方链接前的安全提示层） | 整页缺省态；`targetUrl` 仅放行 http(s)，非法时按钮禁用；`continue` 事件由宿主页决定跳转方式 |
 | `Clock` / `Keyboard` | 概念装饰元素 | 不承载业务语义 |
 
-### ConceptualEle · 概念元素
+### 🔹 ConceptualEle · 概念元素
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Robot` | IP 形象装饰（单击气泡 / 双击变形） | 不承载业务语义 |
+| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】：等待场景 IP 装饰；足尖旋转 + 裙摆摆动动画，单击加速旋转 + 音符彩蛋；`size / offsetX / offsetY` 定位，`prefers-reduced-motion` 静默 | 
 | `Background` | 细密方格背景纹（首页同款） | 父级需 `position: relative`；`masked` 顶部径向渐隐；可选装饰 |
 
-### utils · 库内纯工具
+### 🔹 utils · 库内纯工具
 
 | 工具 | 接入标准 |
 |------|---------|
@@ -171,7 +172,7 @@
 | `captchaBackground` / `captchaBingWallpaper` | 验证码底图 |
 | `loadFontFace` | 字体预览辅助（FontPre 内部依赖） |
 
-### LargeModel · 大模型对话
+### 🔹 LargeModel · 大模型对话
 
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
@@ -182,7 +183,7 @@
 
 ---
 
-## 四、新组件同步规则（强制）
+## 🧩 四、新组件同步规则（强制）
 
 每次封装新组件 / 组件能力重大变更时，**同一批次内**完成三处同步，缺一视为未完成：
 

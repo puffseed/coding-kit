@@ -8,7 +8,7 @@ alwaysApply: false
 
 <!-- !!!Vue3 编码规范 · 普菲森德开源 -->
 
-# Vue 3 · TypeScript · SCSS 编码规范（普菲森德开源）
+# 🧩 Vue 3 · TypeScript · SCSS 编码规范（普菲森德开源）
 
 > **何时加载**：仓库含 `*.vue` / `<script setup lang="ts">`（非 Nuxt）时加载——**本规则库前端主栈之一**。Nuxt 项目加载 `Nuxt.md`（本文件通用约定仍适用）。  
 > **配套**：`QualityBaseline.md` · `Design.md` · `../ui-variables/` · `Components.md`（coding-ui 接入标准）；命中云能力再叠 `../cloudbase/`。  
@@ -16,7 +16,7 @@ alwaysApply: false
 
 ---
 
-## 1. SFC 与 TypeScript
+## 📌 1. SFC 与 TypeScript
 
 - **SFC**：强制 `<script setup lang="ts">`；组件文件名 PascalCase（`HomePanel.vue`）。
 - **区块顺序**：`<script>` → `<template>` → `<style lang="scss" scoped>`；仅复杂业务文件在文件头留一句业务说明注释（遵循 `CodeConduct.md` §5，默认不写）。
@@ -43,7 +43,7 @@ import { computed } from 'vue'
 
 ---
 
-## 2. 响应式与逻辑复用
+## 📌 2. 响应式与逻辑复用
 
 - 基础类型 `ref`；对象场景 `reactive` / `ref` 按仓库习惯，同一仓内保持一致。
 - **复用**：跨组件逻辑抽 Composables（`useXxx.ts`）；过大则拆子组件，勿堆「万能 use」。
@@ -52,7 +52,7 @@ import { computed } from 'vue'
 
 ---
 
-## 3. 样式
+## 📌 3. 样式
 
 - **组件样式**：`<style lang="scss" scoped>`；1:1 作用域——组件样式仅在组件内，页面样式仅在页面内。
 - **Token 强制**：一律引用 `var(--*)`（见 `../ui-variables/`）；禁止硬编码色值 / 间距；`--fs-*` 配对 `--lh-*`。
@@ -61,7 +61,7 @@ import { computed } from 'vue'
 
 ---
 
-## 4. 与 coding-ui 协作
+## 📌 4. 与 coding-ui 协作
 
 - 业务需要 UI 能力时先查 `Components.md` 接入标准与 `coding-ui/README.md` 速查表，已有组件直接复用。
 - 根入口：`app.use(codingUI, { appearanceStorageKey })`（自动挂 Token 五件套）。
@@ -70,7 +70,7 @@ import { computed } from 'vue'
 
 ---
 
-## 5. 与 CloudBase（前端侧）
+## 📌 5. 与 CloudBase（前端侧）
 
 - 云函数 / 文档库 / 存储调用收敛到 `api/` 或 `composables/useXxx.ts`，页面不直接散落 SDK。
 - 浏览器专用 SDK 勿在模块顶层无守卫地初始化；与组件生命周期对齐。
@@ -78,7 +78,7 @@ import { computed } from 'vue'
 
 ---
 
-## 6. 自检清单
+## 📁 6. 自检清单
 
 - [ ] `<script setup lang="ts">`；**import 全部在 defineOptions 之前**；props / emits 有字面类型；typecheck 通过
 - [ ] 副作用已清理；watch 依据显式

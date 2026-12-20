@@ -1,0 +1,136 @@
+/* ===== 芭蕾舞小女孩（等待场景概念装饰件） ===== */
+.senro-ballerina {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--senro-ballerina-size, 120px);
+  height: var(--senro-ballerina-size, 120px);
+  margin-left: calc(var(--senro-ballerina-size, 120px) / -2 + var(--senro-ballerina-offset-x, 0px));
+  margin-top: calc(var(--senro-ballerina-size, 120px) / -2 + var(--senro-ballerina-offset-y, 0px));
+  color: var(--primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.senro-ballerina__figure {
+  width: 100%;
+  height: 100%;
+}
+
+/* 足尖旋转：默认 3.2s/圈；彩蛋加速 1s/圈 */
+.senro-ballerina__pirouette {
+  transform-origin: 60px 122px;
+  animation: senro-ballerina-pirouette 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.senro-ballerina--spin-fast .senro-ballerina__pirouette {
+  animation-duration: 1s;
+}
+
+@keyframes senro-ballerina-pirouette {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 裙摆摆动：旋转之上的次级动画（错拍呼吸） */
+.senro-ballerina__tutu {
+  transform-origin: 60px 66px;
+  animation: senro-ballerina-tutu 2.4s ease-in-out infinite;
+}
+
+@keyframes senro-ballerina-tutu {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.86) translateY(2px);
+  }
+}
+
+/* 抬腿摆动 */
+.senro-ballerina__leg {
+  transform-origin: 60px 100px;
+  animation: senro-ballerina-leg 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.senro-ballerina--spin-fast .senro-ballerina__leg {
+  animation-duration: 1s;
+}
+
+@keyframes senro-ballerina-leg {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+/* 地面阴影呼吸 */
+.senro-ballerina__shadow {
+  animation: senro-ballerina-shadow 3.2s ease-in-out infinite;
+}
+
+@keyframes senro-ballerina-shadow {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scaleX(0.8);
+  }
+}
+
+/* 音符彩蛋：上浮渐隐 */
+.senro-ballerina__note {
+  position: absolute;
+  bottom: 40%;
+  color: var(--primary);
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;
+  animation: senro-ballerina-note-rise 1.6s ease-out forwards;
+}
+
+@keyframes senro-ballerina-note-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.15);
+  }
+}
+
+.senro-ballerina-note-enter-active,
+.senro-ballerina-note-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.senro-ballerina-note-enter-from,
+.senro-ballerina-note-leave-to {
+  opacity: 0;
+}
+
+/* 减少动效偏好：全部静默 */
+@media (prefers-reduced-motion: reduce) {
+  .senro-ballerina__pirouette,
+  .senro-ballerina__tutu,
+  .senro-ballerina__leg,
+  .senro-ballerina__shadow,
+  .senro-ballerina__note {
+    animation: none !important;
+  }
+}

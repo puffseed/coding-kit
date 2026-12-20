@@ -1,4 +1,4 @@
-# 插槽一 · 代码规则（code-rules）
+# 🧩 插槽一 · 代码规则（code-rules）
 
 > **定位**：本插槽是 **Vue 3 + TypeScript + SCSS · Nuxt.js** 项目的 AI 编码规则层——怎么写代码、怎么分层、怎么自检；与 **腾讯云 CloudBase** 前端调用约定协同（云侧细节见 `../cloudbase/`）。  
 > **适用对象**：独立开发者 / 企业级 FDE。  
@@ -9,7 +9,7 @@
 
 ---
 
-## 1. 本插槽文件清单
+## 📁 1. 本插槽文件清单
 
 | 文件 | 职责 | 何时加载 |
 |------|------|----------|
@@ -23,7 +23,7 @@
 
 ---
 
-## 2. 框架识别（开发前 30 秒）
+## 📌 2. 框架识别（开发前 30 秒）
 
 | 仓库信号 | 加载文件 |
 |----------|----------|
@@ -36,7 +36,7 @@
 
 ---
 
-## 3. 共性约定（Vue3 / Nuxt 主栈）
+## 📌 3. 共性约定（Vue3 / Nuxt 主栈）
 
 - **语言**：**TypeScript 强制优先**；SFC 使用 `<script setup lang="ts">`；类型检查走 `vue-tsc` / 仓库 `tsc`。
 - **样式**：**SCSS 默认**（`<style lang="scss" scoped>`）；颜色 / 间距 / 字号引用 **ui-variables 插槽** Token（`var(--*)`），禁止业务内硬编码整套色板。
@@ -46,7 +46,7 @@
 - **包管理 / 构建**：以仓库 `package.json` / lockfile / `engines` 为准（Vite / Nuxt 工具链）。
 - **CloudBase 前端**：SDK / 云函数调用放在 composable 或 `api/`；Nuxt SSR 边界见 `Nuxt.md`；资源点与部署见 cloudbase 插槽。
 
-### 前端目录与质量落点
+### 📁 前端目录与质量落点
 
 ```
 pages|views|app/     # 页面（Nuxt：app/pages 等）
@@ -68,7 +68,7 @@ cloudfunctions/      # CloudBase 云函数（命中再载 cloudbase 插槽）
 
 ---
 
-## 4. 自检清单（提交前）
+## 📁 4. 自检清单（提交前）
 
 - [ ] 已遵守 `CodeConduct.md` · `QualityBaseline.md`
 - [ ] 已识别为 Vue3 或 Nuxt（或明确 Vanilla 兼容场景）并只加载对应框架文件

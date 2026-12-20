@@ -1,4 +1,4 @@
-# coding-ui · 普菲森德开源可复用 UI 组件库
+# 🧩 coding-ui · 普菲森德开源可复用 UI 组件库
 
 > **普菲森德开源 coding-ui**：**Vue 3 + TypeScript + SCSS / Nuxt.js** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）。  
 > **按需加载**：选用组件 → 本 README 速查即可；**改组件实现** → 再载 `COMPONENTS.md` + DESIGN / Token。调度见 `AGENTS.md`。  
@@ -8,7 +8,7 @@
 
 ---
 
-## 在普菲森德开源生态中的位置
+## 📌 在普菲森德开源生态中的位置
 
 | 层级 | 说明 |
 |------|------|
@@ -19,9 +19,9 @@
 
 ---
 
-## 快速上手
+## 📖 快速上手
 
-### 本仓（Nuxt 自动导入）
+### 📖 本仓（Nuxt 自动导入）
 
 组件经 `nuxt.config.ts` 自动导入（`pathPrefix: false`），模板内**直接用文件名调用**：
 
@@ -42,7 +42,7 @@
 
 本站业务注入示例见 `plugins/coding-ui.client.ts`（Browser 路由）与 `app.vue`（SiteIntro / Loading / 幕布页脚）。
 
-### 迁到其他项目
+### 🔹 迁到其他项目
 
 1. 拷贝 `coding-rules/` + `coding-ui/`（**缺一不可**）+ 编码入口 `AGENTS.md`
 2. `main.ts` 三行接入根入口（组件注册 + ui-variables 五件套样式 + 外观初始化一步完成）：
@@ -70,7 +70,7 @@ import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组
 
 ---
 
-## 目录结构
+## 📁 目录结构
 
 ```
 coding-ui/
@@ -92,9 +92,9 @@ coding-ui/
 
 ---
 
-## 组件速查表
+## 🧩 组件速查表
 
-### Basics · 基础元素
+### 🔹 Basics · 基础元素
 
 | 组件 | 说明 |
 |------|------|
@@ -109,7 +109,7 @@ coding-ui/
 | `Eyedropper` | 吸管取色图标（尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex） |
 | `ClickPop` | 核心价值观点击彩蛋件 |
 
-### Forms · 表单录入
+### 🔹 Forms · 表单录入
 
 | 组件 | 说明 |
 |------|------|
@@ -127,7 +127,7 @@ coding-ui/
 | `Transfer` | 穿梭框。左右互传 · 全选 · `filterable` 搜索过滤 · 单项禁用；`v-model` 为右侧 key 数组 |
 | `Form/` | 表单目录：`index.vue`（容器）+ `FormItem.vue`（表单项）。典型/行内 · 标签右对齐/顶部对齐 · rules 校验 · `validate` / `clearValidate` |
 
-### Datas · 数据展示
+### 🔹 Datas · 数据展示
 
 | 组件 | 说明 |
 |------|------|
@@ -158,7 +158,7 @@ coding-ui/
 | `DragSort` | 拖拽排序（`Datas/DragSort/`）。`mode`：handle / armed / gate；默认主题色插入线（间隙中点）；`axis` y/x/xy；表格行传 `:indicator="false"` 保留 contents；`indicator-target` 可测内层卡片 |
 | `ActionBar` | 吸底批量操作栏。默认标题「批量操作」；`#title` 自定义标题区；`#actions` 自定义功能（有内容才出竖线）+ 取消 / 确认 |
 
-### FilePre · 文件预览
+### 📁 FilePre · 文件预览
 
 | 组件 | 说明 |
 |------|------|
@@ -178,7 +178,7 @@ coding-ui/
 </ClientOnly>
 ```
 
-### Navigations · 导航
+### 🔹 Navigations · 导航
 
 | 组件 | 说明 |
 |------|------|
@@ -191,7 +191,7 @@ coding-ui/
 | `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
-### Notices · 反馈提示
+### 🔹 Notices · 反馈提示
 
 | 组件 | 说明 |
 |------|------|
@@ -200,7 +200,7 @@ coding-ui/
 | `Loading` | 加载层（`Notices/Loading/`）。默认 `type=brand`（站名 + 加载中…）；另有 dots / squares / wifi / bar / orbit / bike / heart / keyboard；`local` 铺满父容器；时效函数 `resolveLoadingTiming` 经 barrel 导出 |
 | `Message` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
 
-### Others · 组合交互件
+### 🔹 Others · 组合交互件
 
 | 组件 | 说明 |
 |------|------|
@@ -221,21 +221,22 @@ coding-ui/
 | `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日；艺术色经组件 Token 接入外观换肤 |
 | `Picture` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
 
-### Animation · 过渡动画
+### 🔹 Animation · 过渡动画
 
 | 组件 | 说明 |
 |------|------|
 | `BlurWipe` | 全屏模糊扫过。垂直磨砂帘横向扫过（`backdrop-filter` + mask 羽化）；`play('ltr'\|'rtl')` 触发左→右 / 右→左；默认约 1.7s，`duration` / `blur` / `bandWidth` / `zIndex` 可配；`@start` / `@end`；`prefers-reduced-motion` 降级短促淡雾 |
 
-### ConceptualEle · 概念元素
+### 🔹 ConceptualEle · 概念元素
 
 | 组件 | 说明 |
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
+| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。足尖旋转 + 裙摆摆动 + 单击加速彩蛋（音符上浮），纯 CSS/SVG 动画，`prefers-reduced-motion` 静默；`size / offsetX / offsetY / ariaLabel` |
 | `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
 | `Background` | **可选背景纹**（`type=grid` 细密网格首页同款 / `type=checker` 棋盘格）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
 
-### LargeModel · 大模型对话
+### 🔹 LargeModel · 大模型对话
 
 | 组件 | 说明 |
 |------|------|
@@ -246,7 +247,7 @@ coding-ui/
 
 ---
 
-## 尺寸体系
+## 📌 尺寸体系
 
 | 档位 | 高度 | 字号 |
 |------|------|------|
@@ -254,7 +255,7 @@ coding-ui/
 | `default` | 30px（`--size-30`） | 输入 14px · 占位 12px |
 | `small` | 24px（`--size-24`） | **12px（强制）** |
 
-## 新增组件流程
+## 🧩 新增组件流程
 
 1. 判定边界：跨业务通用 → coding-ui；单业务专属 → `components/<业务域>/`
 2. 由使用者指定分类目录（Basics / Forms / Datas / FilePre / Notices / Others / Navigations / ConceptualEle / LargeModel / Animation）

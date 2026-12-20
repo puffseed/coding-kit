@@ -1,4 +1,4 @@
-# coding-ui · 组件库规则（COMPONENTS.md）
+# 🧩 coding-ui · 组件库规则（COMPONENTS.md）
 
 > **何时加载**：仅 **新增 / 修改 coding-ui 可复用组件** 时加载本文件。业务页「选用已有组件」优先只读 `README.md` 速查表。  
 > **定位**：普菲森德开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3 + TypeScript + SCSS / Nuxt.js**。  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 库定位与边界
+## ⚠️ 1. 库定位与边界
 
 | 判定 | 落点 |
 |------|------|
@@ -27,7 +27,7 @@
 
 ---
 
-## 2. 目录分类规范（七大类）
+## 📁 2. 目录分类规范（七大类）
 
 | 目录 | 职责 | 组件 |
 |------|------|------|
@@ -48,7 +48,7 @@
 
 ---
 
-## 3. 命名规范
+## 🧩 3. 命名规范
 
 - **目录 / 文件**：每个组件一个目录 `Component/index.vue`（入口）+ 同目录样式 `index.scss`（或子模块 `Foo.vue` + `Foo.scss`）；通用语义名（`Button/`、`Cards/`），禁带业务前缀（✗ `PortfolioButton`）；多模板组件可再分子目录（如 `Cards/Text`、`Cards/Teletext`）
 - **组件名（全局注册名）**：插件以 `Seed*` 注册（对齐 Element Plus 的 `El*`），模板用 `<seed-button>` / `<SeedButton>`；`defineOptions({ name: 'SeedXxx' })` 与目录名对应（`Button/` → `SeedButton`）；**新增前必须先全局搜重名**
@@ -58,7 +58,7 @@
 
 ---
 
-## 4. 尺寸体系（强制）
+## 📌 4. 尺寸体系（强制）
 
 | 档位 | 高度 | 字号 | 适用 |
 |------|------|------|------|
@@ -72,7 +72,7 @@
 
 ---
 
-## 5. 样式规范（强制）
+## 🧩 5. 样式规范（强制）
 
 1. **Token 唯一来源**：颜色 / 文字 / 间距 / 圆角 / 阴影 / 动效一律引用 `coding-rules/ui-variables/` 的 CSS 变量（`--primary`、`--title`、`--size-*`、`--radius-*`、`--dur-*`、`--ease-apple`…），**禁止硬编码整套色板**；语义未知色（如遮罩 `rgba`）允许字面量但需注释；改值先改 `VariableRegistry.md` 再 `npm run sync:vars` 同步
 2. **1:1 作用域 + 外置样式**：样式拆到同目录 `.scss` / `.css`，SFC 仅保留 `<style lang="scss" scoped src="./index.scss">`（子模块用 `./Foo.scss`）；全局 Token / reset / 动画只在 ui-variables 维护，组件内不重复定义
@@ -88,7 +88,7 @@
 
 ---
 
-## 6. 组件编写规范（强制）
+## 🧩 6. 组件编写规范（强制）
 
 1. **文档头**：每个 `.vue` 顶部必须有 `<!-- 业务说明 -->` 块：职责、能力清单、约定，附 **使用示例**（含必填 props 与事件）
 2. **Props**：必填项前置、可选项集中；布尔默认 `false`；所有 props 带单行注释；复杂结构用接口导出（如 `SelectOption`）；模板用到的 props **必须**经 `defineProps` / `withDefaults` 声明（禁止模板引用未声明标识）
@@ -105,7 +105,7 @@
 
 ---
 
-## 7. 使用规则（业务侧）
+## 📖 7. 使用规则（业务侧）
 
 1. **直接调用**：模板内写全局名即可（`<Button type="primary" variant="pearl" size="large">`），无需 import；如需类型引用优先：`import type { ButtonSize } from '@/coding-ui/Basics/Button/types'`（亦可从 `index.vue` 再导出路径引用）
 2. **业务接管行为**：展示型组件（如 Cards）只派发语义事件（`@action`），跳转 / 弹窗等业务行为由调用方决定，禁止组件内写死路由
@@ -114,7 +114,7 @@
 
 ---
 
-## 8. 维护约定
+## 📌 8. 维护约定
 
 - 新增 / 修改组件后**必须同步** `coding-ui/README.md` 的速查表
 - 破坏性 props / 事件变更需在文档头标注「历史」说明迁移方式
