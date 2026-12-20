@@ -41,7 +41,7 @@
 | `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time · Background（目录化） |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
 | `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
-| `LargeModel/` | 大模型对话：回答加载指示、问答输入框、模型管理、点赞点踩 | AnswerLoading · PromptBar（模型徽章快捷选择/模式开关（网页端 / 客户端）+ 模型参数面板：思考强度/上下文窗口/用量统计、本地模型模式隐藏联网搜索）· ModelManager（目录化：密钥增删清/连接测试，桌面端 `#offline` 插槽注入离线面板成双页签）· LikeUnlike（目录化） |
+| `LargeModel/` | 大模型对话：回答加载指示、问答输入框、模型管理、点赞点踩 | AnswerLoading · PromptBar（模型徽章快捷选择/模式开关（网页端 / 客户端））· ModelManager（目录化：密钥增删清/连接测试，宿主 `#offline` 插槽注入离线面板成双页签）· LikeUnlike（目录化） |
 | `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe（目录化） |
 
 归类原则：**按职责归类，不按使用页面归类**。一个组件只属于一个目录；拿不准时归 `Others/` 并在使用者确认后调整。

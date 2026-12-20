@@ -3,23 +3,19 @@
   - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（桌面端展开当前模式对应的模型列表：
     密钥模式列密钥模型、离线模式列本机离线模型，模式经输入条旁开关切换；模型管理入口仅右上角设置；
     网页端点击徽章直达模型管理）、
-    右侧接入SKILL（可选）+ 联网搜索（可选）+ 附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
+    右侧联网搜索（可选）+ 附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
   - 模型徽章由当前模式 + 本机数据源同步推导（密钥=激活密钥模型名；离线=激活离线模型名），切换模式即时更新（未接入时展示引导态）
   - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
-  - 接入SKILL：v-model:skill 开关；开启时图标主色高亮，由业务决定是否携带技能上下文；
-    回显卡片经 #skill-card 插槽由业务自绘（对齐 #attach-card）
   - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮；离线模式下检索经已配置的 API Key 服务商完成（正文仍由本机模型生成）
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Button from '../../Basics/Button/index.vue'
-import Slider from '../../Forms/Slider/index.vue'
 import Switch from '../../Forms/Switch/index.vue'
 import Dropdown from '../../Navigations/Dropdown/index.vue'
 import Tooltip from '../../Notices/Tooltip/index.vue'
-import Dialog from '../../Others/Dialog/index.vue'
 import { useLocalApiKey } from '~/composables/useLocalApiKey'
 import {
   OFFLINE_MODELS,
@@ -27,10 +23,7 @@ import {
   filterCachedOfflineModelIds,
   isLocalModelActive,
   readOfflineModelPath,
-  readOfflineModelParams,
-  writeOfflineModelParams,
   setActiveOfflineModel,
-  type OfflineModelParams,
 } from '~/config/offlineModels'
 import { findVendor } from '~/config/vendors'
 import { AI_ACTIVE_CHANGED_EVENT } from '~/utils/aiProviders'
@@ -59,12 +52,6 @@ const props = withDefaults(
     hasAttachment?: boolean
     /** 是否显示附件按钮（业务自建参考文档入口时可关闭，回显卡片经插槽自绘） */
     showAttach?: boolean
-    /** 是否显示接入SKILL按钮 */
-    showSkill?: boolean
-    /** 接入SKILL是否开启 */
-    skill?: boolean
-    /** 接入SKILL悬停提示 */
-    skillTip?: string
     /** 是否显示联网搜索按钮 */
     showWebSearch?: boolean
     /** 联网搜索是否开启 */
@@ -86,9 +73,6 @@ const props = withDefaults(
     attachMax: 3,
     hasAttachment: false,
     showAttach: true,
-    showSkill: true,
-    skill: false,
-    skillTip: '接入SKILL',
     showWebSearch: true,
     webSearch: false,
     webSearchTip: '联网搜索',
@@ -99,7 +83,6 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
-  'update:skill': [value: boolean]
   'update:webSearch': [value: boolean]
   /** 发送（Enter 或点击发送按钮） */
   send: []
@@ -281,52 +264,10 @@ function onAiActiveChanged() {
   refreshModelMenu()
 }
 
-/* ===== 模型参数弹窗（桌面端离线推理：思考强度 / 上下文窗口 / 上下文用量；SeedDialog 承载） ===== */
-const paramsVisible = ref(false)
-const params = ref<OfflineModelParams>(readOfflineModelParams())
-const TEMP_LEVELS = [0.3, 0.7, 1.0]
-const CTX_LEVELS = [4096, 8192, 16384, 307200]
-const tempIndex = computed({
-  get: () => Math.max(0, TEMP_LEVELS.indexOf(params.value.temperature)),
-  set: (next: number) => {
-    params.value = { ...params.value, temperature: TEMP_LEVELS[next] ?? 0.7 }
-    writeOfflineModelParams(params.value)
-  },
-})
-const ctxIndex = computed({
-  get: () => Math.max(0, CTX_LEVELS.indexOf(params.value.contextSize)),
-  set: (next: number) => {
-    params.value = { ...params.value, contextSize: CTX_LEVELS[next] ?? 16384 }
-    writeOfflineModelParams(params.value)
-  },
-})
-
-/* ===== 上下文用量统计（主进程生成中 / 结束时上报：已用 token / 上下文窗口） ===== */
-const usage = ref<LocalModelUsage | null>(null)
-const usagePercent = computed(() => {
-  if (!usage.value || !usage.value.contextSize) return '0.00'
-  return ((usage.value.usedTokens / usage.value.contextSize) * 100).toFixed(2)
-})
-/** 用量条数值（0–100；SeedProgressBar 填充占比） */
-const usagePercentNum = computed(() => Number(usagePercent.value) || 0)
-/** 填充段四色（绿 → 橙 → 紫 → 青）：随填充宽度整体着色 */
-const USAGE_BAR_COLOR =
-  'linear-gradient(90deg, var(--usage-seg-green) 0 25%, var(--usage-seg-orange) 25% 50%, var(--usage-seg-purple) 50% 75%, var(--usage-seg-cyan) 75% 100%)'
-/** token 数展示：≥1K 以 K 计（对齐 300.0K 形态） */
-function formatTokens(raw: number): string {
-  if (raw >= 1024) return `${(raw / 1024).toFixed(1)}K`
-  return String(raw)
-}
-
-function onLocalModelUsage(payload: LocalModelUsage) {
-  usage.value = payload
-}
-
 onMounted(() => {
   refreshModelMenu()
   if (typeof window !== 'undefined') {
     window.addEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
-    window.desktop?.onLocalModelUsage?.(onLocalModelUsage)
   }
 })
 
@@ -349,12 +290,6 @@ function onImageChange(event: Event) {
   const files = Array.from(input.files || []).slice(0, props.attachMax)
   input.value = ''
   if (files.length) emit('attach', files)
-}
-
-/** 切换接入SKILL */
-function toggleSkill() {
-  if (props.loading) return
-  emit('update:skill', !props.skill)
 }
 
 /** 切换联网搜索（离线模式下检索经已配置的 API Key 服务商完成，正文仍由本机模型生成） */
@@ -406,26 +341,7 @@ function toggleWebSearch() {
         <span class="ai-prompt-bar__mode-label">{{ localModelActive ? '离线' : '密钥' }}</span>
       </div>
 
-      <!-- 模型参数（思考强度 / 上下文窗口 / 上下文用量；SeedDialog 弹窗承载，z-index 高于宿主弹窗） -->
-      <SeedTooltip content="模型参数" placement="top">
-        <SeedButton
-          type="secondary"
-          variant="basic"
-          category="circle"
-          size="small"
-          aria-label="模型参数"
-          @click="paramsVisible = true"
-        >
-          <template #icon>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none" />
-              <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
-            </svg>
-          </template>
-        </SeedButton>
-      </SeedTooltip>
-
-      <!-- 回复风格入口插槽（业务自绘：图标按钮 + 选择弹窗；位于模型参数之后） -->
+      <!-- 回复风格入口插槽（业务自绘：图标按钮 + 选择弹窗） -->
       <slot name="style-entry" />
 
       <span class="ai-prompt-bar__flex" aria-hidden="true" />
@@ -433,28 +349,7 @@ function toggleWebSearch() {
       <!-- 附件回显卡片插槽（业务自绘：文件名 / 大小 / 删除等） -->
       <slot name="attach-card" />
 
-      <!-- 接入SKILL 回显卡片插槽（业务自绘：名称 / 来源类型 / 更改 / 清除） -->
-      <slot name="skill-card" />
-
-      <!-- 右侧：接入SKILL + 联网搜索 + 附件 + 发送 -->
-      <SeedTooltip v-if="showSkill" :content="skillTip" placement="top">
-        <SeedButton
-          :type="skill ? 'primary' : 'secondary'"
-          :variant="skill ? 'plain' : 'basic'"
-          category="circle"
-          size="small"
-          :aria-label="skillTip"
-          :aria-pressed="skill"
-          :disabled="loading"
-          @click="toggleSkill"
-        >
-          <template #icon>
-            <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M476.736 51.2a152 152 0 0 1 137.408 133.952l0.832 13.184h107.392c23.68 0 46.592 7.296 65.728 20.672l7.936 6.08 7.488 6.784c18.816 18.816 30.4 43.392 33.024 69.632l0.576 11.264-0.064 107.008 9.6 0.512a152.128 152.128 0 0 1 93.952 43.328l8.192 8.768 6.912 8.64a151.232 151.232 0 0 1 0 180.48c-24.128 32.448-59.456 53.12-97.536 59.264l-11.52 1.472-9.6 0.448v106.88c0.128 23.68-7.168 46.592-20.48 65.728l-6.144 7.936-6.848 7.488c-18.816 18.816-43.52 30.4-69.824 33.024l-11.392 0.576H555.904a32 32 0 0 1-30.144-42.752l4.096-11.52a70.144 70.144 0 0 0-24.448-79.872 70.528 70.528 0 0 0-83.84 0 70.144 70.144 0 0 0-26.752 71.872l2.304 8.064 4.096 11.52a32 32 0 0 1-30.08 42.688H204.288a114.88 114.88 0 0 1-114.24-103.36l-0.512-11.264v-165.568a32 32 0 0 1 42.56-30.208l11.648 4.096c29.056 10.176 61.376 0.192 79.616-24.512a69.824 69.824 0 0 0 0-83.136c-16.64-22.4-44.8-32.64-71.616-26.752l-8 2.304-11.648 4.032a32 32 0 0 1-42.56-30.208V313.6a114.56 114.56 0 0 1 105.344-114.048l9.408-0.384H311.68l0.704-11.648a151.04 151.04 0 0 1 14.528-50.816l6.4-11.84 6.208-9.408a151.68 151.68 0 0 1 62.336-50.88L412.608 60.16l3.2-1.024c10.752-3.2 19.968-5.312 27.712-6.4C451.2 51.712 462.336 51.2 476.736 51.2z m-1.6 96.64l-4.352-0.64-12.032 0.512a36.608 36.608 0 0 0-2.048 0.192l-7.04 1.472-4.992 1.344a58.496 58.496 0 0 0-21.504 13.44l-3.328 3.84-4.288 6.4a60.8 60.8 0 0 0-6.592 15.36l-0.768 3.968-4.672 71.424a32 32 0 0 1-31.936 29.888H204.352a18.688 18.688 0 0 0-18.24 14.272l-0.512 4.224V407.04l7.872 1.024c38.08 6.144 73.6 25.472 99.648 55.808l7.488 9.408a165.824 165.824 0 0 1-107.136 262.528l-7.872 1.024v93.056c0 3.2 0.832 6.336 2.432 9.088l2.944 3.84a18.816 18.816 0 0 0 9.6 5.12l3.776 0.384 93.76-0.064 1.024-7.68a166.144 166.144 0 0 1 55.936-100.096l9.536-7.552a166.528 166.528 0 0 1 263.232 107.712l0.96 7.616 93.568 0.064a26.24 26.24 0 0 0 9.28-1.92l1.152-0.512 4.032-4.288a18.176 18.176 0 0 0 3.776-7.616l0.512-4.352-0.064-167.808a32 32 0 0 1 30.4-32l67.008-3.2a55.936 55.936 0 0 0 40.192-22.4 55.616 55.616 0 0 0 5.824-57.216l-3.648-5.952-4.736-5.952a57.472 57.472 0 0 0-27.392-17.664l-7.04-1.28-70.272-3.648a32 32 0 0 1-30.336-32v-167.68a25.472 25.472 0 0 0-1.792-8.96l-0.512-1.088-4.288-4.032a18.816 18.816 0 0 0-7.68-3.84l-4.48-0.576H545.6a32 32 0 0 1-31.872-34.56l4.992-62.528-0.448-4.8a55.168 55.168 0 0 0-5.12-15.296l-4.224-7.04a55.936 55.936 0 0 0-33.792-22.208z" />
-            </svg>
-          </template>
-        </SeedButton>
-      </SeedTooltip>
+      <!-- 右侧：联网搜索 + 附件 + 发送 -->
       <SeedTooltip v-if="showWebSearchButton" :content="webSearchTip" placement="top">
         <SeedButton
           :type="webSearch ? 'primary' : 'secondary'"
@@ -512,40 +407,6 @@ function toggleWebSearch() {
 
     <input ref="imageInput" type="file" :accept="attachAccept" multiple class="ai-prompt-bar__file" @change="onImageChange" />
 
-    <!-- 模型参数弹窗：思考强度 / 上下文窗口 / 上下文用量（z-index 3400 高于宿主弹窗 3200 与子弹层 3300） -->
-    <SeedDialog v-model="paramsVisible" title="模型参数" :width="'min(360px, 100%)'" :z-index="3400">
-      <div class="ai-prompt-bar__params-panel">
-        <div class="ai-prompt-bar__params-row">
-          <span class="ai-prompt-bar__params-label">思考强度</span>
-          <SeedSlider v-model="tempIndex" :min="0" :max="2" :step="1" :show-value="false" aria-label="思考强度" />
-          <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
-            <span>Low</span><span>High</span><span>Max</span>
-          </div>
-        </div>
-        <div class="ai-prompt-bar__params-row">
-          <span class="ai-prompt-bar__params-label">上下文</span>
-          <SeedSlider v-model="ctxIndex" :min="0" :max="3" :step="1" :show-value="false" aria-label="上下文窗口" />
-          <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
-            <span>4K</span><span>8K</span><span>16K</span><span>300K</span>
-          </div>
-        </div>
-        <div class="ai-prompt-bar__params-row">
-          <span class="ai-prompt-bar__params-label">上下文用量</span>
-          <div class="ai-prompt-bar__usage">
-            <span class="ai-prompt-bar__usage-percent">{{ usagePercent }}%</span>
-            <span class="ai-prompt-bar__usage-detail">已使用 {{ formatTokens(usage?.usedTokens ?? 0) }}/ {{ formatTokens(usage?.contextSize ?? params.contextSize) }}</span>
-          </div>
-          <SeedProgressBar
-            class="ai-prompt-bar__usage-bar"
-            :model-value="usagePercentNum"
-            :color="USAGE_BAR_COLOR"
-            :show-text="false"
-            :stroke-width="8"
-            aria-label="上下文用量"
-          />
-        </div>
-      </div>
-    </SeedDialog>
   </div>
 </template>
 
