@@ -160,7 +160,7 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Robot` | IP 形象装饰（单击气泡 / 双击变形） | 不承载业务语义 |
-| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】：等待场景 IP 装饰；足尖旋转 + 裙摆摆动动画，单击加速旋转 + 音符彩蛋；`size / offsetX / offsetY` 定位，`prefers-reduced-motion` 静默 | 
+| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。蒲公英芭蕾 · Canvas 骨骼动画：双段肢体姿态插值（呼吸待机 ↔ 阿拉贝斯克周期编排）+ 光尘粒子 + 单击足尖旋转彩蛋；size / offsetX / offsetY / ariaLabel | 
 | `Background` | 细密方格背景纹（首页同款） | 父级需 `position: relative`；`masked` 顶部径向渐隐；可选装饰 |
 
 ### 🔹 utils · 库内纯工具

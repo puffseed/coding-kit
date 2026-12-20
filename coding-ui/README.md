@@ -232,7 +232,7 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
-| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。足尖旋转 + 裙摆摆动 + 单击加速彩蛋（音符上浮），纯 CSS/SVG 动画，`prefers-reduced-motion` 静默；`size / offsetX / offsetY / ariaLabel` |
+| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。蒲公英芭蕾 · Canvas 骨骼动画：双段肢体姿态插值（呼吸待机 ↔ 阿拉贝斯克周期编排）+ 光尘粒子 + 单击足尖旋转彩蛋；size / offsetX / offsetY / ariaLabel |
 | `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
 | `Background` | **可选背景纹**（`type=grid` 细密网格首页同款 / `type=checker` 棋盘格）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
 
