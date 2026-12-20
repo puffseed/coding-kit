@@ -4,7 +4,7 @@
     密钥模式列密钥模型、离线模式列本机离线模型，模式经输入条旁开关切换；模型管理入口仅右上角设置；
     网页端点击徽章直达模型管理）、
     右侧接入SKILL（可选）+ 联网搜索（可选）+ 附件（Button secondary + category=circle）+ 发送（Button primary + category=rounded + variant=pearl）
-  - 模型徽章经 fetchAiActive('text') 探测生效厂商（未接入时展示引导态）
+  - 模型徽章由当前模式 + 本机数据源同步推导（密钥=激活密钥模型名；离线=激活离线模型名），切换模式即时更新（未接入时展示引导态）
   - 监听 AI_ACTIVE_CHANGED_EVENT：密钥保存 / 清除后即时刷新徽章（避免仍显示旧厂商）
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
   - 接入SKILL：v-model:skill 开关；开启时图标主色高亮，由业务决定是否携带技能上下文；
@@ -27,7 +27,7 @@ import {
   setActiveOfflineModel,
 } from '~/config/offlineModels'
 import { findVendor } from '~/config/vendors'
-import { AI_ACTIVE_CHANGED_EVENT, fetchAiActive } from '~/utils/aiProviders'
+import { AI_ACTIVE_CHANGED_EVENT } from '~/utils/aiProviders'
 
 defineOptions({ name: 'SeedPromptBar' })
 
@@ -198,11 +198,8 @@ function onSendClick() {
   trySend()
 }
 
-/* ===== 生效模型探测（徽章展示） ===== */
-const providerName = ref('')
-const model = ref('')
-const aiReady = ref(false)
-const localModelActive = ref(false)
+/* ===== 生效模型探测（徽章展示；同步计算，切换模式即时更新） ===== */
+const localModelActive = ref(isDesktop && isLocalModelActive())
 const showWebSearchButton = computed(() => props.showWebSearch && !localModelActive.value)
 const offlineSwitch = computed({
   get: () => localModelActive.value,
@@ -222,26 +219,41 @@ const offlineSwitch = computed({
       selectKey(keyItems.value[0].id)
       setActiveOfflineModel('')
     }
+    /* 同步更新模式态：徽章 / 标签 / 列表随切换即时刷新，不等待异步探测 */
+    localModelActive.value = isDesktop && isLocalModelActive()
     window.dispatchEvent(new CustomEvent(AI_ACTIVE_CHANGED_EVENT))
   },
 })
 
-async function refreshActive() {
-  const active = await fetchAiActive('text')
-  providerName.value = active.providerName
-  model.value = active.model
-  aiReady.value = active.ready
+/** 模型名展示：过长截短（对齐 im「DS 快速」紧凑形态） */
+function shortModelName(raw: string): string {
+  const name = (raw.split('/').pop() || raw).trim()
+  return name.length > 14 ? `${name.slice(0, 14)}…` : name
+}
+
+/** 徽章文案：由当前模式 + 本机数据源同步推导（离线=激活离线模型名；密钥=激活密钥的模型名） */
+const modelBadge = computed(() => {
+  if (isDesktop && localModelActive.value) {
+    const id = getActiveOfflineModelId()
+    return id ? shortModelName(id) : '未接入模型'
+  }
+  const item = keyItems.value.find((i) => i.id === activeKeyId.value)
+  return item ? shortModelName(item.model) : '未接入模型'
+})
+const aiReady = computed(() => modelBadge.value !== '未接入模型')
+
+/* 离线模式依赖本地推理，联网搜索不可用：切入离线时自动关闭开关 */
+watch(localModelActive, (offline) => {
+  if (offline && props.webSearch) emit('update:webSearch', false)
+})
+
+function onAiActiveChanged() {
   localModelActive.value = isDesktop && isLocalModelActive()
-  if (localModelActive.value && props.webSearch) emit('update:webSearch', false)
   refreshModelMenu()
 }
 
-function onAiActiveChanged() {
-  void refreshActive()
-}
-
 onMounted(() => {
-  void refreshActive()
+  refreshModelMenu()
   if (typeof window !== 'undefined') {
     window.addEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
   }
@@ -251,14 +263,6 @@ onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
   }
-})
-
-/** 徽章文案：生效厂商 + 模型名（模型名过长截短，对齐 im「DS 快速」紧凑形态） */
-const modelBadge = computed(() => {
-  if (!aiReady.value) return '未接入模型'
-  const short = model.value.split('/').pop() || model.value
-  const name = short.length > 14 ? `${short.slice(0, 14)}…` : short
-  return `${providerName.value} · ${name}`
 })
 
 /* ===== 图片附件 ===== */

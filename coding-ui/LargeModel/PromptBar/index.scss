@@ -46,14 +46,15 @@
   flex: 1;
 }
 
-/* 生效模型徽章（浅底胶囊 + 下拉箭头；未接入时警示色引导） */
+/* 生效模型徽章（浅底胶囊 + 下拉箭头；未接入时警示色引导；高度对齐 Select small 规格 24px） */
 .ai-prompt-bar__model {
   display: inline-flex;
   min-width: 0;
   align-items: center;
   gap: var(--size-4);
   max-width: 260px;
-  padding: var(--size-4) var(--size-10);
+  height: var(--size-24);
+  padding: 0 var(--size-8);
   border: var(--border-1) solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--fill);
