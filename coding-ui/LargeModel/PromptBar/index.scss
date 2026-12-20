@@ -95,27 +95,11 @@
   white-space: nowrap;
 }
 
-/* 模型参数入口 + 弹层面板（桌面端离线推理参数；入口为 Button 圆形组件，无额外按钮样式） */
-.ai-prompt-bar__params-wrap {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
+/* 模型参数弹窗内容（SeedDialog 承载：布局/边框/底色由弹窗提供，这里只做行排布） */
 .ai-prompt-bar__params-panel {
-  position: absolute;
-  bottom: calc(100% + var(--size-8));
-  left: 0;
-  z-index: 30;
   display: flex;
   flex-direction: column;
-  gap: var(--size-12);
-  width: 260px;
-  padding: var(--size-12) var(--size-14);
-  border: var(--border-1) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  gap: var(--size-16);
 }
 
 .ai-prompt-bar__params-row {

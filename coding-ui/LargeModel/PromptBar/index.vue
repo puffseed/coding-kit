@@ -19,6 +19,7 @@ import Slider from '../../Forms/Slider/index.vue'
 import Switch from '../../Forms/Switch/index.vue'
 import Dropdown from '../../Navigations/Dropdown/index.vue'
 import Tooltip from '../../Notices/Tooltip/index.vue'
+import Dialog from '../../Others/Dialog/index.vue'
 import { useLocalApiKey } from '~/composables/useLocalApiKey'
 import {
   OFFLINE_MODELS,
@@ -113,12 +114,16 @@ const { items: keyItems, activeId: activeKeyId, select: selectKey } = useLocalAp
 const modelMenuItems = ref<Array<{ key: string; label: string }>>([])
 
 function availableOfflineIds() {
-  return OFFLINE_MODELS.filter((item) => readOfflineModelPath(item.id)).map((item) => item.id)
+  /* 桌面端按已登记的本机路径过滤；网页端模型存于浏览器缓存（按 URL 命中），全量列出 */
+  if (isDesktop) {
+    return OFFLINE_MODELS.filter((item) => readOfflineModelPath(item.id)).map((item) => item.id)
+  }
+  return OFFLINE_MODELS.map((item) => item.id)
 }
 
 function refreshModelMenu() {
   /* 列表按当前模式过滤：离线模式只列本机离线模型，密钥模式只列密钥模型（模式切换经输入条旁开关） */
-  if (isDesktop && isLocalModelActive()) {
+  if (isLocalModelActive()) {
     const activeOfflineId = getActiveOfflineModelId()
     modelMenuItems.value = availableOfflineIds().map((id) => ({
       key: `offline:${id}`,
@@ -203,12 +208,12 @@ function onSendClick() {
 }
 
 /* ===== 生效模型探测（徽章展示；同步计算，切换模式即时更新） ===== */
-const localModelActive = ref(isDesktop && isLocalModelActive())
+const localModelActive = ref(isLocalModelActive())
 /* 生效离线模型 ID：响应式镜像（localStorage 非响应式，直接读会导致徽章切换后不刷新） */
 const activeOfflineId = ref(isDesktop ? getActiveOfflineModelId() : '')
 
 function syncActiveState() {
-  localModelActive.value = isDesktop && isLocalModelActive()
+  localModelActive.value = isLocalModelActive()
   activeOfflineId.value = isDesktop ? getActiveOfflineModelId() : ''
 }
 const showWebSearchButton = computed(() => props.showWebSearch)
@@ -257,9 +262,8 @@ function onAiActiveChanged() {
   refreshModelMenu()
 }
 
-/* ===== 模型参数面板（桌面端离线推理：思考强度 / 上下文窗口 / 上下文用量） ===== */
-const paramsOpen = ref(false)
-const paramsWrapRef = ref<HTMLElement | null>(null)
+/* ===== 模型参数弹窗（桌面端离线推理：思考强度 / 上下文窗口 / 上下文用量；SeedDialog 承载） ===== */
+const paramsVisible = ref(false)
 const params = ref<OfflineModelParams>(readOfflineModelParams())
 const TEMP_LEVELS = [0.3, 0.7, 1.0]
 const CTX_LEVELS = [4096, 8192, 16384, 307200]
@@ -299,30 +303,17 @@ function onLocalModelUsage(payload: LocalModelUsage) {
   usage.value = payload
 }
 
-function toggleParamsPanel() {
-  paramsOpen.value = !paramsOpen.value
-}
-
-/** 点击面板外关闭 */
-function onDocPointerDown(event: MouseEvent) {
-  if (paramsOpen.value && paramsWrapRef.value && !paramsWrapRef.value.contains(event.target as Node)) {
-    paramsOpen.value = false
-  }
-}
-
 onMounted(() => {
   refreshModelMenu()
   if (typeof window !== 'undefined') {
     window.addEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
     window.desktop?.onLocalModelUsage?.(onLocalModelUsage)
-    document.addEventListener('mousedown', onDocPointerDown)
   }
 })
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
-    document.removeEventListener('mousedown', onDocPointerDown)
   }
 })
 
@@ -396,57 +387,27 @@ function toggleWebSearch() {
         <span class="ai-prompt-bar__mode-label">{{ localModelActive ? '离线' : '密钥' }}</span>
       </div>
 
-      <!-- 模型参数（思考强度 / 上下文窗口 / 上下文用量；网页端 / 客户端均展示，离线切换在网页端引导至模型管理） -->
-      <div ref="paramsWrapRef" class="ai-prompt-bar__params-wrap">
-        <SeedTooltip content="模型参数" placement="top">
-          <SeedButton
-            :type="paramsOpen ? 'primary' : 'secondary'"
-            :variant="paramsOpen ? 'plain' : 'basic'"
-            category="circle"
-            size="small"
-            aria-label="模型参数"
-            @click="toggleParamsPanel"
-          >
-            <template #icon>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none" />
-                <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
-              </svg>
-            </template>
-          </SeedButton>
-        </SeedTooltip>
-        <div v-if="paramsOpen" class="ai-prompt-bar__params-panel" @click.stop>
-          <div class="ai-prompt-bar__params-row">
-            <span class="ai-prompt-bar__params-label">思考强度</span>
-            <SeedSlider v-model="tempIndex" :min="0" :max="2" :step="1" :show-value="false" aria-label="思考强度" />
-            <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
-              <span>Low</span><span>High</span><span>Max</span>
-            </div>
-          </div>
-          <div class="ai-prompt-bar__params-row">
-            <span class="ai-prompt-bar__params-label">上下文</span>
-            <SeedSlider v-model="ctxIndex" :min="0" :max="3" :step="1" :show-value="false" aria-label="上下文窗口" />
-            <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
-              <span>4K</span><span>8K</span><span>16K</span><span>300K</span>
-            </div>
-          </div>
-          <div class="ai-prompt-bar__params-row">
-            <span class="ai-prompt-bar__params-label">上下文用量</span>
-            <div class="ai-prompt-bar__usage">
-              <span class="ai-prompt-bar__usage-percent">{{ usagePercent }}%</span>
-              <span class="ai-prompt-bar__usage-detail">已使用 {{ formatTokens(usage?.usedTokens ?? 0) }}/ {{ formatTokens(usage?.contextSize ?? params.contextSize) }}</span>
-            </div>
-            <SeedProgressBar
-              class="ai-prompt-bar__usage-bar"
-              :model-value="usagePercentNum"
-              :color="USAGE_BAR_COLOR"
-              :show-text="false"
-              :stroke-width="8"
-              aria-label="上下文用量"
-            />
-          </div>
-        </div>
-      </div>
+      <!-- 模型参数（思考强度 / 上下文窗口 / 上下文用量；SeedDialog 弹窗承载，z-index 高于宿主弹窗） -->
+      <SeedTooltip content="模型参数" placement="top">
+        <SeedButton
+          type="secondary"
+          variant="basic"
+          category="circle"
+          size="small"
+          aria-label="模型参数"
+          @click="paramsVisible = true"
+        >
+          <template #icon>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none" />
+              <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
+            </svg>
+          </template>
+        </SeedButton>
+      </SeedTooltip>
+
+      <!-- 回复风格入口插槽（业务自绘：图标按钮 + 选择弹窗；位于模型参数之后） -->
+      <slot name="style-entry" />
 
       <span class="ai-prompt-bar__flex" aria-hidden="true" />
 
@@ -531,6 +492,41 @@ function toggleWebSearch() {
     </div>
 
     <input ref="imageInput" type="file" :accept="attachAccept" multiple class="ai-prompt-bar__file" @change="onImageChange" />
+
+    <!-- 模型参数弹窗：思考强度 / 上下文窗口 / 上下文用量（z-index 3400 高于宿主弹窗 3200 与子弹层 3300） -->
+    <SeedDialog v-model="paramsVisible" title="模型参数" :width="'min(360px, 100%)'" :z-index="3400">
+      <div class="ai-prompt-bar__params-panel">
+        <div class="ai-prompt-bar__params-row">
+          <span class="ai-prompt-bar__params-label">思考强度</span>
+          <SeedSlider v-model="tempIndex" :min="0" :max="2" :step="1" :show-value="false" aria-label="思考强度" />
+          <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
+            <span>Low</span><span>High</span><span>Max</span>
+          </div>
+        </div>
+        <div class="ai-prompt-bar__params-row">
+          <span class="ai-prompt-bar__params-label">上下文</span>
+          <SeedSlider v-model="ctxIndex" :min="0" :max="3" :step="1" :show-value="false" aria-label="上下文窗口" />
+          <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
+            <span>4K</span><span>8K</span><span>16K</span><span>300K</span>
+          </div>
+        </div>
+        <div class="ai-prompt-bar__params-row">
+          <span class="ai-prompt-bar__params-label">上下文用量</span>
+          <div class="ai-prompt-bar__usage">
+            <span class="ai-prompt-bar__usage-percent">{{ usagePercent }}%</span>
+            <span class="ai-prompt-bar__usage-detail">已使用 {{ formatTokens(usage?.usedTokens ?? 0) }}/ {{ formatTokens(usage?.contextSize ?? params.contextSize) }}</span>
+          </div>
+          <SeedProgressBar
+            class="ai-prompt-bar__usage-bar"
+            :model-value="usagePercentNum"
+            :color="USAGE_BAR_COLOR"
+            :show-text="false"
+            :stroke-width="8"
+            aria-label="上下文用量"
+          />
+        </div>
+      </div>
+    </SeedDialog>
   </div>
 </template>
 

@@ -16,6 +16,9 @@ import AppearanceThemeDialog from './AppearanceThemeDialog.vue'
 
 export { AppearanceThemeDialog, AppearanceThemeDialog as default }
 export { useAppearance, configureAppearance } from './useAppearance'
+export { playAppearanceSwitch } from './switchAppearance'
+export { default as AppearanceThemePreview } from './AppearanceThemePreview.vue'
+export { default as AppearanceThemeCard } from './AppearanceThemeCard.vue'
 export {
   APPEARANCE_ATTR,
   APPEARANCE_META_COLOR,

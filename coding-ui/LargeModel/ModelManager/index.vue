@@ -9,7 +9,9 @@
   - 接入教程经 open-guide 事件交由宿主处理（组件不耦合业务帮助工具）
 -->
 <template>
+  <!-- 独立弹窗形态（内嵌形态见下方 embedded 分支） -->
   <SeedDialog
+    v-if="!embedded"
     v-model="visible"
     :width="'min(560px, 100%)'"
     :z-index="3200"
@@ -53,10 +55,19 @@
             <span class="ai-settings__key-meta">{{ maskedKey(item.apiKey) }}</span>
             <em v-if="item.id === activeId" class="ai-settings__key-active">使用中</em>
           </div>
+          <SeedTooltip content="编辑密钥" placement="bottom" :z-index="3300">
+            <SeedButton type="secondary" category="circle" size="small" aria-label="编辑密钥" @click="openEditForm(item)">
+              <template #icon>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+              </template>
+            </SeedButton>
+          </SeedTooltip>
           <SeedTooltip content="删除密钥" placement="bottom" :z-index="3300">
-            <button type="button" class="ai-settings__key-remove" aria-label="删除密钥" @click="removeConfirmId = item.id">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M10 11v6" /><path d="M14 11v6" /></svg>
-            </button>
+            <SeedButton type="secondary" category="circle" size="small" aria-label="删除密钥" @click="removeConfirmId = item.id">
+              <template #icon>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M10 11v6" /><path d="M14 11v6" /></svg>
+              </template>
+            </SeedButton>
           </SeedTooltip>
         </li>
       </ul>
@@ -73,8 +84,60 @@
         <SeedButton type="secondary" size="small" :disabled="offlineDownloading" @click="visible = false">关闭</SeedButton>
       </div>
     </template>
+  </SeedDialog>
 
-    <SeedDialog v-model="keyFormVisible" title="新增密钥" :width="'min(520px, 100%)'" :z-index="3300">
+  <!-- 内嵌形态（聚合「设置」弹窗页签等宿主）：无弹窗壳，仅渲染标题行 + 页签 + 密钥区 + 离线插槽 -->
+  <div v-else class="ai-settings__embedded">
+    <!-- 页签省略：聚合设置左侧「接入密钥 / 离线模型」导航已承担切换（tab prop 联动）；清除全部密钥移至「密钥列表」行尾 -->
+
+    <div v-show="!offlineSlotReady || activeTab === 'api-key'" class="ai-settings">
+      <SeedMessage type="info" class="ai-settings__tip">
+        密钥仅保存在本机浏览器，不会上传服务器；清理浏览器数据后需重新配置。
+      </SeedMessage>
+
+      <div class="ai-settings__list-head">
+        <span class="ai-settings__section-title">密钥列表</span>
+        <span class="ai-settings__head-flex" aria-hidden="true" />
+        <SeedTooltip v-if="hasSaved" content="清除全部密钥" placement="bottom" :z-index="3300">
+          <button type="button" class="ai-settings__clear" aria-label="清除全部密钥" @click="confirmVisible = true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M6 6v13a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6" /><path d="M4.5 6h11" /><path d="M18 4h4" /><path d="M18 8h4" /><path d="M18 12h4" /></svg>
+          </button>
+        </SeedTooltip>
+        <SeedButton type="secondary" variant="plain" size="small" @click="openKeyForm">新增密钥</SeedButton>
+      </div>
+
+      <ul v-if="items.length" class="ai-settings__key-list">
+        <li v-for="item in items" :key="item.id" :class="{ 'ai-settings__key-item--active': item.id === activeId }">
+          <div class="ai-settings__key-item">
+            <span class="ai-settings__key-name">{{ vendorName(item.vendorId) }} · {{ item.model }}</span>
+            <span class="ai-settings__key-meta">{{ maskedKey(item.apiKey) }}</span>
+            <em v-if="item.id === activeId" class="ai-settings__key-active">使用中</em>
+          </div>
+          <SeedTooltip content="编辑密钥" placement="bottom" :z-index="3300">
+            <SeedButton type="secondary" category="circle" size="small" aria-label="编辑密钥" @click="openEditForm(item)">
+              <template #icon>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+              </template>
+            </SeedButton>
+          </SeedTooltip>
+          <SeedTooltip content="删除密钥" placement="bottom" :z-index="3300">
+            <SeedButton type="secondary" category="circle" size="small" aria-label="删除密钥" @click="removeConfirmId = item.id">
+              <template #icon>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M10 11v6" /><path d="M14 11v6" /></svg>
+              </template>
+            </SeedButton>
+          </SeedTooltip>
+        </li>
+      </ul>
+      <div v-else class="ai-settings__empty">尚未保存密钥，点击「新增密钥」添加。</div>
+    </div>
+
+    <div v-if="offlineSlotReady" v-show="activeTab === 'offline'" class="ai-settings__offline">
+      <slot name="offline" />
+    </div>
+  </div>
+
+  <SeedDialog v-model="keyFormVisible" :title="editingKeyId ? '编辑密钥' : '新增密钥'" :width="'min(520px, 100%)'" :z-index="3300">
       <div class="ai-settings">
         <SeedMessage type="info" class="ai-settings__tip">
           密钥仅保存在本机浏览器，不会上传服务器；清理浏览器数据后需重新配置。
@@ -167,7 +230,6 @@
       :z-index="3300"
       @confirm="doRemoveKey"
     />
-  </SeedDialog>
 </template>
 
 <script setup lang="ts">
@@ -188,9 +250,15 @@ const props = withDefaults(
     offlineDownloading?: boolean
     /** 强制启用离线页签（组件示例预览 / 演示用：无视运行端形态，仅当 #offline 插槽已注入时生效） */
     forceOffline?: boolean
+    /** 内嵌形态（聚合「设置」弹窗页签等宿主）：无弹窗壳，仅渲染标题行 + 页签 + 密钥区 + 离线插槽 */
+    embedded?: boolean
+    /** 宿主指定激活页签（聚合设置左侧「接入密钥 / 离线模型」导航联动；网页端请求 offline 时忽略） */
+    tab?: 'api-key' | 'offline'
   }>(),
   {
     offlineDownloading: false,
+    embedded: false,
+    tab: undefined,
     forceOffline: false,
   },
 )
@@ -204,16 +272,26 @@ const isDesktop = Boolean(window.desktop)
 const slots = useSlots()
 /** 双页签启用条件：桌面端运行时随 #offline 插槽启用；示例预览经 force-offline 无视运行端强制启用 */
 const offlineSlotReady = computed(() => (isDesktop || props.forceOffline) && Boolean(slots.offline))
-const activeTab = ref('api-key')
+const activeTab = ref<'api-key' | 'offline'>('api-key')
+/* 宿主页签联动（聚合设置左侧「接入密钥 / 离线模型」导航）：网页端请求 offline 时忽略（无离线能力） */
+watch(
+  () => props.tab,
+  (tab) => {
+    if (tab === 'offline' && !offlineSlotReady.value) return
+    if (tab === 'api-key' || tab === 'offline') activeTab.value = tab
+  },
+)
 const tabItems = computed(() => [
   { value: 'api-key', label: 'API Key' },
   ...(offlineSlotReady.value ? [{ value: 'offline', label: '本机离线模型' }] : []),
 ])
 
-const { items, activeId, add, remove, clearAll, maskedKey } = useLocalApiKey()
+const { items, activeId, add, update, remove, clearAll, maskedKey } = useLocalApiKey()
 const { notify } = useToast()
 
 const keyFormVisible = ref(false)
+/** 编辑态：正在编辑的密钥 id（空 = 新增） */
+const editingKeyId = ref('')
 const vendorId = ref('deepseek')
 const baseUrl = ref('')
 const model = ref('')
@@ -271,6 +349,7 @@ function resetKeyForm() {
   }
   testState.value = 'idle'
   testMessage.value = ''
+  editingKeyId.value = ''
   const vendor = findVendor('deepseek')
   vendorId.value = 'deepseek'
   baseUrl.value = vendor?.baseUrl || ''
@@ -280,6 +359,17 @@ function resetKeyForm() {
 
 function openKeyForm() {
   resetKeyForm()
+  keyFormVisible.value = true
+}
+
+/** 编辑密钥：表单回填该条配置，保存走 update（保留 id 与激活状态） */
+function openEditForm(item: { id: string; vendorId: string; baseUrl: string; model: string; apiKey: string }) {
+  resetKeyForm()
+  editingKeyId.value = item.id
+  vendorId.value = item.vendorId
+  baseUrl.value = item.baseUrl
+  model.value = item.model
+  apiKey.value = item.apiKey
   keyFormVisible.value = true
 }
 
@@ -364,14 +454,20 @@ async function handleSave() {
   }
   saving.value = true
   try {
-    add({
+    const payload = {
       vendorId: vendorId.value,
       baseUrl: baseUrl.value.trim(),
       model: model.value.trim(),
       apiKey: key.trim(),
-    })
-    setActiveOfflineModel('')
-    notify('密钥已新增并启用')
+    }
+    if (editingKeyId.value) {
+      update(editingKeyId.value, payload)
+      notify('密钥已更新')
+    } else {
+      add(payload)
+      setActiveOfflineModel('')
+      notify('密钥已新增并启用')
+    }
     keyFormVisible.value = false
   } catch (error) {
     notify(error instanceof Error ? error.message : '保存失败')
@@ -387,6 +483,19 @@ function handleClear() {
 </script>
 
 <style lang="scss" scoped>
+/* 内嵌形态（聚合设置页签）：纵向铺排，与弹窗体同距 */
+.ai-settings__embedded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-16);
+}
+
+.ai-settings__embedded-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+}
+
 .ai-settings__title {
   margin: 0;
   color: var(--title);
@@ -507,21 +616,10 @@ function handleClear() {
   line-height: 18px;
 }
 
-.ai-settings__key-remove {
+.ai-settings__key-remove,
+.ai-settings__key-edit {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size-24);
-  height: var(--size-24);
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--secondary-text);
-  cursor: pointer;
-
-  &:hover {
-    color: var(--error);
-  }
+  flex-shrink: 0;
 }
 
 .ai-settings__empty {
