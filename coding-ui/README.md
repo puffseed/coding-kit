@@ -240,9 +240,9 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
-| `PromptBar` | 问答输入框。多行输入 + 模型徽章（下拉列出密钥/离线模型供选择，向上弹出；网页端 / 客户端均含模式切换开关与模型管理入口）+ 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
+| `PromptBar` | 问答输入框。多行输入 + 模型徽章（下拉列出当前模式可用模型，向上弹出；**模式切换开关仅客户端显示**——网页端仅密钥模型）+ `#style-entry` 插槽（业务自绘回复风格入口）+ 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
-| `ModelManager` | 模型管理弹窗。密钥列表（使用中标记 + 编辑 / 删除，二次确认）/ 新增密钥（服务商推荐徽标 / base_url / model / api_key + 连接测试）/ 清除全部；`v-model` 显隐；宿主经 `#offline` 插槽注入本机离线面板成 API Key + 离线双页签（桌面端 / 网页端均生效，`offline-downloading` 传入下载态拦截关闭）；接入教程经 `open-guide` 事件由宿主承接；嵌套子弹层 z-index 3300 / 3400 |
+| `ModelManager` | 模型管理弹窗。密钥列表（使用中标记 + 编辑 / 删除，二次确认）/ 新增密钥（服务商推荐徽标 / base_url / model / api_key + 连接测试）/ 清除全部；`v-model` 显隐；宿主经 `#offline` 插槽注入本机离线面板成 API Key + 离线双页签（插槽注入即启用；网页端宿主注入引导内容——离线仅客户端可用，`offline-downloading` 传入下载态拦截关闭）；接入教程经 `open-guide` 事件由宿主承接；嵌套子弹层 z-index 3300 / 3400 |
 
 ---
 
