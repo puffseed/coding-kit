@@ -20,7 +20,6 @@ import { useLocalApiKey } from '~/composables/useLocalApiKey'
 import {
   OFFLINE_MODELS,
   getActiveOfflineModelId,
-  filterCachedOfflineModelIds,
   isLocalModelActive,
   readOfflineModelPath,
   setActiveOfflineModel,
@@ -98,26 +97,15 @@ const { items: keyItems, activeId: activeKeyId, select: selectKey } = useLocalAp
 const modelMenuItems = ref<Array<{ key: string; label: string }>>([])
 
 function availableOfflineIds() {
-  /* 桌面端按已登记的本机路径过滤；网页端模型存于浏览器缓存（按 URL 命中），全量列出 */
-  if (isDesktop) {
-    return OFFLINE_MODELS.filter((item) => readOfflineModelPath(item.id)).map((item) => item.id)
-  }
-  return OFFLINE_MODELS.map((item) => item.id)
+  /* 按已登记的本机路径过滤（离线模型仅客户端可用） */
+  return OFFLINE_MODELS.filter((item) => readOfflineModelPath(item.id)).map((item) => item.id)
 }
 
-/** 菜单刷新世代：网页端离线清单是异步缓存查询，快速连续切换（selectKey / setActiveOfflineModel 各触发一次事件）
- *  时旧查询会晚于新状态返回——不加世代守卫会把「密钥清单」覆盖回「本机离线清单」 */
-let menuRefreshToken = 0
-
-async function refreshModelMenu() {
-  const token = ++menuRefreshToken
-  /* 列表按当前模式过滤：离线模式只列已下载可用的本机离线模型（桌面端按本机路径、网页端按浏览器缓存），
-     密钥模式只列密钥模型（模式切换经输入条旁开关） */
+function refreshModelMenu() {
+  /* 列表按当前模式过滤：离线模式只列已登记路径的本机离线模型，密钥模式只列密钥模型（模式切换经输入条旁开关） */
   if (isLocalModelActive()) {
     const activeOfflineId = getActiveOfflineModelId()
-    const ids = isDesktop ? availableOfflineIds() : await filterCachedOfflineModelIds(availableOfflineIds())
-    if (token !== menuRefreshToken) return
-    modelMenuItems.value = ids.map((id) => ({
+    modelMenuItems.value = availableOfflineIds().map((id) => ({
       key: `offline:${id}`,
       label: `本机离线 · ${id}${id === activeOfflineId ? '（当前）' : ''}`,
     }))
@@ -200,35 +188,25 @@ function onSendClick() {
 }
 
 /* ===== 生效模型探测（徽章展示；同步计算，切换模式即时更新） ===== */
-const localModelActive = ref(isLocalModelActive())
+const localModelActive = ref(isDesktop && isLocalModelActive())
 /* 生效离线模型 ID：响应式镜像（localStorage 非响应式，直接读会导致徽章切换后不刷新）；桌面端与网页端同源 */
 const activeOfflineId = ref(getActiveOfflineModelId())
 
 function syncActiveState() {
-  localModelActive.value = isLocalModelActive()
+  localModelActive.value = isDesktop && isLocalModelActive()
   activeOfflineId.value = getActiveOfflineModelId()
 }
 const showWebSearchButton = computed(() => props.showWebSearch)
 const offlineSwitch = computed({
   get: () => localModelActive.value,
-  set: async (enabled: boolean) => {
+  set: (enabled: boolean) => {
     if (enabled) {
       const ids = availableOfflineIds()
       if (!ids.length) {
         emit('manage-key')
         return
       }
-      /* 网页端：模型存于浏览器缓存，仅已下载的可启用（无缓存模型时引导至模型管理离线页） */
-      if (isDesktop) {
-        setActiveOfflineModel(ids[0])
-      } else {
-        const cachedIds = await filterCachedOfflineModelIds(ids)
-        if (!cachedIds.length) {
-          emit('manage-key')
-          return
-        }
-        setActiveOfflineModel(cachedIds[0])
-      }
+      setActiveOfflineModel(ids[0])
     } else {
       if (!keyItems.value.length) {
         emit('manage-key')
@@ -331,7 +309,8 @@ function toggleWebSearch() {
         </button>
       </SeedDropdown>
 
-      <div class="ai-prompt-bar__mode">
+      <!-- 模式开关：离线模型仅客户端可用，网页端仅密钥模型，隐藏切换 -->
+      <div v-if="isDesktop" class="ai-prompt-bar__mode">
         <SeedTooltip
           :content="localModelActive ? '当前离线模型，点击切换密钥模型' : '当前密钥模型，点击切换离线模型'"
           placement="top"
