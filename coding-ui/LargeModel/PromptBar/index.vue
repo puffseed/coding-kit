@@ -15,6 +15,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Button from '../../Basics/Button/index.vue'
+import Slider from '../../Forms/Slider/index.vue'
 import Switch from '../../Forms/Switch/index.vue'
 import Dropdown from '../../Navigations/Dropdown/index.vue'
 import Tooltip from '../../Notices/Tooltip/index.vue'
@@ -24,7 +25,10 @@ import {
   getActiveOfflineModelId,
   isLocalModelActive,
   readOfflineModelPath,
+  readOfflineModelParams,
+  writeOfflineModelParams,
   setActiveOfflineModel,
+  type OfflineModelParams,
 } from '~/config/offlineModels'
 import { findVendor } from '~/config/vendors'
 import { AI_ACTIVE_CHANGED_EVENT } from '~/utils/aiProviders'
@@ -253,16 +257,72 @@ function onAiActiveChanged() {
   refreshModelMenu()
 }
 
+/* ===== 模型参数面板（桌面端离线推理：思考强度 / 上下文窗口 / 上下文用量） ===== */
+const paramsOpen = ref(false)
+const paramsWrapRef = ref<HTMLElement | null>(null)
+const params = ref<OfflineModelParams>(readOfflineModelParams())
+const TEMP_LEVELS = [0.3, 0.7, 1.0]
+const CTX_LEVELS = [4096, 8192, 16384, 307200]
+const tempIndex = computed({
+  get: () => Math.max(0, TEMP_LEVELS.indexOf(params.value.temperature)),
+  set: (next: number) => {
+    params.value = { ...params.value, temperature: TEMP_LEVELS[next] ?? 0.7 }
+    writeOfflineModelParams(params.value)
+  },
+})
+const ctxIndex = computed({
+  get: () => Math.max(0, CTX_LEVELS.indexOf(params.value.contextSize)),
+  set: (next: number) => {
+    params.value = { ...params.value, contextSize: CTX_LEVELS[next] ?? 16384 }
+    writeOfflineModelParams(params.value)
+  },
+})
+
+/* ===== 上下文用量统计（主进程生成中 / 结束时上报：已用 token / 上下文窗口） ===== */
+const usage = ref<LocalModelUsage | null>(null)
+const usagePercent = computed(() => {
+  if (!usage.value || !usage.value.contextSize) return '0.00'
+  return ((usage.value.usedTokens / usage.value.contextSize) * 100).toFixed(2)
+})
+/** 用量条数值（0–100；SeedProgressBar 填充占比） */
+const usagePercentNum = computed(() => Number(usagePercent.value) || 0)
+/** 填充段四色（绿 → 橙 → 紫 → 青）：随填充宽度整体着色 */
+const USAGE_BAR_COLOR =
+  'linear-gradient(90deg, var(--usage-seg-green) 0 25%, var(--usage-seg-orange) 25% 50%, var(--usage-seg-purple) 50% 75%, var(--usage-seg-cyan) 75% 100%)'
+/** token 数展示：≥1K 以 K 计（对齐 300.0K 形态） */
+function formatTokens(raw: number): string {
+  if (raw >= 1024) return `${(raw / 1024).toFixed(1)}K`
+  return String(raw)
+}
+
+function onLocalModelUsage(payload: LocalModelUsage) {
+  usage.value = payload
+}
+
+function toggleParamsPanel() {
+  paramsOpen.value = !paramsOpen.value
+}
+
+/** 点击面板外关闭 */
+function onDocPointerDown(event: MouseEvent) {
+  if (paramsOpen.value && paramsWrapRef.value && !paramsWrapRef.value.contains(event.target as Node)) {
+    paramsOpen.value = false
+  }
+}
+
 onMounted(() => {
   refreshModelMenu()
   if (typeof window !== 'undefined') {
     window.addEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
+    window.desktop?.onLocalModelUsage?.(onLocalModelUsage)
+    document.addEventListener('mousedown', onDocPointerDown)
   }
 })
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener(AI_ACTIVE_CHANGED_EVENT, onAiActiveChanged)
+    document.removeEventListener('mousedown', onDocPointerDown)
   }
 })
 
@@ -309,7 +369,7 @@ function toggleWebSearch() {
       <!-- 左侧：生效模型徽章（桌面端展开当前模式的模型列表：密钥 / 离线；网页端点击直达模型管理） -->
       <SeedDropdown
         trigger="click"
-        placement="bottom-start"
+        placement="top-start"
         :disabled="!isDesktop"
         :items="modelMenuItems"
         aria-label="模型接入方式"
@@ -335,6 +395,58 @@ function toggleWebSearch() {
           <SeedSwitch v-model="offlineSwitch" size="small" aria-label="切换密钥模型与离线模型" />
         </SeedTooltip>
         <span class="ai-prompt-bar__mode-label">{{ localModelActive ? '离线' : '密钥' }}</span>
+      </div>
+
+      <!-- 模型参数（桌面端：思考强度 / 上下文窗口，仅作用于本机离线推理） -->
+      <div v-if="isDesktop" ref="paramsWrapRef" class="ai-prompt-bar__params-wrap">
+        <SeedTooltip content="模型参数" placement="top">
+          <SeedButton
+            :type="paramsOpen ? 'primary' : 'secondary'"
+            :variant="paramsOpen ? 'plain' : 'basic'"
+            category="circle"
+            size="small"
+            aria-label="模型参数"
+            @click="toggleParamsPanel"
+          >
+            <template #icon>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none" />
+                <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
+              </svg>
+            </template>
+          </SeedButton>
+        </SeedTooltip>
+        <div v-if="paramsOpen" class="ai-prompt-bar__params-panel" @click.stop>
+          <div class="ai-prompt-bar__params-row">
+            <span class="ai-prompt-bar__params-label">思考强度</span>
+            <SeedSlider v-model="tempIndex" :min="0" :max="2" :step="1" :show-value="false" aria-label="思考强度" />
+            <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
+              <span>Low</span><span>High</span><span>Max</span>
+            </div>
+          </div>
+          <div class="ai-prompt-bar__params-row">
+            <span class="ai-prompt-bar__params-label">上下文</span>
+            <SeedSlider v-model="ctxIndex" :min="0" :max="3" :step="1" :show-value="false" aria-label="上下文窗口" />
+            <div class="ai-prompt-bar__params-ticks" aria-hidden="true">
+              <span>4K</span><span>8K</span><span>16K</span><span>300K</span>
+            </div>
+          </div>
+          <div class="ai-prompt-bar__params-row">
+            <span class="ai-prompt-bar__params-label">上下文用量</span>
+            <div class="ai-prompt-bar__usage">
+              <span class="ai-prompt-bar__usage-percent">{{ usagePercent }}%</span>
+              <span class="ai-prompt-bar__usage-detail">已使用 {{ formatTokens(usage?.usedTokens ?? 0) }}/ {{ formatTokens(usage?.contextSize ?? params.contextSize) }}</span>
+            </div>
+            <SeedProgressBar
+              class="ai-prompt-bar__usage-bar"
+              :model-value="usagePercentNum"
+              :color="USAGE_BAR_COLOR"
+              :show-text="false"
+              :stroke-width="8"
+              aria-label="上下文用量"
+            />
+          </div>
+        </div>
       </div>
 
       <span class="ai-prompt-bar__flex" aria-hidden="true" />

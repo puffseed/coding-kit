@@ -95,6 +95,81 @@
   white-space: nowrap;
 }
 
+/* 模型参数入口 + 弹层面板（桌面端离线推理参数；入口为 Button 圆形组件，无额外按钮样式） */
+.ai-prompt-bar__params-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ai-prompt-bar__params-panel {
+  position: absolute;
+  bottom: calc(100% + var(--size-8));
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12);
+  width: 260px;
+  padding: var(--size-12) var(--size-14);
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.ai-prompt-bar__params-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+}
+
+.ai-prompt-bar__params-label {
+  color: var(--main-text);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-weight: 600;
+}
+
+.ai-prompt-bar__params-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--secondary-text);
+  font-size: var(--fs-11, 11px);
+  line-height: var(--lh-18, 18px);
+}
+
+/* 上下文用量块：标题下「大字百分比 + 已用/总量」同行，下方四色渐变用量条 */
+.ai-prompt-bar__usage {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-8);
+}
+
+.ai-prompt-bar__usage-percent {
+  color: var(--main-text);
+  font-size: var(--fs-18, 18px);
+  font-weight: 700;
+  line-height: var(--lh-24, 24px);
+}
+
+.ai-prompt-bar__usage-detail {
+  color: var(--secondary-text);
+  font-size: var(--fs-11, 11px);
+  line-height: var(--lh-18, 18px);
+}
+
+/* 用量条：填充段随宽度整体着色（绿 → 橙 → 紫 → 青），轨道继承 ProgressBar 缺省 */
+.ai-prompt-bar__usage-bar {
+  /* 四段分段色（无对应主题 Token，深浅主题下均取固定高饱和档） */
+  --usage-seg-green: #30d158;
+  --usage-seg-orange: #ff9500;
+  --usage-seg-purple: #8b5cf6;
+  --usage-seg-cyan: #32ade6;
+
+  width: 100%;
+}
+
 .ai-prompt-bar__file {
   display: none;
 }
