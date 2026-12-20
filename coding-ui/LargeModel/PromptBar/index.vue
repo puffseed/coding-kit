@@ -9,7 +9,7 @@
   - 图片附件：仅登记 File 由业务上传（组件不持有云存储逻辑）；Enter 发送 / Shift+Enter 换行
   - 接入SKILL：v-model:skill 开关；开启时图标主色高亮，由业务决定是否携带技能上下文；
     回显卡片经 #skill-card 插槽由业务自绘（对齐 #attach-card）
-  - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮，由业务决定是否带检索上下文；桌面端启用本机离线模型时自动隐藏并清零开关
+  - 联网搜索：v-model:webSearch 开关；开启时图标主色高亮；离线模式下检索经已配置的 API Key 服务商完成（正文仍由本机模型生成）
   - 悬停提示统一 Tooltip（禁原生 title）
 -->
 <script setup lang="ts">
@@ -200,7 +200,14 @@ function onSendClick() {
 
 /* ===== 生效模型探测（徽章展示；同步计算，切换模式即时更新） ===== */
 const localModelActive = ref(isDesktop && isLocalModelActive())
-const showWebSearchButton = computed(() => props.showWebSearch && !localModelActive.value)
+/* 生效离线模型 ID：响应式镜像（localStorage 非响应式，直接读会导致徽章切换后不刷新） */
+const activeOfflineId = ref(isDesktop ? getActiveOfflineModelId() : '')
+
+function syncActiveState() {
+  localModelActive.value = isDesktop && isLocalModelActive()
+  activeOfflineId.value = isDesktop ? getActiveOfflineModelId() : ''
+}
+const showWebSearchButton = computed(() => props.showWebSearch)
 const offlineSwitch = computed({
   get: () => localModelActive.value,
   set: (enabled: boolean) => {
@@ -220,7 +227,7 @@ const offlineSwitch = computed({
       setActiveOfflineModel('')
     }
     /* 同步更新模式态：徽章 / 标签 / 列表随切换即时刷新，不等待异步探测 */
-    localModelActive.value = isDesktop && isLocalModelActive()
+    syncActiveState()
     window.dispatchEvent(new CustomEvent(AI_ACTIVE_CHANGED_EVENT))
   },
 })
@@ -234,21 +241,15 @@ function shortModelName(raw: string): string {
 /** 徽章文案：由当前模式 + 本机数据源同步推导（离线=激活离线模型名；密钥=激活密钥的模型名） */
 const modelBadge = computed(() => {
   if (isDesktop && localModelActive.value) {
-    const id = getActiveOfflineModelId()
-    return id ? shortModelName(id) : '未接入模型'
+    return activeOfflineId.value ? shortModelName(activeOfflineId.value) : '未接入模型'
   }
   const item = keyItems.value.find((i) => i.id === activeKeyId.value)
   return item ? shortModelName(item.model) : '未接入模型'
 })
 const aiReady = computed(() => modelBadge.value !== '未接入模型')
 
-/* 离线模式依赖本地推理，联网搜索不可用：切入离线时自动关闭开关 */
-watch(localModelActive, (offline) => {
-  if (offline && props.webSearch) emit('update:webSearch', false)
-})
-
 function onAiActiveChanged() {
-  localModelActive.value = isDesktop && isLocalModelActive()
+  syncActiveState()
   refreshModelMenu()
 }
 
@@ -286,9 +287,9 @@ function toggleSkill() {
   emit('update:skill', !props.skill)
 }
 
-/** 切换联网搜索 */
+/** 切换联网搜索（离线模式下检索经已配置的 API Key 服务商完成，正文仍由本机模型生成） */
 function toggleWebSearch() {
-  if (props.loading || localModelActive.value) return
+  if (props.loading) return
   emit('update:webSearch', !props.webSearch)
 }
 </script>
