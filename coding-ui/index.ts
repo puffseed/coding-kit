@@ -86,6 +86,7 @@ import SeedPdfPre from './FilePreview/PDFPre/index.vue'
 import SeedPicture from './Others/Picture/index.vue'
 import SeedProgressBar from './Datas/ProgressBar/index.vue'
 import SeedPromptBar from './LargeModel/PromptBar/index.vue'
+import SeedModelManager from './LargeModel/ModelManager/index.vue'
 import SeedQrOverlay from './Others/QrOverlay/index.vue'
 import SeedRadio from './Forms/Radio/index.vue'
 import SeedRate from './Forms/Rate/index.vue'
@@ -191,6 +192,7 @@ const components = {
   SeedPicture,
   SeedProgressBar,
   SeedPromptBar,
+  SeedModelManager,
   SeedQrOverlay,
   SeedRadio,
   SeedRate,
@@ -323,6 +325,7 @@ export { default as SeedPdfPre } from './FilePreview/PDFPre/index.vue'
 export { default as SeedPicture } from './Others/Picture/index.vue'
 export { default as SeedProgressBar } from './Datas/ProgressBar/index.vue'
 export { default as SeedPromptBar } from './LargeModel/PromptBar/index.vue'
+export { default as SeedModelManager } from './LargeModel/ModelManager/index.vue'
 export { default as SeedQrOverlay } from './Others/QrOverlay/index.vue'
 export { default as SeedRadio } from './Forms/Radio/index.vue'
 export { default as SeedRate } from './Forms/Rate/index.vue'

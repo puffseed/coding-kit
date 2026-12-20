@@ -1,5 +1,5 @@
 <!--
-  业务说明：coding-ui · AI 提问输入条（WorkMate 创作空间 · im 对话框形态）
+  业务说明：coding-ui · 问答输入框（AI 提问输入条，WorkMate 创作空间 · im 对话框形态）
   - 大圆角容器：上方多行输入（自动增高），下方动作行——左侧生效模型徽章（桌面端展开当前模式对应的模型列表：
     密钥模式列密钥模型、离线模式列本机离线模型，模式经输入条旁开关切换；模型管理入口仅右上角设置；
     网页端点击徽章直达模型管理）、
@@ -366,11 +366,10 @@ function toggleWebSearch() {
       @keydown="onKeydown"
     />
     <div class="ai-prompt-bar__actions">
-      <!-- 左侧：生效模型徽章（桌面端展开当前模式的模型列表：密钥 / 离线；网页端点击直达模型管理） -->
+      <!-- 左侧：生效模型徽章（展开当前模式的模型列表：密钥 / 离线；网页端 / 客户端均可用，无可用模型时点击直达模型管理） -->
       <SeedDropdown
         trigger="click"
         placement="top-start"
-        :disabled="!isDesktop"
         :items="modelMenuItems"
         aria-label="模型接入方式"
         @command="handleModelCommand"
@@ -380,14 +379,14 @@ function toggleWebSearch() {
           class="ai-prompt-bar__model"
           :class="{ 'ai-prompt-bar__model--empty': !aiReady }"
           :aria-label="`当前生效模型 ${modelBadge}`"
-          @click="!isDesktop && emit('manage-key')"
+          @click="!modelMenuItems.length && emit('manage-key')"
         >
           <span class="ai-prompt-bar__model-text">{{ modelBadge }}</span>
           <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
       </SeedDropdown>
 
-      <div v-if="isDesktop" class="ai-prompt-bar__mode">
+      <div class="ai-prompt-bar__mode">
         <SeedTooltip
           :content="localModelActive ? '当前离线模型，点击切换密钥模型' : '当前密钥模型，点击切换离线模型'"
           placement="top"
@@ -397,8 +396,8 @@ function toggleWebSearch() {
         <span class="ai-prompt-bar__mode-label">{{ localModelActive ? '离线' : '密钥' }}</span>
       </div>
 
-      <!-- 模型参数（桌面端：思考强度 / 上下文窗口，仅作用于本机离线推理） -->
-      <div v-if="isDesktop" ref="paramsWrapRef" class="ai-prompt-bar__params-wrap">
+      <!-- 模型参数（思考强度 / 上下文窗口 / 上下文用量；网页端 / 客户端均展示，离线切换在网页端引导至模型管理） -->
+      <div ref="paramsWrapRef" class="ai-prompt-bar__params-wrap">
         <SeedTooltip content="模型参数" placement="top">
           <SeedButton
             :type="paramsOpen ? 'primary' : 'secondary'"
