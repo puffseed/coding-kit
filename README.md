@@ -217,7 +217,9 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
 **第 2 步 · 网页触发**
 
-打开 CNB 仓库 →「云原生构建」页（https://cnb.cool/puffseed/coding-kit/-/cloud/build ）→ 找到 **publish-npm-manual** pipeline → 点击 **运行**。
+打开 CNB 仓库 → 顶部「代码」→「分支」→ 点开 **main** 分支详情页 → 右侧自定义按钮 **「发布 npm 制品」**（分组「制品发布」）→ 点击运行。
+
+> 按钮定义在 `.cnb/web_trigger.yml`（仅在 `main` 分支详情页显示）；触发的事件流水线 `web_trigger_publish` 配置在 `.cnb.yml`（分支模式 `"**"` 下）。
 
 流水线行为：`tencentcom/npm` 插件把当前分支 `package.json` 版本发布到 `https://npm.cnb.cool/puffseed/coding-kit/-/packages/`，凭据经密钥仓库 `npm-publish.yml` 注入（`$NPM_TOKEN` / `$NPM_TOKEN_USER_NAME`），`fail_on_version_conflict: true` 防重复版本。
 

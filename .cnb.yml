@@ -71,18 +71,19 @@ tag_push:
       - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
 
 # 4、网页手动触发发布 npm 制品（免打 tag · 免本地令牌）
-# 入口：CNB 仓库「云原生构建」页 → 选择本 pipeline → 运行（凭据同 tag 发布：密钥仓库 npm-publish.yml 注入）
-web_trigger:
-  - name: publish-npm-manual
-    stages:
-      - name: 发布当前 package.json 版本到 CNB npm 制品库
-        image: tencentcom/npm
-        settings:
-          username: $NPM_TOKEN_USER_NAME
-          token: $NPM_TOKEN
-          email: $CNB_COMMITTER_EMAIL
-          registry: https://npm.cnb.cool/puffseed/coding-kit/-/packages/
-          folder: ./
-          fail_on_version_conflict: true
-    imports:
-      - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
+# 入口：CNB 仓库「代码 → 分支 → main 分支详情页」的自定义按钮「发布 npm 制品」（按钮定义见 .cnb/web_trigger.yml）
+"**":
+  web_trigger_publish:
+    - name: 手动发布制品
+      stages:
+        - name: 发布当前 package.json 版本到 CNB npm 制品库
+          image: tencentcom/npm
+          settings:
+            username: $NPM_TOKEN_USER_NAME
+            token: $NPM_TOKEN
+            email: $CNB_COMMITTER_EMAIL
+            registry: https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+            folder: ./
+            fail_on_version_conflict: true
+      imports:
+        - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"

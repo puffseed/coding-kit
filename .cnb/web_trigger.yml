@@ -1,0 +1,10 @@
+# 业务说明：网页自定义按钮（代码 → 分支 → 分支详情页展示）
+# - 「发布 npm 制品」按钮触发 main 分支的 web_trigger_publish 流水线（.cnb.yml 已配置）
+#   发布当前 package.json 版本到 CNB npm 制品库；凭据经密钥仓库 npm-publish.yml 注入，本地零令牌
+branch:
+  - reg: ^main$
+    buttons:
+      - name: 发布 npm 制品
+        description: 发布当前 package.json 版本到 CNB npm 制品库（puffseed/coding-kit）
+        event: web_trigger_publish
+        groupName: 制品发布
