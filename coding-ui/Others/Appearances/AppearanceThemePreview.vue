@@ -125,7 +125,7 @@ defineOptions({ name: 'SeedAppearanceThemePreview' })
 
 defineProps<{
   /** 预览的外观模式 */
-  theme: AppearanceMode
+  theme: AppearanceMode | 'pending'
 }>()
 </script>
 

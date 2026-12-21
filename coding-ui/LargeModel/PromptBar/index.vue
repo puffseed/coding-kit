@@ -25,7 +25,7 @@ import {
   setActiveOfflineModel,
 } from '~/config/offlineModels'
 import { findVendor } from '~/config/vendors'
-import { AI_ACTIVE_CHANGED_EVENT } from '~/utils/aiProviders'
+import { AI_ACTIVE_CHANGED_EVENT } from '~/config/pendingSignals'
 
 defineOptions({ name: 'SeedPromptBar' })
 
