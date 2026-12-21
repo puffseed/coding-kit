@@ -1,0 +1,212 @@
+/* ===== UsedFun 常用功能图标（六合一）：统一钮体 + 按业务类型的交互配色 ===== */
+.senro-usedfun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--main-text);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+
+  /* Tooltip 触发容器撑满按钮并居中 */
+  :deep(.senro-tooltip__wrapper) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  svg {
+    display: block;
+    width: var(--size-16);
+    height: var(--size-16);
+  }
+
+  /* 缺省交互色（filter / close / copy / refresh）：主色 */
+  &:hover:not(:disabled) {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* type=help：警告色 */
+  &--help:hover:not(:disabled) {
+    color: var(--warning);
+    border-color: var(--warning);
+  }
+
+  &--help:focus-visible {
+    outline-color: var(--warning);
+  }
+
+  /* type=delete：错误色 */
+  &--delete:hover:not(:disabled) {
+    color: var(--error);
+    border-color: var(--error);
+  }
+
+  &--delete:focus-visible {
+    outline-color: var(--error);
+  }
+
+  /* type=copy：成功态（对勾） */
+  &--copied {
+    color: var(--success);
+    border-color: var(--success);
+  }
+
+  /* type=copy：指示器模式——纯展示，不参与交互 */
+  &--indicator {
+    border: none;
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+/* type=copy / refresh / delete 图形 */
+.senro-usedfun__svg {
+  display: block;
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+/* small 档：24×24 */
+.senro-usedfun--small {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  svg,
+  .senro-usedfun__svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
+}
+
+/* ===== type=filter：触发钮（复用统一钮体口径）+ 玻璃下拉 ===== */
+.senro-usedfun__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-30);
+  height: var(--size-30);
+  padding: 0;
+  border: var(--border-1) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--main-text);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+
+  &:hover:not(:disabled) {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  &--active {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  svg {
+    display: block;
+    width: var(--size-16);
+    height: var(--size-16);
+  }
+}
+
+.senro-usedfun--small .senro-usedfun__btn {
+  width: var(--size-24);
+  height: var(--size-24);
+
+  svg {
+    width: var(--size-14);
+    height: var(--size-14);
+  }
+}
+
+.senro-usedfun__menu {
+  /* 定位（fixed / top / left / transform / z-index）由 JS 内联写入——
+     Teleport 至 body 后脱离玻璃卡片等层叠上下文，不再被表格卡片遮挡；
+     右缘对齐触发钮（惯常位于工具栏 / 标题行右侧），窄屏由 JS 钳制进视口 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  min-width: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--size-6) var(--size-4);
+  border: var(--border-1) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+}
+
+.senro-usedfun__item {
+  display: block;
+  width: 100%;
+  padding: var(--size-8) var(--size-10);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--main-text);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+
+  &:hover {
+    background: var(--fill);
+    color: var(--title);
+  }
+
+  &--active {
+    color: var(--primary);
+    background: var(--fill);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: var(--border-1);
+  }
+}
+
+.senro-usedfun__empty {
+  margin: 0;
+  padding: var(--size-6) var(--size-10);
+  color: var(--secondary-text);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+}

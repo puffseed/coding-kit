@@ -1,0 +1,39 @@
+# coding-kit 文档预览客户端打包配置（electron-builder）
+# - 产物：Windows NSIS 安装包（可下载安装到本地，离线对照组件与规范开发）
+# - 携带：apps/dist（预览中心静态产物，构建期已打包全部文档与组件示例）+ electron 主/预加载
+appId: cool.puffseed.coding-kit
+productName: PuffseedDocs
+directories:
+  output: release
+files:
+  - apps/dist/**
+  - electron/**
+  - package.json
+electronLanguages:
+  - zh-CN
+  - en-US
+asar: true
+npmRebuild: false
+compression: normal
+publish: null
+electronDownload:
+  cache: .cache/electron
+  mirror: https://npmmirror.com/mirrors/electron/
+win:
+  icon: electron/assets/icon.ico
+  target:
+    - nsis
+    - zip
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 普菲森德·文档
+  installerIcon: electron/assets/icon.ico
+  uninstallerIcon: electron/assets/icon.ico
+  installerLanguages:
+    - zh_CN
+  language: 2052
+  artifactName: ${productName}-${version}-${os}-${arch}-Setup.${ext}

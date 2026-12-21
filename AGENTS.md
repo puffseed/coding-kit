@@ -101,7 +101,7 @@
 - **云函数部署**：改动后提示「确认提交"xx"云函数更新部署吗？」；用户「确认」→ CLI 推送；未确认 → 挂账并**在每一次任务收尾（含不改云函数的任务）原样重复提示，直至用户答复「确认」，不得只提示一次**  
 - **API Key**：先定 A（CloudBase）或 B（纯端侧浏览器持久化，不清缓存一直保留）；禁止同产品线混用  
 - **Token**：Theme → Appearance → System → Reset → Animation → 业务；禁止业务重复定义核心 Token；改值先改 `VariableRegistry.md` 再 `npm run sync:vars`
-- **2+1 资产镜像同步**：改动本仓 `AGENTS.md` / `coding-rules/` / `coding-ui/` 任一路径，同回合收尾前必须镜像到 `F:/普菲森德顶级组织/senro/coding-kit` 同名路径（增删改全覆盖，`diff -rq` 核对一致）；仅 `src/` 业务代码变更无需同步。详见 `.cursor/rules/sync-coding-kit.mdc`
+- **2+1 资产分发（npm 制品化）**：本仓即 `@senro/coding-kit` 制品源仓——改动 `AGENTS.md` / `coding-rules/` / `coding-ui/` 一律在源仓内完成，评审合入后打 tag（`v0.x.y`）由流水线发布 npm 制品，各业务仓 `npm up` 升级（过渡期镜像双轨，业务仓迁移完成后镜像规则退役）。详见 `coding-kit-npm制品化-需求文档.md`
 
 细节仍以按需打开的规范文件为准。
 
@@ -114,7 +114,7 @@
 - [ ] CodeConduct 已遵守（若改了代码）
 - [ ] 门禁 / 分层 / 接口文档 / `vue-tsc`（若改了业务代码）
 - [ ] UI 任务：Token 档位合法；coding-ui 未写死业务；变量改动已同步（`sync:vars`）且登记表一致
-- [ ] `coding-rules` / `coding-ui` / `AGENTS.md` 变更已镜像到 `F:/普菲森德顶级组织/senro/coding-kit` 并 `diff -rq` 核对一致（仅 `src/` 变更免同步）
+- [ ] `coding-rules` / `coding-ui` / `AGENTS.md` 变更仅在源仓完成；如已发版：版本号与变更语义一致（fix→patch / feature→minor / breaking→major）（过渡期镜像双轨另行核对）
 - [ ] 本仓专项（存储 / 权限）若相关已同步
 - [ ] CloudBase 任务已载 `cloudbase/` 插槽（编码规范 + 资源点节省；改云函数含部署确认规则）；接入步骤以官方 skill 为准
 - [ ] 云函数有改动：已提示确认部署；若已确认则已 CLI 推送并验证；未确认则已挂账且本轮收尾已重复提示（每轮持续，直至确认）

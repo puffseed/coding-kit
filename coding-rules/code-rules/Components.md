@@ -27,7 +27,7 @@
 3. **条件提示传空串**：Tooltip `content` 为空串或 `disabled` 时**不弹泡**（`hasContent` 守卫），条件提示直接 `:content="cond ? '提示文案' : ''"`，无需 `v-if` 分支复制按钮。
 4. **弹窗内使用**：Tooltip 浮层默认 `zIndex: 1500`，低于弹窗遮罩（3100）——在弹窗内使用必须传 `:z-index="3200"`（低于 ConfirmBox 3300），否则气泡被遮罩遮挡。
 5. **截断文本提示**：表格单元格 / 标题栏等做了单行省略（ellipsis）的文本，用 Tooltip 包裹展示完整内容；Tooltip 包裹层经 class 透传转块级（如 `display: block`）以保持内部省略号截断宽度。
-6. **内置 Tooltip 的组件无需重复包裹**：`HelpIcon` / `RefreshIcon` / `FilterIcon` / `LayoutSwitch` / `SkillItem` 等组件内部已集成 Tooltip，业务直接传提示文案 prop 即可。
+6. **内置 Tooltip 的组件无需重复包裹**：`UsedFun` / `LayoutSwitch` / `SkillItem` 等组件内部已集成 Tooltip，业务直接传提示文案 prop 即可。
 
 ```vue
 <!-- 标准：条件提示 + 禁用按钮解释 -->
@@ -52,12 +52,9 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic / pearl / plain；可选 `pulse` 外圈闪动；语义色 primary/secondary/danger 等 |
-| `FilterIcon` | 列表筛选（漏斗 + 下拉单选） | 尺寸两档 default 30×30 / small 24×24；空串 = 全部；与搜索关键词叠加过滤 |
+| `UsedFun` | 常用功能图标六合一（业务类型内置于组件）：`type=filter\|close\|copy\|help\|refresh\|delete`，各类型支持对应业务逻辑——filter 漏斗+下拉单选（`v-model`，空串 = 全部）、copy 库内 clipboard（可选 `notify` 抛 Toast、`indicator` 指示器模式）、close/help/refresh/delete 派发 `click`；尺寸两档 default 30×30 / small 24×24；交互配色按类型（主色 / help 警告色 / delete 错误色） |
 | `SectionTitle/` | 章节标题目录（`type` classic/ears/underline/exquisite · `level` 1/2/3 · `align`） | 经典族在 `index.vue`；精美套件拆 `Exquisite.vue`（后续套件同目录扩展）；字号 20/16/14 |
-| `CopyIcon` | 一键复制场景 | 尺寸两档 default 30×30 / small 24×24；库内 clipboard；可选 `notify` 抛 Toast |
-| `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件 | 尺寸两档 default 30×30 / small 24×24；必须传 `label`（无障碍）；`CloseIcon` 默认不弹悬停气泡（关闭叉号语义自明，label 仅作 aria-label），个别场景确需气泡可显式传 `tooltip` 并配 `tooltip-z-index` 高于所在遮罩层级 |
-| `HelpIcon` | 字段 / 标题旁的帮助提示 | 尺寸两档 default 30×30 / small 24×24；内置 Tooltip，传文案即可 |
-| `RefreshIcon` | 列表 / 数据刷新入口 | 尺寸两档 default 30×30 / small 24×24；内置 Tooltip；`disabled` 联动加载态 |
+| `Logo` | 品牌标识（徽标 + 文字） | `mode=basic`（默认）/ `fancy`（悬停徽标旋转弹跳 + 文字渐变扫光）；`logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
 | `Eyedropper` | 从屏幕取色（EyeDropper API） | 尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex；不支持的浏览器自行降级 |
 | `ClickPop` | 首页彩蛋装饰 | 不承载业务语义 |
 | `Grid` | 卡片 / 列表响应式栅格 | `:mobile/:tablet/:desktop/:wide` 四档列数 |
@@ -133,7 +130,7 @@
 |------|---------------------|--------|
 | `Tabbar` | 移动端底部标签栏（苹果玻璃风格悬浮胶囊） | 毛玻璃底 + 顶部高光 + 选中态玻璃药丸；默认仅图标；`label` 可选上图标下文字；`featured` 中心凸起玻璃钮；桌面自动隐藏；选中态业务接管 |
 | `Dropdown` | 下拉菜单（基础 / hover·click） | `items` 或 `#dropdown`；`@command` |
-| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 禁用） | `variant=basic\|slider\|chip\|exquisite`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；禁用、面板插槽 |
+| `Tabs` | 统一切换（基础 / 副文案 / 滑块 / chip / 精美 / 导轨 / 禁用） | `variant=basic\|slider\|chip\|exquisite\|rail`；`rail` 位置 `placement=left`（默认）/`right`；`v-model` 绑定 name；exquisite 主题色底栏+凹角；rail 纵向轨道线+选中胶囊指示条；禁用、面板插槽 |
 | `Steps` | 步骤条 | 水平 / 竖直；简易模式 |
 | `Breadcrumb` | 面包屑（基础 / 图标 / 下拉 / 分隔符） | 仅图标项用圆形按钮（SeedButton circle） |
 | `PageHeader` | 详情页头（返回 + 分隔 + 标题） | 返回默认「图标+文字」；`back-shape="icon"` 可选仅图标（SeedButton 圆形按钮，文案转 aria-label）；`@back` |
@@ -160,14 +157,13 @@
 | 组件 | 接入标准（何时复用） | 注意点 |
 |------|---------------------|--------|
 | `Robot` | IP 形象装饰（单击气泡 / 双击变形） | 不承载业务语义 |
-| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。蒲公英芭蕾 · Canvas 骨骼动画：双段肢体姿态插值（呼吸待机 ↔ 阿拉贝斯克周期编排）+ 光尘粒子 + 单击足尖旋转彩蛋；size / offsetX / offsetY / ariaLabel | 
 | `Background` | 细密方格背景纹（首页同款） | 父级需 `position: relative`；`masked` 顶部径向渐隐；可选装饰 |
 
 ### 🔹 utils · 库内纯工具
 
 | 工具 | 接入标准 |
 |------|---------|
-| `clipboard` | 复制能力（CopyIcon 内部依赖） |
+| `clipboard` | 复制能力（UsedFun copy 内部依赖） |
 | `lunar` | 农历换算 |
 | `captchaBackground` / `captchaBingWallpaper` | 验证码底图 |
 | `loadFontFace` | 字体预览辅助（FontPre 内部依赖） |

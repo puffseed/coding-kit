@@ -1,0 +1,12 @@
+{
+  "filepre": {
+    "title": "FilePre-文件预览",
+    "attributes": [
+      { "name": "src", "desc": "文件地址（公网附件需可访问的 HTTPS 地址）", "type": "string", "options": "—", "default": "—" },
+      { "name": "format", "desc": "文件格式（按扩展名自动识别）", "type": "string", "options": "pdf / office / image / audio / video / font / text / markdown / html", "default": "按扩展名" }
+    ],
+    "events": [
+      { "name": "error", "desc": "加载失败", "callback": "Error" }
+    ]
+  }
+}

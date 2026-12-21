@@ -813,7 +813,7 @@ onBeforeUnmount(() => {
 
     <!-- 辅助操作：换一张（Basics 图标原子件，换图行为由本组件接管） -->
     <div class="senro-captcha-actions">
-      <SeedRefreshIcon size="small" label="换一张验证图" @click="onRefresh" />
+      <SeedUsedFun type="refresh" size="small" label="换一张验证图" @click="onRefresh" />
     </div>
   </div>
 </template>

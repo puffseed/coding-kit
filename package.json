@@ -1,0 +1,68 @@
+{
+  "name": "@senro/coding-kit",
+  "private": false,
+  "version": "0.1.0",
+  "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config apps/vite.config.ts",
+    "build": "vite build --config apps/vite.config.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "electron:dev": "concurrently -k \"vite --config apps/vite.config.ts\" \"wait-on tcp:127.0.0.1:5181 && cross-env ELECTRON_DEV_URL=http://127.0.0.1:5181 electron .\"",
+    "build:web": "vite build --config apps/vite.config.ts",
+    "build:win": "node scripts/build-desktop.cjs --win setup",
+    "build:win:zip": "node scripts/build-desktop.cjs --win zip",
+    "preview": "vite preview --config apps/vite.config.ts",
+    "kit:init": "node bin/senro-kit.mjs init",
+    "kit:doctor": "node bin/senro-kit.mjs doctor"
+  },
+  "bin": {
+    "senro-kit": "./bin/senro-kit.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "coding-rules",
+    "coding-ui",
+    "README.md",
+    "bin"
+  ],
+  "exports": {
+    ".": "./coding-ui/index.ts",
+    "./coding-ui": "./coding-ui/index.ts",
+    "./coding-ui/*": "./coding-ui/*",
+    "./coding-rules/*": "./coding-rules/*",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.48"
+  },
+  "peerDependenciesMeta": {
+    "sass": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.cnb.cool/puffseed/npm/-/packages/"
+  },
+  "dependencies": {
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "cross-env": "^10.1.0",
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8",
+    "sass": "^1.79.5",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.21",
+    "vue-tsc": "^2.2.12"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true,
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.21.5": true
+  },
+  "main": "electron/main.cjs"
+}

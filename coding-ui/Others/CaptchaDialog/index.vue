@@ -1,7 +1,7 @@
 <!--
   业务说明：coding-ui · 全局【验证弹窗】组件（CaptchaDialog）
   - 用途：轻量人机校验场景（防刷 / 敏感入口验证）的独立弹窗封装
-  - 结构：自建弹窗壳（Teleport + 毛玻璃遮罩 + 白色卡片 + 右上角 CloseIcon 关闭）
+  - 结构：自建弹窗壳（Teleport + 毛玻璃遮罩 + 白色卡片 + 右上角 UsedFun close 关闭）
     + 标题 + SlideCaptcha 拼图验证；不依赖全局 Dialog，与通用弹窗相互独立
   - 交互：点击遮罩 / Esc / 关闭按钮关闭并 emit('close')；验证通过 emit('success')
   - 打开期间锁定页面滚动，关闭后恢复
@@ -96,8 +96,8 @@ onUnmounted(() => {
         @click.self="close"
       >
         <div class="senro-captcha-dialog__modal" :style="{ width }">
-          <!-- 右上角关闭：CloseIcon small（白色卡片场景） -->
-          <SeedCloseIcon
+          <!-- 右上角关闭：UsedFun close small（白色卡片场景） -->
+          <SeedUsedFun type="close"
             class="senro-captcha-dialog__close"
             size="small"
             label="关闭对话框"

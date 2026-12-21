@@ -1,0 +1,12 @@
+{
+  "blurwipe": {
+    "title": "BlurWipe-模糊擦除",
+    "attributes": [
+      { "name": "direction", "desc": "扫过方向", "type": "string", "options": "ltr（左→右）/ rtl（右→左）", "default": "ltr" },
+      { "name": "duration", "desc": "过渡时长（ms）", "type": "number", "options": "—", "default": "—"},
+      { "name": "blur", "desc": "磨砂模糊半径", "type": "string / number", "options": "—", "default": "—" },
+      { "name": "bandWidth", "desc": "过渡带宽度", "type": "string / number", "options": "—", "default": "—" }
+    ],
+    "events": []
+  }
+}

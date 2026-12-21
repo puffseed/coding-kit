@@ -10,8 +10,33 @@
 | `coding-rules/` | 规则与 ui-variables Token 底座（含 CloudBase 插槽） |
 | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`） |
 | `AGENTS.md` | 编码入口与按需加载调度表 |
+| `apps/` | ★ 文档预览中心（业务新增，随 `files` 发布配置排除） |
+| `coding-kit-npm制品化-需求文档.md` | npm 制品化方案（待评审） |
 
 协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 普菲森德开源。
+
+---
+
+## 🖥️ 文档预览中心（apps/）
+
+镜像 LocalOrator `/help` 页面的文档中心业务。**项目定位**：①经 CNB 制品库分发（npm 制品，见 `coding-kit-npm制品化-需求文档.md`）；②网页端 + 客户端双端预览；③与 Element 官网的核心区别——**开发者可下载客户端到本地，离线对照 coding-ui 组件与规范进行业务开发**：
+
+```bash
+cd coding-kit
+npm install
+npm run dev        # 网页端预览 http://localhost:5181
+npm run typecheck  # vue-tsc
+npm run build:web  # 构建预览静态产物（apps/dist）
+npm run build:win  # 打包 Windows 客户端安装包（release/*.exe，NSIS 简中向导）
+```
+
+- **使用指南**：中心简介 / 快速上手
+- **开发文档**：开发教程（安装文档）→ 开发规则（`coding-rules` 四插槽资产，css 走源码预览）→ **视觉组件**（`coding-ui` 全量组件实装预览，支持外观主题切换换肤）
+- **vue-router 全面路由化**：/ 首页（Home）· /doc?doc=<key> 文档页 · /component/:分类/:分节? 组件分节路由页（Element 风格）
+- 结构骨架在 `apps/src/layout/`（外壳 + 侧栏 + 分类页布局），路由页面在 `apps/src/views/`（Home / DocPage / 9 个分类 Page），预览构件在 `apps/src/views/appss/`（PreviewSection / PreviewGroup / PreviewDemo + 各分类分节）
+- **客户端打包**（参照 LocalOrator Electron 业务）：`electron/main.cjs`（无框窗口 + 标题栏 IPC）· `electron/preload.cjs`（window.desktop 白名单桥）· `apps/src/components/DesktopTitleBar.vue`（自定义标题栏，Web 端不渲染）· `scripts/build-desktop.cjs`（先 vite build 再 electron-builder，NSIS 安装向导简体中文，产物 release/）；离线可用——文档与组件示例全部随构建打包
+- 实现说明：视图与渲染器模块自 LocalOrator 拷贝适配；LargeModel 族组件因宿主 `~` 别名依赖以 `apps/src/shims-host` 空实现垫片接入（仅组件结构预览，不含模型业务）
+
 
 ---
 
@@ -142,3 +167,35 @@ app.use(codingUI, {
 - [ ] 新开源能力优先复用 `coding-ui` 与仓内已有实现  
 
 更细的调度与硬约束：**始终以 [`AGENTS.md`](./AGENTS.md) 为唯一权威入口。**
+
+---
+
+## 📦 制品发布与消费（NPM 制品化）
+
+本仓整体作为**单包整仓制品**发布到 CNB npm 制品库（方案 A，见 `coding-kit-npm制品化-需求文档.md`）：`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整；不预编译 `.vue`。
+
+### 发布（维护者）
+
+1. CNB 组织创建 npm 制品库（`puffseed/npm`），确认 registry 地址（以控制台为准）；
+2. 打 tag（`v0.x.y`，语义化）→ 流水线 `tag_push` job（`tencentcom/npm` 插件）自动 `npm version $CNB_BRANCH` 对齐版本并发布，`fail_on_version_conflict: true` 防重复版本；
+3. CI 凭证由云原生构建内置变量注入（`$CNB_TOKEN` 等），无需手工配置。
+
+### 消费（业务仓）
+
+```bash
+npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/npm/-/packages/
+npx @senro/coding-kit init      # 生成根 AGENTS.md 薄桩（AI 编码规则唯一入口指向包内真入口）
+npx @senro/coding-kit doctor    # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
+```
+
+UI 接入（Vue 3 + Vite）：
+
+```ts
+// 方式 A · 全量根入口
+import codingUI from '@senro/coding-kit/coding-ui'
+app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
+// 方式 B · 按需组合根：只 import 实际组件 + 五件套 CSS + configureAppearance/useAppearance 手动编排
+```
+
+> 长期使用建议在 `.npmrc` 固定作用域 registry（`@senro:registry=...`，令牌勿入库）；
+> 改动资产一律回源仓完成（`node_modules` 内禁止手改），打 tag 发版后各仓 `npm up` 升级。

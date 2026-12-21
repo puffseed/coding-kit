@@ -193,7 +193,7 @@ onUnmounted(() => {
             <div v-if="slots.center" class="senro-dialog__head-center">
               <slot name="center" />
             </div>
-            <SeedCloseIcon
+            <SeedUsedFun type="close"
               v-if="showClose"
               class="senro-dialog__close"
               size="small"
@@ -214,7 +214,7 @@ onUnmounted(() => {
             </slot>
           </footer>
           <!-- 无页头时：关闭按钮悬浮内容区右上角（适配纯内容弹窗） -->
-          <SeedCloseIcon
+          <SeedUsedFun type="close"
             v-if="!hasHeader && showClose"
             class="senro-dialog__close senro-dialog__close--floating"
             size="small"

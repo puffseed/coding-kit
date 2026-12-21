@@ -361,7 +361,7 @@ function exportCanvas(): HTMLCanvasElement {
               {{ current.description || current.source }}
             </span>
           </div>
-          <SeedCloseIcon
+          <SeedUsedFun type="close"
             class="senro-viewer__close"
             size="small"
             label="关闭"

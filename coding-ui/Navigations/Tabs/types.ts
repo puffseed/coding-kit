@@ -3,8 +3,11 @@ import type { Component } from 'vue'
 /** 尺寸：default 30px / small 24px */
 export type TabsSize = 'default' | 'small'
 
-/** 形态：基础 / 滑块 / 芯片 / 精美标签 */
-export type TabsVariant = 'basic' | 'slider' | 'chip' | 'exquisite'
+/** 形态：基础 / 滑块 / 芯片 / 精美标签 / 导轨 */
+export type TabsVariant = 'basic' | 'slider' | 'chip' | 'exquisite' | 'rail'
+
+/** 导轨位置（variant=rail）：左（默认）/ 右 */
+export type TabsPlacement = 'left' | 'right'
 
 /** 切换项 */
 export interface TabItem {

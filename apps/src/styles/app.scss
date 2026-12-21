@@ -1,0 +1,26 @@
+/*
+ * 业务说明：coding-kit 全局浏览器滚动条（对齐 LocalOrator 口径）
+ * - Apple 细滚动条：细窄、圆角、低对比（配色随主题 / 外观变量反相）
+ * - 注意：不可再声明标准属性 scrollbar-width / scrollbar-color——Chromium 121+ 一旦声明
+ *   标准属性，::-webkit-scrollbar 系列伪元素整体失效（细窄圆角样式被原生 thin 滚动条顶掉）
+ */
+::-webkit-scrollbar {
+  width: var(--size-8);
+  height: var(--size-8);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: content-box;
+}

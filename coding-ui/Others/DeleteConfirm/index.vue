@@ -7,7 +7,7 @@
   - 按钮：取消 = 圆角按钮（次要）/ 确认 = 圆角按钮（主要），文案可配
 
   ========== 使用示例 ==========
-  <SeedDeleteIcon label="删除奖品" @click="askRemove($event, prize)" />
+  <SeedUsedFun type="delete" label="删除奖品" @click="askRemove($event, prize)" />
   <SeedDeleteConfirm
     v-model="confirmVisible"
     :text="`确认删除奖品「${prize?.name ?? ''}」？`"

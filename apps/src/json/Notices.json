@@ -1,0 +1,64 @@
+{
+  "tooltip": {
+    "title": "Tooltip-文字提示",
+    "attributes": [
+      { "name": "content", "desc": "提示内容", "type": "string", "options": "—", "default": "—" },
+      { "name": "title", "desc": "气泡标题行（加粗大字，与正文两段式）", "type": "string", "options": "—", "default": "—" },
+      { "name": "placement", "desc": "12 向定位", "type": "string", "options": "top / bottom / left / right 及各角位", "default": "top" },
+      { "name": "trigger", "desc": "触发方式", "type": "string", "options": "hover / click / focus", "default": "hover" },
+      { "name": "effect", "desc": "风格", "type": "string", "options": "dark / light", "default": "dark" },
+      { "name": "show-arrow", "desc": "显示箭头", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "max-width", "desc": "最大宽度（CSS 值）", "type": "string", "options": "—", "default": "280px" },
+      { "name": "delay", "desc": "显示延迟（ms）", "type": "number", "options": "—", "default": "120" },
+      { "name": "gap", "desc": "浮层与触发元素间距（px）", "type": "number", "options": "—", "default": "8" },
+      { "name": "z-index", "desc": "浮层层级", "type": "number", "options": "—", "default": "1500" },
+      { "name": "interactive", "desc": "气泡可悬停进入（可复制文案）", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "disabled", "desc": "禁用提示", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "show", "desc": "提示显示", "callback": "—" },
+      { "name": "hide", "desc": "提示隐藏", "callback": "—" }
+    ]
+  },
+  "message": {
+    "title": "Message-行内提示条",
+    "attributes": [
+      { "name": "type", "desc": "语义类型", "type": "string", "options": "primary / success / warning / danger", "default": "primary" },
+      { "name": "closable", "desc": "显示关闭按钮", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "close-label", "desc": "自定义关闭文案", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "close", "desc": "关闭提示条", "callback": "—" }
+    ]
+  },
+  "confirmbox": {
+    "title": "ConfirmBox-确认框",
+    "attributes": [
+      { "name": "v-model", "desc": "显隐", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "type", "desc": "语义色", "type": "string", "options": "primary / warning / danger", "default": "primary" },
+      { "name": "text", "desc": "确认文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "anchor", "desc": "锚点元素（气泡贴靠）", "type": "HTMLElement", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "confirm", "desc": "确认", "callback": "—" },
+      { "name": "cancel", "desc": "取消", "callback": "—" }
+    ]
+  },
+  "toast": {
+    "title": "Toast-全局提示",
+    "attributes": [
+      { "name": "position", "desc": "根组件挂载位置", "type": "string", "options": "top / bottom / 左上 / 右上 / 左下 / 右下（默认）/ center", "default": "右下" }
+    ],
+    "events": [
+      { "name": "notify(text, position?)", "desc": "经 useToast().notify 弹出提示（position 可临时覆盖）", "callback": "text: string" }
+    ]
+  },
+  "loading": {
+    "title": "Loading-加载指示",
+    "attributes": [
+      { "name": "type", "desc": "指示器形态", "type": "string", "options": "brand（站名+加载中）/ dots / squares / wifi / bar / orbit / bike / heart / keyboard", "default": "brand" },
+      { "name": "text", "desc": "站名 / 文案", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": []
+  }
+}

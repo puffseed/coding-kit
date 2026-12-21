@@ -137,7 +137,7 @@ const preset = computed(() => TYPE_PRESETS[props.type])
         <button v-if="closeLabel" type="button" class="senro-message-alert__close-text" @click="onClose">
           {{ closeLabel }}
         </button>
-        <SeedCloseIcon
+        <SeedUsedFun type="close"
           v-else
           class="senro-message-alert__close-icon"
           size="small"

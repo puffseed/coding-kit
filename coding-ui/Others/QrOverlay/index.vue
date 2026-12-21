@@ -68,7 +68,7 @@ onUnmounted(() => {
       @click.self="close"
     >
       <div class="senro-qr-overlay__panel">
-        <SeedCloseIcon class="senro-qr-overlay__close" size="small" label="关闭" @click="close" />
+        <SeedUsedFun type="close" class="senro-qr-overlay__close" size="small" label="关闭" @click="close" />
         <div class="senro-qr-overlay__body">
           <img v-if="src" :src="src" :alt="ariaLabel" class="senro-qr-overlay__image" />
           <p v-if="tip" class="senro-qr-overlay__tip">{{ tip }}</p>

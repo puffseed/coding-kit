@@ -162,7 +162,7 @@ onUnmounted(() => {
                   <h3 v-if="title" class="senro-drawer__title">{{ title }}</h3>
                 </slot>
               </div>
-              <SeedCloseIcon
+              <SeedUsedFun type="close"
                 v-if="showClose"
                 class="senro-drawer__close"
                 size="small"
@@ -177,7 +177,7 @@ onUnmounted(() => {
             <footer v-if="hasFooter" class="senro-drawer__foot">
               <slot name="footer" />
             </footer>
-            <SeedCloseIcon
+            <SeedUsedFun type="close"
               v-if="!hasHeader && showClose"
               class="senro-drawer__close senro-drawer__close--floating"
               size="small"

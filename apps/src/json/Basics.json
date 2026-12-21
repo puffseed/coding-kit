@@ -1,0 +1,108 @@
+{
+  "button": {
+    "title": "Button-按钮",
+    "attributes": [
+      { "name": "type", "desc": "语义色类型", "type": "string", "options": "primary / success / info / warning / danger / secondary", "default": "secondary" },
+      { "name": "variant", "desc": "风格", "type": "string", "options": "basic（默认）/ pearl / plain", "default": "basic" },
+      { "name": "category", "desc": "分类", "type": "string", "options": "rounded（圆角）/ circle（圆形）", "default": "rounded" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "small（24px）/ default（30px）/ large（36px）", "default": "default" },
+      { "name": "pulse", "desc": "外圈 box-shadow 闪动", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "loading", "desc": "加载中状态", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "disabled", "desc": "禁用状态", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "click", "desc": "点击按钮时触发", "callback": "MouseEvent" }
+    ]
+  },
+  "link": {
+    "title": "Link-链接",
+    "attributes": [
+      { "name": "type", "desc": "语义色类型", "type": "string", "options": "default / primary / success / warning / danger / info", "default": "default" },
+      { "name": "underline", "desc": "悬停下划线展开", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "disabled", "desc": "禁用状态", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "href", "desc": "跳转地址（无则由 click 接管）", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "click", "desc": "点击链接时触发", "callback": "MouseEvent" }
+    ]
+  },
+  "sectiontitle": {
+    "title": "SectionTitle-章节标题",
+    "attributes": [
+      { "name": "type", "desc": "标题类型", "type": "string", "options": "classic（左竖线）/ ears（居中双耳）/ underline（居中横线）/ exquisite（精美套件）", "default": "classic" },
+      { "name": "level", "desc": "标题层级", "type": "number", "options": "1 / 2 / 3", "default": "2" },
+      { "name": "align", "desc": "对齐位置", "type": "string", "options": "left / center / right", "default": "left" },
+      { "name": "title", "desc": "标题文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "subtitle", "desc": "副标题文案（英文装饰）", "type": "string", "options": "—", "default": "—" },
+      { "name": "index", "desc": "序号装饰", "type": "string", "options": "—", "default": "—" },
+      { "name": "spacing", "desc": "是否保留默认外间距", "type": "boolean", "options": "—", "default": "true" }
+    ],
+    "events": []
+  },
+  "logo": {
+    "title": "Logo-品牌标识",
+    "attributes": [
+      { "name": "mode", "desc": "展示形态", "type": "string", "options": "basic（基础）/ fancy（精美动效）", "default": "basic" },
+      { "name": "logo-type", "desc": "徽标来源", "type": "string", "options": "default（内置 favicon）/ svg / png / icon（阿里图标）", "default": "default" },
+      { "name": "src", "desc": "徽标资源地址（logo-type=svg / png）", "type": "string", "options": "—", "default": "—" },
+      { "name": "icon", "desc": "阿里图标类名（logo-type=icon）", "type": "string", "options": "—", "default": "—" },
+      { "name": "text", "desc": "品牌文字", "type": "string", "options": "—", "default": "普菲森德" },
+      { "name": "size", "desc": "徽标边长（px）", "type": "number", "options": "—", "default": "24" },
+      { "name": "text-size", "desc": "文字字号（CSS 值）", "type": "string", "options": "—", "default": "14px" }
+    ],
+    "events": []
+  },
+  "grid": {
+    "title": "Grid-栅格",
+    "attributes": [
+      { "name": "mobile", "desc": "移动端列数", "type": "number", "options": "—", "default": "1" },
+      { "name": "tablet", "desc": "平板列数", "type": "number", "options": "—", "default": "2" },
+      { "name": "desktop", "desc": "桌面列数", "type": "number", "options": "—", "default": "3" },
+      { "name": "wide", "desc": "宽屏列数", "type": "number", "options": "—", "default": "4" },
+      { "name": "gap", "desc": "栅格间距（CSS 值）", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": []
+  },
+  "usedfun": {
+    "title": "UsedFun-常用功能图标",
+    "attributes": [
+      { "name": "type", "desc": "业务类型", "type": "string", "options": "filter / close / copy / help / refresh / delete", "default": "—" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30×30）/ small（24×24）", "default": "default" },
+      { "name": "label", "desc": "无障碍 / 悬停提示文案（缺省按类型兜底）", "type": "string", "options": "—", "default": "—" },
+      { "name": "disabled", "desc": "禁用状态", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "options", "desc": "筛选项（type=filter）", "type": "UsedFunOption[]", "options": "—", "default": "[]" },
+      { "name": "text", "desc": "待复制文本（type=copy）", "type": "string", "options": "—", "default": "—" },
+      { "name": "notify", "desc": "复制成功是否触发 Toast（type=copy）", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "indicator", "desc": "指示器模式：只展示复制状态（type=copy）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "copied", "desc": "受控复制态（type=copy 指示器模式）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "tooltip", "desc": "是否启用悬停气泡（type=close，默认关闭）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "tooltip-z-index", "desc": "提示浮层层级", "type": "number", "options": "—", "default": "1500" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "筛选值变化（type=filter，v-model）", "callback": "string（选中值）" },
+      { "name": "change", "desc": "筛选值变化后派发（type=filter）", "callback": "string（选中值）" },
+      { "name": "copied", "desc": "复制结果（type=copy）", "callback": "boolean（success）" },
+      { "name": "click", "desc": "点击（type=close / help / refresh / delete）", "callback": "MouseEvent" }
+    ]
+  },
+  "eyedropper": {
+    "title": "Eyedropper-取色器",
+    "attributes": [
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30×30）/ small（24×24）", "default": "default" },
+      { "name": "label", "desc": "无障碍 / 悬停提示文案", "type": "string", "options": "—", "default": "取色" },
+      { "name": "disabled", "desc": "禁用状态（不支持的浏览器自动降级）", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "pick", "desc": "取色成功", "callback": "string（hex 色值）" },
+      { "name": "click", "desc": "点击入口", "callback": "MouseEvent" }
+    ]
+  },
+  "clickpop": {
+    "title": "ClickPop-点击波纹",
+    "attributes": [
+      { "name": "enabled", "desc": "是否启用点击彩蛋（v-model）", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "words", "desc": "上浮文案池（循环弹出）", "type": "string[]", "options": "—", "default": "内置 12 词" }
+    ],
+    "events": []
+  }
+}

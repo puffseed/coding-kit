@@ -417,6 +417,101 @@
 
 }
 
+/* ===== variant=rail：导轨式（纵向轨道线 + 选中胶囊指示条）；位置 placement=left（默认）/ right ===== */
+.senro-tabs--rail {
+  --senro-tabs-rail-track: var(--border);
+  --senro-tabs-rail-w: 2px;
+
+  .senro-tabs__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: flex-start;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .senro-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--size-4, 4px);
+    min-height: var(--senro-tabs-tab-h);
+    padding: var(--size-6, 6px) var(--size-8, 8px) var(--size-6, 6px) var(--size-14, 14px);
+    border: 0;
+    /* 纵向轨道线：页签依次堆叠形成贯穿竖线 */
+    border-left: var(--senro-tabs-rail-w) solid var(--senro-tabs-rail-track);
+    border-radius: 0;
+    background: transparent;
+    color: var(--main-text);
+    font-family: inherit;
+    font-size: var(--fs-12, 12px);
+    line-height: var(--lh-20, 20px);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast, 0.2s) ease;
+
+    &:hover:not(:disabled):not(.is-active) {
+      color: var(--primary);
+    }
+
+    &.is-active {
+      color: var(--primary);
+      font-weight: 600;
+
+      /* 选中指示条：胶囊压在轨道线上，条心与轨道中心重合居中 */
+      &::before {
+        content: '';
+        position: absolute;
+        left: calc(var(--senro-tabs-rail-w) / 2 - 1.5px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: var(--size-16, 16px);
+        border-radius: var(--radius-pill);
+        background: var(--primary);
+        pointer-events: none;
+      }
+    }
+
+    &:disabled,
+    &.is-disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+  }
+
+  /* 位置=右侧：轨道与指示条移到右侧；页签显式等宽，右缘严格齐平 */
+  &.senro-tabs--placement-right {
+    .senro-tabs__nav {
+      align-items: stretch;
+    }
+
+    .senro-tabs__tab {
+      width: 100%;
+      box-sizing: border-box;
+      border-left: 0;
+      border-right: var(--senro-tabs-rail-w) solid var(--senro-tabs-rail-track);
+      justify-content: flex-end;
+      padding-left: var(--size-8, 8px);
+      padding-right: var(--size-14, 14px);
+      text-align: right;
+
+      &.is-active::before {
+        left: auto;
+        right: calc(var(--senro-tabs-rail-w) / 2 - 1.5px);
+      }
+    }
+  }
+}
+
 /* ===== 共用装饰 ===== */
 .senro-tabs__icon {
   display: inline-flex;

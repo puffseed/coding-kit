@@ -1,0 +1,188 @@
+{
+  "input": {
+    "title": "Input-输入框",
+    "attributes": [
+      { "name": "v-model", "desc": "绑定值", "type": "string", "options": "—", "default": "—" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30px）/ small（24px）", "default": "default" },
+      { "name": "type", "desc": "输入类型（原生 type 透传）", "type": "string", "options": "text / password 等", "default": "text" },
+      { "name": "maxlength", "desc": "输入长度上限", "type": "number", "options": "—", "default": "—" },
+      { "name": "placeholder", "desc": "占位文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "clearable", "desc": "可清空", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "#prepend / #append", "desc": "复合型前置 / 后置插槽", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "输入变化", "callback": "string" },
+      { "name": "enter", "desc": "回车确认", "callback": "string" }
+    ]
+  },
+  "textarea": {
+    "title": "Textarea-文本域",
+    "attributes": [
+      { "name": "v-model", "desc": "绑定值", "type": "string", "options": "—", "default": "—" },
+      { "name": "maxlength", "desc": "字数上限（配合计数展示）", "type": "number", "options": "—", "default": "—" },
+      { "name": "autosize", "desc": "高度自适应", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "输入变化", "callback": "string" }
+    ]
+  },
+  "search": {
+    "title": "Search-搜索",
+    "attributes": [
+      { "name": "v-model", "desc": "关键词", "type": "string", "options": "—", "default": "—" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30px）/ small（24px）", "default": "default" },
+      { "name": "placeholder", "desc": "占位文案", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "search", "desc": "触发搜索（回车 / 点击放大镜）", "callback": "string（关键词）" }
+    ]
+  },
+  "select": {
+    "title": "Select-选择器",
+    "attributes": [
+      { "name": "v-model", "desc": "选中值", "type": "string / number", "options": "—", "default": "—" },
+      { "name": "options", "desc": "选项（含禁用项）", "type": "SelectOption[]", "options": "—", "default": "[]" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30px）/ small（24px）", "default": "default" },
+      { "name": "clearable", "desc": "可清空", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "placement", "desc": "下拉弹出方位", "type": "string", "options": "bottom 等", "default": "bottom" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "选中变化", "callback": "string / number" },
+      { "name": "change", "desc": "选中变化后派发", "callback": "string / number" }
+    ]
+  },
+  "slider": {
+    "title": "Slider-滑块",
+    "attributes": [
+      { "name": "v-model", "desc": "当前值", "type": "number", "options": "—", "default": "—" },
+      { "name": "min / max", "desc": "区间", "type": "number", "options": "—", "default": "—" },
+      { "name": "step", "desc": "步长", "type": "number", "options": "—", "default": "1" },
+      { "name": "hint", "desc": "说明文案", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "数值变化", "callback": "number" }
+    ]
+  },
+  "switch": {
+    "title": "Switch-开关",
+    "attributes": [
+      { "name": "v-model", "desc": "开关状态", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（高 20px）/ small（高 16px）", "default": "default" },
+      { "name": "type", "desc": "风格", "type": "string", "options": "default（Pearl）/ exquisite（精美）", "default": "default" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "状态变化", "callback": "boolean" }
+    ]
+  },
+  "checkbox": {
+    "title": "Checkbox-多选框",
+    "attributes": [
+      { "name": "v-model", "desc": "布尔勾选（单项）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "options", "desc": "选项组（一次渲染整组）", "type": "CheckboxOption[]", "options": "—", "default": "[]" },
+      { "name": "indeterminate", "desc": "半选", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "disabled", "desc": "单项 / 整组禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "勾选变化", "callback": "boolean / 选中值集合" }
+    ]
+  },
+  "radio": {
+    "title": "Radio-单选框",
+    "attributes": [
+      { "name": "v-model", "desc": "选中值（options 一次渲染整组）", "type": "string / number", "options": "—", "default": "—" },
+      { "name": "options", "desc": "选项（含单项禁用）", "type": "RadioOption[]", "options": "—", "default": "[]" },
+      { "name": "disabled", "desc": "整组禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "选中变化", "callback": "string / number" },
+      { "name": "change", "desc": "选中变化后派发", "callback": "string / number" }
+    ]
+  },
+  "rate": {
+    "title": "Rate-评分",
+    "attributes": [
+      { "name": "v-model", "desc": "评分值", "type": "number", "options": "—", "default": "0" },
+      { "name": "max", "desc": "最大星级", "type": "number", "options": "—", "default": "5" },
+      { "name": "colors", "desc": "按分值分色", "type": "string[]", "options": "—", "default": "—" },
+      { "name": "show-text", "desc": "展示辅助文字", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "allow-half", "desc": "半星", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "readonly / disabled", "desc": "只读 / 禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "评分变化", "callback": "number" }
+    ]
+  },
+  "transfer": {
+    "title": "Transfer-穿梭框",
+    "attributes": [
+      { "name": "v-model", "desc": "右侧（目标）集合", "type": "string[]", "options": "—", "default": "[]" },
+      { "name": "data", "desc": "全量数据（含禁用项）", "type": "TransferItem[]", "options": "—", "default": "[]" },
+      { "name": "titles", "desc": "左右列表标题（可自定义）", "type": "[string, string]", "options": "—", "default": "—" },
+      { "name": "searchable", "desc": "可搜索列表", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "迁移变化", "callback": "string[]" }
+    ]
+  },
+  "counter": {
+    "title": "Counter-计数器",
+    "attributes": [
+      { "name": "v-model", "desc": "数值", "type": "number", "options": "—", "default": "—" },
+      { "name": "min / max", "desc": "区间", "type": "number", "options": "—", "default": "—" },
+      { "name": "step", "desc": "步长（[-] 输入 [+]）", "type": "number", "options": "—", "default": "1" },
+      { "name": "unit", "desc": "单位文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30px）/ small（24px）", "default": "default" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "数值变化", "callback": "number" }
+    ]
+  },
+  "datetime": {
+    "title": "Datetime-日期时间",
+    "attributes": [
+      { "name": "v-model", "desc": "选中值", "type": "string", "options": "—", "default": "—" },
+      { "name": "type", "desc": "选择类型", "type": "string", "options": "datetime（YYYY-MM-DDTHH:mm）/ date（YYYY-MM-DD）/ month（YYYY-MM）", "default": "datetime" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "选中变化", "callback": "string" }
+    ]
+  },
+  "colorpicker": {
+    "title": "ColorPicker-取色器",
+    "attributes": [
+      { "name": "v-model", "desc": "色值", "type": "string", "options": "—", "default": "—" },
+      { "name": "variant", "desc": "面板形态", "type": "string", "options": "disc（圆盘纯色）/ square（方块纯色）/ gradient（线性渐变）", "default": "disc" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "色值变化", "callback": "string" }
+    ]
+  },
+  "upload": {
+    "title": "Upload-上传",
+    "attributes": [
+      { "name": "type", "desc": "上传类型", "type": "string", "options": "image（图片）/ file（通用文件）", "default": "file" },
+      { "name": "variant", "desc": "图片形态", "type": "string", "options": "dropzone（拖拽+回显）/ button（轻量按钮）", "default": "dropzone" },
+      { "name": "preview-shape", "desc": "图片回显形状", "type": "string", "options": "rounded / circle", "default": "rounded" }
+    ],
+    "events": [
+      { "name": "success", "desc": "上传成功", "callback": "资源信息" },
+      { "name": "error", "desc": "上传失败", "callback": "Error" }
+    ]
+  },
+  "form": {
+    "title": "Form-表单",
+    "attributes": [
+      { "name": "layout", "desc": "布局", "type": "string", "options": "horizontal（左右）/ vertical（上下）", "default": "horizontal" },
+      { "name": "label-align", "desc": "标签对齐（左右布局生效）", "type": "string", "options": "left / right", "default": "right" },
+      { "name": "model", "desc": "表单数据对象（与 SeedFormItem / Input 等联动）", "type": "Record<string, unknown>", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "submit", "desc": "提交", "callback": "表单数据" }
+    ]
+  }
+}

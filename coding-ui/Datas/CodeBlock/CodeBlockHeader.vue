@@ -3,7 +3,7 @@
 -->
 <script setup lang="ts">
 import SeedButton from '../../Basics/Button/index.vue'
-import SeedCopyIcon from '../../Basics/CopyIcon/index.vue'
+import SeedUsedFun from '../../Basics/UsedFun/index.vue'
 
 defineOptions({ name: 'CodeBlockHeader' })
 
@@ -154,7 +154,7 @@ const emit = defineEmits<{
 
         <span class="senro-code-block__divider" aria-hidden="true" />
 
-        <SeedCopyIcon
+        <SeedUsedFun type="copy"
           class="senro-code-block__copy"
           :text="code"
           size="small"

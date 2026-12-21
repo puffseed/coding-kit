@@ -5,9 +5,11 @@
     · slider：主题色 Pearl 滑块（文字 / 图标+文字）
     · chip：独立边框芯片
     · exquisite：精美标签（主题色底栏 + 选中页签凹角衔接）
+    · rail：导轨式（纵向轨道线 + 选中胶囊指示条，垂直页签清单）
+  - 位置 placement（variant=rail）：导轨与指示条所在侧——left 左侧（默认）/ right 右侧
   - 能力：禁用项 / 整组禁用 · 图标 · 副文案 · 圆点标记（basic 默认档；slider / chip 默认紧凑档）
   - 尺寸：size=default 页签高 30px（缺省）/ small 页签高 24px
-  - 面板：variant=basic / exquisite 可用默认插槽或 #panel
+  - 面板：variant=basic / exquisite / rail 可用默认插槽或 #panel
   - 约定：v-model 绑定当前 name；items[].name 为主键（兼容 value 别名）
 
   ========== 使用示例 ==========
@@ -17,6 +19,7 @@
   <SeedTabs v-model="mode" variant="slider" size="small" :items="modes" aria-label="模式" />
   <SeedTabs v-model="cat" variant="chip" :items="[{ name: 'c', label: 'Chip C' }]" />
   <SeedTabs v-model="lang" variant="exquisite" :items="[{ name: 'html', label: 'HTML' }, { name: 'vue', label: 'Vue' }]" />
+  <SeedTabs v-model="sec" variant="rail" placement="right" :items="[{ name: 's1', label: '概览' }, { name: 's2', label: '布局' }]" />
 -->
 
 <script lang="ts">
@@ -24,7 +27,7 @@ export type { TabsSize, TabsVariant, TabItem } from './types'
 </script>
 
 <script setup lang="ts">
-import type { TabItem, TabsSize, TabsVariant } from './types'
+import type { TabItem, TabsPlacement, TabsSize, TabsVariant } from './types'
 import {
   computed,
   nextTick,
@@ -50,8 +53,11 @@ const props = withDefaults(
      * - slider：主题色 Pearl 滑块
      * - chip：独立芯片
      * - exquisite：精美标签（主题色底栏 + 选中凹角）
+     * - rail：导轨式（纵向轨道线 + 选中胶囊指示条）
      */
     variant?: TabsVariant
+    /** 位置（variant=rail）：导轨与指示条所在侧，left 左（默认）/ right 右 */
+    placement?: TabsPlacement
     /** 尺寸：default 30px / small 24px */
     size?: TabsSize
     /** 无障碍分组标签 */
@@ -62,6 +68,7 @@ const props = withDefaults(
   {
     items: () => [],
     variant: 'basic',
+    placement: 'left',
     size: 'default',
     ariaLabel: '标签切换',
     disabled: false,
@@ -87,8 +94,9 @@ const isChip = computed(() => props.variant === 'chip')
 const isSlider = computed(() => props.variant === 'slider')
 const isBasic = computed(() => props.variant === 'basic')
 const isExquisite = computed(() => props.variant === 'exquisite')
-/** basic / exquisite 支持面板；basic / slider 有跟手滑块 */
-const hasPanel = computed(() => isBasic.value || isExquisite.value)
+const isRail = computed(() => props.variant === 'rail')
+/** basic / exquisite / rail 支持面板；basic / slider 有跟手滑块 */
+const hasPanel = computed(() => isBasic.value || isExquisite.value || isRail.value)
 const hasIndicator = computed(() => isBasic.value || isSlider.value)
 
 const current = computed(() => {
@@ -191,6 +199,7 @@ onBeforeUnmount(() => {
     class="senro-tabs"
     :class="[
       `senro-tabs--${variant}`,
+      isRail ? `senro-tabs--placement-${placement}` : '',
       size === 'small' ? 'senro-tabs--small' : '',
       { 'is-disabled': disabled },
     ]"

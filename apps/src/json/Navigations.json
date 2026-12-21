@@ -1,0 +1,84 @@
+{
+  "tabs": {
+    "title": "Tabs-标签页",
+    "attributes": [
+      { "name": "v-model", "desc": "当前页签 name", "type": "string", "options": "—", "default": "—" },
+      { "name": "items", "desc": "页签（name / label / icon / dot / sub / disabled）", "type": "TabItem[]", "options": "—", "default": "[]" },
+      { "name": "variant", "desc": "形态", "type": "string", "options": "basic / slider / chip / exquisite / rail", "default": "basic" },
+      { "name": "placement", "desc": "rail 导轨位置", "type": "string", "options": "left（默认）/ right", "default": "left" },
+      { "name": "size", "desc": "尺寸", "type": "string", "options": "default（30px）/ small（24px）", "default": "default" },
+      { "name": "disabled", "desc": "整组禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "页签切换", "callback": "string（name）" },
+      { "name": "change", "desc": "页签切换后派发", "callback": "string（name）" }
+    ]
+  },
+  "steps": {
+    "title": "Steps-步骤条",
+    "attributes": [
+      { "name": "active / v-model", "desc": "当前步（下标）", "type": "number", "options": "—", "default": "0" },
+      { "name": "items", "desc": "步骤（title / description / status）", "type": "StepItem[]", "options": "—", "default": "[]" },
+      { "name": "direction", "desc": "方向", "type": "string", "options": "horizontal / vertical", "default": "horizontal" },
+      { "name": "simple", "desc": "简易模式（不展示描述）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "width", "desc": "宽度", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "当前步变化", "callback": "number" }
+    ]
+  },
+  "breadcrumb": {
+    "title": "Breadcrumb-面包屑",
+    "attributes": [
+      { "name": "items", "desc": "层级项（末项为当前页）", "type": "BreadcrumbItem[]", "options": "—", "default": "[]" },
+      { "name": "separator", "desc": "分隔符", "type": "string", "options": "/（默认）/ > 等", "default": "/" }
+    ],
+    "events": [
+      { "name": "select", "desc": "点击层级项", "callback": "BreadcrumbItem" }
+    ]
+  },
+  "dropdown": {
+    "title": "Dropdown-下拉菜单",
+    "attributes": [
+      { "name": "trigger", "desc": "触发方式", "type": "string", "options": "hover（默认）/ click", "default": "hover" },
+      { "name": "items", "desc": "菜单项（或 #dropdown 插槽自定义）", "type": "DropdownItem[]", "options": "—", "default": "[]" },
+      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": [
+      { "name": "select", "desc": "选择菜单项", "callback": "DropdownItem" }
+    ]
+  },
+  "tabbar": {
+    "title": "Tabbar-底部导航",
+    "attributes": [
+      { "name": "items", "desc": "导航项（缺省仅图标；label 呈上图标下文字）", "type": "TabbarItem[]", "options": "—", "default": "[]" },
+      { "name": "featured", "desc": "中心凸起玻璃钮", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "v-model", "desc": "当前项", "type": "string / number", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "update:model-value", "desc": "切换导航", "callback": "string / number" }
+    ]
+  },
+  "pageheader": {
+    "title": "PageHeader-详情页头",
+    "attributes": [
+      { "name": "title", "desc": "页头标题", "type": "string", "options": "—", "default": "—" },
+      { "name": "back-shape", "desc": "返回按钮形态", "type": "string", "options": "icon+text（默认）/ icon", "default": "icon+text" }
+    ],
+    "events": [
+      { "name": "back", "desc": "点击返回（跳转由业务接管）", "callback": "MouseEvent" }
+    ]
+  },
+  "navmenu": {
+    "title": "NavMenu-导航菜单",
+    "attributes": [
+      { "name": "variant", "desc": "形态", "type": "string", "options": "top（顶部：胶囊 / underline）· side（侧边：分组手风琴）", "default": "top" },
+      { "name": "top-shape", "desc": "top 形态", "type": "string", "options": "pill / underline", "default": "pill" },
+      { "name": "items", "desc": "菜单项", "type": "NavItem[]", "options": "—", "default": "[]" },
+      { "name": "active", "desc": "当前项 key", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "select", "desc": "选择菜单项", "callback": "NavItem" }
+    ]
+  }
+}

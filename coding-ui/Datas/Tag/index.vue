@@ -9,7 +9,7 @@
   - 下拉选择：options 传入即进入下拉形态（v-model 绑定选中 value），点击展开
     玻璃浮层单选，选项以标签（胶囊）形态展示、颜色从五档语义色随机分配且同组互不重复，
     选中项反白高亮；选中回写 v-model 并派发 @change；浮层 Teleport 至 body、
-    fixed 定位跟随标签（滚动 / 缩放重算），Esc / 外点收起（与 FilterIcon 同范式）
+    fixed 定位跟随标签（滚动 / 缩放重算），Esc / 外点收起（与 UsedFun filter 同范式）
   - 效果：light 软底无描边（默认）/ dark 实心 / plain 描边淡底（基座样式，无额外修饰类）
   - 约定：样式统一走站点 Token
 
@@ -354,7 +354,7 @@ function handleClose(event: MouseEvent) {
       </svg>
     </template>
 
-    <!-- 下拉浮层 Teleport 至 body：fixed 定位跟随标签，规避层叠上下文遮挡（与 FilterIcon 同范式） -->
+    <!-- 下拉浮层 Teleport 至 body：fixed 定位跟随标签，规避层叠上下文遮挡（与 UsedFun filter 同范式） -->
     <Teleport to="body">
       <div
         v-if="open && selectable"

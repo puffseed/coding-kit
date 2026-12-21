@@ -48,3 +48,20 @@ tag_push:
           [ "$ok" = "1" ] || exit 1
     imports:
       - "https://cnb.cool/puffseed/secrets/-/blob/main/github-sync.yml"
+
+# 3、tag 推送发布 npm 制品（CNB 官方 tencentcom/npm 插件标准模式）
+# 制品：@senro/coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui，见 package.json files）
+# 凭证：云原生构建内置变量 $CNB_TOKEN / $CNB_TOKEN_USER_NAME / $CNB_COMMITTER_EMAIL（访问令牌，非部署令牌）
+  - name: publish-npm-artifact
+    stages:
+      - name: 版本对齐 tag（不提交代码）
+        script: npm version $CNB_BRANCH --no-git-tag-version
+      - name: 发布到 CNB npm 制品库
+        image: tencentcom/npm
+        settings:
+          username: $CNB_TOKEN_USER_NAME
+          token: $CNB_TOKEN
+          email: $CNB_COMMITTER_EMAIL
+          registry: https://npm.cnb.cool/puffseed/npm/-/packages/ # 实施时以制品库控制台地址为准
+          folder: ./
+          fail_on_version_conflict: true

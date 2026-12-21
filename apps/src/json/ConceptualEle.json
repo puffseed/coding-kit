@@ -1,0 +1,32 @@
+{
+  "background": {
+    "title": "Background-背景纹",
+    "attributes": [
+      { "name": "type", "desc": "背景纹类型", "type": "string", "options": "grid（细密方格网格）/ checker（45° 棋盘格）", "default": "grid" },
+      { "name": "opacity", "desc": "网格不透明度", "type": "number", "options": "0–1", "default": "0.5" },
+      { "name": "masked", "desc": "顶部椭圆径向渐隐遮罩", "type": "boolean", "options": "—", "default": "true" }
+    ],
+    "events": []
+  },
+  "robot": {
+    "title": "Robot-机器人",
+    "attributes": [
+      { "name": "moods", "desc": "情绪配置（由业务注入）", "type": "—", "options": "—", "default": "—" },
+      { "name": "offset-x / offset-y", "desc": "相对父级中心偏移", "type": "number", "options": "—", "default": "0" },
+      { "name": "aria-label", "desc": "无障碍标签", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": []
+  },
+  "time": {
+    "title": "Time-时间",
+    "attributes": [
+      { "name": "day", "desc": "星期文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "date", "desc": "日期文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "time", "desc": "时刻文案", "type": "string", "options": "—", "default": "—" },
+      { "name": "icon", "desc": "天气图标（阿里 iconfont 类名）", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "action", "desc": "点击卡片（业务接管）", "callback": "MouseEvent" }
+    ]
+  }
+}

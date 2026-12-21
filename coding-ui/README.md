@@ -100,12 +100,9 @@ coding-ui/
 |------|------|
 | `Button` | 按钮。分类 rounded/circle · 风格 basic / pearl / plain · 可选 `pulse` 外圈闪动 · 六语义色 · 尺寸三档（36/30/24） |
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
-| `FilterIcon` | 筛选图标。漏斗小图标 + 下拉单选；尺寸两档 default 30×30 / small 24×24；`v-model` 绑定筛选值（空串 = 全部） |
+| `UsedFun` | 常用功能图标六合一（业务类型内置于组件）：`type=filter`（漏斗+下拉单选，`v-model`）/ `close` / `copy`（clipboard + 可选 Toast）/ `help` / `refresh` / `delete`——各类型支持对应业务逻辑；尺寸两档 default 30×30 / small 24×24 |
 | `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
-| `CopyIcon` | 复制图标。尺寸两档 default 30×30 / small 24×24；库内 clipboard + 可选 Toast（`notify` prop） |
-| `DeleteIcon` / `CloseIcon` | 删除 / 关闭图标原子件；尺寸两档 default 30×30 / small 24×24 |
-| `HelpIcon` | 帮助 / 提示图标按钮（圆圈问号 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
-| `RefreshIcon` | 刷新图标按钮（环形箭头 · Tooltip；尺寸两档 default 30×30 / small 24×24） |
+| `Logo` | 品牌标识。`mode=basic`（默认）/ `fancy`（悬停徽标旋转弹跳 + 文字渐变扫光）；徽标来源 `logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
 | `Eyedropper` | 吸管取色图标（尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex） |
 | `ClickPop` | 核心价值观点击彩蛋件 |
 
@@ -188,7 +185,7 @@ coding-ui/
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。`variant=top` 顶部胶囊横排；`variant=side` 侧边分组手风琴（收起态图标栏 + Tooltip / 首字徽标悬浮）+ 激活态；`#icon` 插槽，`@select` 交业务接管 |
 | `PageHeader` | 页头。返回 + 分隔 + 标题；`@back` |
-| `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite`；`v-model` 绑定 name |
+| `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite` / `rail`；`rail` 位置 `placement=left`（默认）/ `right`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
 ### 🔹 Notices · 反馈提示
@@ -232,7 +229,6 @@ coding-ui/
 | 组件 | 说明 |
 |------|------|
 | `Robot` | **可选 IP 装饰件**（概念元素；跨项目可不引入）。`moods` / `ariaLabel` / 偏移由业务注入；单击气泡 / 双击变形 |
-| `Ballerina` | 概念装饰件【跳芭蕾舞的小女孩】。蒲公英芭蕾 · Canvas 骨骼动画：双段肢体姿态插值（呼吸待机 ↔ 阿拉贝斯克周期编排）+ 光尘粒子 + 单击足尖旋转彩蛋；size / offsetX / offsetY / ariaLabel |
 | `Time` | **可选时间云卡**（概念元素）。`day` / `date` / `time`；`icon` 阿里 iconfont 或 `#icon` SVG；悬停展开；`@action` 业务接管 |
 | `Background` | **可选背景纹**（`type=grid` 细密网格首页同款 / `type=checker` 棋盘格）。父级相对定位；`opacity` / `masked` 顶部径向渐隐 |
 
