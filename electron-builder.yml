@@ -3,6 +3,10 @@
 # - 携带：apps/dist（预览中心静态产物，构建期已打包全部文档与组件示例）+ electron 主/预加载
 appId: cool.puffseed.coding-kit
 productName: PuffseedDocs
+# 应用入口：经 extraMetadata 注入打包产物内的 package.json
+# （源仓 package.json 不带 main 字段——npm 规则 main 文件始终随包发布，会把 electron/ 带进 npm 制品）
+extraMetadata:
+  main: electron/main.cjs
 directories:
   output: release
 files:
