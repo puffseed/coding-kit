@@ -43,7 +43,7 @@
     }
   },
   "publishConfig": {
-    "registry": "https://npm.cnb.cool/puffseed/coding-kit/-/packages/"
+    "registry": "https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/"
   },
   "dependencies": {
     "vue-router": "^4.5.0"

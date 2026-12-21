@@ -175,7 +175,7 @@ app.use(codingUI, {
 
 ### 发布（维护者）
 
-1. CNB 仓库（puffseed/coding-kit）「制品」页启用 npm 制品库，registry 地址：`https://npm.cnb.cool/puffseed/coding-kit/-/packages/`；
+1. npm 制品库（puffseed/ai-coding-kit，组织级）已创建，registry 地址：`https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/`；
 2. **密钥仓库配置**（一次性）：在 `puffseed/secrets` 仓根新增 `npm-publish.yml` 并提交：
 
    ```yaml
@@ -190,7 +190,7 @@ app.use(codingUI, {
 ### 消费（业务仓）
 
 ```bash
-npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 npx @senro/coding-kit init      # 生成根 AGENTS.md 薄桩（AI 编码规则唯一入口指向包内真入口）
 npx @senro/coding-kit doctor    # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
@@ -221,16 +221,16 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
 > 按钮定义在 `.cnb/web_trigger.yml`（仅在 `main` 分支详情页显示）；触发的事件流水线 `web_trigger_publish` 配置在 `.cnb.yml`（分支模式 `"**"` 下）。
 
-流水线行为：`tencentcom/npm` 插件把当前分支 `package.json` 版本发布到 `https://npm.cnb.cool/puffseed/coding-kit/-/packages/`，凭据经密钥仓库 `npm-publish.yml` 注入（`$NPM_TOKEN` / `$NPM_TOKEN_USER_NAME`），`fail_on_version_conflict: true` 防重复版本。
+流水线行为：`tencentcom/npm` 插件把当前分支 `package.json` 版本发布到 `https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/`，凭据经密钥仓库 `npm-publish.yml` 注入（`$NPM_TOKEN` / `$NPM_TOKEN_USER_NAME`），`fail_on_version_conflict: true` 防重复版本。
 
 **第 3 步 · 验证**
 
-构建日志显示发布成功后，刷新制品页：https://cnb.cool/puffseed/coding-kit/-/packages —— 应看到 `@senro/coding-kit@<版本号>`。
+构建日志显示发布成功后，刷新制品页：https://cnb.cool/puffseed/ai-coding-kit —— 应看到 `@senro/coding-kit@<版本号>`。
 
 **第 4 步 · 升级业务仓（可选）**
 
 ```bash
-npm up @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+npm up @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 npx @senro/coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
 ```
 

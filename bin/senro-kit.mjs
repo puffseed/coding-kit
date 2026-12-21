@@ -28,8 +28,8 @@ const STUB_TEMPLATE = `${STUB_HEADER}
 
 const NPMRC_HINT = [
   `# ${PKG_NAME} 制品库（本地调试凭据；本文件请勿入库，访问令牌见 CNB 控制台）`,
-  '@senro:registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/',
-  '//npm.cnb.cool/puffseed/coding-kit/-/packages/:_authToken=<访问令牌>',
+  '@senro:registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/',
+  '//npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<访问令牌>',
 ].join('\n')
 
 /** 解析包安装根（本包内的 AGENTS.md 所在目录） */

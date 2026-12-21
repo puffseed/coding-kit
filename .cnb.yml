@@ -62,7 +62,7 @@ tag_push:
           username: $NPM_TOKEN_USER_NAME
           token: $NPM_TOKEN
           email: $CNB_COMMITTER_EMAIL
-          registry: https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+          registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
           folder: ./
           fail_on_version_conflict: true
     imports:
@@ -82,7 +82,7 @@ tag_push:
             username: $NPM_TOKEN_USER_NAME
             token: $NPM_TOKEN
             email: $CNB_COMMITTER_EMAIL
-            registry: https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+            registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
             folder: ./
             fail_on_version_conflict: true
       imports:

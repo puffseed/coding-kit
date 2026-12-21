@@ -5,14 +5,14 @@
 ## 📦 安装制品
 
 ```bash
-npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 ```
 
 > 🔒 **锁定版本**：安装后 `package.json` 默认记录 `^0.x.y` 范围，`npm up` 类操作可能带入非兼容性更新。建议以精确版本锁定（二选一）：
 >
 > ```bash
 > # 安装时直接精确锁定
-> npm i @senro/coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+> npm i @senro/coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 > # 或对已安装依赖收紧为精确版本（package.json 中去掉 ^ 前缀）
 > npm pkg set dependencies.@senro/coding-kit=0.1.0
 > ```
@@ -22,8 +22,8 @@ npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/pa
 长期使用建议在业务仓根 `.npmrc` 固定作用域 registry（令牌勿入库）：
 
 ```ini
-@senro:registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
-//npm.cnb.cool/puffseed/coding-kit/-/packages/:_authToken=<访问令牌>
+@senro:registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+//npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<访问令牌>
 ```
 
 ## 🧩 前置依赖（peer）
