@@ -8,3 +8,5 @@ branch:
         description: 发布当前 package.json 版本到 CNB npm 制品库（puffseed/coding-kit）
         event: web_trigger_publish
         groupName: 制品发布
+        # 默认按钮：点击「执行」直接弹出本按钮的发布弹框（不经过下拉选择）
+        isDefault: true
