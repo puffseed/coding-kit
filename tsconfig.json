@@ -8,16 +8,18 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["vite/client", "node"],
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["apps/src/*"],
-      "@/coding-ui/*": ["coding-ui/*"],
-      "@/coding-rules/*": ["coding-rules/*"],
-      "@coding-ui": ["coding-ui/index.ts"],
-      "@coding-ui/*": ["coding-ui/*"],
-      "@coding-rules/*": ["coding-rules/*"],
-      "~/*": ["apps/src/shims-host/*"]
+      "@/*": ["./apps/src/*"],
+      "@/coding-ui/*": ["./coding-ui/*"],
+      "@/coding-rules/*": ["./coding-rules/*"],
+      "@coding-ui": ["./coding-ui/index.ts"],
+      "@coding-ui/*": ["./coding-ui/*"],
+      "@coding-rules/*": ["./coding-rules/*"],
+      "~/*": ["./apps/src/shims-host/*"],
+      "~/config/*": ["./apps/src/shims-host/*"],
+      "~/composables/*": ["./apps/src/shims-host/*"],
+      "~/api/*": ["./apps/src/shims-host/*"]
     }
   },
-  "include": ["apps/src", "apps/vite.config.ts"]
+  "include": ["./apps/src", "./apps/vite.config.ts"]
 }

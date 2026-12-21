@@ -11,7 +11,6 @@
 | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`） |
 | `AGENTS.md` | 编码入口与按需加载调度表 |
 | `apps/` | ★ 文档预览中心（业务新增，随 `files` 发布配置排除） |
-| `coding-kit-npm制品化-需求文档.md` | npm 制品化方案（待评审） |
 
 协作语言：`zh-CN`。品牌：`senro` / `coding-ui` / 普菲森德开源。
 
@@ -19,7 +18,7 @@
 
 ## 🖥️ 文档预览中心（apps/）
 
-镜像 LocalOrator `/help` 页面的文档中心业务。**项目定位**：①经 CNB 制品库分发（npm 制品，见 `coding-kit-npm制品化-需求文档.md`）；②网页端 + 客户端双端预览；③与 Element 官网的核心区别——**开发者可下载客户端到本地，离线对照 coding-ui 组件与规范进行业务开发**：
+镜像 LocalOrator `/help` 页面的文档中心业务。**项目定位**：①经 CNB 制品库分发（npm 制品，见「📦 制品发布与消费」章节）；②网页端 + 客户端双端预览；③与 Element 官网的核心区别——**开发者可下载客户端到本地，离线对照 coding-ui 组件与规范进行业务开发**：
 
 ```bash
 cd coding-kit
@@ -172,18 +171,26 @@ app.use(codingUI, {
 
 ## 📦 制品发布与消费（NPM 制品化）
 
-本仓整体作为**单包整仓制品**发布到 CNB npm 制品库（方案 A，见 `coding-kit-npm制品化-需求文档.md`）：`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整；不预编译 `.vue`。
+本仓整体作为**单包整仓制品**发布到 CNB npm 制品库（方案 A · 单包整仓发布）：`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整；不预编译 `.vue`。
 
 ### 发布（维护者）
 
-1. CNB 组织创建 npm 制品库（`puffseed/npm`），确认 registry 地址（以控制台为准）；
-2. 打 tag（`v0.x.y`，语义化）→ 流水线 `tag_push` job（`tencentcom/npm` 插件）自动 `npm version $CNB_BRANCH` 对齐版本并发布，`fail_on_version_conflict: true` 防重复版本；
-3. CI 凭证由云原生构建内置变量注入（`$CNB_TOKEN` 等），无需手工配置。
+1. CNB 仓库（puffseed/coding-kit）「制品」页启用 npm 制品库，registry 地址：`https://npm.cnb.cool/puffseed/coding-kit/-/packages/`；
+2. **密钥仓库配置**（一次性）：在 `puffseed/secrets` 仓根新增 `npm-publish.yml` 并提交：
+
+   ```yaml
+   # CNB 个人设置 → 访问令牌（场景「制品库」，范围 puffseed/coding-kit，授权「读写」）——注意不是只读的部署令牌
+   NPM_TOKEN: <访问令牌>
+   NPM_TOKEN_USER_NAME: <令牌用户名>
+   ```
+
+3. 打 tag（`v0.x.y`，语义化）→ 流水线 `tag_push` job（`tencentcom/npm` 插件）自动 `npm version $CNB_BRANCH` 对齐版本并发布，`fail_on_version_conflict: true` 防重复版本；
+4. CI 凭证经 `imports` 从密钥仓库 `npm-publish.yml` 注入（`$NPM_TOKEN` / `$NPM_TOKEN_USER_NAME`），令牌不落本仓、不落本地。
 
 ### 消费（业务仓）
 
 ```bash
-npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/npm/-/packages/
+npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
 npx @senro/coding-kit init      # 生成根 AGENTS.md 薄桩（AI 编码规则唯一入口指向包内真入口）
 npx @senro/coding-kit doctor    # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
@@ -199,3 +206,30 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
 > 长期使用建议在 `.npmrc` 固定作用域 registry（`@senro:registry=...`，令牌勿入库）；
 > 改动资产一律回源仓完成（`node_modules` 内禁止手改），打 tag 发版后各仓 `npm up` 升级。
+
+### 手动发布教程（网页触发 · 本地零令牌）
+
+> 适用：不打 tag、临时发布一次当前版本。令牌仅经密钥仓库注入 CI 运行时，**本地与命令行全程不出现令牌明文**。
+
+**第 1 步 · 确认版本**
+
+检查根 `package.json` 的 `version` 即本次发布版本；需要改版本号时直接修改并提交（手动触发不做 `npm version` 对齐）。
+
+**第 2 步 · 网页触发**
+
+打开 CNB 仓库 →「云原生构建」页（https://cnb.cool/puffseed/coding-kit/-/cloud/build ）→ 找到 **publish-npm-manual** pipeline → 点击 **运行**。
+
+流水线行为：`tencentcom/npm` 插件把当前分支 `package.json` 版本发布到 `https://npm.cnb.cool/puffseed/coding-kit/-/packages/`，凭据经密钥仓库 `npm-publish.yml` 注入（`$NPM_TOKEN` / `$NPM_TOKEN_USER_NAME`），`fail_on_version_conflict: true` 防重复版本。
+
+**第 3 步 · 验证**
+
+构建日志显示发布成功后，刷新制品页：https://cnb.cool/puffseed/coding-kit/-/packages —— 应看到 `@senro/coding-kit@<版本号>`。
+
+**第 4 步 · 升级业务仓（可选）**
+
+```bash
+npm up @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/coding-kit/-/packages/
+npx @senro/coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
+```
+
+**常见问题**：构建报 401/403 → 密钥仓库 `npm-publish.yml` 中的令牌过期或场景/授权不对（重新生成访问令牌并更新该文件后重跑）；报版本冲突 → 该版本已存在，改 `package.json` 的 `version` 递增后重跑；本地脚本 `scripts/publish-manual.ps1` 已移除（令牌明文不落本地）。
