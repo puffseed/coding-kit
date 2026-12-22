@@ -1,0 +1,26 @@
+/**
+ * 业务说明：Others 分类桶导出（element-plus 风格按需引入）
+ * 用法：import { SeedAppearanceThemeDialog } from 'coding-kit/coding-ui/Others'
+ * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
+ */
+export { default as SeedAppearanceThemeDialog } from './Appearances/AppearanceThemeDialog.vue'
+export { default as SeedBackToTop } from './BackToTop/index.vue'
+export { default as SeedCalendar } from './Calendar/index.vue'
+export { default as SeedCaptchaDialog } from './CaptchaDialog/index.vue'
+export { default as SeedClock } from './Clock/index.vue'
+export { default as SeedCoverCurtain } from './CoverCurtain/index.vue'
+export { default as SeedDeleteConfirm } from './DeleteConfirm/index.vue'
+export { default as SeedDialog } from './Dialog/index.vue'
+export { default as SeedDivider } from './Divider/index.vue'
+export { default as SeedDrawer } from './Drawer/index.vue'
+export { default as SeedKeyboard } from './Keyboard/index.vue'
+export { default as SeedPicture } from './Picture/index.vue'
+export { default as SeedQrOverlay } from './QrOverlay/index.vue'
+export { default as SeedSiteIntro } from './SiteIntro/index.vue'
+export { default as SeedSkillItem } from './SkillItem/index.vue'
+export { default as SeedSlideCaptcha } from './SlideCaptcha/index.vue'
+export { default as SeedTimeline } from './Timeline/index.vue'
+export { default as SeedVisitNotice } from './VisitNotice/index.vue'
+export { configureAppearance, useAppearance } from './Appearances'
+export type { Appearance, AppearanceMode } from './Appearances'
+export { useCoverCurtainVisible } from './CoverCurtain/index.vue'

@@ -235,10 +235,13 @@ const codingUI = {
     }
 
     configureAppearance({ storageKey: options.appearanceStorageKey })
-    const { initFromStorage, calibrate } = useAppearance()
-    initFromStorage()
-    if (options.appearanceAutoCalibrate !== false) {
-      window.setInterval(() => calibrate(), 60_000)
+    // SSR 兼容（Nuxt）：服务端不初始化外观 / 定时器，仅客户端执行
+    if (typeof window !== 'undefined') {
+      const { initFromStorage, calibrate } = useAppearance()
+      initFromStorage()
+      if (options.appearanceAutoCalibrate !== false) {
+        window.setInterval(() => calibrate(), 60_000)
+      }
     }
   },
 }

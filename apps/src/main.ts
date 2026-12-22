@@ -26,6 +26,7 @@ import '../../coding-rules/ui-variables/SystemVariable.css'
 import '../../coding-rules/ui-variables/ProjectReset.css'
 import '../../coding-rules/ui-variables/Animation.css'
 import './styles/app.scss'
+import { installDesktopBridge } from './utils/desktopBridge'
 
 /* 全量注册 coding-ui 组件（剔除 LargeModel 族） */
 const pageModules = import.meta.glob<{ default: Component }>(
@@ -86,4 +87,9 @@ const codingUIPreview = {
   },
 }
 
-createApp(HelpPage).use(router).use(codingUIPreview).mount('#app')
+/* Tauri 桌面端：挂载前注入 window.desktop 桥（标题栏据此渲染）；纯 Web 环境空操作 */
+void (async () => {
+  await installDesktopBridge()
+
+  createApp(HelpPage).use(router).use(codingUIPreview).mount('#app')
+})()

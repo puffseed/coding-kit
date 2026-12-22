@@ -1,13 +1,18 @@
 <!--
-  业务说明：桌面端标题条（无框窗口的自定义标题栏；移植自 LocalOrator DesktopTitleBar）
-  - 整条为拖拽区（-webkit-app-region: drag），右侧窗口控制按钮 no-drag
+  业务说明：桌面端标题条（无框窗口的自定义标题栏；Tauri 2 版）
+  - 整条为拖拽区（data-tauri-drag-region），右侧窗口控制按钮为可点击子元素
   - 仅桌面端（window.desktop 桥存在）渲染；纯 Web 环境不占布局空间
 -->
 <template>
-  <div v-if="isDesktop" class="desktop-titlebar" @dblclick="onTitleBarDblClick($event, toggleMaximize)">
-    <span class="desktop-titlebar__brand">普菲森德 · coding-kit 文档预览</span>
-    <span class="desktop-titlebar__spacer" />
-    <span class="desktop-titlebar__divider" aria-hidden="true" />
+  <div
+    v-if="isDesktop"
+    class="desktop-titlebar"
+    data-tauri-drag-region
+    @dblclick="onTitleBarDblClick($event, toggleMaximize)"
+  >
+    <span class="desktop-titlebar__brand" data-tauri-drag-region>普菲森德 · coding-kit 文档预览</span>
+    <span class="desktop-titlebar__spacer" data-tauri-drag-region />
+    <span class="desktop-titlebar__divider" data-tauri-drag-region aria-hidden="true" />
     <div class="desktop-titlebar__controls">
       <button type="button" class="desktop-titlebar__btn" aria-label="最小化" @click="minimize">
         <AppIcon name="winMinimize" :size="14" :stroke-width="2" />
@@ -45,7 +50,6 @@ const { isDesktop, isMaximized, minimize, toggleMaximize, close } = useDesktopWi
   padding: 0 var(--size-8) 0 var(--size-16);
   background: var(--surface);
   border-bottom: var(--solid);
-  -webkit-app-region: drag;
   user-select: none;
   flex-shrink: 0;
 }
@@ -71,7 +75,7 @@ const { isDesktop, isMaximized, minimize, toggleMaximize, close } = useDesktopWi
 
 .desktop-titlebar__controls,
 .desktop-titlebar__btn {
-  -webkit-app-region: no-drag;
+  cursor: default;
 }
 
 .desktop-titlebar__controls {

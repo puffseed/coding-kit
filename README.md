@@ -26,16 +26,64 @@ npm install
 npm run dev        # 网页端预览 http://localhost:5181
 npm run typecheck  # vue-tsc
 npm run build:web  # 构建预览静态产物（apps/dist）
-npm run build:win  # 打包 Windows 客户端安装包（release/*.exe，NSIS 简中向导）
+npm run tauri:dev  # Tauri 2 客户端开发（先起 vite 再拉起桌面窗口）
+npm run tauri:build  # 打包 Windows 客户端安装包（NSIS 简中向导，产物 src-tauri/target/release/bundle/）
 ```
 
 - **使用指南**：中心简介 / 快速上手
 - **开发文档**：开发教程（安装文档）→ 开发规则（`coding-rules` 四插槽资产，css 走源码预览）→ **视觉组件**（`coding-ui` 全量组件实装预览，支持外观主题切换换肤）
 - **vue-router 全面路由化**：/ 首页（Home）· /doc?doc=<key> 文档页 · /component/:分类/:分节? 组件分节路由页（Element 风格）
 - 结构骨架在 `apps/src/layout/`（外壳 + 侧栏 + 分类页布局），路由页面在 `apps/src/views/`（Home / DocPage / 9 个分类 Page），预览构件在 `apps/src/views/appss/`（PreviewSection / PreviewGroup / PreviewDemo + 各分类分节）
-- **客户端打包**（参照 LocalOrator Electron 业务）：`electron/main.cjs`（无框窗口 + 标题栏 IPC）· `electron/preload.cjs`（window.desktop 白名单桥）· `apps/src/components/DesktopTitleBar.vue`（自定义标题栏，Web 端不渲染）· `scripts/build-desktop.cjs`（先 vite build 再 electron-builder，NSIS 安装向导简体中文，产物 release/）；离线可用——文档与组件示例全部随构建打包
+- **客户端打包（Tauri 2）**：`src-tauri/`（Rust 1.82+ · `tauri.conf.json` 无框窗口 + NSIS 简中向导）· `apps/src/utils/desktopBridge.ts`（渲染端注入 `window.desktop` 桥，复用 @tauri-apps/api）· `apps/src/components/DesktopTitleBar.vue`（自定义标题栏，`data-tauri-drag-region` 拖拽，Web 端不渲染）；离线可用——文档与组件示例全部随构建打包；依赖本地 Rust 1.82+ 工具链（**Windows / macOS 安装教程见 [`docs/Rust工具链安装教程.md`](./docs/Rust工具链安装教程.md)**）
 - 实现说明：视图与渲染器模块自 LocalOrator 拷贝适配；LargeModel 族组件因宿主 `~` 别名依赖以 `apps/src/shims-host` 空实现垫片接入（仅组件结构预览，不含模型业务）
 
+---
+
+## 🦀 桌面客户端构建教程（Tauri 2）
+
+桌面壳位于 `src-tauri/`（Rust 1.82+ · Tauri 2），渲染层复用 `apps/` 的 Vite 构建产物，窗口控制经 `@tauri-apps/api`（`window.desktop` 桥）完成，无自定义 command。
+
+### 前置环境
+
+- **Rust 1.82+**（stable 工具链）：Windows 需 MSVC Build Tools + WebView2 运行时；macOS 需 Xcode Command Line Tools（系统 WKWebView，无需额外运行时）——**完整安装教程见 [`docs/Rust工具链安装教程.md`](./docs/Rust工具链安装教程.md)**
+- Node 依赖：仓根 `npm install`（`@tauri-apps/cli` / `@tauri-apps/api` 已登记）
+
+### 开发与打包
+
+```bash
+npm run tauri:dev     # 开发：先起 vite（127.0.0.1:5181，strictPort）再拉起桌面窗口；热更新与网页端一致
+npm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite build → apps/dist），再编译 Rust 并出安装包
+```
+
+产物路径（`tauri build` 后）：
+
+| 平台 | 产物 |
+|------|------|
+| Windows | `src-tauri/target/release/bundle/nsis/*-setup.exe`（NSIS 简中向导） |
+| macOS | `src-tauri/target/release/bundle/dmg/*.dmg`（可加 `--target aarch64-apple-darwin` / `x86_64-apple-darwin` 分架构出包） |
+
+### 常用配置位置（改哪里）
+
+| 需求 | 文件 |
+|------|------|
+| 窗口尺寸 / 标题 / 无框模式 / 背景色 | `src-tauri/tauri.conf.json` → `app.windows[0]` |
+| 版本号 / 产品名 / identifier | `tauri.conf.json`（`version` / `productName` / `identifier`）与 `src-tauri/Cargo.toml`（保持一致） |
+| 安装包语言 / targets | `tauri.conf.json` → `bundle`（现为 `["nsis"]` + SimpChinese；mac 出 dmg 改 `"targets": ["nsis", "dmg"]` 或按平台构建） |
+| 应用图标 | `src-tauri/icons/`（`icon.ico` / `icon.png`） |
+| 窗口控制权限 | `src-tauri/capabilities/default.json`（现为 core:window 最小集，勿随意放开） |
+| dev 端口 / 构建命令 | `tauri.conf.json` → `build`（devUrl 5181 与 `apps/vite.config.ts` 的 `server.port` 联动，改需同步） |
+
+### 渲染端桥接说明
+
+- `apps/src/utils/desktopBridge.ts`：检测 `__TAURI_INTERNALS__` → 动态加载 `@tauri-apps/api/window` → 挂载前注入 `window.desktop`（minimize / toggleMaximize / close / isMaximized / onMaximizedChange）
+- `apps/src/components/DesktopTitleBar.vue`：自定义标题栏（`data-tauri-drag-region` 拖拽），仅桌面端渲染
+- 纯 Web 环境（vite dev 直开浏览器）无桥 → 降级不渲染标题栏；`useDesktopWindow` 为两环境共用的唯一窗口控制入口，业务勿绕开直调 `@tauri-apps/api`
+
+### 常见问题
+
+- 首次 `tauri:dev` 编译慢（5–15 分钟）是正常现象，之后增量编译秒级；crates 下载慢可配 rsproxy 镜像（见 Rust 教程 FAQ）
+- 报 `link.exe not found`（Win）/ `clang not found`（Mac）→ MSVC / Xcode CLT 未装好，回看 Rust 教程
+- 改了 `tauri.conf.json` 后 dev 不生效 → 重启 `tauri:dev`（conf 与 capabilities 仅启动时加载）
 
 ---
 
@@ -171,7 +219,7 @@ app.use(codingUI, {
 
 ## 📦 制品发布与消费（NPM 制品化）
 
-本仓整体作为**单包整仓制品**发布到 CNB npm 制品库（方案 A · 单包整仓发布）：`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整；不预编译 `.vue`。
+本仓整体作为**单包整仓制品**发布到 CNB npm 制品库（方案 A · 单包整仓发布）：`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整；不预编译 `.vue`。包名为非作用域 `coding-kit`（对齐 `npm i element-ui` 的使用习惯）。
 
 ### 发布（维护者）
 
@@ -189,23 +237,34 @@ app.use(codingUI, {
 
 ### 消费（业务仓）
 
+**一条命令安装即用**（对齐 `npm i element-ui -S` 的使用习惯）：
+
 ```bash
-npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
-npx @senro/coding-kit init      # 生成根 AGENTS.md 薄桩（AI 编码规则唯一入口指向包内真入口）
-npx @senro/coding-kit doctor    # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
+npm i coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+```
+
+安装钩子（postinstall）会自动完成 AI 规则入口接入：业务仓根**无 `AGENTS.md`** 时生成薄桩；**已有开发者的 `AGENTS.md`** 时在文末追加 `SENRO-KIT:BEGIN/END` 标记小节——**绝不覆盖原有正文**（另生成 `.npmrc` 凭据模板，已存在则跳过）。
+
+后续校验 / 修复：
+
+```bash
+npx coding-kit init --force   # 重刷 AGENTS.md 中的 SENRO-KIT 小节（仅刷本节，不动其余正文；薄桩被误删时补齐）
+npx coding-kit doctor         # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
 
 UI 接入（Vue 3 + Vite）：
 
 ```ts
 // 方式 A · 全量根入口
-import codingUI from '@senro/coding-kit/coding-ui'
+import codingUI from 'coding-kit/coding-ui'
 app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 // 方式 B · 按需组合根：只 import 实际组件 + 五件套 CSS + configureAppearance/useAppearance 手动编排
 ```
 
-> 长期使用建议在 `.npmrc` 固定作用域 registry（`@senro:registry=...`，令牌勿入库）；
-> 改动资产一律回源仓完成（`node_modules` 内禁止手改），打 tag 发版后各仓 `npm up` 升级。
+> 非作用域包名 `coding-kit` 无法按 scope 固定 registry：本地调试可在 `.npmrc` 写
+> `//npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<令牌>`（勿入库），
+> 安装命令带 `--registry=...` 即可；改动资产一律回源仓完成（`node_modules` 内禁止手改），
+> 打 tag 发版后各仓 `npm up coding-kit --registry=...` 升级。
 
 ### 手动发布教程（网页触发 · 本地零令牌）
 
@@ -225,13 +284,13 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
 **第 3 步 · 验证**
 
-构建日志显示发布成功后，刷新制品页：https://cnb.cool/puffseed/ai-coding-kit —— 应看到 `@senro/coding-kit@<版本号>`。
+构建日志显示发布成功后，刷新制品页：https://cnb.cool/puffseed/ai-coding-kit —— 应看到 `coding-kit@<版本号>`。
 
 **第 4 步 · 升级业务仓（可选）**
 
 ```bash
-npm up @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
-npx @senro/coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
+npm up coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+npx coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
 ```
 
 **常见问题**：构建报 401/403 → 密钥仓库 `npm-publish.yml` 中的令牌过期或场景/授权不对（重新生成访问令牌并更新该文件后重跑）；报版本冲突 → 该版本已存在，改 `package.json` 的 `version` 递增后重跑；本地脚本 `scripts/publish-manual.ps1` 已移除（令牌明文不落本地）。

@@ -36,7 +36,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
         key: 'developer/install',
         title: '📥 安装',
         content: developerInstall,
-        summary: '安装 @senro/coding-kit 制品、生成 AI 规则薄桩与 UI / AI 接入',
+        summary: '一条命令安装 coding-kit 制品、自动生成 AI 规则薄桩与 UI / AI 接入',
       },
     ],
   },

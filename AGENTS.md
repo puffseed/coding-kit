@@ -9,6 +9,7 @@
 > **专属定位（本规则库定制范围）**  
 > - **前端主栈**：**Vue 3 + TypeScript + SCSS**（`<script setup lang="ts">` · `<style lang="scss" scoped>`）  
 > - **全栈 / SSR 主栈**：**Nuxt.js**（Nuxt 3/4，TS + SCSS 优先）  
+> - **业务形态**：**网页端**（Vue3 / Nuxt）、**客户端**（Electron / Tauri 桌面壳 → `code-rules/Electron.md`）、**数据大屏**（驾驶舱 / 可视化墙 → `code-rules/DataScreen.md`）——均按场景表按需加载  
 > - **云后端生态**：**腾讯云 CloudBase**（云函数 · 文档库 · PostgreSQL · 云存储 · Auth）  
 > - **不做范围**：React / Next、其它后端语言主规范、非 Vue 生态组件体系——不在本库定制目标内。  
 > - **兼容说明**：`Vanilla.md` 仅用于静态无框架碎片，**不是**本库主交付栈。
@@ -41,6 +42,8 @@
 | 任意改代码起步 | 本文件（扫场景表）→ `code-rules/CodeConduct.md` | Design、无关插槽 |
 | **Vue 3 + TS 业务逻辑**（非纯样式） | + `code-rules/QualityBaseline.md` + `code-rules/Vue3.md` | Vanilla、未命中的 Nuxt 全文；无云任务不载 cloudbase |
 | **Nuxt.js 业务逻辑**（SSR / SEO / 路由） | + `code-rules/QualityBaseline.md` + `code-rules/Nuxt.md`（Vue3 通用约定仍适用） | Vanilla；无云任务不载 cloudbase |
+| **客户端**（Electron / Tauri 桌面壳；网页端壳能力） | + `code-rules/Electron.md` + 渲染层框架文件（**Vue3.md 或 Nuxt.md**）+ QualityBaseline；改壳层（主进程 / preload / Rust）只载 Electron.md 相关节 | 无壳信号不载；未改壳层不读打包节 |
+| **数据大屏**（驾驶舱 / 可视化墙 / 全屏展示页） | + `code-rules/DataScreen.md` + 渲染层框架文件（**Vue3.md 或 Nuxt.md**） | 非大屏任务不载；ECharts 只读 useChart 封装节 |
 | **CloudBase**（接入 / 云函数 / 文档库 / PostgreSQL / 云存储 / Auth） | + `coding-rules/cloudbase/CloudBase.md` + 同插槽 `ResourceSaving.md`（资源点节省，**必载**）；写业务再叠 QualityBaseline + **Vue3.md 或 Nuxt.md**；**凡改动 `cloudfunctions/**` 再叠 `CloudFunctionDeploy.md`（确认部署，**必载**）** | Design、ui-variables；勿通读官方 skill 全文除非正在排障接入 |
 | 仅 UI / 样式 / Token | + `code-rules/Design.md` + `ui-variables/VariableRegistry.md` 对应节（或相关 CSS）；改值后 `npm run sync:vars` | QualityBaseline 全文可略 |
 | 改 / 新增 coding-ui 组件 | + `coding-ui/COMPONENTS.md`（含 §6.2 script 顶序 / 类型门禁）+ `code-rules/Vue3.md` §1 + `code-rules/Design.md` + 相关 Token；收尾 `npm run typecheck` | 业务页全文 |
@@ -64,7 +67,7 @@
 | 资产 | 路径 | 何时打开 |
 |------|------|---------|
 | **规则库说明（插槽注册表）** | `coding-rules/README.md` | 了解插槽划分与硬约束摘要 |
-| **插槽一 · 代码规则** | `coding-rules/code-rules/` | 行为准则 / 质量基线 / **Vue3 · Nuxt** 框架规范 / 设计 / 组件接入 |
+| **插槽一 · 代码规则** | `coding-rules/code-rules/` | 行为准则 / 质量基线 / **Vue3 · Nuxt** 框架规范 / **客户端（Electron·Tauri）· 数据大屏** / 设计 / 组件接入 |
 | **插槽二 · 前端界面变量** | `coding-rules/ui-variables/` | 改色、间距、字号、动效、外观；权威源 `VariableRegistry.md` + `npm run sync:vars` |
 | **插槽三 · CloudBase 生态** | `coding-rules/cloudbase/` | 接入 / 云函数 / 文档库 / PostgreSQL / 云存储 / Auth；**涉及调用次数 / 实时订阅 / 用量必叠 ResourceSaving**；**改动云函数必叠 CloudFunctionDeploy（确认 → CLI 部署）** |
 | **插槽四 · 接入AI** | `coding-rules/ai-integration/API-Key.md` | A：CloudBase 托管；B：网页/平板/移动仅浏览器持久化（主动清缓存才清空） |
@@ -84,6 +87,8 @@
 |------|---------|
 | `*.vue` · `<script setup lang="ts">` · Vite + Vue | `code-rules/Vue3.md` |
 | `nuxt.config.*` · `app/` 或 `pages/` | `code-rules/Nuxt.md`（Vue3 通用约定仍适用） |
+| `electron/` · `electron-builder.yml` · `src-tauri/` · `tauri.conf.json` | + `code-rules/Electron.md`（渲染层仍按上两行选载） |
+| 大屏 / 驾驶舱 / 可视化墙信号（全屏 scale 页、ECharts 密集页） | + `code-rules/DataScreen.md`（渲染层仍按上两行选载） |
 | `cloudfunctions/` · `cloudbaserc.*` · `@cloudbase/*` | + `cloudbase/CloudBase.md`（改云函数叠 `CloudFunctionDeploy.md`；资源点敏感路径叠 `ResourceSaving.md`） |
 | 仅 `index.html` + 无框架 JS（静态碎片） | `code-rules/Vanilla.md`（兼容，非主栈） |
 
@@ -101,7 +106,7 @@
 - **云函数部署**：改动后提示「确认提交"xx"云函数更新部署吗？」；用户「确认」→ CLI 推送；未确认 → 挂账并**在每一次任务收尾（含不改云函数的任务）原样重复提示，直至用户答复「确认」，不得只提示一次**  
 - **API Key**：先定 A（CloudBase）或 B（纯端侧浏览器持久化，不清缓存一直保留）；禁止同产品线混用  
 - **Token**：Theme → Appearance → System → Reset → Animation → 业务；禁止业务重复定义核心 Token；改值先改 `VariableRegistry.md` 再 `npm run sync:vars`
-- **2+1 资产分发（npm 制品化）**：本仓即 `@senro/coding-kit` 制品源仓——改动 `AGENTS.md` / `coding-rules/` / `coding-ui/` 一律在源仓内完成，评审合入后打 tag（`v0.x.y`）由流水线发布 npm 制品，各业务仓 `npm up` 升级（过渡期镜像双轨，业务仓迁移完成后镜像规则退役）。详见 `coding-kit-npm制品化-需求文档.md`
+- **2+1 资产分发（npm 制品化）**：本仓即 `coding-kit` 制品源仓——改动 `AGENTS.md` / `coding-rules/` / `coding-ui/` 一律在源仓内完成，评审合入后打 tag（`v0.x.y`）由流水线发布 npm 制品，各业务仓 `npm up` 升级（过渡期镜像双轨，业务仓迁移完成后镜像规则退役）。详见 `coding-kit-npm制品化-需求文档.md`
 
 细节仍以按需打开的规范文件为准。
 

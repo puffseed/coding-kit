@@ -105,7 +105,7 @@ function go(target: string) {
 /** 首页导航卡片（标题 + 摘要 + 路由） */
 const NAV_CARDS = [
   { title: '快速上手', desc: '启动文档预览、页面布局与外观主题验收', go: () => go('/doc?doc=developer/quick-start') },
-  { title: '安装指南', desc: '安装 @senro/coding-kit 制品：版本锁定 / AI 规则薄桩 / UI 接入', go: () => go('/doc?doc=developer/install') },
+  { title: '安装指南', desc: '一条命令安装 coding-kit 制品：版本锁定 / AI 规则薄桩 / UI 接入', go: () => go('/doc?doc=developer/install') },
   { title: '开发规则', desc: 'coding-rules 四插槽资产速查（代码规则 / 界面变量 / CloudBase / 接入AI）', go: () => go('/doc?doc=coding-rules/overview') },
   { title: '视觉组件', desc: 'coding-ui 全量组件实装预览（Element 风格分节路由页）', go: () => go('/component/basics') },
 ]
@@ -122,7 +122,7 @@ const PRINCIPLE_CARDS = [
   },
   {
     title: '📦 制品分发',
-    desc: '2+1 资产以 @senro/coding-kit 单包整仓发布至 CNB npm 制品库：改源仓 → 打 tag 发版 → 业务仓 npm up 升级，版本可溯源。',
+    desc: '2+1 资产以 coding-kit 单包整仓发布至 CNB npm 制品库：npm i 一条命令安装即用（postinstall 自动生成 AI 规则薄桩），改源仓 → 打 tag 发版 → 业务仓 npm up 升级，版本可溯源。',
   },
   {
     title: '🛠️ Skill 能力（完善中）',

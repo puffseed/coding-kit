@@ -17,6 +17,8 @@
 | [`QualityBaseline.md`](./QualityBaseline.md) | 规范 / 质量 / 可维护性基线 | 编写 / 修改业务代码 |
 | [`Vue3.md`](./Vue3.md) | **主栈** Vue 3 + TypeScript + SCSS | 仓库含 `*.vue` / `<script setup lang="ts">`（非 Nuxt） |
 | [`Nuxt.md`](./Nuxt.md) | **主栈** Nuxt.js（SSR / SEO / 环境变量） | 仓库含 `nuxt.config.*` |
+| [`Electron.md`](./Electron.md) | **客户端**桌面壳（Electron / Tauri）：进程分工、IPC 安全、打包 | 仓库含 `electron/`、`electron-builder.yml`、`src-tauri/`、`tauri.conf.json`（渲染层仍叠 Vue3 / Nuxt） |
+| [`DataScreen.md`](./DataScreen.md) | **数据大屏**：分辨率适配（scale 等比缩放等）、ECharts 按需注册、大屏性能 | 任务命中「大屏 / 驾驶舱 / 可视化墙 / 全屏展示页」 |
 | [`Vanilla.md`](./Vanilla.md) | 静态无框架碎片（兼容） | 仅无框架信号或明确的静态碎片任务 |
 | [`Design.md`](./Design.md) | 界面设计规范（布局 / 样式 / 主题 / 响应式） | UI / 布局 / 主题 / 响应式任务 |
 | [`Components.md`](./Components.md) | coding-ui 组件接入标准 | 选用 / 接入可复用组件 |
@@ -27,12 +29,14 @@
 
 | 仓库信号 | 加载文件 |
 |----------|----------|
-| `*.vue` · `<script setup lang="ts">` · Vite + Vue | `Vue3.md` |
+| `*.vue` · `<script setup lang="ts">` · Vite + Vue（**网页端**） | `Vue3.md` |
 | `nuxt.config.*` · `pages/` 或 `app/` | `Nuxt.md`（覆盖 Vue3 通用约定） |
+| `electron/` · `electron-builder.yml` · `src-tauri/` · `tauri.conf.json`（**客户端**） | `Electron.md` + 渲染层对应框架文件（Vue3 / Nuxt） |
+| 大屏 / 驾驶舱 / 可视化墙 / 全屏展示页（**数据大屏**） | `DataScreen.md` + 渲染层对应框架文件 |
 | `cloudfunctions/` · `cloudbaserc.*` | 另叠 `../cloudbase/`（本插槽仍载 Vue3 或 Nuxt） |
 | 仅 `index.html` + 无框架 JS | `Vanilla.md`（兼容） |
 
-**禁载**：与本仓技术栈无关的框架文件（Vue / Nuxt 仓**不**载 `Vanilla.md` 全文；无 Nuxt 信号不载 `Nuxt.md`）。
+**禁载**：与本仓技术栈无关的框架文件（Vue / Nuxt 仓**不**载 `Vanilla.md` 全文；无 Nuxt 信号不载 `Nuxt.md`；无桌面壳不载 `Electron.md`；非大屏任务不载 `DataScreen.md`）。
 
 ---
 

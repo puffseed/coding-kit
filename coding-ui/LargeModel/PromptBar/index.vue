@@ -29,7 +29,7 @@ import { AI_ACTIVE_CHANGED_EVENT } from '~/config/pendingSignals'
 
 defineOptions({ name: 'SeedPromptBar' })
 
-const isDesktop = Boolean(window.desktop)
+const isDesktop = typeof window !== 'undefined' && Boolean(window.desktop)
 
 const props = withDefaults(
   defineProps<{

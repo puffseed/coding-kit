@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "coding-kit-preview",
+  "version": "0.2.0",
+  "identifier": "com.puffseed.codingkit",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5181",
+    "beforeBuildCommand": "npm run build:web",
+    "frontendDist": "../apps/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "普菲森德 · coding-kit 文档预览",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true,
+        "decorations": false,
+        "backgroundColor": "#f5f5f7"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "nsis": {
+        "languages": ["SimpChinese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

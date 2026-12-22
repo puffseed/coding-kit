@@ -10,6 +10,9 @@ export default defineConfig({
   root: resolve(ROOT, 'apps'),
   base: './',
   plugins: [vue()],
+  /* Tauri CLI 接管 dev/bulid 时的环境变量前缀与输出静默 */
+  clearScreen: false,
+  envPrefix: ['VITE_', 'TAURI_'],
   resolve: {
     alias: {
       // 顺序敏感：宿主内相对前缀须排在 '@' 之前（UsedFun 等资产按宿主习惯引 '@/coding-ui/...'）
@@ -32,5 +35,6 @@ export default defineConfig({
       scss: { api: 'modern', silenceDeprecations: ['legacy-js-api'] },
     },
   },
-  server: { port: 5181, open: false },
+  /* host 显式绑 IPv4：Tauri devUrl 探测的是 127.0.0.1，默认 localhost 可能只听 ::1 导致 Tauri 一直等待 */
+  server: { host: '127.0.0.1', port: 5181, strictPort: true, open: false },
 })

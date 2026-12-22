@@ -1,7 +1,7 @@
 {
-  "name": "@senro/coding-kit",
+  "name": "coding-kit",
   "private": false,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
   "license": "MIT",
   "type": "module",
@@ -9,16 +9,17 @@
     "dev": "vite --config apps/vite.config.ts",
     "build": "vite build --config apps/vite.config.ts",
     "typecheck": "vue-tsc --noEmit",
-    "electron:dev": "concurrently -k \"vite --config apps/vite.config.ts\" \"wait-on tcp:127.0.0.1:5181 && cross-env ELECTRON_DEV_URL=http://127.0.0.1:5181 electron electron/main.cjs\"",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
     "build:web": "vite build --config apps/vite.config.ts",
-    "build:win": "node scripts/build-desktop.cjs --win setup",
-    "build:win:zip": "node scripts/build-desktop.cjs --win zip",
     "preview": "vite preview --config apps/vite.config.ts",
-    "kit:init": "node bin/senro-kit.mjs init",
-    "kit:doctor": "node bin/senro-kit.mjs doctor"
+    "kit:init": "node bin/coding-kit.mjs init",
+    "kit:doctor": "node bin/coding-kit.mjs doctor",
+    "postinstall": "node bin/coding-kit.mjs auto-init"
   },
   "bin": {
-    "senro-kit": "./bin/senro-kit.mjs"
+    "coding-kit": "./bin/coding-kit.mjs"
   },
   "files": [
     "AGENTS.md",
@@ -31,6 +32,16 @@
     ".": "./coding-ui/index.ts",
     "./coding-ui": "./coding-ui/index.ts",
     "./coding-ui/*": "./coding-ui/*",
+    "./coding-ui/Animation": "./coding-ui/Animation/index.ts",
+    "./coding-ui/Basics": "./coding-ui/Basics/index.ts",
+    "./coding-ui/ConceptualEle": "./coding-ui/ConceptualEle/index.ts",
+    "./coding-ui/Datas": "./coding-ui/Datas/index.ts",
+    "./coding-ui/FilePreview": "./coding-ui/FilePreview/index.ts",
+    "./coding-ui/Forms": "./coding-ui/Forms/index.ts",
+    "./coding-ui/LargeModel": "./coding-ui/LargeModel/index.ts",
+    "./coding-ui/Navigations": "./coding-ui/Navigations/index.ts",
+    "./coding-ui/Notices": "./coding-ui/Notices/index.ts",
+    "./coding-ui/Others": "./coding-ui/Others/index.ts",
     "./coding-rules/*": "./coding-rules/*",
     "./package.json": "./package.json"
   },
@@ -46,21 +57,20 @@
     "registry": "https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.9.6",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.9.6",
     "@types/node": "^22.20.8",
     "@vitejs/plugin-vue": "^5.2.4",
     "cross-env": "^10.1.0",
-    "electron": "^31.7.7",
-    "electron-builder": "^25.1.8",
     "sass": "^1.79.5",
     "typescript": "~5.6.3",
     "vite": "^5.4.21",
     "vue-tsc": "^2.2.12"
   },
   "allowScripts": {
-    "electron@31.7.7": true,
     "@parcel/watcher@2.6.0": true,
     "esbuild@0.21.5": true
   }

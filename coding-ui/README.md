@@ -68,6 +68,20 @@ import { useToast } from '@/coding-ui/Notices/Toast/index.vue'
 import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组合式）
 ```
 
+### 🔹 按需引入（分类桶导出，element-plus 风格）
+
+不想全量注册时，从**分类桶**只引实际用到的组件（`Seed*` 具名导出 + 该分类的组合式与类型）：
+
+```ts
+import { SeedButton, SeedSectionTitle } from 'coding-kit/coding-ui/Basics'
+import { SeedTag, SeedTable } from 'coding-kit/coding-ui/Datas'
+import { SeedDialog } from 'coding-kit/coding-ui/Others' // 含 configureAppearance/useAppearance
+import { useToast } from 'coding-kit/coding-ui/Notices'
+```
+
+分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `Navigations` / `Notices` / `Others`（npm 制品经 `coding-kit/coding-ui/<分类>` 子路径解析）。
+注意：按需引入不含五件套样式与外观初始化编排，需自行引 `coding-rules/ui-variables` 五件套 CSS（Nuxt 走 `css` 数组）；全量插件接入则无需关心。
+
 ---
 
 ## 📁 目录结构

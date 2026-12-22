@@ -1,5 +1,5 @@
 {
-  "name": "@senro/coding-kit",
+  "name": "coding-kit-apps",
   "private": false,
   "version": "0.1.0",
   "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
@@ -10,10 +10,7 @@
     "build": "vite build --config preview/vite.config.ts",
     "preview": "vite preview --config preview/vite.config.ts",
     "typecheck": "vue-tsc --noEmit",
-    "electron:dev": "concurrently -k \"vite --config preview/vite.config.ts\" \"wait-on tcp:127.0.0.1:5181 && cross-env ELECTRON_DEV_URL=http://127.0.0.1:5181 electron .\"",
-    "build:web": "vite build --config preview/vite.config.ts",
-    "build:win": "node scripts/build-desktop.cjs --win setup",
-    "build:win:zip": "node scripts/build-desktop.cjs --win zip"
+    "build:web": "vite build --config preview/vite.config.ts"
   },
   "peerDependencies": {
     "vue": "^3.5.48"
@@ -32,11 +29,6 @@
     "sass": "^1.79.5",
     "typescript": "~5.6.3",
     "vite": "^5.4.21",
-    "vue-tsc": "^2.2.12",
-    "electron": "^31.7.0",
-    "electron-builder": "^25.1.8",
-    "concurrently": "^9.1.0",
-    "wait-on": "^8.0.1"
-  },
-  "main": "electron/main.cjs"
+    "vue-tsc": "^2.2.12"
+  }
 }

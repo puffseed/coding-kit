@@ -1,28 +1,29 @@
 # 📥 安装
 
-`coding-kit` 以**单包整仓 npm 制品**（`@senro/coding-kit`）分发到 CNB npm 制品库：一个包携带 `AGENTS.md`（AI 编码入口）+ `coding-rules`（规则与 Token）+ `coding-ui`（Vue 3 组件库，源码形态）。
+`coding-kit` 以**单包整仓 npm 制品**分发到 CNB npm 制品库：一个包携带 `AGENTS.md`（AI 编码入口）+ `coding-rules`（规则与 Token）+ `coding-ui`（Vue 3 组件库，源码形态）。
 
-## 📦 安装制品
+## 📦 安装制品（一条命令，装完即用）
 
 ```bash
-npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+npm i coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 ```
 
+> ✅ **安装即接入**：包的 `postinstall` 钩子自动完成 AI 规则入口接入——业务仓根**无 `AGENTS.md`** 时生成薄桩；**已有开发者的 `AGENTS.md`** 时在文末追加 `SENRO-KIT:BEGIN/END` 标记小节，**绝不覆盖原有正文**（另生成 `.npmrc` 凭据模板，已存在则跳过）——无需再手动执行 init。
+>
 > 🔒 **锁定版本**：安装后 `package.json` 默认记录 `^0.x.y` 范围，`npm up` 类操作可能带入非兼容性更新。建议以精确版本锁定（二选一）：
 >
 > ```bash
 > # 安装时直接精确锁定
-> npm i @senro/coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+> npm i coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 > # 或对已安装依赖收紧为精确版本（package.json 中去掉 ^ 前缀）
-> npm pkg set dependencies.@senro/coding-kit=0.1.0
+> npm pkg set dependencies.coding-kit=0.1.0
 > ```
 >
 > 配合仓库提交的 `package-lock.json`，`npm ci` 可复现完全一致的依赖树。升级由业务侧主动发起：核对 [CHANGELOG / 发版口径](#⬆️-升级) 后再改精确版本号执行安装。
 
-长期使用建议在业务仓根 `.npmrc` 固定作用域 registry（令牌勿入库）：
+非作用域包名无法按 scope 固定 registry：安装命令带 `--registry=...` 即可；本地调试可在业务仓根 `.npmrc` 写 authToken（令牌勿入库）：
 
 ```ini
-@senro:registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 //npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<访问令牌>
 ```
 
@@ -34,24 +35,26 @@ npm i @senro/coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-
 | `sass` | 编译 `coding-ui` 的 `.scss`；**必须 1.x**（2.x 已移除 Vite 5 依赖的 legacy render API） |
 | `@vitejs/plugin-vue` | 消费方构建器编译 `.vue` 源码组件 |
 
-## 🤖 生成 AI 规则入口（薄桩）
+## 🤖 AI 规则入口（薄桩）
+
+安装时 `postinstall` 已自动接入；升级后需重刷小节或薄桩被误删时手动执行：
 
 ```bash
-npx @senro/coding-kit init      # 业务仓根生成薄桩 AGENTS.md（已存在跳过，--force 覆盖）
-npx @senro/coding-kit doctor    # 校验：包安装 / 薄桩 / peer 依赖 / exports 可解析
+npx coding-kit init      # AGENTS.md 已含接入小节则跳过；--force 仅重刷 SENRO-KIT 小节，不动其余正文
+npx coding-kit doctor    # 校验：包安装 / 接入小节 / peer 依赖 / exports 可解析
 ```
 
-- 薄桩指向包内真入口：`node_modules/@senro/coding-kit/AGENTS.md`；
+- 薄桩指向包内真入口：`node_modules/coding-kit/AGENTS.md`；
 - AI 工具（CodeBuddy / Cursor 等）先读根桩，再按包内「场景 → 最小加载矩阵」加载规范；
-- 包内相对链接（`./coding-rules/...`）一律解析到 `node_modules/@senro/coding-kit/` 同名路径；
-- **请勿手改薄桩与 `node_modules` 内资产**：升级走 `npm up @senro/coding-kit`，改动一律回源仓。
+- 包内相对链接（`./coding-rules/...`）一律解析到 `node_modules/coding-kit/` 同名路径；
+- **请勿手改薄桩与 `node_modules` 内资产**：升级走 `npm up coding-kit`，改动一律回源仓。
 
 ## 🧱 UI 接入（Vue 3 + Vite）
 
 **方式 A · 全量根入口**（组件全注册 + 五件套样式 + 外观初始化）：
 
 ```ts
-import codingUI from '@senro/coding-kit/coding-ui'
+import codingUI from 'coding-kit/coding-ui'
 app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 ```
 
@@ -70,11 +73,11 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 ```ts
 export default defineNuxtConfig({
   css: [
-    '@senro/coding-kit/coding-rules/ui-variables/ThemeVariable.css',
-    '@senro/coding-kit/coding-rules/ui-variables/AppearanceVariable.css',
-    '@senro/coding-kit/coding-rules/ui-variables/SystemVariable.css',
-    '@senro/coding-kit/coding-rules/ui-variables/ProjectReset.css',
-    '@senro/coding-kit/coding-rules/ui-variables/Animation.css',
+    'coding-kit/coding-rules/ui-variables/ThemeVariable.css',
+    'coding-kit/coding-rules/ui-variables/AppearanceVariable.css',
+    'coding-kit/coding-rules/ui-variables/SystemVariable.css',
+    'coding-kit/coding-rules/ui-variables/ProjectReset.css',
+    'coding-kit/coding-rules/ui-variables/Animation.css',
   ],
 })
 ```
@@ -87,7 +90,7 @@ export default defineNuxtConfig({
 export default defineNuxtConfig({
   components: [
     {
-      path: '~/node_modules/@senro/coding-kit/coding-ui',
+      path: '~/node_modules/coding-kit/coding-ui',
       pathPrefix: false,
       extensions: ['.vue'],
     },
@@ -100,7 +103,7 @@ export default defineNuxtConfig({
 **方式二 · 全量根入口**（`app.use` 一步完成组件注册 + 外观初始化编排）：新建 `plugins/coding-ui.client.ts`：
 
 ```ts
-import codingUI from '@senro/coding-kit/coding-ui'
+import codingUI from 'coding-kit/coding-ui'
 
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
@@ -114,7 +117,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 自动导入不含根入口的 `app.use` 编排，需在**客户端插件**（`plugins/coding-ui.client.ts`）手动初始化外观（切主题走右上角径向放大动效）：
 
 ```ts
-import { configureAppearance, useAppearance } from '@senro/coding-kit/coding-ui/Others/Appearances'
+import { configureAppearance, useAppearance } from 'coding-kit/coding-ui/Others/Appearances'
 
 export default defineNuxtPlugin(() => {
   configureAppearance({ storageKey: 'senro:<project>:appearance-mode' })
@@ -133,7 +136,7 @@ export default defineNuxtPlugin(() => {
 
 - **Toast**：根节点挂 `<Toast />`（一次），业务调用 `useToast().notify('文案')`；
 - **Browser（另开标签）**：`configureBrowser({ routes })` 注入返回关标签路由，业务 `openBrowser(url)`；
-- **类型引用**：`import type { ButtonSize } from '@senro/coding-kit/coding-ui/Basics/Button/index.vue'` 等按需引入。
+- **类型引用**：`import type { ButtonSize } from 'coding-kit/coding-ui/Basics/Button/index.vue'` 等按需引入。
 
 ### 6️⃣ 验收
 
@@ -146,8 +149,8 @@ npx nuxi typecheck && npm run build   # 0 错误 / 构建通过
 ## ⬆️ 升级
 
 ```bash
-npm up @senro/coding-kit        # 版本随源仓 tag 语义化升级
-npx @senro/coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
+npm up coding-kit        # 版本随源仓 tag 语义化升级
+npx coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
 ```
 
 版本口径：`fix → patch`、新组件 / 新规范 → `minor`、目录结构 / props 移除等 → `major`。
