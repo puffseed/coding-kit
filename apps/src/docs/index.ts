@@ -65,6 +65,8 @@ const COMPONENT_DOCS: HelpDocMeta[] = [
       '| [数据展示](?doc=components/datas) | Tag / Badge / Avatar / Tree / Table / Cards / Pagination / Skeleton / AudioPlayer 等 |',
       '| [文件预览](?doc=components/file-preview) | FilePre 家族（PDF / Office / 媒体等） |',
       '| [表单录入](?doc=components/forms) | Input / Textarea / Search / Select / Slider / Counter / Datetime / ColorPicker / Upload / Form 等 |',
+      '| [模型组件](?doc=components/large-model) | AnswerLoading / LikeUnlike / HistoryRecords / PromptBar / ModelManager |',
+      '| [布局套件](?doc=components/layoutsuite) | PageHeader / PageFooter / Sidebar |',
       '| [导航](?doc=components/navigations) | Tabs / Steps / Breadcrumb / Tabbar / Dropdown / NavMenu 等 |',
       '| [反馈提示](?doc=components/notices) | Tooltip / Message / ConfirmBox / Loading / Toast 等 |',
       '| [组合交互](?doc=components/others) | Divider / Dialog / Drawer / Timeline / Calendar / Image 等 |',
@@ -115,6 +117,18 @@ const COMPONENT_DOCS: HelpDocMeta[] = [
     content: '# 表单录入\n\ncoding-ui 表单组件预览。',
     summary:
       'Input / Textarea / Search / Select / Slider / Switch / Checkbox / Radio / Counter / Datetime / ColorPicker / Upload / Rate / Transfer / Form 等',
+  },
+  {
+    key: 'components/large-model',
+    title: '🤖 模型组件',
+    content: '# 模型组件\n\ncoding-ui 大模型组件预览（宿主能力经 shims-host 垫片）。',
+    summary: 'AnswerLoading / LikeUnlike / HistoryRecords / PromptBar / ModelManager',
+  },
+  {
+    key: 'components/layoutsuite',
+    title: '🧱 布局套件',
+    content: '# 布局套件\n\ncoding-ui 布局套件组件预览：页头 / 页脚 / 侧边栏等开箱即用的页面骨架组合。',
+    summary: 'PageHeader / PageFooter / Sidebar',
   },
   {
     key: 'components/navigations',

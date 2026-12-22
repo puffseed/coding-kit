@@ -1,12 +1,16 @@
 <!--
   业务说明：coding-ui · 【Cards 卡片】目录入口
   - 类型 type：text 文字 · media 图文并茂（模板分目录 Text / Teletext，便于新增变体）
-  - 文字变体：article / go → Cards/Text/*
+  - 文字变体：article / go / icon（图标+文字）/ index（序号+文字）→ Cards/Text/*
   - 图文变体：image（封面图卡）/ cover（封面卡）→ Cards/Teletext/*
-  - 约定：样式走 Token；跳转 / 弹窗由 @action 接管
+  - 约定：样式走 Token；跳转 / 弹窗由 @action 接管（icon / index 为展示型，不派发 action）
 
   ========== 使用示例 ==========
   <SeedCards type="text" variant="article" title="标题" description="摘要" date="2026-12-14" @action="go" />
+  <SeedCards type="text" variant="icon" title="AI 生成稿件" description="流式生成…" :icon="'icon-sparkles'" />
+  <SeedCards type="text" variant="index" index="01" title="输入或上传" description="一句话主题…">
+    <template #icon><svg>…</svg></template>
+  </SeedCards>
   <SeedCards type="media" variant="image" title="图片卡" description="简介" cover-image="..." @action="open" />
   <SeedCards type="media" variant="cover" title="封面卡" description="简介" @action="open" />
 -->
@@ -21,6 +25,8 @@ import type { CardsType, CardsTextVariant, CardsMediaVariant, CardsVariant } fro
 import { computed, type Component } from 'vue'
 import CardsTextArticle from './Text/Article.vue'
 import CardsTextGo from './Text/Go.vue'
+import CardsTextIcon from './Text/Icon.vue'
+import CardsTextIndex from './Text/Index.vue'
 import CardsTeletextImage from './Teletext/Image.vue'
 import CardsTeletextCover from './Teletext/Cover.vue'
 
@@ -48,6 +54,10 @@ const props = withDefaults(
     coverImage?: string
     /** 操作按钮文案 */
     actionLabel?: string
+    /** 图标类名（text · icon：阿里 iconfont；#icon 插槽优先） */
+    icon?: string
+    /** 序号文案（text · index，如「01」；#index 插槽优先） */
+    index?: string
   }>(),
   {
     type: 'media',
@@ -57,6 +67,8 @@ const props = withDefaults(
     date: '',
     coverImage: '',
     actionLabel: '查看详情',
+    icon: '',
+    index: '',
   },
 )
 
@@ -68,6 +80,8 @@ const emit = defineEmits<{
 const TEXT_MAP: Record<CardsTextVariant, Component> = {
   article: CardsTextArticle,
   go: CardsTextGo,
+  icon: CardsTextIcon,
+  index: CardsTextIndex,
 }
 
 const TELETEXT_MAP: Record<CardsMediaVariant, Component> = {
@@ -77,7 +91,7 @@ const TELETEXT_MAP: Record<CardsMediaVariant, Component> = {
 
 const textVariant = computed<CardsTextVariant>(() => {
   const v = props.variant
-  if (v === 'article' || v === 'go') return v
+  if (v === 'article' || v === 'go' || v === 'icon' || v === 'index') return v
   return 'article'
 })
 
@@ -113,6 +127,8 @@ function handleAction() {
       :date="date"
       :cover-image="coverImage"
       :action-label="actionLabel"
+      :icon="icon"
+      :index="index"
       @action="handleAction"
     >
       <slot />
@@ -120,6 +136,8 @@ function handleAction() {
       <template v-if="$slots.date" #date><slot name="date" /></template>
       <template v-if="$slots.arrow" #arrow><slot name="arrow" /></template>
       <template v-if="$slots.media" #media><slot name="media" /></template>
+      <template v-if="$slots.icon" #icon><slot name="icon" /></template>
+      <template v-if="$slots.index" #index><slot name="index" /></template>
     </component>
   </article>
 </template>

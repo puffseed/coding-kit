@@ -1,0 +1,186 @@
+/* ===== Sidebar 侧边栏：大模型问答形态（展开 256px / 收起 46px；高度充满父容器） ===== */
+.senro-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 256px;
+  height: 100%;
+  flex-shrink: 0;
+  padding: var(--size-12, 12px);
+  background: var(--surface);
+  border-right: var(--border-1, 1px) solid var(--border);
+  transition: width var(--dur-slow, 0.3s) ease;
+
+  /* ===== 收起态：46px 纵向图标栏（含内边距预算） ===== */
+  &--collapsed {
+    position: relative;
+    width: 46px;
+    padding: var(--size-12, 12px) 7px;
+  }
+}
+
+/* 模式页签 */
+.senro-sidebar__tabs {
+  margin-bottom: var(--size-12, 12px);
+}
+
+/* 新建 / 自定义功能行 */
+.senro-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8, 8px);
+  margin-bottom: var(--size-12, 12px);
+}
+
+.senro-sidebar__row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-10, 10px);
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 var(--size-12, 12px);
+  border: var(--border-1, 1px) solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: transparent;
+  color: var(--secondary-text);
+  font-family: inherit;
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+  cursor: pointer;
+  transition: border-color var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    border-color: var(--primary-border, var(--primary));
+    color: var(--title);
+  }
+}
+
+/* 历史记录标题行（右侧折叠搜索） */
+.senro-sidebar__history-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  min-height: 30px;
+  margin-bottom: var(--size-8, 8px);
+  color: var(--title);
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+}
+
+.senro-sidebar__history-title {
+  white-space: nowrap;
+}
+
+.senro-sidebar__history-flex {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 折叠展开式搜索（SeedSearch）：折叠态主色芯片，展开铺满标题行剩余宽度 */
+.senro-sidebar__search {
+  --senro-search-expand: 100%;
+  flex-shrink: 0;
+}
+
+/* 历史记录卡片列表：纵向滚动 */
+.senro-sidebar__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--size-4, 4px);
+}
+
+/* 底栏：#bottom 自定义（上传等） + 展开 / 收起 */
+.senro-sidebar__bottom {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  margin-top: var(--size-8, 8px);
+  padding-top: var(--size-8, 8px);
+  border-top: var(--border-1, 1px) solid var(--border);
+}
+
+.senro-sidebar__bottom-flex {
+  flex: 1;
+}
+
+.senro-sidebar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: var(--border-1, 1px) solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: transparent;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition: border-color var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    border-color: var(--primary-border, var(--primary));
+    color: var(--primary);
+  }
+}
+
+/* ===== 收起态：纵向图标栏 ===== */
+.senro-sidebar__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  height: 100%;
+}
+
+.senro-sidebar__rail-top,
+.senro-sidebar__rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-8, 8px);
+}
+
+.senro-sidebar__rail-flex {
+  flex: 1;
+}
+
+.senro-sidebar__rail-icon {
+  color: var(--secondary-text);
+}
+
+/* ===== 收起态「历史」悬停浮层：样式对齐展开侧栏，绝对定位于图标栏右侧 ===== */
+.senro-sidebar__popper {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--size-8, 8px));
+  display: flex;
+  flex-direction: column;
+  width: 256px;
+  height: 100%;
+  padding: var(--size-12, 12px);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+  border: var(--border-1, 1px) solid var(--border);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgb(0 0 0 / 12%));
+  z-index: 300;
+}
+
+.senro-sidebar__popper-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  min-height: 30px;
+  margin-bottom: var(--size-8, 8px);
+  color: var(--title);
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+}
+
+.senro-sidebar__popper-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--size-4, 4px);
+}

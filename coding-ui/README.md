@@ -79,7 +79,7 @@ import { SeedDialog } from 'coding-kit/coding-ui/Others' // 含 configureAppeara
 import { useToast } from 'coding-kit/coding-ui/Notices'
 ```
 
-分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `Navigations` / `Notices` / `Others`（npm 制品经 `coding-kit/coding-ui/<分类>` 子路径解析）。
+分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `LayoutSuite` / `Navigations` / `Notices` / `Others`（npm 制品经 `coding-kit/coding-ui/<分类>` 子路径解析）。
 注意：按需引入不含五件套样式与外观初始化编排，需自行引 `coding-rules/ui-variables` 五件套 CSS（Nuxt 走 `css` 数组）；全量插件接入则无需关心。
 
 ---
@@ -94,11 +94,12 @@ coding-ui/
 ├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · Browser）
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
-├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · PageHeader · Dropdown）
+├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · BackButton · Dropdown）
 ├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 Toast/index.vue）
 ├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePre）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
-├── LargeModel/      大模型对话（回答加载 · 提问条 · 点赞点踩）
+├── LargeModel/      大模型对话（回答加载 · 提问条 · 点赞点踩 · 历史记录 · 模型管理）
+├── LayoutSuite/     布局套件（页头 · 页脚 · 侧边栏——开箱即用页面骨架）
 ├── Animation/       过渡动画件（全屏模糊扫过等，行为型 play API）
 ├── COMPONENTS.md    ★ 组件库规则（唯一规则入口）
 └── README.md        本文件
@@ -116,9 +117,10 @@ coding-ui/
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `UsedFun` | 常用功能图标六合一（业务类型内置于组件）：`type=filter`（漏斗+下拉单选，`v-model`）/ `close` / `copy`（clipboard + 可选 Toast）/ `help` / `refresh` / `delete`——各类型支持对应业务逻辑；尺寸两档 default 30×30 / small 24×24 |
 | `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
-| `Logo` | 品牌标识。`mode=basic`（默认）/ `fancy`（悬停徽标旋转弹跳 + 文字渐变扫光）；徽标来源 `logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
+| `Logo` | 品牌标识。`mode=basic`（默认）/ `fancy`（悬停徽标连续旋转 + 文字渐变扫光）；徽标来源 `logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
 | `Eyedropper` | 吸管取色图标（尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex） |
 | `ClickPop` | 核心价值观点击彩蛋件 |
+| `Scrollbar` | 浏览器滚动条。包裹内容区滚动，原生滚动条换肤为细圆角浅灰样式（webkit + Firefox 双通道）；`height` / `size` / `thumb` / `thumb-hover` / `track` 可覆盖 |
 
 ### 🔹 Forms · 表单录入
 
@@ -142,7 +144,7 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go）+ `Teletext/`（image 封面图卡：上图区封面/占位图标 + 单行标题 + 三行摘要，悬停上浮 · cover 封面卡：封面图/渐变底正面，悬停白色内容板淡入盖满整卡）。`type=text|media`；`@action` 业务接管；新增模板按目录扩展 |
+| `Cards/` | 卡片目录：`index.vue` 入口 + `Text/`（article/go · icon 图标+文字：渐变图标芯片 + 标题 + 描述，`icon` 类名 / `#icon` 插槽，悬停上浮 + 顶部渐变描线 · index 序号+文字：mono 渐变描边序号 + 标题 + 描述，`index` 文案 / `#index` 插槽）+ `Teletext/`（image 封面图卡：上图区封面/占位图标 + 单行标题 + 三行摘要，悬停上浮 · cover 封面卡：封面图/渐变底正面，悬停白色内容板淡入盖满整卡）。`type=text|media`；`@action` 业务接管（icon / index 展示型不派发）；新增模板按目录扩展 |
 | `Tag` | 标签。高度统一 24px · 五语义色 × light/dark/plain；closable 删除 / editable+v-model 编辑 / addable+@add 新增；`options`+v-model 下拉单选标签（玻璃浮层，`@change`） |
 | `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义；图标：`#icon` 插槽 / `item.svg` / `item.icon`（阿里 iconfont）/ `item.path`（SVG path）；hover 品牌色升起 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
@@ -168,6 +170,7 @@ coding-ui/
 | `Category` | 分类管理（`Datas/Category/`）。入口图标默认打开内置 CRUD 弹窗（增 / 改名称·可选标识 / 删确认 / 拖拽排序 / 保存）；`v-model:categories` + `@save` 落库；`trigger-only` 时仅派发 `@click` |
 | `DragSort` | 拖拽排序（`Datas/DragSort/`）。`mode`：handle / armed / gate；默认主题色插入线（间隙中点）；`axis` y/x/xy；表格行传 `:indicator="false"` 保留 contents；`indicator-target` 可测内层卡片 |
 | `ActionBar` | 吸底批量操作栏。默认标题「批量操作」；`#title` 自定义标题区；`#actions` 自定义功能（有内容才出竖线）+ 取消 / 确认 |
+| `ClientDownload` | 客户端下载卡片。圆形图标 + 平台标题 + 版本行 + 系统要求行 + 通栏下载按钮；`current` 命中项主色描边 +「当前系统」绶带 + 实色按钮；`columns` 锁定列数（缺省 auto-fit）；图标 `#icon` 插槽 / `item.icon` 图片 / `item.platform`（内置 windows / mac / linux 品牌单色 SVG） / 首字符兜底；`@download` 业务接管（`item.href` 存在时同步触发直链） |
 
 ### 📁 FilePre · 文件预览
 
@@ -198,7 +201,7 @@ coding-ui/
 | `Dropdown` | 下拉菜单。基础悬停展开；`trigger=hover\|click`；`items` 或 `#dropdown`；`@command` |
 | `SidebarMenu` | 侧栏菜单容器。头部标题 + 内置展开 / 收起切换钮（`defineModel` 绑定 collapsed，默认展开），`#header-actions` / `#footer` 插槽；收起态头部居中，菜单体常与 NavMenu 组合 |
 | `NavMenu` | 导航菜单。`variant=top` 顶部胶囊横排；`variant=side` 侧边分组手风琴（收起态图标栏 + Tooltip / 首字徽标悬浮）+ 激活态；`#icon` 插槽，`@select` 交业务接管 |
-| `PageHeader` | 页头。返回 + 分隔 + 标题；`@back` |
+| `BackButton` | 返回。返回 + 分隔 + 标题；`@back` |
 | `Tabs/` | 统一切换目录。尺寸 `default` 30px / `small` 24px；`variant=basic` / `slider` / `chip` / `exquisite` / `rail`；`rail` 位置 `placement=left`（默认）/ `right`；`v-model` 绑定 name |
 | `Steps` | 步骤条（≥2 步）。水平/竖直 · 状态 wait/process/finish/error · 自定义图标插槽 · 进度连线 |
 
@@ -253,7 +256,16 @@ coding-ui/
 | `AnswerLoading` | 回答加载指示。文字扫光（字色 `--title`，光斑 `color-mix(--primary, --bg)` 随外观联动）；`text` / `size`（默认 16） |
 | `PromptBar` | 问答输入框。多行输入 + 模型徽章（下拉列出当前模式可用模型，向上弹出；**模式切换开关仅客户端显示**——网页端仅密钥模型）+ `#style-entry` 插槽（业务自绘回复风格入口）+ 联网搜索（`v-model:webSearch`）+ 图片附件 + 发送/停止；`loading` 时发送位变停止 |
 | `LikeUnlike` | 点赞 / 点踩。`v-model`：`like` / `unlike` / `''`；`like-label` / `unlike-label` 可覆写 |
+| `HistoryRecords` | 历史记录卡片。标题省略号截断 + 置顶图钉角标 + 时间行；`current` 命中项高亮描边；「···」圆钮仅悬停卡片浮现（菜单打开中保持），悬停圆钮弹出菜单（置顶 / 重命名 / 删除（菜单内二次确认后派发）/ 批量操作（组件内置：卡片复选 + 操作条「全选 / 已选计数 / 取消 / 删除选中」，删除二次确认后 `@batch-remove` 派发选中项，Esc 逐级退出），Teleport fixed 贴边翻转，移入菜单保持、移出延迟关闭，Esc / 点击外部兜底）；重命名就地编辑（Enter / 失焦确认，Esc 取消）；`@select` / `@pin` / `@rename` / `@remove` / `@batch` 业务接管；图标内联 SVG 不依赖宿主图标体系 |
 | `ModelManager` | 模型管理弹窗。密钥列表（使用中标记 + 编辑 / 删除，二次确认）/ 新增密钥（服务商推荐徽标 / base_url / model / api_key + 连接测试）/ 清除全部；`v-model` 显隐；宿主经 `#offline` 插槽注入本机离线面板成 API Key + 离线双页签（插槽注入即启用；网页端宿主注入引导内容——离线仅客户端可用，`offline-downloading` 传入下载态拦截关闭）；接入教程经 `open-guide` 事件由宿主承接；嵌套子弹层 z-index 3300 / 3400 |
+
+### 🔹 LayoutSuite · 布局套件
+
+| 组件 | 说明 |
+|------|------|
+| `PageHeader` | 页眉（56px，形态对齐 LocalOrator AppHeader）。品牌区：Logo 精美动效（默认显示）+ 版本徽标（`version`，`@version-click`）+ `@brand-click`；中部 NavMenu 顶部导航（可选显示，`nav-items` / `nav-active` / `nav-shape`）；右侧动作区：主 CTA（`action-label`，`@action`）+ `#actions` 自定义功能小图标 + 外观主题入口（默认显示）；`sticky` 吸顶；`plain` 素净态 |
+| `PageFooter` | 页脚（48px）。版权默认水平垂直居中；`show-beian` 开启后版权居左、备案居右（`beian` 缺省内置模拟备案号，项支持 `{ text, href }` 新窗口跳转）；`#beian` 插槽完全自定义备案区 |
+| `Sidebar` | 侧边栏（大模型问答形态，展开 256px / 收起 46px，高度充满父容器）。展开态：页签区（`tabs` / `v-model:tab`，可选；`#tabs` 插槽自定义）+ 新建（`create-label`，`@create`）+ `#actions` 自定义功能行（浏览器等，`actions` 数据收起态转图标）+ 历史记录标题行（右侧 SeedSearch 折叠展开式搜索，按标题内置过滤）+ HistoryRecords 卡片（事件全量透传）+ 底栏 `#bottom` 自定义（上传等）与展开 / 收起钮；置顶记录固定列表顶部；收起态悬停「历史」出浮层（搜索 + 卡片列表，可移入保持）；`v-model:collapsed` 切换收起态，持久化由业务 localStorage 承接 |
 
 ---
 
@@ -271,3 +283,14 @@ coding-ui/
 2. 由使用者指定分类目录（Basics / Forms / Datas / FilePre / Notices / Others / Navigations / ConceptualEle / LargeModel / Animation）
 3. 按 `COMPONENTS.md` 规则编写（文档头 + Token 样式 + senro- 前缀 + 无障碍）
 4. 全局搜重名 → 注册即生效（自动导入）→ **同步更新本文件速查表**
+
+## 🧪 自动化测试（Vitest + @vue/test-utils）
+
+- 运行：`npm run test`（单次）/ `npm run test:watch`（监听）；配置 `vitest.config.ts`（jsdom 环境，LargeModel 族 `~` 垫片与预览站同口径）
+- 用例目录 `tests/`：
+  - `exports.test.ts` — 制品出口完整性：11 个分类桶 + 根入口全量导出可解析、`Seed*` 组件形态合法、全量插件 `install` 可安装
+  - `basics.test.ts` — Button / Logo / Scrollbar / Checkbox
+  - `datas.test.ts` — Badge / ClientDownload（平台图标 · 当前系统绶带 · download / disabled）
+  - `large-model.test.ts` — LikeUnlike / HistoryRecords（菜单悬停 · 批量态勾选与删除二次确认 · 重命名 · 单条删除二次确认）
+  - `layouts.test.ts` — PageHeader（页眉）/ PageFooter / Sidebar（展开收起 · 搜索过滤 · 事件回抛）
+- 约定：Teleport 浮层（菜单 / 确认面板）断言走 `document.body`；新增 / 修改组件须同步补测试

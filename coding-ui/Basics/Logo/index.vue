@@ -1,9 +1,9 @@
 <!--
   业务说明：coding-ui · 基础元素【Logo】品牌标识
-  - 形态 mode：basic 基础（默认，徽标 + 文字静态呈现）/ fancy 精美动效（悬停徽标旋转弹跳 + 文字渐变扫光）
+  - 形态 mode：basic 基础（默认，徽标 + 文字静态呈现）/ fancy 精美动效（悬停徽标连续旋转 + 文字渐变扫光）
   - 徽标来源 logoType：default 组件内置 favicon（默认）/ svg / png（src 传资源地址）/ icon（icon 阿里图标类名，业务仓须已引入 iconfont 样式）
   - 文字 text：默认「普菲森德」；size 控制徽标边长（px）
-  - fancy 动效：悬停时徽标旋转弹跳一圈、文字主题色渐变扫光，移出即复位；prefers-reduced-motion 下降级为无动画
+  - fancy 动效：悬停期间徽标持续匀速旋转、文字主题色渐变扫光，移出即复位；prefers-reduced-motion 下降级为无动画
   - 约定：不承载路由跳转（点击行为由业务在外层接管）；样式走站点 Token
 
   ========== 使用示例 ==========

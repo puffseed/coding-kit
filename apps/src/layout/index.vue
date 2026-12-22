@@ -10,7 +10,7 @@
     <DesktopTitleBar />
     <header class="help-header">
       <div class="help-header__brand" role="link" tabindex="0" aria-label="返回首页" @click="goHome" @keydown.enter="goHome">
-        <SeedLogo text="CODING-KIT" class="help-header__logo" />
+        <SeedLogo mode="fancy" text="CODING-KIT" class="help-header__logo" />
       </div>
       <SeedButton
         class="help-header__appearance"

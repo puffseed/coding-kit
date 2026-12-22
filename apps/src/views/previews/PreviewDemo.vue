@@ -292,7 +292,7 @@ function formatPreviewSfc(raw: string, explicitScript = ''): string {
         :title="props.title"
         readonly
         :min-rows="1"
-        :max-rows="32"
+        :max-rows="0"
       />
     </div>
 

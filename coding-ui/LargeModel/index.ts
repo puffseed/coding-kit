@@ -4,6 +4,8 @@
  * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
  */
 export { default as SeedAnswerLoading } from './AnswerLoading/index.vue'
+export { default as SeedHistoryRecords } from './HistoryRecords/index.vue'
 export { default as SeedLikeUnlike } from './LikeUnlike/index.vue'
 export { default as SeedPromptBar } from './PromptBar/index.vue'
 export { default as SeedModelManager } from './ModelManager/index.vue'
+export type { HistoryRecordItem } from './HistoryRecords/types'

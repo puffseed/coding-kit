@@ -30,6 +30,47 @@ import Button from '@coding-ui/Basics/Button/index.vue'
 import PreviewSection from './PreviewSection.vue'
 import PreviewGroup from './PreviewGroup.vue'
 import { PREVIEW_DEMO_IMAGE } from './previewDemoImage'
+import ClientDownload from '@coding-ui/Datas/ClientDownload/index.vue'
+import type { ClientDownloadItem } from '@coding-ui/Datas/ClientDownload/types'
+
+/** ClientDownload 示例数据（模拟三端安装包） */
+const clientDownloadItems = ref<ClientDownloadItem[]>([
+  {
+    key: 'windows',
+    title: 'Windows',
+    version: '版本 0.4.14',
+    requirements: ['系统要求 Windows 10+', 'Setup.exe · NSIS 安装向导 · x64'],
+    platform: 'windows',
+  },
+  {
+    key: 'mac',
+    title: 'macOS',
+    version: '版本 0.4.14',
+    requirements: ['系统要求 macOS 11+', 'DMG · Apple 芯片 / Intel 双包'],
+    platform: 'mac',
+  },
+  {
+    key: 'linux',
+    title: 'Linux',
+    version: '版本 0.4.14',
+    requirements: ['AppImage 免安装可执行包', 'x86_64 · 下载后 chmod +x 再运行'],
+    platform: 'linux',
+  },
+])
+
+function onClientDownload(item: ClientDownloadItem) {
+  /* 演示占位：真实下载由业务接管（或经 item.href 直链触发） */
+  console.info('[ClientDownload]', item.key)
+}
+
+const clientDownloadCode = `<seed-client-download
+  :items="[
+    { key: 'windows', title: 'Windows', version: '版本 0.4.14', requirements: ['系统要求 Windows 10+', 'Setup.exe · NSIS 安装向导 · x64'] },
+    { key: 'linux', title: 'Linux', version: '版本 0.4.14', requirements: ['AppImage 免安装可执行包', 'x86_64 · 下载后 chmod +x 再运行'] },
+  ]"
+  current="windows"
+  @download="onDownload"
+/>`
 
 /** 增删改示例：可编辑标签列表 */
 const dynamicTags = ref(['效率工具', '计算器', '设计'])
@@ -444,6 +485,31 @@ const cardsTextCode = `<seed-cards
   variant="go"
   title="产品名"
   description="悬停径向铺满"
+/>`
+
+const cardsIconCode = `<seed-cards
+  type="text"
+  variant="icon"
+  title="AI 生成稿件"
+  description="流式生成演讲稿 / 主持稿，边生成边查看、可随时停止"
+  icon="icon-sparkles"
+>
+  <!-- #icon 插槽可传内联 SVG，优先于 icon 类名 -->
+</seed-cards>`
+
+const cardsIndexCode = `<seed-cards
+  type="text"
+  variant="index"
+  index="01"
+  title="输入或上传"
+  description="一句话主题、大纲，或上传文档解析全文"
+/>
+<seed-cards
+  type="text"
+  variant="index"
+  index="02"
+  title="AI 生成稿件"
+  description="流式生成演讲稿 / 主持稿，可随时停止"
 />`
 
 const cardsImageCode = `<seed-cards
@@ -1304,9 +1370,9 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
       </PreviewGroup>
     </PreviewSection>
 
-    <PreviewSection
+      <PreviewSection
       title="Cards-卡片"
-      desc="卡片：type=text 文字 / media 图文并茂；文字 article·go；图文 flip。@action 由业务接管。"
+      desc="卡片：type=text 文字（article / go / icon 图标+文字 / index 序号+文字）/ media 图文并茂；@action 由业务接管（icon / index 为展示型）。"
     >
       <PreviewGroup
         label="文字 · article / go"
@@ -1329,6 +1395,73 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
             variant="go"
             title="产品名"
             description="右上角标；悬停自右上径向铺满后文字反白。"
+          />
+        </div>
+      </PreviewGroup>
+      <PreviewGroup
+        label="文字 · icon 图标+文字"
+        desc="渐变图标芯片 + 标题 + 描述；#icon 插槽优先，icon 为阿里 iconfont 类名；悬停上浮 + 顶部渐变描线。"
+        code-title="Cards · icon"
+        :code="cardsIconCode"
+        :code-tags="['variant', 'icon']"
+        code-desc="属性来定义图标文字卡。"
+      >
+        <div class="cards-preview-row">
+          <seed-cards
+            type="text"
+            variant="icon"
+            title="AI 生成稿件"
+            description="流式生成演讲稿 / 主持稿，章节结构自动排版，边生成边查看、可随时停止"
+          >
+            <template #icon>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+              </svg>
+            </template>
+          </seed-cards>
+          <seed-cards
+            type="text"
+            variant="icon"
+            title="密钥本地缓存"
+            description="API KEY 仅保存在本机浏览器，不上传服务器，保证安全离线可用"
+          >
+            <template #icon>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              </svg>
+            </template>
+          </seed-cards>
+        </div>
+      </PreviewGroup>
+      <PreviewGroup
+        label="文字 · index 序号+文字"
+        desc="渐变描边序号（mono 字体）+ 标题 + 描述；#index 插槽优先。悬停上浮 + 主色描边。"
+        code-title="Cards · index"
+        :code="cardsIndexCode"
+        :code-tags="['variant', 'index']"
+        code-desc="属性来定义序号文字卡。"
+      >
+        <div class="cards-preview-row">
+          <seed-cards
+            type="text"
+            variant="index"
+            index="01"
+            title="输入或上传"
+            description="一句话主题、大纲，或上传 docx / pdf / txt 文档解析全文"
+          />
+          <seed-cards
+            type="text"
+            variant="index"
+            index="02"
+            title="AI 生成稿件"
+            description="流式生成演讲稿 / 主持稿，边生成边查看，可随时停止"
+          />
+          <seed-cards
+            type="text"
+            variant="index"
+            index="03"
+            title="编辑与分享"
+            description="左侧实时编辑并自动保存历史，右侧 HTML 预览、下载、分享到微信"
           />
         </div>
       </PreviewGroup>
@@ -1901,6 +2034,26 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
             </svg>
           </template>
         </seed-social-media>
+      </PreviewGroup>
+    </PreviewSection>
+
+    <PreviewSection
+      title="ClientDownload-客户端下载"
+      desc="客户端下载卡片：圆形图标 + 平台标题 + 版本行 + 系统要求行 + 通栏下载按钮；current 命中项主色描边 +「当前系统」绶带 + 实色按钮。"
+    >
+      <PreviewGroup
+        label="三端卡片 · 当前系统"
+        desc="current='windows' 命中项实色按钮与绶带；@download 业务接管（item.href 存在时组件同步触发直链）。"
+        code-title="ClientDownload · 基础"
+        :code="clientDownloadCode"
+        :code-tags="['items', 'current']"
+        code-desc="属性来定义下载卡与当前系统。"
+      >
+        <seed-client-download
+          :items="clientDownloadItems"
+          current="windows"
+          @download="onClientDownload"
+        />
       </PreviewGroup>
     </PreviewSection>
   </div>

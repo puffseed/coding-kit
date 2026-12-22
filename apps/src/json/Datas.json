@@ -116,13 +116,15 @@
     "title": "Cards-卡片",
     "attributes": [
       { "name": "type", "desc": "形态", "type": "string", "options": "text（文字）/ media（图文并茂）", "default": "text" },
-      { "name": "variant", "desc": "文字：article / go；图文：flip", "type": "string", "options": "—", "default": "—" },
+      { "name": "variant", "desc": "文字：article / go / icon（图标+文字）/ index（序号+文字）", "type": "string", "options": "—", "default": "—" },
       { "name": "title", "desc": "标题", "type": "string", "options": "—", "default": "—" },
       { "name": "description", "desc": "描述 / 摘要", "type": "string", "options": "—", "default": "—" },
+      { "name": "icon", "desc": "图标类名（text · icon：阿里 iconfont；#icon 插槽优先）", "type": "string", "options": "—", "default": "—" },
+      { "name": "index", "desc": "序号文案（text · index，如 01；#index 插槽优先）", "type": "string", "options": "—", "default": "—" },
       { "name": "cover-image", "desc": "封面图（media）", "type": "string", "options": "—", "default": "—" }
     ],
     "events": [
-      { "name": "action", "desc": "卡片点击（业务接管跳转 / 弹窗）", "callback": "MouseEvent" }
+      { "name": "action", "desc": "卡片点击（业务接管跳转 / 弹窗；icon / index 为展示型不派发）", "callback": "MouseEvent" }
     ]
   },
   "pagination": {
@@ -287,6 +289,17 @@
     ],
     "events": [
       { "name": "select", "desc": "点击社交项", "callback": "SocialItem" }
+    ]
+  },
+  "clientdownload": {
+    "title": "ClientDownload-客户端下载",
+    "attributes": [
+      { "name": "items", "desc": "下载卡单项集合（key / title / version / requirements / buttonLabel / platform / icon / href / disabled / loading）", "type": "ClientDownloadItem[]", "options": "—", "default": "[]" },
+      { "name": "current", "desc": "「当前系统」单项 key（主色描边 + 绶带 + 实色按钮）", "type": "string", "options": "—", "default": "—" },
+      { "name": "columns", "desc": "锁定列数（缺省 auto-fit 自适应）", "type": "number", "options": "—", "default": "0" }
+    ],
+    "events": [
+      { "name": "download", "desc": "点击下载按钮（item.href 存在时组件已同步触发直链）", "callback": "ClientDownloadItem" }
     ]
   }
 }

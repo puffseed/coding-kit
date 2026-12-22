@@ -29,6 +29,8 @@ const CATEGORY_FILE: Record<string, string> = {
   datas: 'Datas',
   'file-preview': 'FilePreview',
   forms: 'Forms',
+  'large-model': 'LargeModel',
+  'layoutsuite': 'LayoutSuite',
   navigations: 'Navigations',
   notices: 'Notices',
   others: 'Others',

@@ -1,0 +1,42 @@
+/* ===== PageFooter 页脚：48px · 版权居中（开启备案后版权居左 / 备案居右） ===== */
+.senro-page-footer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-24, 24px);
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--size-20, 20px);
+  background: var(--surface);
+  border-top: var(--border-1, 1px) solid var(--border);
+}
+
+/* 开启备案：版权居左、备案居右 */
+.senro-page-footer--split {
+  justify-content: space-between;
+}
+
+.senro-page-footer__copyright {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+}
+
+.senro-page-footer__beian {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-12, 12px);
+}
+
+.senro-page-footer__beian-item {
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--title);
+  }
+}

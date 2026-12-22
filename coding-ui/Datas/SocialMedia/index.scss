@@ -52,8 +52,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 50px;
-  height: 50px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   color: var(--secondary-text);
   background: var(--surface);
@@ -88,16 +88,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   color: inherit;
   line-height: 1;
 }
 
 .senro-social__icon {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   fill: currentColor;
   color: inherit;
 }
@@ -105,13 +105,13 @@
 .senro-social__icon--font {
   width: auto;
   height: auto;
-  font-size: 30px;
+  font-size: 22px;
   line-height: 1;
 }
 
 .senro-social__icon--svg,
 .senro-social__glyph :deep(svg) {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   fill: currentColor;
 }

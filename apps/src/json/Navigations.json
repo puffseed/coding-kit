@@ -59,8 +59,8 @@
       { "name": "update:model-value", "desc": "切换导航", "callback": "string / number" }
     ]
   },
-  "pageheader": {
-    "title": "PageHeader-详情页头",
+  "backbutton": {
+    "title": "BackButton-返回",
     "attributes": [
       { "name": "title", "desc": "页头标题", "type": "string", "options": "—", "default": "—" },
       { "name": "back-shape", "desc": "返回按钮形态", "type": "string", "options": "icon+text（默认）/ icon", "default": "icon+text" }

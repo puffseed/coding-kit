@@ -6,7 +6,7 @@
 export { default as SeedBreadcrumb } from './Breadcrumb/index.vue'
 export { default as SeedDropdown } from './Dropdown/index.vue'
 export { default as SeedNavMenu } from './NavMenu/index.vue'
-export { default as SeedPageHeader } from './PageHeader/index.vue'
+export { default as SeedBackButton } from './BackButton/index.vue'
 export { default as SeedSidebarMenu } from './SidebarMenu/index.vue'
 export { default as SeedSteps } from './Steps/index.vue'
 export { default as SeedTabbar } from './Tabbar/index.vue'

@@ -1,0 +1,264 @@
+/* ===== HistoryRecords 历史记录卡片：标题 + 时间 + 悬停「···」操作菜单 ===== */
+.senro-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-6, 6px);
+  min-width: 0;
+}
+
+.senro-history__empty {
+  margin: 0;
+  padding: var(--size-24, 24px) 0;
+  text-align: center;
+  color: var(--secondary-text);
+  font-size: var(--fs-13, 13px);
+}
+
+.senro-history__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-right: var(--size-6, 6px);
+  border-radius: var(--radius-md, 8px);
+  transition: background var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    background: var(--fill);
+  }
+
+  &--active,
+  &--menu-open {
+    background: var(--fill);
+    box-shadow: inset 0 0 0 var(--border-1, 1px) var(--primary-border, var(--primary));
+  }
+
+  &--renaming {
+    padding-right: 0;
+  }
+}
+
+.senro-history__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2, 2px);
+  flex: 1;
+  min-width: 0;
+  padding: var(--size-10, 10px) var(--size-12, 12px);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.senro-history__title {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--title);
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.senro-history__pin {
+  flex-shrink: 0;
+  margin-right: var(--size-4, 4px);
+  color: var(--primary);
+}
+
+.senro-history__time {
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+}
+
+/* 「···」圆钮：仅悬停卡片浮现（菜单打开中经 --visible 保持）；覆盖标题右端 */
+.senro-history__more {
+  position: absolute;
+  right: var(--size-6, 6px);
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white, #fff);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast, 0.15s) ease;
+
+  /* 同元素 class 直控（菜单打开中保持常显），悬停浮现走卡片 :hover */
+  &--visible,
+  .senro-history__card:hover & {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* 批量操作态：操作条（Checkbox 多选 + 图标按钮） */
+.senro-history__card--checked {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: inset 0 0 0 var(--border-1, 1px) var(--primary-border, var(--primary));
+}
+
+.senro-history__check {
+  flex-shrink: 0;
+  margin-left: var(--size-10, 10px);
+}
+
+.senro-history__batch-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  margin-top: var(--size-8, 8px);
+  padding: var(--size-8, 8px) var(--size-12, 12px);
+  border-radius: var(--radius-md, 8px);
+  background: var(--fill);
+}
+
+.senro-history__batch-flex {
+  flex: 1;
+}
+
+.senro-history__batch-count {
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+  white-space: nowrap;
+}
+
+/* 「···」操作菜单：Teleport 到 body，fixed 定位（坐标由组件计算） ===== */
+.senro-history-menu {
+  position: fixed;
+  z-index: 2400;
+  display: flex;
+  flex-direction: column;
+  min-width: 128px;
+  padding: var(--size-4, 4px);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface, #fff);
+  border: var(--solid);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgb(0 0 0 / 12%));
+}
+
+.senro-history-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  padding: var(--size-8, 8px) var(--size-10, 10px);
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--title);
+  font-family: inherit;
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-20, 20px);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--secondary-text);
+  }
+
+  &:hover {
+    background: var(--fill);
+
+    svg {
+      color: var(--primary);
+    }
+  }
+
+  &--danger {
+    color: var(--danger, #e5484d);
+
+    svg {
+      color: var(--danger, #e5484d);
+    }
+  }
+}
+
+/* 删除二次确认面板（菜单内切换；确认才派发 @remove） */
+.senro-history-menu__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-10, 10px);
+  padding: var(--size-6, 6px) var(--size-4, 4px);
+}
+
+.senro-history-menu__confirm-text {
+  margin: 0;
+  color: var(--title);
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-20, 20px);
+  word-break: break-all;
+}
+
+.senro-history-menu__confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8, 8px);
+}
+
+.senro-history-menu__btn {
+  padding: var(--size-4, 4px) var(--size-12, 12px);
+  border: var(--solid);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface, #fff);
+  color: var(--title);
+  font-family: inherit;
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+  cursor: pointer;
+  transition: background var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    background: var(--fill);
+  }
+
+  &--danger {
+    border-color: transparent;
+    background: var(--danger, #e5484d);
+    color: var(--white, #fff);
+
+    &:hover {
+      background: color-mix(in srgb, var(--danger, #e5484d) 88%, #000);
+    }
+  }
+}
+
+/* 重命名就地输入框：宽高与常态卡片一致；Enter / 失焦确认，Esc 取消 */
+.senro-history__rename {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: calc(var(--size-10, 10px) + var(--lh-22, 22px) + var(--size-2, 2px) + var(--lh-20, 20px) + var(--size-10, 10px));
+  padding: 0 var(--size-12, 12px);
+  border: var(--border-1, 1px) solid var(--primary-border, var(--primary));
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface);
+  color: var(--title);
+  font-family: inherit;
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+  outline: none;
+}

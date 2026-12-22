@@ -19,6 +19,7 @@ import '../coding-rules/ui-variables/Animation.css'
 
 import SeedActionBar from './Datas/ActionBar/index.vue'
 import SeedAnswerLoading from './LargeModel/AnswerLoading/index.vue'
+import SeedHistoryRecords from './LargeModel/HistoryRecords/index.vue'
 import SeedAppearanceThemeDialog from './Others/Appearances/AppearanceThemeDialog.vue'
 import SeedAudioPlayer from './Datas/AudioPlayer/index.vue'
 import SeedAvatar from './Datas/Avatar/index.vue'
@@ -33,6 +34,7 @@ import SeedButton from './Basics/Button/index.vue'
 import SeedCalendar from './Others/Calendar/index.vue'
 import SeedCaptchaDialog from './Others/CaptchaDialog/index.vue'
 import SeedCards from './Datas/Cards/index.vue'
+import SeedClientDownload from './Datas/ClientDownload/index.vue'
 import SeedCategory from './Datas/Category/index.vue'
 import SeedCheckbox from './Forms/Checkbox/index.vue'
 import SeedClickPop from './Basics/ClickPop/index.vue'
@@ -65,9 +67,13 @@ import SeedImagePre from './FilePreview/ImagePre/index.vue'
 import SeedInput from './Forms/Input/index.vue'
 import SeedKeyboard from './Others/Keyboard/index.vue'
 import SeedLayoutSwitch from './Datas/LayoutSwitch/index.vue'
+import SeedPageHeader from './LayoutSuite/PageHeader/index.vue'
+import SeedPageFooter from './LayoutSuite/PageFooter/index.vue'
+import SeedSidebar from './LayoutSuite/Sidebar/index.vue'
 import SeedLazyLoad from './Datas/LazyLoad/index.vue'
 import SeedLikeUnlike from './LargeModel/LikeUnlike/index.vue'
 import SeedLink from './Basics/Link/index.vue'
+import SeedLogo from './Basics/Logo/index.vue'
 import SeedLoading from './Notices/Loading/Loading.vue'
 import SeedMarkdown from './Datas/Markdown/index.vue'
 import SeedMarkdownPre from './FilePreview/MarkdownPre/index.vue'
@@ -76,7 +82,7 @@ import SeedMusicPlayer from './Datas/MusicPlayer/index.vue'
 import SeedMediaPre from './FilePreview/MediaPre/index.vue'
 import SeedMessage from './Notices/Message/index.vue'
 import SeedNavMenu from './Navigations/NavMenu/index.vue'
-import SeedPageHeader from './Navigations/PageHeader/index.vue'
+import SeedBackButton from './Navigations/BackButton/index.vue'
 import SeedPagination from './Datas/Pagination/index.vue'
 import SeedPdfPre from './FilePreview/PDFPre/index.vue'
 import SeedPicture from './Others/Picture/index.vue'
@@ -88,6 +94,7 @@ import SeedRadio from './Forms/Radio/index.vue'
 import SeedRate from './Forms/Rate/index.vue'
 import SeedRobot from './ConceptualEle/Robot/index.vue'
 import SeedSearch from './Forms/Search/index.vue'
+import SeedScrollbar from './Basics/Scrollbar/index.vue'
 import SeedSectionTitle from './Basics/SectionTitle/index.vue'
 import SeedSelect from './Forms/Select/index.vue'
 import SeedSidebarMenu from './Navigations/SidebarMenu/index.vue'
@@ -120,6 +127,7 @@ import SeedWordPre from './FilePreview/WordPre/index.vue'
 const components = {
   SeedActionBar,
   SeedAnswerLoading,
+  SeedHistoryRecords,
   SeedAppearanceThemeDialog,
   SeedAudioPlayer,
   SeedAvatar,
@@ -134,6 +142,7 @@ const components = {
   SeedCalendar,
   SeedCaptchaDialog,
   SeedCards,
+  SeedClientDownload,
   SeedCategory,
   SeedCheckbox,
   SeedClickPop,
@@ -166,9 +175,13 @@ const components = {
   SeedInput,
   SeedKeyboard,
   SeedLayoutSwitch,
+  SeedPageHeader,
+  SeedPageFooter,
+  SeedSidebar,
   SeedLazyLoad,
   SeedLikeUnlike,
   SeedLink,
+  SeedLogo,
   SeedLoading,
   SeedMarkdown,
   SeedMarkdownPre,
@@ -177,7 +190,7 @@ const components = {
   SeedMediaPre,
   SeedMessage,
   SeedNavMenu,
-  SeedPageHeader,
+  SeedBackButton,
   SeedPagination,
   SeedPdfPre,
   SeedPicture,
@@ -189,6 +202,7 @@ const components = {
   SeedRate,
   SeedRobot,
   SeedSearch,
+  SeedScrollbar,
   SeedSectionTitle,
   SeedSelect,
   SeedSidebarMenu,
@@ -251,6 +265,7 @@ export default codingUI
 /* ===== 全部 Seed* 组件按需导出 ===== */
 export { default as SeedActionBar } from './Datas/ActionBar/index.vue'
 export { default as SeedAnswerLoading } from './LargeModel/AnswerLoading/index.vue'
+export { default as SeedHistoryRecords } from './LargeModel/HistoryRecords/index.vue'
 export { default as SeedAppearanceThemeDialog } from './Others/Appearances/AppearanceThemeDialog.vue'
 export { default as SeedAudioPlayer } from './Datas/AudioPlayer/index.vue'
 export { default as SeedAvatar } from './Datas/Avatar/index.vue'
@@ -265,6 +280,7 @@ export { default as SeedButton } from './Basics/Button/index.vue'
 export { default as SeedCalendar } from './Others/Calendar/index.vue'
 export { default as SeedCaptchaDialog } from './Others/CaptchaDialog/index.vue'
 export { default as SeedCards } from './Datas/Cards/index.vue'
+export { default as SeedClientDownload } from './Datas/ClientDownload/index.vue'
 export { default as SeedCategory } from './Datas/Category/index.vue'
 export { default as SeedCheckbox } from './Forms/Checkbox/index.vue'
 export { default as SeedClickPop } from './Basics/ClickPop/index.vue'
@@ -297,9 +313,13 @@ export { default as SeedImagePre } from './FilePreview/ImagePre/index.vue'
 export { default as SeedInput } from './Forms/Input/index.vue'
 export { default as SeedKeyboard } from './Others/Keyboard/index.vue'
 export { default as SeedLayoutSwitch } from './Datas/LayoutSwitch/index.vue'
+export { default as SeedPageHeader } from './LayoutSuite/PageHeader/index.vue'
+export { default as SeedPageFooter } from './LayoutSuite/PageFooter/index.vue'
+export { default as SeedSidebar } from './LayoutSuite/Sidebar/index.vue'
 export { default as SeedLazyLoad } from './Datas/LazyLoad/index.vue'
 export { default as SeedLikeUnlike } from './LargeModel/LikeUnlike/index.vue'
 export { default as SeedLink } from './Basics/Link/index.vue'
+export { default as SeedLogo } from './Basics/Logo/index.vue'
 export { default as SeedLoading } from './Notices/Loading/Loading.vue'
 export { default as SeedMarkdown } from './Datas/Markdown/index.vue'
 export { default as SeedMarkdownPre } from './FilePreview/MarkdownPre/index.vue'
@@ -308,7 +328,7 @@ export { default as SeedMusicPlayer } from './Datas/MusicPlayer/index.vue'
 export { default as SeedMediaPre } from './FilePreview/MediaPre/index.vue'
 export { default as SeedMessage } from './Notices/Message/index.vue'
 export { default as SeedNavMenu } from './Navigations/NavMenu/index.vue'
-export { default as SeedPageHeader } from './Navigations/PageHeader/index.vue'
+export { default as SeedBackButton } from './Navigations/BackButton/index.vue'
 export { default as SeedPagination } from './Datas/Pagination/index.vue'
 export { default as SeedPdfPre } from './FilePreview/PDFPre/index.vue'
 export { default as SeedPicture } from './Others/Picture/index.vue'
@@ -320,6 +340,7 @@ export { default as SeedRadio } from './Forms/Radio/index.vue'
 export { default as SeedRate } from './Forms/Rate/index.vue'
 export { default as SeedRobot } from './ConceptualEle/Robot/index.vue'
 export { default as SeedSearch } from './Forms/Search/index.vue'
+export { default as SeedScrollbar } from './Basics/Scrollbar/index.vue'
 export { default as SeedSectionTitle } from './Basics/SectionTitle/index.vue'
 export { default as SeedSelect } from './Forms/Select/index.vue'
 export { default as SeedSidebarMenu } from './Navigations/SidebarMenu/index.vue'
@@ -383,3 +404,6 @@ export type {
   DragSortMode,
   DragSortAxis,
 } from './Datas/DragSort/types'
+export type { ClientDownloadItem } from './Datas/ClientDownload/types'
+export type { HistoryRecordItem } from './LargeModel/HistoryRecords/types'
+export type { PageFooterBeianItem, SidebarActionItem } from './LayoutSuite'

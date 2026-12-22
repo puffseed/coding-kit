@@ -1,0 +1,66 @@
+/* ===== Cards · Text · icon：图标芯片 + 标题 + 描述（参考应用特性矩阵） ===== */
+.senro-cards-text-icon {
+  position: relative;
+  padding: var(--size-20, 20px);
+  border: var(--solid);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease;
+
+  /* 顶部渐变描线：悬停显形 */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity var(--dur-fast, 0.15s) ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-border, var(--primary));
+    box-shadow: var(--shadow-md, var(--shadow-sm));
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* 图标芯片：主题色 → 灵动色渐变底 + 同色投影；容器 32 配 14px 图形 */
+.senro-cards-text-icon__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-32, 32px);
+  height: var(--size-32, 32px);
+  border-radius: var(--radius-sm, 6px);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: rgb(255 255 255 / 95%);
+  box-shadow: 0 var(--size-4, 4px) var(--size-12, 12px) color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.senro-cards-text-icon__font {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.senro-cards-text-icon__title {
+  margin: var(--size-12, 12px) 0 var(--size-4, 4px);
+  color: var(--title);
+  font-size: var(--fs-16, 16px);
+  line-height: var(--lh-24, 24px);
+  font-weight: 700;
+}
+
+.senro-cards-text-icon__desc {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+}

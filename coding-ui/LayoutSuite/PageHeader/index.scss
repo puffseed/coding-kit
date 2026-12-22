@@ -1,0 +1,99 @@
+/* ===== PageHeader 页头：56px · LOGO + 顶部导航 + 外观 / 自定义功能 ===== */
+.senro-page-header {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--size-24, 24px);
+  width: 100%;
+  height: 56px;
+  padding: 0 var(--size-20, 20px);
+  background: var(--surface);
+  border-bottom: var(--border-1, 1px) solid var(--border);
+  box-shadow: var(--shadow-sm);
+
+  /* 素净态：嵌入业务容器时去底色 / 描边 / 阴影 */
+  &--plain {
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  /* 吸顶：导航页常见形态 */
+  &--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+}
+
+.senro-page-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* 版本徽标（如 v0.4.14）：次级描边小徽章 */
+.senro-page-header__version {
+  padding: 0 var(--size-8, 8px);
+  border: var(--border-1, 1px) solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--secondary-text);
+  font-family: inherit;
+  font-size: var(--fs-11, 11px);
+  line-height: var(--lh-20, 20px);
+  cursor: pointer;
+  transition: color var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    color: var(--primary);
+    border-color: var(--primary-border, var(--primary));
+  }
+}
+
+/* 导航绝对定位在整个页头的水平正中（不随两侧内容宽度偏移）；无导航时品牌与右侧动作两端分布 */
+.senro-page-header__nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+}
+
+.senro-page-header--no-nav .senro-page-header__brand {
+  flex: 1;
+}
+
+.senro-page-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8, 8px);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* 右侧功能小图标（外观入口 + #actions 自定义项统一形态） */
+.senro-page-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition: background var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    background: var(--fill);
+    color: var(--title);
+  }
+}

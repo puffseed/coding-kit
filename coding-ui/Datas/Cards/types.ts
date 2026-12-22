@@ -3,7 +3,7 @@ export type CardsType = 'text' | 'media'
 
 /** 文字卡片变体 */
 
-export type CardsTextVariant = 'article' | 'go'
+export type CardsTextVariant = 'article' | 'go' | 'icon' | 'index'
 
 /** 图文并茂变体 */
 

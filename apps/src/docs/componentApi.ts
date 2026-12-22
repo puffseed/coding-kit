@@ -47,7 +47,12 @@ const modules = import.meta.glob('../json/*.json', { eager: true, import: 'defau
 export function getComponentApi(docKey: string): CategoryApiMap | undefined {
   const category = docKey.replace(/^components\//, '')
   if (!category || category === 'overview') return undefined
-  /* JSON 文件名为大写驼峰（如 Datas.json），分类键为小写——大小写不敏感匹配 */
-  const key = Object.keys(modules).find((k) => k.toLowerCase().endsWith(`/${category}.json`))
+  /* JSON 文件名为大写驼峰（如 Datas.json），分类键为小写——大小写与连字符均不敏感匹配
+     （分类键 large-model ↔ 文件名 LargeModel.json） */
+  const target = category.toLowerCase().replace(/-/g, '')
+  const key = Object.keys(modules).find((k) => {
+    const base = k.replace(/\.json$/i, '').split('/').pop() || ''
+    return base.toLowerCase().replace(/-/g, '') === target
+  })
   return key ? modules[key] : undefined
 }

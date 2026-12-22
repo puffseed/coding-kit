@@ -104,5 +104,16 @@
       { "name": "words", "desc": "上浮文案池（循环弹出）", "type": "string[]", "options": "—", "default": "内置 12 词" }
     ],
     "events": []
+  },
+  "scrollbar": {
+    "title": "Scrollbar-浏览器滚动条",
+    "attributes": [
+      { "name": "height", "desc": "滚动区高度（CSS 值；缺省由父级限高）", "type": "string", "options": "—", "default": "—" },
+      { "name": "size", "desc": "滑块粗细（CSS 值）", "type": "string", "options": "—", "default": "8px" },
+      { "name": "thumb", "desc": "滑块颜色（CSS 值）", "type": "string", "options": "—", "default": "var(--border)" },
+      { "name": "thumb-hover", "desc": "滑块悬停色（CSS 值）", "type": "string", "options": "—", "default": "var(--secondary-text)" },
+      { "name": "track", "desc": "轨道颜色（CSS 值）", "type": "string", "options": "—", "default": "transparent" }
+    ],
+    "events": []
   }
 }

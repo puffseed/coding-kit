@@ -1,0 +1,60 @@
+{
+  "pageheader": {
+    "title": "PageHeader-页眉",
+    "attributes": [
+      { "name": "brand", "desc": "品牌文字（Logo 组件，精美动效）", "type": "string", "options": "—", "default": "普菲森德" },
+      { "name": "version", "desc": "版本徽标文案（如 0.4.14；点击 @version-click 业务接管）", "type": "string", "options": "—", "default": "—" },
+      { "name": "logo-type", "desc": "徽标来源", "type": "string", "options": "default / svg / png / icon", "default": "default" },
+      { "name": "src", "desc": "徽标资源地址（logo-type=svg / png）", "type": "string", "options": "—", "default": "—" },
+      { "name": "icon", "desc": "阿里图标类名（logo-type=icon）", "type": "string", "options": "—", "default": "—" },
+      { "name": "size", "desc": "徽标边长（px）", "type": "number", "options": "—", "default": "24" },
+      { "name": "nav-items", "desc": "中部顶部导航项（NavMenu 顶部导航；非空才渲染）", "type": "NavMenuItem[]", "options": "—", "default": "[]" },
+      { "name": "nav-active", "desc": "当前激活导航 key", "type": "string", "options": "—", "default": "—" },
+      { "name": "nav-shape", "desc": "顶部导航样式", "type": "string", "options": "pill / underline", "default": "pill" },
+      { "name": "show-appearance", "desc": "是否显示右侧外观主题入口", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "action-label", "desc": "右侧主 CTA 按钮文案（如「开始体验」）", "type": "string", "options": "—", "default": "—" },
+      { "name": "sticky", "desc": "吸顶（position: sticky; top: 0）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "plain", "desc": "素净态（去底色 / 描边 / 阴影，嵌入业务容器）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "#actions", "desc": "插槽：右侧自定义功能小图标（设置 / 使用指南等）", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "brand-click", "desc": "点击品牌区（业务接管路由）", "callback": "—" },
+      { "name": "version-click", "desc": "点击版本徽标（业务接管版本信息弹窗等）", "callback": "—" },
+      { "name": "nav-select", "desc": "选中导航项", "callback": "key" },
+      { "name": "action", "desc": "点击主 CTA 按钮", "callback": "—" }
+    ]
+  },
+  "pagefooter": {
+    "title": "PageFooter-页脚",
+    "attributes": [
+      { "name": "copyright", "desc": "版权文案", "type": "string", "options": "—", "default": "© 2026 普菲森德 · CODING-KIT" },
+      { "name": "show-beian", "desc": "显示备案信息（版权居左、备案居右；关闭时版权居中）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "beian", "desc": "备案项清单（缺省内置模拟备案号）；项支持 { text, href } 新窗口跳转", "type": "(string | PageFooterBeianItem)[]", "options": "—", "default": "[]" },
+      { "name": "#beian", "desc": "插槽：完全自定义备案区", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": []
+  },
+  "sidebar": {
+    "title": "Sidebar-侧边栏",
+    "attributes": [
+      { "name": "items", "desc": "历史记录清单（HistoryRecords 数据）", "type": "HistoryRecordItem[]", "options": "—", "default": "[]" },
+      { "name": "current", "desc": "当前选中历史记录 id", "type": "string", "options": "—", "default": "—" },
+      { "name": "tabs", "desc": "模式页签（可选显示；空数组隐藏）", "type": "string[]", "options": "—", "default": "[]" },
+      { "name": "#tabs", "desc": "插槽：自定义页签区（提供后覆盖内置 SeedTabs 渲染；收起态显示器图标仍随 tabs 数据显示）", "type": "slot", "options": "—", "default": "—" },
+      { "name": "v-model:tab", "desc": "当前模式页签", "type": "string", "options": "—", "default": "—" },
+      { "name": "create-label", "desc": "新建按钮文案", "type": "string", "options": "—", "default": "新建" },
+      { "name": "actions", "desc": "自定义功能行（新建下方；收起态为图标栏项）", "type": "SidebarActionItem[]", "options": "—", "default": "[]" },
+      { "name": "history-label", "desc": "历史记录区标题", "type": "string", "options": "—", "default": "历史记录" },
+      { "name": "search-placeholder", "desc": "搜索占位文案（标题行右侧 SeedSearch 折叠展开式搜索，按标题内置过滤）", "type": "string", "options": "—", "default": "搜索" },
+      { "name": "v-model:collapsed", "desc": "收起态（46px 纵向图标栏；持久化由业务 localStorage 承接）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "#actions", "desc": "插槽：自定义功能行（浏览器等；覆盖 actions 数据渲染）", "type": "slot", "options": "—", "default": "—" },
+      { "name": "#bottom", "desc": "插槽：底栏左侧自定义功能（上传历史记录等；收起态同位展示）", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "tab-change", "desc": "模式页签切换", "callback": "tab" },
+      { "name": "create", "desc": "点击新建", "callback": "—" },
+      { "name": "action", "desc": "点击自定义功能行", "callback": "key" },
+      { "name": "select / pin / rename / remove / batch-remove", "desc": "历史记录卡片事件（HistoryRecords 透传）", "callback": "见 HistoryRecords" }
+    ]
+  }
+}

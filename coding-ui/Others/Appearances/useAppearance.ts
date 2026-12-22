@@ -6,6 +6,7 @@ import {
   configureAppearance,
   getAppearanceStorageKey,
   normalizeAppearanceMode,
+  onAppearanceStorageKeyChange,
   resolveAppearanceByMode,
   type Appearance,
   type AppearanceMode,
@@ -21,6 +22,9 @@ const appearance = ref<Appearance>(resolveAppearanceByMode(mode.value))
 
 /** 跨窗口同步是否已绑定（同页只挂一次） */
 let crossTabBound = false
+
+/** 是否已完成持久化恢复（懒初始化自愈：宿主未显式编排时也能恢复上次主题） */
+let initialized = false
 
 /** 从 localStorage 读取持久化的外观模式（无效值 / 隐私模式回退 auto；历史 `puffseed-ai` 归一为 `senro-ai`） */
 function readStoredMode(): AppearanceMode {
@@ -65,12 +69,31 @@ function bindCrossTabSync(): void {
   })
 }
 
+/** 存储键被 configureAppearance 覆写后：已完成初始化的会话按新键重读持久化 */
+onAppearanceStorageKeyChange(() => {
+  if (!initialized || typeof document === 'undefined') return
+  mode.value = readStoredMode()
+  syncAppearance()
+})
+
 export function useAppearance() {
-  /** 客户端初始化：读取持久化模式并校准生效外观（应用启动时调用一次） */
+  /**
+   * 客户端初始化：读取持久化模式并校准生效外观（应用启动时调用一次）
+   * 幂等可重复调用；存储键经 configureAppearance 覆写后重调即可按新键重读
+   */
   function initFromStorage(): void {
+    initialized = true
     mode.value = readStoredMode()
     syncAppearance()
     bindCrossTabSync()
+  }
+  /*
+   * 懒初始化自愈（浏览器端首次调用即恢复）：持久化恢复不再强依赖宿主编排——
+   * 组件自动导入 / 手动接入漏调 initFromStorage，或初始化早于 configureAppearance
+   * 时，刷新后主题不再回落默认。幂等：已初始化则跳过。
+   */
+  if (!initialized && typeof document !== 'undefined') {
+    initFromStorage()
   }
 
   function setMode(next: AppearanceMode): void {

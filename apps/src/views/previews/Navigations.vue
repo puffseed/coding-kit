@@ -7,7 +7,7 @@ import Dropdown from '@coding-ui/Navigations/Dropdown/index.vue'
 import Tabbar from '@coding-ui/Navigations/Tabbar/index.vue'
 import SidebarMenu from '@coding-ui/Navigations/SidebarMenu/index.vue'
 import NavMenu from '@coding-ui/Navigations/NavMenu/index.vue'
-import PageHeader from '@coding-ui/Navigations/PageHeader/index.vue'
+import BackButton from '@coding-ui/Navigations/BackButton/index.vue'
 import PreviewSection from './PreviewSection.vue'
 import PreviewGroup from './PreviewGroup.vue'
 
@@ -477,8 +477,8 @@ const autoCode_Navigations_18_组合 = `<div class="cp-sidebar-demo">
           </seed-sidebar-menu>
         </div>`
 
-const pageHeaderCode = `<seed-page-header title="详情页面" @back="() => {}" />`
-const pageHeaderIconCode = `<seed-page-header title="详情页面" back-shape="icon" @back="() => {}" />`
+const pageHeaderCode = `<seed-back-button title="详情页面" @back="() => {}" />`
+const pageHeaderIconCode = `<seed-back-button title="详情页面" back-shape="icon" @back="() => {}" />`
 const navMenuTopCode = `<seed-nav-menu variant="top" :items="topNavItems" :active="topNavActive" @select="…" />`
 const navMenuTopUnderlineCode = `<seed-nav-menu variant="top" top-shape="underline" :items="topNavItems" :active="topNavActive" @select="…" />`
 </script>
@@ -852,18 +852,18 @@ const navMenuTopUnderlineCode = `<seed-nav-menu variant="top" top-shape="underli
     </PreviewSection>
 
     <PreviewSection
-      title="PageHeader-页头"
+      title="BackButton-返回"
       desc="详情页头：返回 + 分隔 + 标题；返回默认「图标+文字」，back-shape 传 icon 可选仅图标（SeedButton 圆形按钮）；@back 交业务跳转。"
     >
       <PreviewGroup
         label="基础"
         desc="返回文案可配；@back 交业务跳转。"
-        code-title="PageHeader"
+        code-title="BackButton"
         :code="pageHeaderCode"
         :code-tags="['title', 'back-text']"
         code-desc="属性来定义页头。"
       >
-        <seed-page-header title="详情页面" />
+        <seed-back-button title="详情页面" />
       </PreviewGroup>
       <PreviewGroup
         label="返回仅图标"
@@ -873,7 +873,7 @@ const navMenuTopUnderlineCode = `<seed-nav-menu variant="top" top-shape="underli
         :code-tags="['back-shape']"
         code-desc="属性来查看本示例写法。"
       >
-        <seed-page-header title="详情页面" back-shape="icon" />
+        <seed-back-button title="详情页面" back-shape="icon" />
       </PreviewGroup>
     </PreviewSection>
 

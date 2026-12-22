@@ -172,7 +172,7 @@ const autoCode_Basics_17_enabled_开关 = `<div class="click-pop-demo">
 const autoCode_Basics_18_基础 = `<seed-logo />
         <seed-logo text="普菲森德开源" />`
 
-const autoCode_Basics_19_精美动效 = `<!-- 悬停：徽标旋转弹跳 + 文字渐变扫光 -->
+const autoCode_Basics_19_精美动效 = `<!-- 悬停：徽标连续旋转 + 文字渐变扫光 -->
         <seed-logo mode="fancy" text="普菲森德开源 · coding-kit" :size="30" />`
 
 const autoCode_Basics_20_logo类型 = `<!-- default：组件内置 favicon（默认） -->
@@ -215,6 +215,13 @@ const autoCode_Basics_23_copy_复制 = `<seed-used-fun type="copy" text="copied"
         <seed-used-fun type="copy" text="copied" disabled />
         <!-- 指示器模式：只展示状态，不自行复制 -->
         <seed-used-fun type="copy" indicator :copied="copied" />`
+
+const autoCode_Basics_25_基础换肤 = `<seed-scrollbar height="160px">
+          <div v-for="n in 12" :key="n" class="scrollbar-row">滚动行 {{ n }}</div>
+        </seed-scrollbar>
+        <seed-scrollbar height="160px" size="6px" thumb="#c0c4cc" thumb-hover="#909399">
+          <div v-for="n in 12" :key="n" class="scrollbar-row">自定义滑块 {{ n }}</div>
+        </seed-scrollbar>`
 
 const autoCode_Basics_24_点击类 = `<seed-used-fun type="close" label="关闭对话框" @click="handleClose" />
         <seed-used-fun type="help" label="帮助说明" @click="openHelp" />
@@ -481,7 +488,7 @@ const autoCode_Basics_24_点击类 = `<seed-used-fun type="close" label="关闭�
         <seed-logo />
         <seed-logo text="普菲森德开源" />
       </PreviewGroup>
-      <PreviewGroup label="精美动效" desc="mode=fancy；悬停徽标旋转弹跳 + 文字渐变扫光，移出复位。"
+      <PreviewGroup label="精美动效" desc="mode=fancy；悬停徽标连续旋转 + 文字渐变扫光，移出复位。"
         code-title="精美动效"
         :code="autoCode_Basics_19_精美动效"
         :code-tags="['mode', 'size']"
@@ -640,6 +647,27 @@ const autoCode_Basics_24_点击类 = `<seed-used-fun type="close" label="关闭�
         </div>
       </PreviewGroup>
     </PreviewSection>
+
+    <PreviewSection
+      title="Scrollbar-浏览器滚动条"
+      desc="包裹内容区滚动，浏览器原生滚动条换肤为细圆角浅灰样式（webkit + Firefox 双通道）；height / size / thumb / thumb-hover / track 可覆盖。"
+    >
+      <PreviewGroup label="基础换肤" desc="height 限高滚动；size / thumb / thumb-hover 自定义滑块。"
+        code-title="基础换肤"
+        :code="autoCode_Basics_25_基础换肤"
+        :code-tags="['height', 'size', 'thumb']"
+        code-desc="属性来自定义滚动条样式。"
+      >
+        <div class="scrollbar-demo">
+          <seed-scrollbar height="160px">
+            <div v-for="n in 12" :key="n" class="scrollbar-row">滚动行 {{ n }}</div>
+          </seed-scrollbar>
+          <seed-scrollbar height="160px" size="6px" thumb="#c0c4cc" thumb-hover="#909399">
+            <div v-for="n in 12" :key="n" class="scrollbar-row">自定义滑块 {{ n }}</div>
+          </seed-scrollbar>
+        </div>
+      </PreviewGroup>
+    </PreviewSection>
   </div>
 </template>
 
@@ -693,5 +721,18 @@ const autoCode_Basics_24_点击类 = `<seed-used-fun type="close" label="关闭�
   gap: 10px;
   font-size: var(--fs-14);
   color: var(--title);
+}
+
+.scrollbar-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.scrollbar-row {
+  padding: 10px 14px;
+  color: var(--secondary-text);
+  font-size: var(--fs-13);
 }
 </style>

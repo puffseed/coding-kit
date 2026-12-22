@@ -1,0 +1,45 @@
+/* ===== Scrollbar 浏览器滚动条：细圆角浅灰滑块（webkit + Firefox 双通道） ===== */
+.senro-scrollbar {
+  --senro-scrollbar-size: 8px;
+  --senro-scrollbar-thumb: var(--border, #dcdfe6);
+  --senro-scrollbar-thumb-hover: var(--secondary-text, #909399);
+  --senro-scrollbar-track: transparent;
+
+  height: var(--senro-scrollbar-height, auto);
+  overflow: auto;
+
+  /* 标准属性仅供 Firefox；Chromium 121+ 一旦声明会顶掉 ::-webkit-scrollbar 换肤，须隔离 */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--senro-scrollbar-thumb) var(--senro-scrollbar-track);
+  }
+
+  /* Chromium / WebKit */
+  &::-webkit-scrollbar {
+    width: var(--senro-scrollbar-size);
+    height: var(--senro-scrollbar-size);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--senro-scrollbar-thumb);
+    border-radius: calc(var(--senro-scrollbar-size) / 2);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--senro-scrollbar-thumb-hover);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--senro-scrollbar-track);
+    border-radius: calc(var(--senro-scrollbar-size) / 2);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* 内容层：保证横向可滚动时占满容器 */
+.senro-scrollbar__view {
+  min-width: 100%;
+}

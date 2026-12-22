@@ -1,6 +1,6 @@
 /**
  * 业务说明：coding-kit 入口
- * - 组件注册：glob 全量注册 coding-ui（剔除 LargeModel 族——其按宿主 `~` 别名引可选能力，本仓无该上下文）
+ * - 组件注册：glob 全量注册 coding-ui（含 LargeModel 族——宿主能力经 apps/src/shims-host 垫片）
  * - 样式底座：coding-rules/ui-variables 五件套 + 外观初始化（语义等价 coding-ui 根入口）
  * - 路由：Web / dev 用 history 模式（URL 无 #），桌面打包 file:// 回落 hash；?doc= query 由 useHelpDoc 读写
  */
@@ -17,6 +17,8 @@ import DatasPage from './views/DatasPage.vue'
 import FilePreviewPage from './views/FilePreviewPage.vue'
 import FormsPage from './views/FormsPage.vue'
 import NavigationsPage from './views/NavigationsPage.vue'
+import LargeModelPage from './views/LargeModelPage.vue'
+import LayoutSuitePage from './views/LayoutSuitePage.vue'
 import NoticesPage from './views/NoticesPage.vue'
 import OthersPage from './views/OthersPage.vue'
 
@@ -28,7 +30,7 @@ import '../../coding-rules/ui-variables/Animation.css'
 import './styles/app.scss'
 import { installDesktopBridge } from './utils/desktopBridge'
 
-/* 全量注册 coding-ui 组件（剔除 LargeModel 族） */
+/* 全量注册 coding-ui 组件（含 LargeModel 族：宿主能力经 shims-host 垫片） */
 const pageModules = import.meta.glob<{ default: Component }>(
   [
     '../../coding-ui/**/index.vue',
@@ -43,7 +45,6 @@ const pageModules = import.meta.glob<{ default: Component }>(
 const components = new Map<string, Component>()
 for (const [path, mod] of Object.entries(pageModules)) {
   const normalized = path.replace(/\\/g, '/')
-  if (normalized.includes('/LargeModel/')) continue
   const name = normalized.endsWith('/index.vue')
     ? normalized.split('/').slice(-2)[0]
     : normalized.split('/').pop()!.replace(/\.vue$/, '')
@@ -66,6 +67,8 @@ const router = createRouter({
         { path: 'component/datas/:section?', component: DatasPage },
         { path: 'component/file-preview/:section?', component: FilePreviewPage },
         { path: 'component/forms/:section?', component: FormsPage },
+        { path: 'component/large-model/:section?', component: LargeModelPage },
+        { path: 'component/layoutsuite/:section?', component: LayoutSuitePage },
         { path: 'component/navigations/:section?', component: NavigationsPage },
         { path: 'component/notices/:section?', component: NoticesPage },
         { path: 'component/others/:section?', component: OthersPage },

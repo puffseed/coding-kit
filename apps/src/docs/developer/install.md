@@ -146,6 +146,10 @@ npx nuxi typecheck && npm run build   # 0 错误 / 构建通过
 
 运行时核对：组件渲染、外观切换（浅色 / 深色 / 特色主题）、Toast 与 Dialog 等交互正常。
 
+### 7️⃣ 自动化测试（源仓）
+
+源仓内置 Vitest + @vue/test-utils 组件测试（`tests/`，jsdom）：制品出口完整性（11 个分类桶 + 根入口全量导出可解析）+ 代表性组件行为用例（Button / Logo / Scrollbar / Checkbox / Badge / ClientDownload / LikeUnlike / HistoryRecords / PageHeader / PageFooter / Sidebar）。源仓执行 `npm run test`（单次）/ `npm run test:watch`（监听）即可回归；升级制品前建议先跑一遍确保 0 失败。
+
 ## ⬆️ 升级
 
 ```bash

@@ -48,16 +48,21 @@ function plainDocs(category: HelpCategory): HelpDocMeta[] {
 /** 文档叶子节点：组件分类挂静态分节子节点（Element 风格：点分节进入分节路由页） */
 function docNode(doc: HelpDocMeta): TreeNode {
   const sections = componentSections(doc.key)
-  if (!sections.length) return { key: doc.key, label: doc.title, isLeaf: true }
+  if (!sections.length) return { key: doc.key, label: stripEmojiPrefix(doc.title), isLeaf: true }
   return {
     key: doc.key,
-    label: doc.title,
+    label: stripEmojiPrefix(doc.title),
     children: sections.map((section) => ({
       key: `${ANCHOR_PREFIX}${section.id}`,
-      label: section.title,
+      label: stripEmojiPrefix(section.title),
       isLeaf: true,
     })),
   }
+}
+
+/** 去除文案前缀的 Emoji 装饰（侧栏树节点图标去除；正文标题保留） */
+function stripEmojiPrefix(text: string): string {
+  return text.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
 }
 
 /** 分类 → Tree 数据（一级分类 · 可选二级分组 · 叶子文档） */
@@ -66,14 +71,14 @@ function buildNavTree(categories: HelpCategory[]): TreeNode[] {
     const children: TreeNode[] = []
     const overview = overviewDoc(category)
     if (overview) {
-      children.push({ key: overview.key, label: overview.title, isLeaf: true })
+      children.push({ key: overview.key, label: stripEmojiPrefix(overview.title), isLeaf: true })
     }
     if (category.groups?.length) {
       for (const group of category.groups) {
         children.push({
           key: `group:${group.key}`,
-          label: group.label,
-          children: group.docs.map((doc) => ({ key: doc.key, label: doc.title, isLeaf: true })),
+          label: stripEmojiPrefix(group.label),
+          children: group.docs.map((doc) => ({ key: doc.key, label: stripEmojiPrefix(doc.title), isLeaf: true })),
         })
       }
     } else {
@@ -81,7 +86,7 @@ function buildNavTree(categories: HelpCategory[]): TreeNode[] {
         children.push(docNode(doc))
       }
     }
-    return { key: `cat:${category.key}`, label: category.label, tag: category.badge, children }
+    return { key: `cat:${category.key}`, label: stripEmojiPrefix(category.label), tag: category.badge, children }
   })
 }
 
@@ -146,20 +151,13 @@ watch(
 
 function onNavClick(node: TreeNode) {
   const key = String(node.key)
-  if (key.startsWith('cat:') || key.startsWith('group:')) return
+  /* 分类 / 分组 / 组件分类节点：仅由 Tree 自身展开收起，不派发导航（默认展开态由路由 watch 手风琴接管） */
+  if (key.startsWith('cat:') || key.startsWith('group:') || key.startsWith('components/')) return
   if (key.startsWith(ANCHOR_PREFIX)) {
     const docKey = sectionOwner.value[key]
     if (!docKey) return
     const category = docKey.replace(/^components\//, '')
     void router.push(`/component/${encodeURIComponent(category)}/${encodeURIComponent(key.slice(ANCHOR_PREFIX.length))}`)
-    return
-  }
-  /* 带分节子节点的组件分类节点：展开/收起的同时进入第一个组件分节（默认展示首个组件） */
-  if (key.startsWith('components/') && componentSections(key).length) {
-    const first = componentSections(key)[0]
-    void router.push(
-      `/component/${encodeURIComponent(key.replace(/^components\//, ''))}/${encodeURIComponent(first.id)}`,
-    )
     return
   }
   void router.push({ path: '/doc', query: { doc: key } })

@@ -1,0 +1,43 @@
+/* ===== Cards · Text · index：渐变描边序号 + 标题 + 描述（参考使用流程三步卡） ===== */
+.senro-cards-text-index {
+  padding: var(--size-20, 20px);
+  border: var(--solid);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-border, var(--primary));
+    box-shadow: var(--shadow-md, var(--shadow-sm));
+  }
+}
+
+/* 序号：mono 字体 + 主题色 → 灵动色渐变描边 */
+.senro-cards-text-index__num {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-20, 20px);
+  line-height: var(--lh-28, 28px);
+  font-weight: 700;
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary);
+}
+
+.senro-cards-text-index__title {
+  margin: var(--size-8, 8px) 0 var(--size-4, 4px);
+  color: var(--title);
+  font-size: var(--fs-16, 16px);
+  line-height: var(--lh-24, 24px);
+  font-weight: 700;
+}
+
+.senro-cards-text-index__desc {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--fs-14, 14px);
+  line-height: var(--lh-22, 22px);
+}

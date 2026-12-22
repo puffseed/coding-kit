@@ -1,1 +1,74 @@
-{}
+{
+  "answerloading": {
+    "title": "AnswerLoading-回答加载",
+    "attributes": [
+      { "name": "text", "desc": "加载文案（真实文本节点，扫光经 background-clip 实现；字色 / 光斑随外观主题联动）", "type": "string", "options": "—", "default": "思考中" },
+      { "name": "size", "desc": "字号（px）", "type": "number", "options": "—", "default": "16" }
+    ],
+    "events": []
+  },
+  "likeunlike": {
+    "title": "LikeUnlike-点赞点踩",
+    "attributes": [
+      { "name": "v-model", "desc": "互斥取值（空串为未选）", "type": "string", "options": "like / unlike / ''", "default": "''" },
+      { "name": "like-label", "desc": "点赞文案", "type": "string", "options": "—", "default": "内置文案" },
+      { "name": "unlike-label", "desc": "点踩文案", "type": "string", "options": "—", "default": "内置文案" },
+      { "name": "disabled", "desc": "禁用交互（整组降透明度）", "type": "boolean", "options": "—", "default": "false" }
+    ],
+    "events": []
+  },
+  "historyrecords": {
+    "title": "HistoryRecords-历史记录",
+    "attributes": [
+      { "name": "items", "desc": "历史记录清单（id 唯一键 / title 标题省略号截断 / time 时间行 / pinned 置顶图钉角标）", "type": "HistoryRecordItem[]", "options": "—", "default": "[]" },
+      { "name": "current", "desc": "当前选中项 id（高亮描边）", "type": "string", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "select", "desc": "选中历史记录（批量态下点卡片为切换勾选，不派发）", "callback": "HistoryRecordItem" },
+      { "name": "pin", "desc": "置顶 / 取消置顶", "callback": "item, pinned" },
+      { "name": "rename", "desc": "重命名确认（就地输入框 Enter / 失焦确认；空标题不派发）", "callback": "id, title" },
+      { "name": "remove", "desc": "单条删除（菜单内二次确认后派发）", "callback": "HistoryRecordItem" },
+      { "name": "batch-remove", "desc": "批量删除（内置批量态：卡片复选 + 操作条「全选 / 已选计数 / 取消 / 删除选中」，删除二次确认后派发选中项）", "callback": "HistoryRecordItem[]" }
+    ]
+  },
+  "promptbar": {
+    "title": "PromptBar-问答输入框",
+    "attributes": [
+      { "name": "v-model", "desc": "输入内容（自动增高多行输入；Enter 发送 / Shift+Enter 换行）", "type": "string", "options": "—", "default": "''" },
+      { "name": "placeholder", "desc": "占位文案", "type": "string", "options": "—", "default": "输入问题，AI 为你创作…" },
+      { "name": "loading", "desc": "发送中（禁用发送与附件；发送位变停止）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "attach-tip", "desc": "附件按钮悬停提示（按业务语义定制）", "type": "string", "options": "—", "default": "附加图片（AI 识图）" },
+      { "name": "attach-title", "desc": "附件按钮悬停提示标题行（加粗大字，两段式气泡；缺省仅正文）", "type": "string", "options": "—", "default": "—" },
+      { "name": "attach-accept", "desc": "附件文件选择器 accept 过滤（图片识图 / 文档上传等业务自定）", "type": "string", "options": "—", "default": ".png,.jpg,.jpeg,.webp" },
+      { "name": "attach-max", "desc": "单次最多选择的附件数", "type": "number", "options": "—", "default": "3" },
+      { "name": "has-attachment", "desc": "业务侧已登记附件（有附件时允许空文本发送）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "show-attach", "desc": "是否显示附件按钮（业务自建参考文档入口时可关闭，回显卡片经插槽自绘）", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "show-web-search", "desc": "是否显示联网搜索按钮", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "web-search", "desc": "联网搜索开关（v-model:web-search；开启时图标主色高亮）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "web-search-tip", "desc": "联网搜索悬停提示", "type": "string", "options": "—", "default": "联网搜索" },
+      { "name": "send-disabled", "desc": "业务侧发送前置未就绪（发送禁用置灰，悬停 / Enter 均不触发）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "send-on-empty", "desc": "空输入也视为可发送（业务必选校验在组件外完成的场景，如专家模式其他补充）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "#style-entry", "desc": "插槽：业务自绘回复风格入口（动作行模型徽章旁）", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "send", "desc": "发送（Enter 或点击发送按钮）", "callback": "—" },
+      { "name": "stop", "desc": "停止回答（生成中点击发送位按钮）", "callback": "—" },
+      { "name": "attach", "desc": "追加图片附件（仅登记 File，业务负责上传与清空登记）", "callback": "File[]" },
+      { "name": "manage-key", "desc": "前往模型管理（模型徽章点击）", "callback": "—" },
+      { "name": "update:web-search", "desc": "联网搜索开关变化", "callback": "boolean" }
+    ]
+  },
+  "modelmanager": {
+    "title": "ModelManager-模型管理",
+    "attributes": [
+      { "name": "v-model", "desc": "弹窗显隐（独立弹窗形态）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "offline-downloading", "desc": "离线模型下载中（拦截右上角关闭 / Esc / 遮罩，防止下载被打断）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "embedded", "desc": "内嵌形态（聚合「设置」弹窗页签等宿主：无弹窗壳，仅标题行 + 页签 + 密钥区 + 离线插槽）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "tab", "desc": "激活页签（embedded 时与宿主设置导航联动）", "type": "string", "options": "api-key / offline", "default": "api-key" },
+      { "name": "#offline", "desc": "插槽：宿主注入本机离线模型面板（注入即启用 API Key + 离线双页签；网页端可注入引导内容——离线仅客户端可用）", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "open-guide", "desc": "接入教程入口（业务接管，组件不耦合帮助工具）", "callback": "—" }
+    ]
+  }
+}

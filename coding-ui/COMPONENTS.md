@@ -39,9 +39,10 @@
 | `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | 各组件目录化；另 `Others/Appearances/` |
 | `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览 | 各组件目录化 |
 | `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time · Background（目录化） |
+| `LayoutSuite/` | 布局套件：开箱即用页面骨架（复用既有组件内置组合，业务只接数据与事件） | PageHeader（页眉 56px：Logo 精美动效 + NavMenu 顶部导航（可选）+ 外观入口 + `#actions`）· PageFooter（页脚 48px：版权居中 / 开备案两端分布）· Sidebar（大模型问答侧边栏 256px↔46px：模式页签 / 新建 / `#actions` / 历史记录折叠搜索 + 卡片 / `#bottom` 上传 / 展开收起） |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
 | `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
-| `LargeModel/` | 大模型对话：回答加载指示、问答输入框、模型管理、点赞点踩 | AnswerLoading · PromptBar（模型徽章快捷选择/模式开关（仅客户端）+ `#style-entry` 插槽）· ModelManager（目录化：密钥增删清/连接测试，宿主 `#offline` 插槽注入离线面板成双页签）· LikeUnlike（目录化） |
+| `LargeModel/` | 大模型对话：回答加载指示、问答输入框、模型管理、点赞点踩、历史记录 | AnswerLoading · PromptBar（模型徽章快捷选择/模式开关（仅客户端）+ `#style-entry` 插槽）· ModelManager（目录化：密钥增删清/连接测试，宿主 `#offline` 插槽注入离线面板成双页签）· LikeUnlike（目录化）· HistoryRecords（历史记录卡片：置顶/重命名/删除/批量操作菜单，业务接管） |
 | `Animation/` | 过渡动画件：全屏 / 区域切换动效（行为型 `play()` API） | BlurWipe（目录化） |
 
 归类原则：**按职责归类，不按使用页面归类**。一个组件只属于一个目录；拿不准时归 `Others/` 并在使用者确认后调整。

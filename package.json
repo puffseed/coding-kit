@@ -16,7 +16,9 @@
     "preview": "vite preview --config apps/vite.config.ts",
     "kit:init": "node bin/coding-kit.mjs init",
     "kit:doctor": "node bin/coding-kit.mjs doctor",
-    "postinstall": "node bin/coding-kit.mjs auto-init"
+    "postinstall": "node bin/coding-kit.mjs auto-init",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "bin": {
     "coding-kit": "./bin/coding-kit.mjs"
@@ -63,11 +65,15 @@
   "devDependencies": {
     "@tauri-apps/cli": "^2.9.6",
     "@types/node": "^22.20.8",
-    "@vitejs/plugin-vue": "^5.2.4",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
     "cross-env": "^10.1.0",
+    "jsdom": "^31.3.0",
     "sass": "^1.79.5",
     "typescript": "~5.6.3",
-    "vite": "^5.4.21",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
     "vue-tsc": "^2.2.12"
   },
   "allowScripts": {

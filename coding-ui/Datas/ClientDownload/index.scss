@@ -1,0 +1,104 @@
+/* ===== ClientDownload 客户端下载卡片：圆形图标 + 版本 + 要求行 + 通栏下载按钮 ===== */
+.senro-client-download {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--size-16, 16px);
+  align-items: stretch;
+}
+
+.senro-client-download__card {
+  /* overflow:visible：绶带角标向外包裹，勿裁进卡内 */
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--size-8, 8px);
+  /* 等高卡片由 grid 的 align-items: stretch 实现；勿用百分比 min-height（flex 嵌套下欠测量会被演示壳裁底） */
+  padding: var(--size-28, 28px) var(--size-20, 20px) var(--size-20, 20px);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+  border: var(--solid);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease;
+
+  &--current {
+    border-color: var(--primary-border, var(--primary));
+    box-shadow: var(--shadow-md, var(--shadow-sm));
+  }
+}
+
+.senro-client-download__mark {
+  --cm-size: 76px;
+  font-size: var(--fs-11, 11px);
+}
+
+.senro-client-download__icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--size-4, 4px);
+}
+
+.senro-client-download__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 70%, var(--border));
+  color: var(--title);
+  font-size: var(--fs-24, 24px);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.senro-client-download__icon-img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+}
+
+.senro-client-download__icon-svg {
+  width: 30px;
+  height: 30px;
+}
+
+.senro-client-download__title {
+  margin: 0;
+  color: var(--title);
+  font-size: var(--fs-22, 22px);
+  line-height: var(--lh-28, 28px);
+  font-weight: 700;
+}
+
+.senro-client-download__version {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-20, 20px);
+}
+
+.senro-client-download__req {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 var(--size-8, 8px);
+  min-height: calc(var(--lh-20, 20px) * 2 + 2px);
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+}
+
+.senro-client-download__req-line {
+  display: block;
+}
+
+.senro-client-download__cta {
+  width: 100%;
+  margin-top: auto;
+}

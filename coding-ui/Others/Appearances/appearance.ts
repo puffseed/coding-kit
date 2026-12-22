@@ -62,14 +62,26 @@ export const APPEARANCE_META_COLOR: Record<Appearance, string> = {
 /* ===== 存储键配置（模块级单例；应用启动时业务可覆写一次） ===== */
 let storageKey = APPEARANCE_MODE_STORAGE_KEY
 
+/** 存储键变更监听（useAppearance 内部订阅：键被覆写后重读持久化，保证任意编排顺序均能恢复） */
+type StorageKeyChangeListener = (key: string) => void
+const storageKeyChangeListeners = new Set<StorageKeyChangeListener>()
+
 /** 外观业务全局配置（当前支持自定义 localStorage 存储键；应用启动时调用一次） */
 export function configureAppearance(options: { storageKey?: string }): void {
-  if (options.storageKey) storageKey = options.storageKey
+  if (!options.storageKey || options.storageKey === storageKey) return
+  storageKey = options.storageKey
+  for (const listener of storageKeyChangeListeners) listener(storageKey)
 }
 
 /** 当前生效的存储键（读写持久化共用） */
 export function getAppearanceStorageKey(): string {
   return storageKey
+}
+
+/** 订阅存储键变更（内部装配用；返回解绑函数） */
+export function onAppearanceStorageKeyChange(listener: StorageKeyChangeListener): () => void {
+  storageKeyChangeListeners.add(listener)
+  return () => storageKeyChangeListeners.delete(listener)
 }
 
 /** 将历史 / 外部主题键归一为现行 AppearanceMode（`puffseed-ai` → `senro-ai`） */

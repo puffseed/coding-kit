@@ -1,16 +1,16 @@
 <!--
-  业务说明：coding-ui · 【PageHeader 页头】
+  业务说明：coding-ui · 【BackButton 返回】
   - 结构：返回 + 分隔 + 标题
   - 返回形态：默认「图标 + 文字」；backShape="icon" 切换为仅图标（SeedButton 圆形按钮，文案转 aria-label）
   - 交互：返回区派发 @back；业务自行 router.back / 跳转
 
   ========== 使用示例 ==========
-  <SeedPageHeader title="详情页面" @back="router.back()" />
-  <SeedPageHeader title="详情页面" back-text="返回" :show-back="true" @back="onBack" />
-  <SeedPageHeader title="详情页面" back-shape="icon" @back="router.back()" />
+  <SeedBackButton title="详情页面" @back="router.back()" />
+  <SeedBackButton title="详情页面" back-text="返回" :show-back="true" @back="onBack" />
+  <SeedBackButton title="详情页面" back-shape="icon" @back="router.back()" />
 -->
 <script setup lang="ts">
-defineOptions({ name: 'SeedPageHeader' })
+defineOptions({ name: 'SeedBackButton' })
 
 withDefaults(
   defineProps<{
