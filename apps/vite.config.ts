@@ -36,5 +36,5 @@ export default defineConfig({
     },
   },
   /* host 显式绑 IPv4：Tauri devUrl 探测的是 127.0.0.1，默认 localhost 可能只听 ::1 导致 Tauri 一直等待 */
-  server: { host: '127.0.0.1', port: 5181, strictPort: true, open: false },
+  server: { host: '127.0.0.1', port: 8090, strictPort: true, open: false },
 })

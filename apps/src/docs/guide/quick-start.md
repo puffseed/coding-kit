@@ -5,7 +5,7 @@
 ```bash
 cd coding-kit
 npm install
-npm run dev      # http://localhost:5181
+npm run dev      # http://localhost:8090
 ```
 
 ## 📌 页面布局

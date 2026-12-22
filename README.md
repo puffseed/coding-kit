@@ -23,7 +23,7 @@
 ```bash
 cd coding-kit
 npm install
-npm run dev        # 网页端预览 http://localhost:5181
+npm run dev        # 网页端预览 http://localhost:8090
 npm run typecheck  # vue-tsc
 npm run build:web  # 构建预览静态产物（apps/dist）
 npm run tauri:dev  # Tauri 2 客户端开发（先起 vite 再拉起桌面窗口）
@@ -51,7 +51,7 @@ npm run tauri:build  # 打包 Windows 客户端安装包（NSIS 简中向导，�
 ### 开发与打包
 
 ```bash
-npm run tauri:dev     # 开发：先起 vite（127.0.0.1:5181，strictPort）再拉起桌面窗口；热更新与网页端一致
+npm run tauri:dev     # 开发：先起 vite（127.0.0.1:8090，strictPort）再拉起桌面窗口；热更新与网页端一致
 npm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite build → apps/dist），再编译 Rust 并出安装包
 ```
 
@@ -71,7 +71,7 @@ npm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite build
 | 安装包语言 / targets | `tauri.conf.json` → `bundle`（现为 `["nsis"]` + SimpChinese；mac 出 dmg 改 `"targets": ["nsis", "dmg"]` 或按平台构建） |
 | 应用图标 | `src-tauri/icons/`（`icon.ico` / `icon.png`） |
 | 窗口控制权限 | `src-tauri/capabilities/default.json`（现为 core:window 最小集，勿随意放开） |
-| dev 端口 / 构建命令 | `tauri.conf.json` → `build`（devUrl 5181 与 `apps/vite.config.ts` 的 `server.port` 联动，改需同步） |
+| dev 端口 / 构建命令 | `tauri.conf.json` → `build`（devUrl 8090 与 `apps/vite.config.ts` 的 `server.port` 联动，改需同步） |
 
 ### 渲染端桥接说明
 
