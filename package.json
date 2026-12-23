@@ -1,7 +1,7 @@
 {
   "name": "agent-coding-kit",
   "private": false,
-  "version": "0.3.1",
+  "version": "0.0.1",
   "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
   "license": "MIT",
   "type": "module",
