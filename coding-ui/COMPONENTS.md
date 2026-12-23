@@ -1,7 +1,7 @@
 # 🧩 coding-ui · 组件库规则（COMPONENTS.md）
 
 > **何时加载**：仅 **新增 / 修改 coding-ui 可复用组件** 时加载本文件。业务页「选用已有组件」优先只读 `README.md` 速查表。  
-> **定位**：普菲森德开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3 + TypeScript + SCSS / Nuxt.js**。  
+> **定位**：普菲森德开源 coding-ui 唯一规则入口（归类、命名、尺寸、样式、文档）；**专属 Vue 3.5 + TypeScript 5 + SCSS（Vite 6）/ Nuxt 3**（本仓客户端主线 Tauri 2，版本口径权威源：`docs/技术栈支持评估与长期重构方案.md`）。  
 > **调度**：`AGENTS.md` 场景表。配套：`README.md` · `coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`（按需）。  
 > **语言**：简体中文 · **品牌**：senro / coding-ui
 

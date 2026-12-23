@@ -14,7 +14,7 @@ npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/
 >
 > ```bash
 > # 安装时直接精确锁定
-> npm i agents-agent-coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+> npm i agent-coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
 > # 或对已安装依赖收紧为精确版本（package.json 中去掉 ^ 前缀）
 > npm pkg set dependencies.agent-coding-kit=0.1.0
 > ```
@@ -90,7 +90,7 @@ export default defineNuxtConfig({
 export default defineNuxtConfig({
   components: [
     {
-      path: '~/node_modules/agents-agent-coding-kit/coding-ui',
+      path: '~/node_modules/agent-coding-kit/coding-ui',
       pathPrefix: false,
       extensions: ['.vue'],
     },

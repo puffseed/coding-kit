@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "noEmit": false,
+    "outDir": "dist/types",
+    "rootDir": "."
+  },
+  "include": [
+    "coding-ui/**/*.ts",
+    "coding-ui/**/*.vue",
+    "coding-ui/env.d.ts",
+    "apps/src/types/shims-host.d.ts"
+  ],
+  "exclude": ["tests", "bin", "dist", "apps/src/**", "!apps/src/types/shims-host.d.ts"],
+}

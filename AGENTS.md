@@ -9,7 +9,7 @@
 > **专属定位（本规则库定制范围）**  
 > - **前端主栈**：**Vue 3 + TypeScript + SCSS**（`<script setup lang="ts">` · `<style lang="scss" scoped>`）  
 > - **全栈 / SSR 主栈**：**Nuxt.js**（Nuxt 3/4，TS + SCSS 优先）  
-> - **业务形态**：**网页端**（Vue3 / Nuxt）、**客户端**（Electron / Tauri 桌面壳 → `code-rules/Electron.md`）、**数据大屏**（驾驶舱 / 可视化墙 → `code-rules/DataScreen.md`）——均按场景表按需加载  
+> - **仓库主定位（2026-12-23 定稿）**：**以 Tauri 2 客户端构建为主**——Tauri 2 + Vue 3.5 + Vite 6 + TypeScript 5 + SCSS + Rust 1.82+ + SQLite（`src-tauri/` + 仓根 `apps/` 渲染层）；网页端 `apps/` SPA 仅为开发态预览。制品（2+1 资产）对下游业务仓仍支持各自的宿主栈选择（网页端 Vue3 / Nuxt、客户端 Electron / Tauri、数据大屏 → `code-rules/Vue3.md` / `Nuxt.md` / `Electron.md` / `DataScreen.md`，按场景表按需加载）；版本口径权威源：`docs/技术栈支持评估与长期重构方案.md`  
 > - **云后端生态**：**腾讯云 CloudBase**（云函数 · 文档库 · PostgreSQL · 云存储 · Auth）  
 > - **不做范围**：React / Next、其它后端语言主规范、非 Vue 生态组件体系——不在本库定制目标内。  
 > - **兼容说明**：`Vanilla.md` 仅用于静态无框架碎片，**不是**本库主交付栈。
@@ -87,7 +87,7 @@
 |------|---------|
 | `*.vue` · `<script setup lang="ts">` · Vite + Vue | `code-rules/Vue3.md` |
 | `nuxt.config.*` · `app/` 或 `pages/` | `code-rules/Nuxt.md`（Vue3 通用约定仍适用） |
-| `electron/` · `electron-builder.yml` · `src-tauri/` · `tauri.conf.json` | + `code-rules/Electron.md`（渲染层仍按上两行选载） |
+| `electron/` · `electron-builder.yml` · `src-tauri/` · `tauri.conf.json` | + `code-rules/Electron.md`（渲染层仍按上两行选载；壳层持久化走 `@tauri-apps/plugin-sql` 经 `apps/src/utils/localDb.ts`） |
 | 大屏 / 驾驶舱 / 可视化墙信号（全屏 scale 页、ECharts 密集页） | + `code-rules/DataScreen.md`（渲染层仍按上两行选载） |
 | `cloudfunctions/` · `cloudbaserc.*` · `@cloudbase/*` | + `cloudbase/CloudBase.md`（改云函数叠 `CloudFunctionDeploy.md`；资源点敏感路径叠 `ResourceSaving.md`） |
 | 仅 `index.html` + 无框架 JS（静态碎片） | `code-rules/Vanilla.md`（兼容，非主栈） |
@@ -106,7 +106,7 @@
 - **云函数部署**：改动后提示「确认提交"xx"云函数更新部署吗？」；用户「确认」→ CLI 推送；未确认 → 挂账并**在每一次任务收尾（含不改云函数的任务）原样重复提示，直至用户答复「确认」，不得只提示一次**  
 - **API Key**：先定 A（CloudBase）或 B（纯端侧浏览器持久化，不清缓存一直保留）；禁止同产品线混用  
 - **Token**：Theme → Appearance → System → Reset → Animation → 业务；禁止业务重复定义核心 Token；改值先改 `VariableRegistry.md` 再 `npm run sync:vars`
-- **2+1 资产分发（npm 制品化）**：本仓即 `coding-kit` 制品源仓——改动 `AGENTS.md` / `coding-rules/` / `coding-ui/` 一律在源仓内完成，评审合入后打 tag（`v0.x.y`）由流水线发布 npm 制品，各业务仓 `npm up` 升级（过渡期镜像双轨，业务仓迁移完成后镜像规则退役）。详见 `coding-kit-npm制品化-需求文档.md`
+- **2+1 资产分发（npm 制品化）**：本仓即 `agent-coding-kit` 制品源仓——改动 `AGENTS.md` / `coding-rules/` / `coding-ui/` 一律在源仓内完成，评审合入后打 tag（`v0.x.y`）由流水线发布 npm 制品，各业务仓 `npm up` 升级（过渡期镜像双轨，业务仓迁移完成后镜像规则退役）。详见 `coding-kit-npm制品化-需求文档.md`
 
 细节仍以按需打开的规范文件为准。
 

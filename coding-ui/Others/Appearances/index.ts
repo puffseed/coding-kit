@@ -24,6 +24,7 @@ export {
   APPEARANCE_META_COLOR,
   APPEARANCE_THEMES,
   APPEARANCE_THEME_LABELS,
+  getAppearanceStorageKey,
   normalizeAppearanceMode,
   resolveAppearance,
   resolveAppearanceByMode,

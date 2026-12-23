@@ -1,6 +1,6 @@
 # 🦀 Rust 工具链安装教程（Tauri 2 前置）
 
-> 适用：`coding-kit` 文档预览客户端（`src-tauri/`）的桌面开发与打包。
+> 适用：`agent-coding-kit` 文档预览客户端（`src-tauri/`）的桌面开发与打包。
 > 覆盖 **Windows** 与 **macOS**；版本要求 **Rust 1.82+**（stable 工具链）。
 
 ---
@@ -116,4 +116,4 @@ npm run tauri:build  # 打包：Windows → src-tauri/target/release/bundle/nsis
 
 ---
 
-*普菲森德开源 · coding-kit · Tauri 2 桌面壳前置环境 · 2026-12-22*
+*普菲森德开源 · agent-coding-kit · Tauri 2 桌面壳前置环境 · 2026-12-22*

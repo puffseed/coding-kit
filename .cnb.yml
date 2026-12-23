@@ -50,12 +50,22 @@ tag_push:
       - "https://cnb.cool/puffseed/secrets/-/blob/main/github-sync.yml"
 
 # 3、tag 推送发布 npm 制品（CNB 官方 tencentcom/npm 插件标准模式）
-# 制品：agent-coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui，见 package.json files）
+# 制品：agent-coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui + dist，见 package.json files）
 # 凭证：经密钥仓库 puffseed/secrets 的 npm-publish.yml 注入（NPM_TOKEN / NPM_TOKEN_USER_NAME，访问令牌非部署令牌）
 # 双发主线：先 CNB（主仓库）后 npmjs 官方源——npmjs 失败可用「补发 npmjs 官方源」按钮补救，反向则不可
 # 注意：npm 官方源必须显式 registry（镜像内缺省 registry 可能指向 npmmirror）；Granular Token 须 skip_whoami: true
+# 质量闸门（发布质量门禁，任一失败即阻断发布）：typecheck → vitest → build:package（lib + d.ts）→ smoke（宿主消费冒烟）
   - name: publish-npm-artifact
     stages:
+      - name: 发布前质量闸门（typecheck + test + build:package + smoke）
+        image: node:22-alpine
+        script: |
+          npm i -g pnpm@12
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm test
+          pnpm build:package
+          pnpm smoke
       - name: 版本对齐 tag（不提交代码）
         image: node:22-alpine
         script: npm version $CNB_BRANCH --no-git-tag-version
@@ -90,6 +100,15 @@ tag_push:
   web_trigger_publish:
     - name: 手动发布制品
       stages:
+        - name: 发布前质量闸门（typecheck + test + build:package + smoke）
+          image: node:22-alpine
+          script: |
+            npm i -g pnpm@12
+            pnpm install --frozen-lockfile
+            pnpm typecheck
+            pnpm test
+            pnpm build:package
+            pnpm smoke
         - name: 发布当前 package.json 版本到 CNB npm 制品库
           image: tencentcom/npm
           settings:
@@ -107,6 +126,15 @@ tag_push:
   web_trigger_dual_publish:
     - name: 双发布制品
       stages:
+        - name: 发布前质量闸门（typecheck + test + build:package + smoke）
+          image: node:22-alpine
+          script: |
+            npm i -g pnpm@12
+            pnpm install --frozen-lockfile
+            pnpm typecheck
+            pnpm test
+            pnpm build:package
+            pnpm smoke
         - name: 版本对齐（不提交代码）
           image: node:22-alpine
           script: |

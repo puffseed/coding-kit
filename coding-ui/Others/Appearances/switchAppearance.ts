@@ -4,11 +4,19 @@
  * - prefers-reduced-motion 或过渡进行中：跳过动效（reduce 直接 setMode；进行中忽略重复触发）
  * - setMode 由调用方注入（useAppearance().setMode），本模块不持有状态
  */
-import { ref } from 'vue'
 import { resolveAppearanceByMode, type Appearance, type AppearanceMode } from './appearance'
 
-/** 过渡进行中标记（模块级单例）：动画未结束前忽略重复触发，避免覆盖层叠加 */
-const switching = ref(false)
+/**
+ * 过渡进行中标记（全局注册表单例，对模块双实例免疫）：动画未结束前忽略重复触发，
+ * 避免多份模块副本各自持标导致的覆盖层叠加。键：Symbol.for('senro.coding-ui.appearance.switching')。
+ */
+const SWITCHING_KEY = Symbol.for('senro.coding-ui.appearance.switching')
+type SwitchState = { switching: boolean }
+
+function readSwitchState(): SwitchState {
+  const host = globalThis as unknown as Record<symbol, SwitchState | undefined>
+  return (host[SWITCHING_KEY] ??= { switching: false })
+}
 
 /** 右上角圆心放大时长（对齐参考卡 :before 0.35s） */
 const CORNER_EXPAND_MS = 350
@@ -64,8 +72,8 @@ export function playAppearanceSwitch(theme: AppearanceMode, apply: (mode: Appear
     apply(theme)
     return false
   }
-  if (switching.value) return false
-  switching.value = true
+  if (readSwitchState().switching) return false
+  readSwitchState().switching = true
 
   const root = document.documentElement
   const prevTheme = root.getAttribute('data-theme') ?? ''
@@ -164,7 +172,7 @@ export function playAppearanceSwitch(theme: AppearanceMode, apply: (mode: Appear
   }, overlayFadeAt)
   window.setTimeout(() => {
     overlay.remove()
-    switching.value = false
+    readSwitchState().switching = false
   }, cleanupAt)
 
   return true

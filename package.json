@@ -1,13 +1,17 @@
 {
   "name": "agent-coding-kit",
   "private": false,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite --config apps/vite.config.ts",
     "build": "vite build --config apps/vite.config.ts",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:types": "vue-tsc --project tsconfig.lib.json",
+    "build:package": "pnpm build:lib && pnpm build:types",
+    "smoke": "node tests/smoke/consumer-smoke.mjs",
     "typecheck": "vue-tsc --noEmit",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
@@ -27,25 +31,90 @@
     "AGENTS.md",
     "coding-rules",
     "coding-ui",
+    "dist",
     "README.md",
-    "bin"
+    "bin",
+    "apps/src/shims-host"
   ],
   "exports": {
-    ".": "./coding-ui/index.ts",
-    "./coding-ui": "./coding-ui/index.ts",
-    "./coding-ui/*": "./coding-ui/*",
-    "./coding-ui/Animation": "./coding-ui/Animation/index.ts",
-    "./coding-ui/Basics": "./coding-ui/Basics/index.ts",
-    "./coding-ui/ConceptualEle": "./coding-ui/ConceptualEle/index.ts",
-    "./coding-ui/Datas": "./coding-ui/Datas/index.ts",
-    "./coding-ui/FilePreview": "./coding-ui/FilePreview/index.ts",
-    "./coding-ui/Forms": "./coding-ui/Forms/index.ts",
-    "./coding-ui/LargeModel": "./coding-ui/LargeModel/index.ts",
-    "./coding-ui/Navigations": "./coding-ui/Navigations/index.ts",
-    "./coding-ui/Notices": "./coding-ui/Notices/index.ts",
-    "./coding-ui/Others": "./coding-ui/Others/index.ts",
+    ".": {
+      "types": "./dist/types/coding-ui/index.d.ts",
+      "development": "./coding-ui/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./coding-ui": {
+      "types": "./dist/types/coding-ui/index.d.ts",
+      "development": "./coding-ui/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./coding-ui/*.vue": {
+      "development": "./coding-ui/*.vue",
+      "default": "./dist/*.vue.js"
+    },
+    "./coding-ui/Animation": {
+      "types": "./dist/types/coding-ui/Animation/index.d.ts",
+      "development": "./coding-ui/Animation/index.ts",
+      "default": "./dist/Animation/index.js"
+    },
+    "./coding-ui/Basics": {
+      "types": "./dist/types/coding-ui/Basics/index.d.ts",
+      "development": "./coding-ui/Basics/index.ts",
+      "default": "./dist/Basics/index.js"
+    },
+    "./coding-ui/ConceptualEle": {
+      "types": "./dist/types/coding-ui/ConceptualEle/index.d.ts",
+      "development": "./coding-ui/ConceptualEle/index.ts",
+      "default": "./dist/ConceptualEle/index.js"
+    },
+    "./coding-ui/Datas": {
+      "types": "./dist/types/coding-ui/Datas/index.d.ts",
+      "development": "./coding-ui/Datas/index.ts",
+      "default": "./dist/Datas/index.js"
+    },
+    "./coding-ui/FilePreview": {
+      "types": "./dist/types/coding-ui/FilePreview/index.d.ts",
+      "development": "./coding-ui/FilePreview/index.ts",
+      "default": "./dist/FilePreview/index.js"
+    },
+    "./coding-ui/Forms": {
+      "types": "./dist/types/coding-ui/Forms/index.d.ts",
+      "development": "./coding-ui/Forms/index.ts",
+      "default": "./dist/Forms/index.js"
+    },
+    "./coding-ui/LargeModel": {
+      "types": "./dist/types/coding-ui/LargeModel/index.d.ts",
+      "development": "./coding-ui/LargeModel/index.ts",
+      "default": "./dist/LargeModel/index.js"
+    },
+    "./coding-ui/LayoutSuite": {
+      "types": "./dist/types/coding-ui/LayoutSuite/index.d.ts",
+      "development": "./coding-ui/LayoutSuite/index.ts",
+      "default": "./dist/LayoutSuite/index.js"
+    },
+    "./coding-ui/Navigations": {
+      "types": "./dist/types/coding-ui/Navigations/index.d.ts",
+      "development": "./coding-ui/Navigations/index.ts",
+      "default": "./dist/Navigations/index.js"
+    },
+    "./coding-ui/Notices": {
+      "types": "./dist/types/coding-ui/Notices/index.d.ts",
+      "development": "./coding-ui/Notices/index.ts",
+      "default": "./dist/Notices/index.js"
+    },
+    "./coding-ui/Others": {
+      "types": "./dist/types/coding-ui/Others/index.d.ts",
+      "development": "./coding-ui/Others/index.ts",
+      "default": "./dist/Others/index.js"
+    },
+    "./coding-ui/*": {
+      "types": "./dist/types/coding-ui/*.d.ts",
+      "development": "./coding-ui/*",
+      "default": "./dist/*"
+    },
+    "./styles": "./dist/agent-coding-kit.css",
     "./coding-rules/*": "./coding-rules/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./shims-host/*": "./apps/src/shims-host/*"
   },
   "peerDependencies": {
     "vue": "^3.5.48"
@@ -60,6 +129,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2.9.6",
+    "@tauri-apps/plugin-sql": "^2.7.0",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
@@ -71,7 +141,7 @@
     "jsdom": "^31.3.0",
     "sass": "^1.109.0",
     "typescript": "~5.6.3",
-    "vite": "^7.3.8",
+    "vite": "^6.4.6",
     "vitest": "^5.1.2",
     "vue": "^3.5.48",
     "vue-tsc": "^2.2.12"

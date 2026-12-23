@@ -59,29 +59,48 @@ export const APPEARANCE_META_COLOR: Record<Appearance, string> = {
   ice: '#eef4f8',
 }
 
-/* ===== 存储键配置（模块级单例；应用启动时业务可覆写一次） ===== */
-let storageKey = APPEARANCE_MODE_STORAGE_KEY
+/* ===== 存储键配置（全局注册表单例；对模块双实例免疫——见 useAppearance.ts 头注） ===== */
 
-/** 存储键变更监听（useAppearance 内部订阅：键被覆写后重读持久化，保证任意编排顺序均能恢复） */
+/**
+ * 全局注册表（globalThis 下 Symbol 键）：打包器把本模块实例化成多份（Vite 预打包分裂等）时，
+ * 多份副本仍共享同一存储键配置与监听清单，杜绝「配置只作用于一份实例」类持久化分裂问题。
+ */
 type StorageKeyChangeListener = (key: string) => void
-const storageKeyChangeListeners = new Set<StorageKeyChangeListener>()
+
+interface AppearanceConfigState {
+  storageKey: string
+  listeners: Set<StorageKeyChangeListener>
+}
+
+/** globalThis 注册表键（Symbol.for 跨模块副本 / 跨 iframe same-origin 共享） */
+const CONFIG_STATE_KEY = Symbol.for('senro.coding-ui.appearance.config') as symbol & { __appearanceConfig: true }
+
+function readConfigState(): AppearanceConfigState {
+  const host = globalThis as unknown as Record<symbol, AppearanceConfigState | undefined>
+  return (host[CONFIG_STATE_KEY] ??= {
+    storageKey: APPEARANCE_MODE_STORAGE_KEY,
+    listeners: new Set<StorageKeyChangeListener>(),
+  })
+}
 
 /** 外观业务全局配置（当前支持自定义 localStorage 存储键；应用启动时调用一次） */
 export function configureAppearance(options: { storageKey?: string }): void {
-  if (!options.storageKey || options.storageKey === storageKey) return
-  storageKey = options.storageKey
-  for (const listener of storageKeyChangeListeners) listener(storageKey)
+  const state = readConfigState()
+  if (!options.storageKey || options.storageKey === state.storageKey) return
+  state.storageKey = options.storageKey
+  for (const listener of state.listeners) listener(state.storageKey)
 }
 
 /** 当前生效的存储键（读写持久化共用） */
 export function getAppearanceStorageKey(): string {
-  return storageKey
+  return readConfigState().storageKey
 }
 
 /** 订阅存储键变更（内部装配用；返回解绑函数） */
 export function onAppearanceStorageKeyChange(listener: StorageKeyChangeListener): () => void {
-  storageKeyChangeListeners.add(listener)
-  return () => storageKeyChangeListeners.delete(listener)
+  const state = readConfigState()
+  state.listeners.add(listener)
+  return () => state.listeners.delete(listener)
 }
 
 /** 将历史 / 外部主题键归一为现行 AppearanceMode（`puffseed-ai` → `senro-ai`） */

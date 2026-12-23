@@ -1,0 +1,42 @@
+# Changelog
+
+本包遵循 [语义化版本](https://semver.org/lang/zh-CN/)。发布方式：CNB tag / 网页双发布按钮（流水线自动执行 typecheck → test → build:package → smoke 质量闸门，任一失败阻断发布）。破坏性变更（删类型 / 改 props / exports 调整）必须升 minor / major，不得以 patch 悄悄发布。
+
+## [0.0.2] - 2026-12-23
+
+### 制品形态（Breaking · 消费端默认改走 dist）
+
+- **coding-ui 预构建 dist**：`vite.lib.config.ts`（lib mode · ESM · 逐文件入口）产出 `dist/**` 与
+  `coding-ui/` 目录 1:1 镜像（`.ts→.js`、`.vue→.vue.js`），`package.json exports` 全量切换——
+  默认条件走 dist，`development` 条件保留源码直出（workspace 链接共研 HMR）；
+- **聚合样式入口** `agent-coding-kit/styles`：ui-variables 五件套 + 全部组件样式编译为单 CSS，
+  消费端引一条即可（dist 形态下 JS 不再内联样式导入）；
+- **类型声明随包分发**：`vue-tsc --project tsconfig.lib.json` 产出 `dist/types/coding-ui/**`，
+  `exports.types` 条件接入；`Window.desktop` 桥接口声明收编进 `coding-ui/env.d.ts`（包内自带）；
+- **宿主垫片随包发布**：新增 `./shims-host/*` 导出（`apps/src/shims-host` 兜底桩），
+  宿主 vite alias `~/*` 一行指向包内桩即可完成 LargeModel 族接入。
+
+### 外观业务抗双实例加固（Fix · 根治主题持久化分裂）
+
+- `appearance.ts` / `useAppearance.ts` / `switchAppearance.ts` 的模块级单例
+  （存储键配置、mode/appearance 响应态、监听清单、动效互斥标记）全部迁移至
+  `globalThis` 注册表（`Symbol.for('senro.coding-ui.appearance.*')`）——
+  打包器把模块复制成多份（Vite 预打包裸入口 + 子路径源码直出等场景）时，
+  多份副本仍共享同一状态与配置，主题持久化恢复全路由一致，
+  **宿主无需再配置 `optimizeDeps.exclude`**；
+- `Others/index.ts` 与 `Others/Appearances/index.ts` 补导出 `getAppearanceStorageKey`。
+
+### 工程与发布（CI · 阶段二闸门）
+
+- **发布前质量闸门**：CNB 流水线三条发布链路（tag / 网页单发 / 网页双发）统一前置
+  `typecheck → vitest → build:package → smoke`，任一失败阻断发布；
+- **宿主消费冒烟** `pnpm smoke`（tests/smoke/consumer-smoke.mjs）：npm pack → 临时宿主工程
+  file: 安装 → vite build 最小消费工程 → 断言 dist 产物齐全 / 子路径解析 / 外观注册表跨路径共享；
+- AGENTS.md SENRO-KIT 接入小节与 README 接入说明更新至 dist 消费语义。
+
+## [0.0.1] - 2026-12（初始版本）
+
+- 三件套资产：`AGENTS.md`（场景 → 最小加载矩阵）+ `coding-rules`（编码规则与 ui-variables Token 底座）+
+  `coding-ui`（Seed* 组件库，源码形态发布）；
+- CNB 制品库 + npmjs 官方源双发布流水线（tag 推送 / 网页手动双发 / npmjs 补发按钮）；
+- `bin/agent-coding-kit.mjs` init / doctor 接入工具与 postinstall 自动接入。

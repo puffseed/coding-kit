@@ -1,6 +1,6 @@
-# 📌 coding-kit · 中心简介
+# 📌 agent-coding-kit · 中心简介
 
-coding-kit 是普菲森德开源（senro）生态的 **2+1 编码资产源仓**：`AGENTS.md`（AI 编码唯一入口与调度表）+ `coding-rules`（规则与 Token 底座）+ `coding-ui`（Vue 3 / Nuxt + SCSS 组件库）。
+agent-coding-kit 是普菲森德开源（senro）生态的 **2+1 编码资产源仓**：`AGENTS.md`（AI 编码唯一入口与调度表）+ `coding-rules`（规则与 Token 底座）+ `coding-ui`（Vue 3 / Nuxt + SCSS 组件库）。
 
 本站点用于**升级迭代资产时查看组件与文档效果**：左侧树形目录浏览，中间正文 / 组件实装预览，右侧本页目录。
 

@@ -2,15 +2,16 @@
 
 > **定位**：普菲森德 AI 生态自研的 **UI 组件库 + AI 编码规则 + AGENTS.md**，简称【**2+1 编码套件**】——
 > `coding-ui`（Vue 3 + TS + SCSS 组件库）+ `coding-rules`（编码规范与 Token 底座）+ `AGENTS.md`（AI 按需加载入口），一套带走。
-> 面向**普菲森德生态内各业务仓**与**开源开发者**双场景分发；技术栈专属 **Vue 3 + TypeScript + SCSS / Nuxt.js**（可选腾讯云 CloudBase 插槽），不做 React / Next 等非 Vue 生态主规范。
+> 面向**普菲森德生态内各业务仓**与**开源开发者**双场景分发；技术栈专属 **Vue 3.5 + TypeScript 5 + SCSS / Nuxt 3**（可选腾讯云 CloudBase 插槽），不做 React / Next 等非 Vue 生态主规范。
+> **版本与主线口径（2026-12-23 定稿）**：Vite 6 / TS 5 / Vue 3.5 / Tauri 2 / Rust 1.82+；**本仓以 Tauri 2 客户端构建为主**（SQLite 经 tauri-plugin-sql），网页端 `apps/` SPA 仅为开发态预览（同一渲染层产物既出网页预览也进桌面安装包）——权威说明见 [`docs/技术栈支持评估与长期重构方案.md`](./docs/技术栈支持评估与长期重构方案.md)。
 
 | 资产 | 说明 |
 |------|------|
 | `coding-rules/` | 编码规则与 ui-variables Token 底座（Vue3 / Nuxt / 设计变量 / CloudBase / AI 接入，四插槽） |
 | `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`，全量组件 + 文档速查） |
 | `AGENTS.md` | AI 编码唯一入口：任务场景 → 最小加载矩阵 |
-| `apps/` | 文档预览中心（网页端 + 桌面客户端，随 `files` 发布配置排除） |
-| `src-tauri/` | Tauri 2 桌面客户端壳（离线文档中心，仅仓内开发使用） |
+| `apps/` | 文档预览中心（网页端开发态 + 桌面客户端共用渲染层，随 `files` 发布配置排除） |
+| `src-tauri/` | Tauri 2 桌面客户端壳（Rust 1.82+ · SQLite 经 tauri-plugin-sql，仅仓内开发使用） |
 
 - 品牌约定：`senro` / `coding-ui` / 普菲森德开源；协作语言 `zh-CN`。
 - 制品形态：**单包整仓发布**——`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整，不预编译 `.vue`；包名非作用域 `agent-coding-kit`（对齐 `npm i element-ui` 的使用习惯）。
@@ -50,12 +51,20 @@ npx agent-coding-kit doctor         # 校验：包安装 / 薄桩 / peer 依赖�
 ### 3. UI 组件接入（Vue 3 + Vite）
 
 ```ts
-// 方式 A · 全量根入口（自动引入 ui-variables 五件套样式与外观初始化）
+// 方式 A · 全量根入口（自动引入外观初始化；样式另引一条聚合 CSS）
 import codingUI from 'agent-coding-kit/coding-ui'
+import 'agent-coding-kit/styles'
 app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
-// 方式 B · 按需组合根：只 import 实际组件 + 五件套 CSS + configureAppearance/useAppearance 手动编排
+// 方式 B · 按需组合根：只 import 实际组件 + configureAppearance/useAppearance 手动编排
 ```
+
+> **v0.0.2+ 制品形态**：默认消费预构建 `dist/`（ESM，`coding-ui/**` 子路径 1:1 镜像源码目录，
+> `.vue` 子路径编译为 `*.vue.js`，`exports` 已配好通配映射，宿主零打包器专项配置）。
+> 外观单例挂 `globalThis` 注册表，对打包器模块复制免疫。
+> LargeModel 族宿主能力垫片：vite `resolve.alias` 将 `~/config/vendors` 等 `~/*` 路径指向宿主实现，
+> 或指向包内兜底桩 `agent-coding-kit/shims-host/*`。
+> workspace 链接共研开发时 `resolve.conditions` 加 `'development'` 走源码直出（HMR）。
 
 Nuxt 可用插件 / `nuxt.config.ts` 的 `css` 数组等效接入 Token；组件可走自动导入（见 [`coding-ui/README.md`](./coding-ui/README.md)）。
 
@@ -155,6 +164,13 @@ pnpm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite buil
 - 首次 `tauri:dev` 编译慢（5–15 分钟）正常，之后增量秒级；crates 下载慢可配 rsproxy 镜像（见 Rust 教程 FAQ）
 - `link.exe not found`（Win）/ `clang not found`（Mac）→ MSVC / Xcode CLT 未装好，回看 Rust 教程
 - 改了 `tauri.conf.json` 后 dev 不生效 → 重启 `tauri:dev`（conf 与 capabilities 仅启动时加载）
+
+### SQLite 持久层（客户端 A 线）
+
+- Rust 侧 `tauri-plugin-sql`（features `sqlite`）已在 `src-tauri/` 注册，capabilities 含 `sql:default`；数据落 `app_data_dir/coding-kit.db`
+- 前端统一走 `apps/src/utils/localDb.ts`（`localDbQuery` / `localDbExecute`，仅 Tauri 宿主内可用）
+
+> 网页端开发态与桌面端共用同一渲染层产物；主线满足度与版本口径权威源：[`docs/技术栈支持评估与长期重构方案.md`](./docs/技术栈支持评估与长期重构方案.md)。
 
 ---
 

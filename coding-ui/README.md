@@ -1,6 +1,6 @@
 # 🧩 coding-ui · 普菲森德开源可复用 UI 组件库
 
-> **普菲森德开源 coding-ui**：**Vue 3 + TypeScript + SCSS / Nuxt.js** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）。  
+> **普菲森德开源 coding-ui**：**Vue 3.5 + TypeScript 5 + SCSS（Vite 6）/ Nuxt 3** 专属可复用 UI（`<script setup lang="ts">` + `<style lang="scss" scoped>`）；本仓客户端主线 Tauri 2（SQLite）、网页端为开发态预览——版本口径见根 `docs/技术栈支持评估与长期重构方案.md`。  
 > **按需加载**：选用组件 → 本 README 速查即可；**改组件实现** → 再载 `COMPONENTS.md` + DESIGN / Token。调度见 `AGENTS.md`。  
 > **规则**：`coding-rules/code-rules/Components.md` · **总入口**：`AGENTS.md` · **视觉 / Token**：`coding-rules/code-rules/Design.md` · `coding-rules/ui-variables/`  
 > **云协同**：可与腾讯云 CloudBase 业务仓同仓使用；组件本身不绑定云 SDK。  
@@ -73,13 +73,13 @@ import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组
 不想全量注册时，从**分类桶**只引实际用到的组件（`Seed*` 具名导出 + 该分类的组合式与类型）：
 
 ```ts
-import { SeedButton, SeedSectionTitle } from 'agents-agent-coding-kit/coding-ui/Basics'
-import { SeedTag, SeedTable } from 'agents-agent-coding-kit/coding-ui/Datas'
-import { SeedDialog } from 'agents-agent-coding-kit/coding-ui/Others' // 含 configureAppearance/useAppearance
-import { useToast } from 'agents-agent-coding-kit/coding-ui/Notices'
+import { SeedButton, SeedSectionTitle } from 'agent-coding-kit/coding-ui/Basics'
+import { SeedTag, SeedTable } from 'agent-coding-kit/coding-ui/Datas'
+import { SeedDialog } from 'agent-coding-kit/coding-ui/Others' // 含 configureAppearance/useAppearance
+import { useToast } from 'agent-coding-kit/coding-ui/Notices'
 ```
 
-分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `LayoutSuite` / `Navigations` / `Notices` / `Others`（npm 制品经 `agents-agent-coding-kit/coding-ui/<分类>` 子路径解析）。
+分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `LayoutSuite` / `Navigations` / `Notices` / `Others`（npm 制品经 `agent-coding-kit/coding-ui/<分类>` 子路径解析）。
 注意：按需引入不含五件套样式与外观初始化编排，需自行引 `coding-rules/ui-variables` 五件套 CSS（Nuxt 走 `css` 数组）；全量插件接入则无需关心。
 
 ---
@@ -268,7 +268,7 @@ coding-ui/
 |------|------|
 | `PageHeader` | 页眉（56px，形态对齐 LocalOrator AppHeader）。品牌区：Logo 精美动效（默认显示）+ `@brand-click`；中部 NavMenu 顶部导航（可选显示，`nav-items` / `nav-active` / `nav-shape`）；右侧动作区：主 CTA（`action-label`，`@action`）+ `#actions` 自定义功能小图标 + 外观主题入口（默认显示）；`sticky` 吸顶；`plain` 素净态 |
 | `PageFooter` | 页脚（48px）。版权默认水平垂直居中；`show-beian` 开启后版权居左、备案居右（`beian` 缺省内置模拟备案号，项支持 `{ text, href }` 新窗口跳转）；`#beian` 插槽完全自定义备案区 |
-| `Sidebar` | 侧边栏双类型分发壳（`variant`：`model` 模型应用类缺省 / `admin` 后台管理类），两类均支持展开 / 收起（`v-model:collapsed`），属性 / 事件 / 插槽全量透传。**model（模型应用类，大模型问答形态，展开 234px / 收起 46px）**：页签区（`tabs` / `v-model:tab`，可选；`tab-icons` 页签图标 label→组件（缺省内置 经典 / 演说 图标），图标+文字铺满侧栏宽；收起态顶部模式钮展示「将切往」模式图标、点击切换模式（保持收起态）；`#tabs` 插槽自定义）+ 新建（`create-label`，`@create`）+ `#actions` 自定义功能行（浏览器等，`actions` 数据收起态转图标）+ 历史记录搜索行（形态对齐 LocalOrator：「图标+文字」标签绝对定位常驻，SeedSearch 24×24 芯片常驻右侧，聚焦 / 有关键词时铺满整行、标签淡出让位；按标题内置过滤）+ HistoryRecords 卡片（事件全量透传）+ 底栏 `#bottom` 自定义（上传等）与展开 / 收起钮；置顶记录固定列表顶部；收起态悬停「历史」出浮层（搜索 + 卡片列表，可移入保持）。**admin（后台管理类，展开 234px / 收起 48px，形态对齐 coding-kit 文档侧栏）**：`items` 传 `AdminSidebarNode` 分组树（`{ key, label, icon?, tag?, children? }`，icon 内联 SVG 仅收起态图标列用）+ `current-key` 高亮 + `@node-click` 全量回抛；展开态 SeedTree 手风琴树形；收起态一级分类图标列，悬停弹出树形子菜单浮层（顶部与图标行对齐，树内滚动定位当前项）；`storage-key` 传入时收起态组件内 localStorage 持久化；右缘骑缝圆形切换钮 |
+| `Sidebar` | 侧边栏双类型分发壳（`variant`：`model` 模型应用类缺省 / `admin` 后台管理类），两类均支持展开 / 收起（`v-model:collapsed`），属性 / 事件 / 插槽全量透传。**model（模型应用类，大模型问答形态，展开 234px / 收起 46px）**：页签区（`tabs` / `v-model:tab`，可选；`tab-icons` 页签图标 label→组件（缺省内置 经典 / 演说 图标），图标+文字铺满侧栏宽；收起态顶部模式钮展示「将切往」模式图标、点击切换模式（保持收起态）；`#tabs` 插槽自定义）+ 新建（`create-label`，`@create`）+ `#actions` 自定义功能行（浏览器等，`actions` 数据收起态转图标）+ 历史记录搜索行（形态对齐 LocalOrator：「图标+文字」标签绝对定位常驻，SeedSearch 24×24 芯片常驻右侧，聚焦 / 有关键词时铺满整行、标签淡出让位；按标题内置过滤）+ HistoryRecords 卡片（事件全量透传）+ 底栏 `#bottom` 自定义（上传等）与展开 / 收起钮；置顶记录固定列表顶部；收起态悬停「历史」出浮层（搜索 + 卡片列表，可移入保持）。**admin（后台管理类，展开 234px / 收起 48px，形态对齐 agent-coding-kit 文档侧栏）**：`items` 传 `AdminSidebarNode` 分组树（`{ key, label, icon?, tag?, children? }`，icon 内联 SVG 仅收起态图标列用）+ `current-key` 高亮 + `@node-click` 全量回抛；展开态 SeedTree 手风琴树形；收起态一级分类图标列，悬停弹出树形子菜单浮层（顶部与图标行对齐，树内滚动定位当前项）；`storage-key` 传入时收起态组件内 localStorage 持久化；右缘骑缝圆形切换钮 |
 | `SettingsShell` | 设置壳（聚合设置弹窗统一基座，形态对齐 LocalOrator SettingsDialog）。SeedDialog 宽幅弹窗（缺省 `min(860px, 100%)` / z-index 3200）+ 左侧分组导航（`panes` 缺省内置：基础「系统外观」、状态「资源监控 / 存储监控」、功能「接入密钥 / 离线模型」，项 `{ key, label, group?, icon? }`）+ 危险操作「清空缓存」贴底（`show-clear-cache` 可关，`@clear-cache` 业务接管二次确认）+ 右侧内容区 `#pane-<key>` 插槽优先承接业务面板，**缺省内置面板**——resource 资源监控（`resource-sample` 桌面采样回调（返回 SettingsResourceSample：系统 / 应用内存三段占比条 + CPU + 模块表）/ JS 堆降级采样，`resource-interval` 缺省 2s）· storage 存储监控（localStorage 占用 / 配额 / 条目统计 + `storage-prefix` / `storage-group-of` 分组柱状图 + 近 7 日趋势折线面积图，每日快照自动记录）· api-key 接入密钥（内嵌 SeedModelManager 密钥管理）· offline 离线模型（桌面能力引导，业务经插槽注入面板），插槽未传即渲染内置、已传则覆盖；`v-model` 显隐、`v-model:pane` 当前页签（打开直落）、`@pane-change` 切换回抛 key |
 
 ---
