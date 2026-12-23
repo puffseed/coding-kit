@@ -28,10 +28,17 @@
 ### 2. npm 官方侧（关键，2025–2026 新规）
 
 1. npmjs.com 注册账号并**开启 2FA**。
-2. 创建 **Granular Access Token**（经典 classic publish token 已于 2025-11 停发、存量已吊销）：
-   - 权限：对包 `agent-coding-kit` 的 **Read and write**；
-   - **勾选「Bypass 2FA」**（CI 无法交互输入 OTP，必须 bypass；或改走 npmjs 网页手动发布）；
-   - 有效期最长 90 天——**建立轮换机制**，到期未换会 401/403。
+2. 创建 **Granular Access Token**（经典 classic publish token 已于 2025-11 停发、存量已吊销；**只能网页创建**，CLI 不支持）——逐步操作：
+   1. 登录 https://www.npmjs.com → 右上角头像 → **Access Tokens**（直达 https://www.npmjs.com/settings/<用户名>/tokens ）；
+   2. **Generate New Token → Granular Access Token**（⚠️ 不要选 "Publish token" 快捷方式——它默认不勾 Bypass，发布仍会 403）；
+   3. **Token name**：`agent-coding-kit-publish`；Description 选填；
+   4. ✅ **勾选「Bypass two-factor authentication (2FA)」**（Description 下方、Allowed IP ranges 上方，默认不勾）——CI 无法交互输入 OTP，必须 bypass；或改走 npmjs 网页手动发布。注：Bypass 仅豁免发布动作，账号登录/网页治理操作仍需 2FA，属预期；
+   5. **Allowed IP Ranges**：CNB 流水线出口 IP 不固定，留空；
+   6. **Packages and scopes**：Permissions 选 **Read and write (publish and stage)**（选 *stage only* 会进暂存区等人工审核，与全自动流水线不匹配）；Select Packages 选 **Only select packages and scopes** → 搜索选中 `agent-coding-kit`（最小权限；包首次发布前尚不存在，过渡策略见详细教程第三章）；
+   7. **Organizations**：No access；**Expiration**：**90 days**（最长档）——**建立轮换机制**，到期未换会 401/403；
+   8. Summary 核对 → **Generate Token** → **立即复制**（`npm_xxxx...`，只在创建后显示一次）。
+
+   > 完整教程（含首包过渡、本地验证、轮换、报错速查）：[`npm官方源Bypass2FA令牌申请教程.md`](./npm官方源Bypass2FA令牌申请教程.md)
 3. 存入密钥仓库 `puffseed/secrets` 根目录 `npmjs-token.yml`：
 
    ```yaml
