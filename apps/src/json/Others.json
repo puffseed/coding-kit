@@ -2,158 +2,495 @@
   "divider": {
     "title": "Divider-分割线",
     "attributes": [
-      { "name": "direction", "desc": "方向", "type": "string", "options": "horizontal（水平）/ vertical（竖直）", "default": "horizontal" },
-      { "name": "content-position", "desc": "文案位置", "type": "string", "options": "left / center / right", "default": "center" },
-      { "name": "content", "desc": "纯文本文案（或默认插槽）", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "direction",
+        "desc": "方向",
+        "type": "string",
+        "options": "horizontal（水平）/ vertical（竖直）",
+        "default": "horizontal"
+      },
+      {
+        "name": "content-position",
+        "desc": "文案位置",
+        "type": "string",
+        "options": "left / center / right",
+        "default": "center"
+      },
+      {
+        "name": "content",
+        "desc": "纯文本文案（或默认插槽）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "timeline": {
     "title": "Timeline-时间线",
     "attributes": [
-      { "name": "items", "desc": "时间线条目（时间 / 标题 / 状态徽标 / 描述）", "type": "TimelineItem[]", "options": "—", "default": "[]" },
-      { "name": "side", "desc": "时间与标题左右排布（竖式 Steps 同构）", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "items",
+        "desc": "时间线条目（时间 / 标题 / 状态徽标 / 描述）",
+        "type": "TimelineItem[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "side",
+        "desc": "时间与标题左右排布（竖式 Steps 同构）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": []
   },
   "calendar": {
     "title": "Calendar-月历",
     "attributes": [
-      { "name": "events", "desc": "事件标记（按日期）", "type": "CalendarEvent[]", "options": "—", "default": "[]" },
-      { "name": "summary", "desc": "底部摘要", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "events",
+        "desc": "事件标记（按日期）",
+        "type": "CalendarEvent[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "summary",
+        "desc": "底部摘要",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "picture": {
     "title": "Picture-图片",
     "attributes": [
-      { "name": "src", "desc": "图片地址", "type": "string", "options": "—", "default": "—" },
-      { "name": "alt", "desc": "替代文案", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "src",
+        "desc": "图片地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "alt",
+        "desc": "替代文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "click", "desc": "点击查看原图", "callback": "MouseEvent" }
+      {
+        "name": "click",
+        "desc": "点击查看原图",
+        "callback": "MouseEvent"
+      }
     ]
   },
   "dialog": {
     "title": "Dialog-对话框",
     "attributes": [
-      { "name": "v-model", "desc": "显隐", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "title", "desc": "标题", "type": "string", "options": "—", "default": "—" },
-      { "name": "show-close", "desc": "显示右上角关闭（UsedFun close）", "type": "boolean", "options": "—", "default": "true" },
-      { "name": "close-disabled", "desc": "关闭禁用（上传 / 保存进行中置灰，统一拦截关闭图标 / Esc / 遮罩 / 缺省页脚取消）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "has-header", "desc": "无页头时关闭钮悬浮内容区右上角", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "v-model",
+        "desc": "显隐",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "title",
+        "desc": "标题",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "show-close",
+        "desc": "显示右上角关闭（UsedFun close）",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      },
+      {
+        "name": "close-disabled",
+        "desc": "关闭禁用（上传 / 保存进行中置灰，统一拦截关闭图标 / Esc / 遮罩 / 缺省页脚取消）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "has-header",
+        "desc": "无页头时关闭钮悬浮内容区右上角",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": [
-      { "name": "close", "desc": "关闭", "callback": "—" }
+      {
+        "name": "close",
+        "desc": "关闭",
+        "callback": "—"
+      }
     ]
   },
   "drawer": {
     "title": "Drawer-抽屉",
     "attributes": [
-      { "name": "v-model", "desc": "显隐", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "title", "desc": "标题", "type": "string", "options": "—", "default": "—" },
-      { "name": "show-close", "desc": "显示关闭钮", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "v-model",
+        "desc": "显隐",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "title",
+        "desc": "标题",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "show-close",
+        "desc": "显示关闭钮",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": [
-      { "name": "close", "desc": "关闭", "callback": "—" }
+      {
+        "name": "close",
+        "desc": "关闭",
+        "callback": "—"
+      }
     ]
   },
   "backtotop": {
     "title": "BackToTop-回到顶部",
     "attributes": [
-      { "name": "target", "desc": "滚动容器（Ref；缺省窗口）", "type": "HTMLElement", "options": "—", "default": "—" },
-      { "name": "right", "desc": "右侧定位（CSS 值，避让右栏传 280px）", "type": "string", "options": "—", "default": "40px" }
+      {
+        "name": "target",
+        "desc": "滚动容器（Ref；缺省窗口）",
+        "type": "HTMLElement",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "right",
+        "desc": "右侧定位（CSS 值，避让右栏传 280px）",
+        "type": "string",
+        "options": "—",
+        "default": "40px"
+      }
     ],
     "events": []
   },
   "deleteconfirm": {
     "title": "DeleteConfirm-删除确认",
     "attributes": [
-      { "name": "v-model", "desc": "显隐", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "text", "desc": "确认文案", "type": "string", "options": "—", "default": "—" },
-      { "name": "anchor", "desc": "锚点元素（气泡贴靠）", "type": "HTMLElement", "options": "—", "default": "—" }
+      {
+        "name": "v-model",
+        "desc": "显隐",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "text",
+        "desc": "确认文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "anchor",
+        "desc": "锚点元素（气泡贴靠）",
+        "type": "HTMLElement",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "confirm", "desc": "确认删除", "callback": "—" }
+      {
+        "name": "confirm",
+        "desc": "确认删除",
+        "callback": "—"
+      }
     ]
   },
   "visitnotice": {
     "title": "VisitNotice-访问提示",
     "attributes": [
-      { "name": "—", "desc": "首次访问提示（localStorage 记忆，业务按需配置）", "type": "—", "options": "—", "default": "—" }
+      {
+        "name": "—",
+        "desc": "首次访问提示（localStorage 记忆，业务按需配置）",
+        "type": "—",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "covercurtain": {
     "title": "CoverCurtain-封面幕布",
     "attributes": [
-      { "name": "src", "desc": "封面图地址", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "src",
+        "desc": "封面图地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "open", "desc": "幕布掀开", "callback": "—" }
+      {
+        "name": "open",
+        "desc": "幕布掀开",
+        "callback": "—"
+      }
     ]
   },
   "slidecaptcha": {
     "title": "SlideCaptcha-滑块验证",
     "attributes": [
-      { "name": "v-model", "desc": "验证结果", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "v-model",
+        "desc": "验证结果",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "success", "desc": "验证通过", "callback": "—" },
-      { "name": "refresh", "desc": "换一张验证图（UsedFun refresh）", "callback": "—" }
+      {
+        "name": "success",
+        "desc": "验证通过",
+        "callback": "—"
+      },
+      {
+        "name": "refresh",
+        "desc": "换一张验证图（UsedFun refresh）",
+        "callback": "—"
+      }
     ]
   },
   "qroverlay": {
     "title": "QrOverlay-二维码浮层",
     "attributes": [
-      { "name": "v-model", "desc": "显隐", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "src", "desc": "二维码图片地址", "type": "string", "options": "—", "default": "—" },
-      { "name": "tip", "desc": "提示文案", "type": "string", "options": "—", "default": "—" },
-      { "name": "aria-label", "desc": "无障碍标签", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "v-model",
+        "desc": "显隐",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "src",
+        "desc": "二维码图片地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "tip",
+        "desc": "提示文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "aria-label",
+        "desc": "无障碍标签",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "close", "desc": "关闭（UsedFun close）", "callback": "—" }
+      {
+        "name": "close",
+        "desc": "关闭（UsedFun close）",
+        "callback": "—"
+      }
     ]
   },
   "skillitem": {
     "title": "SkillItem-技能条目",
     "attributes": [
-      { "name": "icon", "desc": "技能图标（iconfont 类名 / #icon 插槽）", "type": "string", "options": "—", "default": "—" },
-      { "name": "name", "desc": "技能名称", "type": "string", "options": "—", "default": "—" },
-      { "name": "level", "desc": "熟练度", "type": "string / number", "options": "—", "default": "—" }
+      {
+        "name": "icon",
+        "desc": "技能图标（iconfont 类名 / #icon 插槽）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "name",
+        "desc": "技能名称",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "level",
+        "desc": "熟练度",
+        "type": "string / number",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "keyboard": {
     "title": "Keyboard-键盘",
     "attributes": [
-      { "name": "keys", "desc": "按键集合", "type": "string[]", "options": "—", "default": "—" }
+      {
+        "name": "keys",
+        "desc": "按键集合",
+        "type": "string[]",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "siteintro": {
     "title": "SiteIntro-站点介绍",
     "attributes": [
-      { "name": "—", "desc": "站点介绍装饰件（内容经插槽 / 配置注入）", "type": "—", "options": "—", "default": "—" }
+      {
+        "name": "—",
+        "desc": "站点介绍装饰件（内容经插槽 / 配置注入）",
+        "type": "—",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "clock": {
     "title": "Clock-时钟",
     "attributes": [
-      { "name": "size", "desc": "宽度", "type": "number / string", "options": "—", "default": "—" },
-      { "name": "show-second", "desc": "显示秒针", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "size",
+        "desc": "宽度",
+        "type": "number / string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "show-second",
+        "desc": "显示秒针",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": []
   },
   "appearances": {
     "title": "Appearances-外观主题",
     "attributes": [
-      { "name": "v-model", "desc": "当前外观 mode（AppearanceThemeDialog）", "type": "string", "options": "浅色 / 深色 / 特色主题", "default": "—" },
-      { "name": "storage-key", "desc": "持久化键（configureAppearance 配置）", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "v-model",
+        "desc": "当前外观 mode（AppearanceThemeDialog）",
+        "type": "string",
+        "options": "浅色 / 深色 / 特色主题",
+        "default": "—"
+      },
+      {
+        "name": "storage-key",
+        "desc": "持久化键（configureAppearance 配置）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "update:model-value", "desc": "主题切换（右上角径向放大动效）", "callback": "string（mode）" }
+      {
+        "name": "update:model-value",
+        "desc": "主题切换（右上角径向放大动效）",
+        "callback": "string（mode）"
+      }
+    ]
+  },
+  "splitpane": {
+    "title": "SplitPane-分栏拖拽",
+    "attributes": [
+      {
+        "name": "min-a",
+        "desc": "左栏最小宽度 px",
+        "type": "number",
+        "options": "—",
+        "default": "300"
+      },
+      {
+        "name": "min-b",
+        "desc": "右栏最小宽度 px",
+        "type": "number",
+        "options": "—",
+        "default": "375"
+      },
+      {
+        "name": "divider-width",
+        "desc": "把手列总宽 px（线体居中绘制）",
+        "type": "number",
+        "options": "—",
+        "default": "28"
+      },
+      {
+        "name": "v-model:locked",
+        "desc": "分栏锁定（true 时把手隐藏、无法拖动）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "storage-key",
+        "desc": "持久化键（左栏宽度与锁定态组件内记忆）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "wide-min",
+        "desc": "宽视口下限（≤ 单列堆叠、隐藏把手）",
+        "type": "number",
+        "options": "—",
+        "default": "1024"
+      },
+      {
+        "name": "lock-hotkey",
+        "desc": "锁定切换快捷键（如 alt+l；空串关闭。输入框 / 文本域 / 可编辑区内不触发）",
+        "type": "string",
+        "options": "—",
+        "default": "alt+l"
+      },
+      {
+        "name": "#a / #b",
+        "desc": "插槽：左栏 / 右栏内容",
+        "type": "slot",
+        "options": "—",
+        "default": "—"
+      }
+    ],
+    "events": [
+      {
+        "name": "pane-resize",
+        "desc": "拖动中回抛右栏实时宽度",
+        "callback": "width（px）"
+      },
+      {
+        "name": "update:locked",
+        "desc": "锁定态切换",
+        "callback": "boolean"
+      }
     ]
   }
 }

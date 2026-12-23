@@ -1,10 +1,11 @@
 /**
  * 业务说明：Others 分类桶导出（element-plus 风格按需引入）
- * 用法：import { SeedAppearanceThemeDialog } from 'coding-kit/coding-ui/Others'
- * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
+ * 用法：import { SeedAppearanceThemeDialog } from 'agent-coding-kit/coding-ui/Others'
+ * 全量插件接入仍走根入口 agent-coding-kit/coding-ui（app.use）
  */
 export { default as SeedAppearanceThemeDialog } from './Appearances/AppearanceThemeDialog.vue'
 export { default as SeedBackToTop } from './BackToTop/index.vue'
+export { default as SeedSplitPane } from './SplitPane/index.vue'
 export { default as SeedCalendar } from './Calendar/index.vue'
 export { default as SeedCaptchaDialog } from './CaptchaDialog/index.vue'
 export { default as SeedClock } from './Clock/index.vue'

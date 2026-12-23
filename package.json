@@ -1,5 +1,5 @@
 {
-  "name": "coding-kit",
+  "name": "agent-coding-kit",
   "private": false,
   "version": "0.3.1",
   "description": "普菲森德开源 · AI 编码规则与 UI 组件库（2+1 资产：AGENTS.md + coding-rules + coding-ui）",
@@ -14,14 +14,14 @@
     "tauri:build": "tauri build",
     "build:web": "vite build --config apps/vite.config.ts",
     "preview": "vite preview --config apps/vite.config.ts",
-    "kit:init": "node bin/coding-kit.mjs init",
-    "kit:doctor": "node bin/coding-kit.mjs doctor",
-    "postinstall": "node bin/coding-kit.mjs auto-init",
+    "kit:init": "node bin/agent-coding-kit.mjs init",
+    "kit:doctor": "node bin/agent-coding-kit.mjs doctor",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "postinstall": "node bin/agent-coding-kit.mjs auto-init"
   },
   "bin": {
-    "coding-kit": "./bin/coding-kit.mjs"
+    "agent-coding-kit": "./bin/agent-coding-kit.mjs"
   },
   "files": [
     "AGENTS.md",
@@ -69,7 +69,7 @@
     "@vue/test-utils": "^2.6.0",
     "cross-env": "^10.1.0",
     "jsdom": "^31.3.0",
-    "sass": "^1.79.5",
+    "sass": "^1.109.0",
     "typescript": "~5.6.3",
     "vite": "^7.3.8",
     "vitest": "^5.1.2",
@@ -79,5 +79,6 @@
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
     "esbuild@0.21.5": true
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }

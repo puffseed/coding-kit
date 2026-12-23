@@ -1,0 +1,133 @@
+/* ===== SettingsShell 设置壳：宽幅弹窗 · 左侧分组导航 + 右侧内容页签 ===== */
+.senro-settings-shell {
+  display: flex;
+  gap: var(--size-16);
+  min-height: 420px;
+}
+
+/* 左侧导航（对齐系统设置页结构：分组标题 + 图标项） */
+.senro-settings-shell__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  flex-shrink: 0;
+  width: 168px;
+  padding: var(--size-8);
+  border-right: var(--border-1) solid var(--border);
+}
+
+.senro-settings-shell__nav-title {
+  padding: var(--size-6) var(--size-8);
+  color: var(--secondary-text);
+  font-size: var(--fs-11, 11px);
+  line-height: var(--lh-18, 18px);
+  font-weight: 600;
+
+  /* 后续分组标题：与上组拉开间距 */
+  &:not(:first-child) {
+    margin-top: var(--size-12);
+  }
+}
+
+.senro-settings-shell__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  padding: var(--size-8) var(--size-10);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--main-text);
+  font-family: inherit;
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-22);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+
+  &:hover {
+    background: var(--fill);
+  }
+
+  &--active {
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-weight: 600;
+  }
+}
+
+.senro-settings-shell__nav-icon {
+  display: inline-flex;
+  color: inherit;
+}
+
+/* 导航底部弹性占位：危险操作项贴底 */
+.senro-settings-shell__nav-flex {
+  flex: 1;
+}
+
+/* 危险操作项（清空缓存）：hover / 文案统一警示色 */
+.senro-settings-shell__nav-item--danger {
+  color: var(--error);
+
+  &:hover {
+    background: var(--error-bg);
+    color: var(--error);
+  }
+}
+
+/* 右侧内容区 */
+.senro-settings-shell__body {
+  flex: 1;
+  min-width: 0;
+  max-height: min(560px, 64vh);
+  overflow-y: auto;
+  /* 横向溢出一律裁剪：内容组件悬停 micro-scale 不再顶出横向滚动条 */
+  overflow-x: hidden;
+  padding-right: var(--size-4);
+}
+
+.senro-settings-shell__pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12);
+}
+
+/* 未接入插槽的空态提示 */
+.senro-settings-shell__empty {
+  margin: 0;
+  padding: var(--size-16);
+  border: var(--border-1) dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  color: var(--secondary-text);
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-22);
+}
+
+/* 离线模型内置引导（桌面能力说明；业务面板经 #pane-offline 插槽注入） */
+.senro-settings-shell__offline-guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8);
+  margin: 0;
+  padding: var(--size-16);
+  border: var(--border-1) dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  color: var(--secondary-text);
+  font-size: var(--fs-13, 13px);
+  line-height: var(--lh-22);
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    padding: 0 var(--size-4);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: var(--fs-12, 12px);
+  }
+}

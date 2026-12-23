@@ -10,7 +10,11 @@
 import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BackToTop from '@coding-ui/Others/BackToTop/index.vue'
+import HelpDocContent from '../views/doc/HelpDocContent.vue'
 import HelpOutline from '../views/HelpOutline.vue'
+import { renderMarkdown } from '@/utils/markdown'
+import readmeRaw from '../../../coding-ui/README.md?raw'
+import type { HelpDocMeta } from '@/docs'
 import { componentSections } from '@/docs/componentSections'
 import { getComponentApi } from '@/docs/componentApi'
 import type { MarkdownOutlineItem } from '@/utils/markdown'
@@ -43,16 +47,30 @@ onMounted(() => {
 /** 点击分节后命中的组级锚点（用于目录高亮；路由变化时重置） */
 const activeGroupId = ref('')
 
-/** 分节态下点「概览」回顶后的高亮接管标记 */
-const overviewPinned = ref(false)
+/** 概览态：路由分节为 overview 时渲染分类速查文档（coding-ui README），不渲染组件分节 */
+const isOverview = computed(() => sectionId.value === 'overview')
+
+/** 概览文档元信息（复用 HelpDocContent 承接 md-* 排版与文档链拦截） */
+const overviewDoc = computed<HelpDocMeta>(() => ({
+  key: `${props.docKey}/overview`,
+  title: '概览',
+  content: readmeRaw,
+}))
+
+/** 概览正文（renderMarkdown 产出 md-* 结构） */
+const overviewHtml = computed(() => renderMarkdown(readmeRaw))
 
 /**
  * 右侧本页目录条目：
- * - 全览态（无分节）：概览 + 各组件分节（原行为）
+ * - 概览态：仅「概览」（README 文档单页）
+ * - 全览态（无分节）：概览 + 各组件分节
  * - 分节态：概览 + 分节内各小组锚点（组件类型锚点，来自 PreviewGroup 渲染输出）
  */
 const outlineItems = computed<MarkdownOutlineItem[]>(() => {
   void domReady.value
+  if (isOverview.value) {
+    return [{ id: 'overview', text: '概览', level: 2 as const }]
+  }
   const sections = componentSections(props.docKey).map((section) => ({
     id: section.id,
     text: section.title,
@@ -86,11 +104,10 @@ function collectGroupItems(): MarkdownOutlineItem[] {
     .filter((item) => item.text)
 }
 
-/** 当前高亮章节：点击的组锚点 > 「概览」接管 > 路由分节；全览态高亮「概览」 */
+/** 当前高亮章节：点击的组锚点 > 「概览」（全览态 / 进入分节未点组锚点时均高亮概览） */
 const activeId = computed(() => {
   if (activeGroupId.value) return activeGroupId.value
-  if (overviewPinned.value) return 'overview'
-  return sectionId.value || 'overview'
+  return 'overview'
 })
 
 /** 大纲点击：组锚点为页内滚动；概览仅回顶（不切路由进全览态，避免目录/侧栏退回全部分节清单） */
@@ -98,7 +115,6 @@ function jumpToSection(id: string) {
   const isGroup = sectionId.value !== '' && id.includes('--')
   if (isGroup) {
     activeGroupId.value = id
-    overviewPinned.value = false
     const target = contentRef.value?.querySelector(
       `.cp-group[id="${CSS.escape(id)}"], .cp-api-block[id="${CSS.escape(id)}"]`,
     )
@@ -107,11 +123,9 @@ function jumpToSection(id: string) {
   }
   if (id === 'overview') {
     activeGroupId.value = ''
-    overviewPinned.value = true
     contentRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
     return
   }
-  overviewPinned.value = false
   const category = props.docKey.replace(/^components\//, '')
   void router.push(`/component/${encodeURIComponent(category)}/${encodeURIComponent(id)}`)
 }
@@ -121,7 +135,6 @@ watch(
   () => route.fullPath,
   async () => {
     activeGroupId.value = ''
-    overviewPinned.value = false
     await nextTick()
     contentRef.value?.scrollTo({ top: 0, behavior: 'auto' })
   },
@@ -131,10 +144,27 @@ watch(
 function onOutlineWheelPassthrough(deltaY: number) {
   contentRef.value?.scrollBy({ top: deltaY })
 }
+
+/** 概览目录链接拦截：/component/... 站内链改走 SPA 路由（不开新窗口 / 不整页刷新） */
+function onOverviewClick(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const target = event.target
+  if (!(target instanceof Element)) return
+  const link = target.closest('a[href^="/component/"]')
+  if (!(link instanceof HTMLAnchorElement)) return
+  event.preventDefault()
+  void router.push(new URL(link.getAttribute('href') || '', window.location.origin).pathname)
+}
 </script>
 
 <template>
-  <main ref="contentRef" class="help__body">
+  <!-- 概览态：渲染分类速查文档（coding-ui README；复用帮助文档内容区的 md 排版）。
+       目录链接（/component/...）经点击拦截走 SPA 路由，避免整页刷新 / 新开窗口 -->
+  <div v-if="isOverview" class="help__body help__body--overview" @click="onOverviewClick">
+    <HelpDocContent :doc="overviewDoc" :content="overviewHtml" />
+  </div>
+
+  <main v-else ref="contentRef" class="help__body">
     <article class="cp">
       <slot />
       <BackToTop :target="contentRef" :right="outlineItems.length > 1 ? '280px' : '40px'" />

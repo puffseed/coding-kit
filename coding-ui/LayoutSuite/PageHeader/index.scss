@@ -36,25 +36,6 @@
   cursor: pointer;
 }
 
-/* 版本徽标（如 v0.4.14）：次级描边小徽章 */
-.senro-page-header__version {
-  padding: 0 var(--size-8, 8px);
-  border: var(--border-1, 1px) solid var(--border);
-  border-radius: var(--radius-pill, 999px);
-  background: transparent;
-  color: var(--secondary-text);
-  font-family: inherit;
-  font-size: var(--fs-11, 11px);
-  line-height: var(--lh-20, 20px);
-  cursor: pointer;
-  transition: color var(--dur-fast, 0.15s) ease, border-color var(--dur-fast, 0.15s) ease;
-
-  &:hover {
-    color: var(--primary);
-    border-color: var(--primary-border, var(--primary));
-  }
-}
-
 /* 导航绝对定位在整个页头的水平正中（不随两侧内容宽度偏移）；无导航时品牌与右侧动作两端分布 */
 .senro-page-header__nav {
   position: absolute;
@@ -75,25 +56,4 @@
   gap: var(--size-8, 8px);
   flex-shrink: 0;
   margin-left: auto;
-}
-
-/* 右侧功能小图标（外观入口 + #actions 自定义项统一形态） */
-.senro-page-header__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--secondary-text);
-  cursor: pointer;
-  transition: background var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
-
-  &:hover {
-    background: var(--fill);
-    color: var(--title);
-  }
 }

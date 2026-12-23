@@ -46,7 +46,7 @@
 | **数据大屏**（驾驶舱 / 可视化墙 / 全屏展示页） | + `code-rules/DataScreen.md` + 渲染层框架文件（**Vue3.md 或 Nuxt.md**） | 非大屏任务不载；ECharts 只读 useChart 封装节 |
 | **CloudBase**（接入 / 云函数 / 文档库 / PostgreSQL / 云存储 / Auth） | + `coding-rules/cloudbase/CloudBase.md` + 同插槽 `ResourceSaving.md`（资源点节省，**必载**）；写业务再叠 QualityBaseline + **Vue3.md 或 Nuxt.md**；**凡改动 `cloudfunctions/**` 再叠 `CloudFunctionDeploy.md`（确认部署，**必载**）** | Design、ui-variables；勿通读官方 skill 全文除非正在排障接入 |
 | 仅 UI / 样式 / Token | + `code-rules/Design.md` + `ui-variables/VariableRegistry.md` 对应节（或相关 CSS）；改值后 `npm run sync:vars` | QualityBaseline 全文可略 |
-| 改 / 新增 coding-ui 组件 | + `coding-ui/COMPONENTS.md`（含 §6.2 script 顶序 / 类型门禁）+ `code-rules/Vue3.md` §1 + `code-rules/Design.md` + 相关 Token；收尾 `npm run typecheck` | 业务页全文 |
+| 改 / 新增 coding-ui 组件 | + `coding-ui/COMPONENTS.md`（含 §6.2 script 顶序 / 类型门禁）+ `code-rules/Vue3.md` §1 + `code-rules/Design.md` + 相关 Token；收尾 `pnpm typecheck`；**同回合同步参数说明：`apps/src/json/<分节>.json` 参数 / 事件表 + `apps/src/views/previews/<分节>.vue` 示例（与组件真实 props / emits / slots 一致，见 `code-rules/Components.md` §一.7）** | 业务页全文 |
 | 查组件怎么用 | + `coding-ui/README.md`（速查）+ `code-rules/Components.md`（接入标准） | COMPONENTS 全文可后补 |
 | **站点外观 / 主题**（切换弹窗 · 新增主题 · 组件 Token 外观接入） | + `coding-ui/Others/Appearances/`（弹窗 + useAppearance / appearance 主题登记）+ `ui-variables/AppearanceVariable.md 或 AppearanceVariable.css 对应节`（特色主题覆写） | 业务页面全文；勿通读五件套 CSS |
 | 本仓：删云文件 / 换图清旧 | + `.cursor/rules/storage-cleanup.mdc`（可叠 `cloudbase/CloudBase.md` §3.4） | 无关权限文档 |

@@ -47,6 +47,17 @@ function withDashPlaceholder(value: unknown): string {
   return value === '—' ? '--' : String(value ?? '')
 }
 
+/** 参数类型 → 标签语义色档位（number / boolean / string / slot / func / mixed） */
+function typeKind(type: string): string {
+  const t = type.toLowerCase()
+  if (t.includes('boolean')) return 'bool'
+  if (t.includes('number')) return 'num'
+  if (t.includes('slot')) return 'slot'
+  if (t.includes('=>') || t.includes('function') || t.includes('callback')) return 'func'
+  if (t.includes('string')) return 'str'
+  return 'mixed'
+}
+
 const attributesRows = computed(() =>
   (apiEntry.value?.attributes || []).map((row) => ({
     name: withDashPlaceholder(row.name),
@@ -98,7 +109,13 @@ const eventColumns = [
     <div v-if="apiEntry" class="cp-section__api">
       <div v-if="attributesRows.length" :id="`${sectionId}--api-attributes`" class="cp-api-block">
         <h4 class="cp-section__api-title">参数说明</h4>
-        <SeedTable :columns="attributeColumns" :data="attributesRows" />
+        <SeedTable :columns="attributeColumns" :data="attributesRows">
+          <!-- 类型列：语义色标签（number=橙 · boolean=绿 · string=蓝 · slot=紫 · 函数=红；-- 空占位不渲染） -->
+          <template #type="{ row }">
+            <span v-if="row.type !== '--'" class="cp-api-type-tag" :class="`cp-api-type-tag--${typeKind(row.type)}`">{{ row.type }}</span>
+            <span v-else>{{ row.type }}</span>
+          </template>
+        </SeedTable>
       </div>
       <div v-if="eventsRows.length" :id="`${sectionId}--api-events`" class="cp-api-block">
         <h4 class="cp-section__api-title">事件</h4>
@@ -179,6 +196,47 @@ const eventColumns = [
 
     & + .cp-api-block {
       margin-top: var(--size-20, 20px);
+    }
+  }
+
+  /* 参数类型标签：小号圆角 chip（按类型语义色分档），空占位 -- 不渲染 */
+  .cp-api-type-tag {
+    display: inline-block;
+    padding: 0 var(--size-6, 6px);
+    border-radius: var(--radius-sm, 6px);
+    font-size: var(--fs-12, 12px);
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    word-break: break-all;
+
+    &--num {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    &--bool {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    &--str {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    &--slot {
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    &--func {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    &--mixed {
+      background: var(--fill);
+      color: var(--secondary-text);
     }
   }
 

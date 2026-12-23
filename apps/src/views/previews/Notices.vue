@@ -5,6 +5,7 @@ import Message from '@coding-ui/Notices/Message/index.vue'
 import ConfirmBox from '@coding-ui/Notices/ConfirmBox/index.vue'
 import { useToast, type ToastPosition } from '@coding-ui/Notices/Toast/index.vue'
 import Loading from '@coding-ui/Notices/Loading/Loading.vue'
+import DeviceHint from '@coding-ui/Notices/DeviceHint/index.vue'
 import Button from '@coding-ui/Basics/Button/index.vue'
 import PreviewSection from './PreviewSection.vue'
 import PreviewGroup from './PreviewGroup.vue'
@@ -12,6 +13,18 @@ import PreviewGroup from './PreviewGroup.vue'
 const confirmPrimary = ref(false)
 const confirmWarning = ref(false)
 const confirmDanger = ref(false)
+
+/* 设备适配提示示例代码 */
+const deviceHintCode = `<seed-device-hint
+  mobile-title="小屏设备"
+  tablet-title="平板设备"
+  :tablet-min="768"
+  :desktop-min="1024"
+  :z-index="9999"
+/>
+
+<!-- 预览 / 文档：static-kind 仅渲染提示卡片本身 -->
+<seed-device-hint static-kind="mobile" />`
 
 const showLoadingDemo = ref(false)
 const loadingTypes = [
@@ -261,6 +274,29 @@ const autoCode_Notices_8_local_局部 = `<seed-button size="small" @click="showL
         </div>
       </PreviewGroup>
     </PreviewSection>
+
+    <PreviewSection
+      title="DeviceHint-设备适配提示"
+      desc="页面进入移动端（< tablet-min）/ 平板端（[tablet-min, desktop-min)）尺寸时全屏遮罩提示，≥desktop-min 自动撤下；实时监测跨档位切换。"
+    >
+      <PreviewGroup label="移动端 / 平板端示例" desc="static-kind 指定档位仅渲染提示卡片本身（无全屏遮罩）；生产使用去掉 static-kind，组件按屏幕尺寸实时判定显隐与文案。"
+        code-title="DeviceHint · 生产用法"
+        :code="deviceHintCode"
+        :code-tags="['tablet-min', 'desktop-min']"
+        code-desc="开发者无需传参参与判定：组件自行按视口宽度计算档位并显示对应文案。"
+      >
+        <div class="device-hint-demo">
+          <div class="device-hint-demo__cell">
+            <span class="device-hint-demo__tag">移动端（&lt; 768px）</span>
+            <DeviceHint static-kind="mobile" />
+          </div>
+          <div class="device-hint-demo__cell">
+            <span class="device-hint-demo__tag">平板端（768–1023px）</span>
+            <DeviceHint static-kind="tablet" />
+          </div>
+        </div>
+      </PreviewGroup>
+    </PreviewSection>
   </div>
 </template>
 
@@ -317,5 +353,28 @@ const autoCode_Notices_8_local_局部 = `<seed-button size="small" @click="showL
   height: 100%;
   font-size: var(--fs-12, 12px);
   color: var(--muted);
+}
+
+/* 设备适配提示演示：双卡并排（移动端 / 平板端静态卡），容器模拟视口 */
+.device-hint-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--size-16, 16px);
+}
+
+.device-hint-demo__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8, 8px);
+  padding: var(--size-12, 12px);
+  border-radius: var(--radius-md);
+  border: var(--border-1, 1px) dashed var(--border);
+  background: var(--fill);
+}
+
+.device-hint-demo__tag {
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
 }
 </style>

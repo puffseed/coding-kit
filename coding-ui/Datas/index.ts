@@ -1,10 +1,11 @@
 /**
  * 业务说明：Datas 分类桶导出（element-plus 风格按需引入）
- * 用法：import { SeedActionBar } from 'coding-kit/coding-ui/Datas'
- * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
+ * 用法：import { SeedActionBar } from 'agent-coding-kit/coding-ui/Datas'
+ * 全量插件接入仍走根入口 agent-coding-kit/coding-ui（app.use）
  */
 export { default as SeedActionBar } from './ActionBar/index.vue'
 export { default as SeedAudioPlayer } from './AudioPlayer/index.vue'
+export { default as SeedVideoPlayer } from './VideoPlayer/index.vue'
 export { default as SeedAvatar } from './Avatar/index.vue'
 export { default as SeedBadge } from './Badge/index.vue'
 export { default as SeedBanner } from './Banner/index.vue'

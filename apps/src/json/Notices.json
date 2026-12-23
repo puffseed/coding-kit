@@ -31,6 +31,23 @@
       { "name": "close", "desc": "关闭提示条", "callback": "—" }
     ]
   },
+  "devicehint": {
+    "title": "DeviceHint-设备适配提示",
+    "attributes": [
+      { "name": "mobile-title", "desc": "移动端档提示标题", "type": "string", "options": "—", "default": "小屏设备" },
+      { "name": "tablet-title", "desc": "平板档提示标题", "type": "string", "options": "—", "default": "平板设备" },
+      { "name": "mobile-text", "desc": "移动端档提示文案", "type": "string", "options": "—", "default": "通用文案（建议电脑端使用）" },
+      { "name": "tablet-text", "desc": "平板档提示文案", "type": "string", "options": "—", "default": "通用文案（建议电脑端使用）" },
+      { "name": "tablet-min", "desc": "平板档下限（< 该宽度为移动端）", "type": "number", "options": "—", "default": "768" },
+      { "name": "desktop-min", "desc": "桌面档下限（≥ 该宽度不提示）", "type": "number", "options": "—", "default": "1024" },
+      { "name": "z-index", "desc": "遮罩层级（覆盖页面全部内容）", "type": "number", "options": "—", "default": "9999" },
+      { "name": "force-show", "desc": "强制展示（预览 / 测试用，忽略档位判定）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "static-kind", "desc": "静态卡形态（预览 / 文档用）：指定 mobile / tablet 仅渲染提示卡片本身，不渲染全屏遮罩、不参与档位判定", "type": "string", "options": "mobile / tablet", "default": "—" }
+    ],
+    "events": [
+      { "name": "—", "desc": "缺省不可关闭（遮罩语义）；跨档位实时监测自动切换 / 撤下", "callback": "—" }
+    ]
+  },
   "confirmbox": {
     "title": "ConfirmBox-确认框",
     "attributes": [

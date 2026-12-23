@@ -18,6 +18,7 @@ import Keyboard from '@coding-ui/Others/Keyboard/index.vue'
 import SiteIntro from '@coding-ui/Others/SiteIntro/index.vue'
 import Clock from '@coding-ui/Others/Clock/index.vue'
 import AppearanceThemeDialog from '@coding-ui/Others/Appearances/AppearanceThemeDialog.vue'
+import SplitPane from '@coding-ui/Others/SplitPane/index.vue'
 import Button from '@coding-ui/Basics/Button/index.vue'
 import PreviewSection from './PreviewSection.vue'
 import PreviewGroup from './PreviewGroup.vue'
@@ -41,6 +42,20 @@ const qrOpen = ref(false)
 const pressedCodes = ref<string[]>([])
 const playIntro = ref(false)
 const appearanceOpen = ref(false)
+const splitLocked = ref(false)
+const splitPreviewWidth = ref(0)
+
+/* 分栏拖拽示例代码 */
+const autoCode_Others_27_SplitPane = `<seed-split-pane
+  v-model:locked="locked"
+  storage-key="my.split"
+  :min-a="300"
+  :min-b="375"
+  @pane-resize="(w) => onPreviewResize(w)"
+>
+  <template #a>…左栏…</template>
+  <template #b>…右栏…</template>
+</seed-split-pane>`
 const events = {
   '2026-10-20': '会议',
 }
@@ -142,7 +157,7 @@ const autoCode_Others_7_适应方式_fit = `<seed-picture :src="PREVIEW_DEMO_IMA
         <seed-picture :src="PREVIEW_DEMO_IMAGE" fit="none" width="100px" height="72px" />
         <seed-picture :src="PREVIEW_DEMO_IMAGE" fit="scale-down" width="100px" height="72px" />`
 
-const autoCode_Others_8_失败_懒加载 = `<seed-picture src="https://invalid.local/x.png" width="100px" height="72px">
+const autoCode_Others_8_失败_懒加载 = `<seed-picture src="data:,invalid-image" width="100px" height="72px">
           <template #error>自定义失败</template>
         </seed-picture>
         <seed-picture :src="PREVIEW_DEMO_IMAGE" lazy width="100px" height="72px" />`
@@ -434,7 +449,7 @@ const autoCode_Others_26_AppearanceThemeDialog = `<seed-button size="small" @cli
         :code-tags="['lazy', 'src', 'width', 'height']"
         code-desc="属性来查看本示例写法。"
       >
-        <seed-picture src="https://invalid.local/x.png" width="100px" height="72px">
+        <seed-picture src="data:,invalid-image" width="100px" height="72px">
           <template #error>自定义失败</template>
         </seed-picture>
         <seed-picture :src="PREVIEW_DEMO_IMAGE" lazy width="100px" height="72px" />
@@ -747,10 +762,82 @@ const autoCode_Others_26_AppearanceThemeDialog = `<seed-button size="small" @cli
         <seed-appearance-theme-dialog v-model="appearanceOpen" />
       </PreviewGroup>
     </PreviewSection>
+
+    <PreviewSection
+      title="SplitPane-分栏拖拽"
+      desc="左右两栏 + 居中把手列：拖动调整左栏宽度（双向最小宽约束），双击恢复均分；锁定后把手隐藏；storage-key 持久化，pane-resize 回抛右栏实时宽度。"
+    >
+      <PreviewGroup label="分栏拖拽" desc="拖动把手调整左栏宽度（双向最小宽约束），双击恢复均分；锁定后把手隐藏。pane-resize 回抛右栏实时宽度。"
+        code-title="SplitPane · 分栏拖拽"
+        :code="autoCode_Others_27_SplitPane"
+        :code-tags="['storage-key', 'v-model:locked']"
+        code-desc="storage-key 传入时左栏宽度与锁定态组件内持久化。"
+      >
+        <div class="split-pane-demo">
+          <SplitPane
+            v-model:locked="splitLocked"
+            storage-key=""
+            :min-a="200"
+            :min-b="220"
+            @pane-resize="(w: number) => (splitPreviewWidth = w)"
+          >
+            <template #a>
+              <div class="split-pane-demo__pane">
+                <span class="split-pane-demo__card">左栏容器（拖动中间把手调整宽度）</span>
+              </div>
+            </template>
+            <template #b>
+              <div class="split-pane-demo__pane">
+                <span class="split-pane-demo__card">右栏容器{{ splitPreviewWidth ? ` · 宽 ${Math.round(splitPreviewWidth)}px` : '' }}</span>
+              </div>
+            </template>
+          </SplitPane>
+        </div>
+      </PreviewGroup>
+    </PreviewSection>
   </div>
 </template>
 
 <style scoped>
+/* 分栏拖拽演示：限定高度模拟视口；根容器撑满（行 1fr 随之充满） */
+.split-pane-demo {
+  height: 260px;
+  border-radius: var(--radius-md);
+  border: var(--solid);
+  overflow: hidden;
+
+  :deep(.senro-split-pane) {
+    height: 100%;
+  }
+}
+
+.split-pane-demo__pane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--size-12, 12px);
+  box-sizing: border-box;
+}
+
+/* 左右演示容器：内容卡片形态 */
+.split-pane-demo__card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--size-12, 12px);
+  border: var(--border-1, 1px) solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface);
+  color: var(--secondary-text);
+  font-size: var(--fs-12, 12px);
+  text-align: center;
+  box-sizing: border-box;
+}
+
 .back-top-scroll {
   position: relative;
   width: 100%;

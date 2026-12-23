@@ -1,0 +1,183 @@
+/* ===== Sidebar 后台管理类（variant="admin"）：展开 234px 树形 ↔ 收起 48px 图标列 + 悬停浮层 ===== */
+.senro-admin-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 234px;
+  flex-shrink: 0;
+  min-height: 0;
+  align-self: stretch;
+  border-right: var(--solid);
+  background: var(--surface);
+  /* 收起态浮层 / 骑缝切换钮须外溢：不裁切（滚动由 __nav 自身承接） */
+  overflow: visible;
+  transition: width 0.25s ease;
+
+  /* 双类名提高特异性：保证收起态宽度稳定压过基类 */
+  &--collapsed,
+  &.senro-admin-sidebar--collapsed {
+    width: 48px;
+    min-width: 48px;
+    max-width: 48px;
+  }
+}
+
+/* 展开态树形容器 */
+.senro-admin-sidebar__nav {
+  flex: 1;
+  min-height: 0;
+  /* 收起宽度过渡期间树形仍为旧宽：横向一律裁剪，防底部短暂横向滚动条 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--size-12, 12px) var(--size-12, 12px) var(--size-16, 16px);
+
+  /* 滚动条默认透明（占位不变），悬停侧边栏后才显形 */
+  &::-webkit-scrollbar {
+    width: var(--size-8, 8px);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill, 999px);
+    background-clip: content-box;
+  }
+}
+
+.senro-admin-sidebar:hover .senro-admin-sidebar__nav::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  background-clip: content-box;
+}
+
+.senro-admin-sidebar:hover .senro-admin-sidebar__nav::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: content-box;
+}
+
+/* 右缘中部骑缝圆形按钮：展开 / 收起（包裹层定位；按钮不做 transform，防按压跳动） */
+.senro-admin-sidebar__toggle-wrap {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  z-index: 30;
+}
+
+.senro-admin-sidebar__toggle {
+  background: var(--surface);
+
+  &:hover {
+    background: var(--fill);
+  }
+}
+
+.senro-admin-sidebar__toggle-icon {
+  transition: transform var(--dur-fast, 0.15s) ease;
+
+  /* 收起态箭头反向（指向右侧 = 展开） */
+  &--flipped {
+    transform: rotate(180deg);
+  }
+}
+
+/* 收起态：一级分类图标列 */
+.senro-admin-sidebar__icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4, 4px);
+  width: 100%;
+  padding: var(--size-12, 12px) 0;
+  /* 悬停子菜单浮层经此外溢：禁止裁切 */
+  overflow: visible;
+}
+
+.senro-admin-sidebar__icon-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.senro-admin-sidebar__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition: background var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--fill);
+    color: var(--primary);
+  }
+
+  &--active {
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+}
+
+.senro-admin-sidebar__icon {
+  display: inline-flex;
+  color: inherit;
+}
+
+/* 悬停子菜单浮层：贴图标右侧弹出，顶部与图标行对齐 */
+.senro-admin-sidebar__flyout {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 40;
+  min-width: 180px;
+  max-width: 260px;
+  padding: var(--size-10, 10px);
+  margin-left: 8px;
+  border: var(--solid);
+  border-radius: var(--radius-md, 8px);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+
+  /* 悬停桥：补齐浮层与图标列之间视觉留白（间隙内 mouseleave 不断开） */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 8px;
+    height: 100%;
+  }
+}
+
+.senro-admin-sidebar__flyout-title {
+  margin: 0 0 var(--size-6, 6px);
+  color: var(--title);
+  font-size: var(--fs-12, 12px);
+  line-height: var(--lh-20, 20px);
+  font-weight: 700;
+}
+
+/* 浮层树形子级：限宽限高内部滚动 */
+.senro-admin-sidebar__flyout-tree {
+  max-height: min(420px, 62vh);
+  overflow-y: auto;
+}
+
+/* 浮层进出场：右移淡入 */
+.senro-admin-sidebar-flyout-enter-active,
+.senro-admin-sidebar-flyout-leave-active {
+  transition: opacity var(--dur-fast, 0.15s) ease, transform var(--dur-fast, 0.15s) ease;
+}
+
+.senro-admin-sidebar-flyout-enter-from,
+.senro-admin-sidebar-flyout-leave-to {
+  opacity: 0;
+  transform: translateX(-4px);
+}

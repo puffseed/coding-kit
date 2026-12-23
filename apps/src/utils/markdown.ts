@@ -54,7 +54,7 @@ export function renderInline(text: string, options?: RenderMarkdownOptions): str
     if (helpDoc) {
       return `<a class="md-link md-link--help" href="?doc=${encodeURIComponent(helpDoc)}" data-help-doc="${escapeHtml(helpDoc)}">${label}</a>`
     }
-    const attrs = href.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'
+    const attrs = href.startsWith('#') || href.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer"'
     return `<a class="md-link" href="${href}"${attrs}>${label}</a>`
   })
   return out

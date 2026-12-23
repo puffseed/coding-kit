@@ -9,7 +9,25 @@ import guideOverview from './guide/overview.md?raw'
 import guideQuickStart from './guide/quick-start.md?raw'
 import developerInstall from './developer/install.md?raw'
 import { buildCodingRulesCategory } from './codingAssets'
+import { componentSections } from './componentSections'
 import type { HelpCategory, HelpDocMeta, HelpDocMode } from './types'
+
+/** 分类概览正文：标题 + 简介 + 该分类下组件目录（分节链接直达预览，目录随预览源自动同步） */
+function componentOverviewContent(categoryKey: string, title: string, intro: string): string {
+  const sections = componentSections(`components/${categoryKey}`)
+  const rows = sections
+    .map((section) => `| [${section.title}](/component/${categoryKey}/${section.id}) | ${section.title} 分节示例（示例预览 / 参数说明 / 事件表） |`)
+    .join('\n')
+  return [
+    `# ${title}`,
+    '',
+    intro,
+    '',
+    '## 组件目录',
+    '',
+    sections.length ? `| 组件分节 | 说明 |\n|------|------|\n${rows}` : '该分类暂无组件分节。',
+  ].join('\n')
+}
 
 export type { HelpCategory, HelpDocGroup, HelpDocMeta, HelpDocMode } from './types'
 
@@ -24,7 +42,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
         key: 'developer/overview',
         title: '📌 中心简介',
         content: guideOverview,
-        summary: 'coding-kit 定位、2+1 资产构成与组件迭代工作流',
+        summary: 'agent-coding-kit 定位、2+1 资产构成与组件迭代工作流',
       },
       {
         key: 'developer/quick-start',
@@ -65,7 +83,7 @@ const COMPONENT_DOCS: HelpDocMeta[] = [
       '| [数据展示](?doc=components/datas) | Tag / Badge / Avatar / Tree / Table / Cards / Pagination / Skeleton / AudioPlayer 等 |',
       '| [文件预览](?doc=components/file-preview) | FilePre 家族（PDF / Office / 媒体等） |',
       '| [表单录入](?doc=components/forms) | Input / Textarea / Search / Select / Slider / Counter / Datetime / ColorPicker / Upload / Form 等 |',
-      '| [模型组件](?doc=components/large-model) | AnswerLoading / LikeUnlike / HistoryRecords / PromptBar / ModelManager |',
+      '| [模型套件](?doc=components/large-model) | AnswerLoading / LikeUnlike / HistoryRecords / PromptBar / ModelManager |',
       '| [布局套件](?doc=components/layoutsuite) | PageHeader / PageFooter / Sidebar |',
       '| [导航](?doc=components/navigations) | Tabs / Steps / Breadcrumb / Tabbar / Dropdown / NavMenu 等 |',
       '| [反馈提示](?doc=components/notices) | Tooltip / Message / ConfirmBox / Loading / Toast 等 |',
@@ -83,69 +101,69 @@ const COMPONENT_DOCS: HelpDocMeta[] = [
   {
     key: 'components/animation',
     title: '🎞️ 过渡动画',
-    content: '# 过渡动画\n\ncoding-ui 过渡动画组件预览。',
+    content: componentOverviewContent('animation', '过渡动画', 'coding-ui 过渡动画组件预览。'),
     summary: 'BlurWipe 等过渡动画',
   },
   {
     key: 'components/basics',
     title: '🧱 基础元素',
-    content: '# 基础元素\n\ncoding-ui 基础元素预览。',
+    content: componentOverviewContent('basics', '基础元素', 'coding-ui 基础元素预览。'),
     summary: 'Button / Link / SectionTitle / Grid / 图标原子 / ClickPop 等',
   },
   {
     key: 'components/conceptual-ele',
     title: '🎪 概念元素',
-    content: '# 🧩 概念元素\n\ncoding-ui 概念元素预览：Robot（机器人 IP）、Time（时间云卡）、Background（背景纹）。',
+    content: componentOverviewContent('conceptual-ele', '概念元素', 'coding-ui 概念元素预览：Robot（机器人 IP）、Time（时间云卡）、Background（背景纹）。'),
     summary: 'Robot / Time / Background 等概念装饰',
   },
   {
     key: 'components/datas',
     title: '📊 数据展示',
-    content: '# 数据展示\n\ncoding-ui 数据展示组件预览。',
+    content: componentOverviewContent('datas', '数据展示', 'coding-ui 数据展示组件预览。'),
     summary:
       'Tag / Badge / Banner / ColorCard / Terminal / Avatar / ProgressBar / Statistic / Empty / CornerMark / Tree / Cards / Table / Pagination / Skeleton / AudioPlayer / LazyLoad / CodeBlock / Marquee / LayoutSwitch / DragSort / ActionBar 等',
   },
   {
     key: 'components/file-preview',
     title: '📄 文件预览',
-    content: '# 文件预览\n\ncoding-ui 文件预览组件说明。',
+    content: componentOverviewContent('file-preview', '文件预览', 'coding-ui 文件预览组件说明。'),
     summary: 'PDF / Office / 媒体预览入口',
   },
   {
     key: 'components/forms',
     title: '🖊️ 表单录入',
-    content: '# 表单录入\n\ncoding-ui 表单组件预览。',
+    content: componentOverviewContent('forms', '表单录入', 'coding-ui 表单组件预览。'),
     summary:
       'Input / Textarea / Search / Select / Slider / Switch / Checkbox / Radio / Counter / Datetime / ColorPicker / Upload / Rate / Transfer / Form 等',
   },
   {
     key: 'components/large-model',
-    title: '🤖 模型组件',
-    content: '# 模型组件\n\ncoding-ui 大模型组件预览（宿主能力经 shims-host 垫片）。',
+    title: '🤖 模型套件',
+    content: componentOverviewContent('large-model', '模型套件', 'coding-ui 大模型组件预览（宿主能力经 shims-host 垫片）。'),
     summary: 'AnswerLoading / LikeUnlike / HistoryRecords / PromptBar / ModelManager',
   },
   {
     key: 'components/layoutsuite',
     title: '🧱 布局套件',
-    content: '# 布局套件\n\ncoding-ui 布局套件组件预览：页头 / 页脚 / 侧边栏等开箱即用的页面骨架组合。',
+    content: componentOverviewContent('layoutsuite', '布局套件', 'coding-ui 布局套件组件预览：页头 / 页脚 / 侧边栏等开箱即用的页面骨架组合。'),
     summary: 'PageHeader / PageFooter / Sidebar',
   },
   {
     key: 'components/navigations',
     title: '🧭 导航',
-    content: '# 导航\n\ncoding-ui 导航组件预览。',
+    content: componentOverviewContent('navigations', '导航', 'coding-ui 导航组件预览。'),
     summary: 'Tabs / Steps / Breadcrumb / Dropdown / Tabbar / SidebarMenu · NavMenu',
   },
   {
     key: 'components/notices',
     title: '💬 反馈提示',
-    content: '# 反馈提示\n\ncoding-ui 反馈组件预览。',
+    content: componentOverviewContent('notices', '反馈提示', 'coding-ui 反馈组件预览。'),
     summary: 'Tooltip / Message / ConfirmBox / Toast / Loading 等',
   },
   {
     key: 'components/others',
     title: '🧲 组合交互',
-    content: '# 组合交互\n\ncoding-ui 组合交互组件预览。',
+    content: componentOverviewContent('others', '组合交互', 'coding-ui 组合交互组件预览。'),
     summary:
       'Divider / Dialog / Drawer / Timeline / Calendar / Image / BackToTop / DeleteConfirm / VisitNotice / CoverCurtain / Captcha / QrOverlay / SkillItem / Keyboard / SiteIntro / Clock / Appearances 等',
   },

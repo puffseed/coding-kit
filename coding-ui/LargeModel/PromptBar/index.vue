@@ -80,18 +80,10 @@ const props = withDefaults(
   },
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-  'update:webSearch': [value: boolean]
-  /** 发送（Enter 或点击发送按钮） */
-  send: []
-  /** 停止回答（生成中点击发送位按钮） */
-  stop: []
-  /** 追加图片附件（业务负责上传与清空登记） */
-  attach: [files: File[]]
-  /** 前往模型管理（模型徽章点击） */
-  'manage-key': []
-}>()
+/**
+ * update:modelValue / update:webSearch 双向 · send 发送 · stop 停止 · attach 追加图片附件 · manage-key 前往模型管理
+ */
+const emit = defineEmits(['update:modelValue', 'update:webSearch', 'send', 'stop', 'attach', 'manage-key'])
 
 const { items: keyItems, activeId: activeKeyId, select: selectKey } = useLocalApiKey()
 const modelMenuItems = ref<Array<{ key: string; label: string }>>([])

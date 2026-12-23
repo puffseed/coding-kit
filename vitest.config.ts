@@ -25,7 +25,8 @@ export default defineConfig({
   },
   css: {
     preprocessorOptions: {
-      scss: { api: 'modern', silenceDeprecations: ['legacy-js-api'] },
+      /* vite 7 仅走 sass modern API（缺省），无需显式 api 选项 */
+      scss: { silenceDeprecations: ['legacy-js-api'] },
     },
   },
   test: {

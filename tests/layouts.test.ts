@@ -5,7 +5,11 @@ import Tooltip from '../coding-ui/Notices/Tooltip/index.vue'
 import PageHeader from '../coding-ui/LayoutSuite/PageHeader/index.vue'
 import PageFooter from '../coding-ui/LayoutSuite/PageFooter/index.vue'
 import Sidebar from '../coding-ui/LayoutSuite/Sidebar/index.vue'
+import SettingsShell from '../coding-ui/LayoutSuite/SettingsShell/index.vue'
 import type { HistoryRecordItem } from '../coding-ui/LargeModel/HistoryRecords/types'
+
+/** Dialog 桩：Teleport / 显隐不在单测范围，仅渲染默认插槽 */
+const DialogStub = { template: '<div><slot /></div>' }
 
 const navItems = [
   { key: 'home', label: '首页' },
@@ -18,13 +22,12 @@ const records: HistoryRecordItem[] = [
 ]
 
 describe('PageHeader-页眉', () => {
-  it('渲染品牌 / 版本徽标 / 导航 / CTA', () => {
+  it('渲染品牌 / 导航 / CTA', () => {
     const wrapper = mount(PageHeader, {
-      props: { brand: 'CODING-KIT', version: '0.4.14', navItems, actionLabel: '开始体验' },
+      props: { brand: 'CODING-KIT', navItems, actionLabel: '开始体验' },
       global: { components: { SeedTooltip: Tooltip } },
     })
     expect(wrapper.text()).toContain('CODING-KIT')
-    expect(wrapper.text()).toContain('v0.4.14')
     expect(wrapper.text()).toContain('首页')
     expect(wrapper.text()).toContain('开始体验')
   })
@@ -53,8 +56,100 @@ describe('PageHeader-页眉', () => {
   })
 })
 
-describe('PageFooter-页脚', () => {
-  it('仅版权：水平垂直居中（无备案区）', () => {
+describe('SettingsShell-设置壳', () => {
+  it('缺省渲染内置五项分组导航 + 贴底清空缓存；点击项派发 pane-change', async () => {
+    const wrapper = mount(SettingsShell, {
+      props: { pane: 'appearance' },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    const navText = wrapper.find('.senro-settings-shell__nav').text()
+    for (const label of ['系统外观', '资源监控', '存储监控', '接入密钥', '离线模型', '清空缓存']) {
+      expect(navText).toContain(label)
+    }
+    const items = wrapper.findAll('.senro-settings-shell__nav-item')
+    await items[1].trigger('click')
+    expect(wrapper.emitted('pane-change')?.[0]).toEqual(['resource'])
+  })
+
+  it('内容按 #pane-<key> 插槽承接；未接入插槽渲染内置面板 / 空态', () => {
+    const wrapper = mount(SettingsShell, {
+      props: { pane: 'appearance' },
+      slots: { 'pane-appearance': '<div class="pane-a">外观面板</div>' },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    expect(wrapper.find('.pane-a').exists()).toBe(true)
+    /* resource / storage / api-key / offline 渲染内置面板（offline 为桌面能力引导），仅未知 key 渲染空态 */
+    expect(wrapper.find('.senro-settings-shell__offline-guide').exists()).toBe(true)
+    expect(wrapper.find('.senro-settings-shell__empty').exists()).toBe(false)
+  })
+
+  it('showClearCache=false 隐藏清空缓存；点击清空缓存派发 clear-cache', async () => {
+    const hidden = mount(SettingsShell, {
+      props: { showClearCache: false },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    expect(hidden.text()).not.toContain('清空缓存')
+
+    const shown = mount(SettingsShell, {
+      props: { pane: 'appearance' },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    await shown.findAll('.senro-settings-shell__nav-item').at(-1)!.trigger('click')
+    expect(shown.emitted('clear-cache')).toHaveLength(1)
+  })
+})
+
+const adminItems = [
+  {
+    key: 'cat:guide',
+    label: '开发指南',
+    icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" />',
+    children: [
+      { key: 'guide/overview', label: '中心简介' },
+      { key: 'guide/quick-start', label: '快速上手' },
+    ],
+  },
+  {
+    key: 'cat:rules',
+    label: '开发规则',
+    children: [{ key: 'rules/overview', label: '概览' }],
+  },
+]
+
+describe('Sidebar-侧边栏（后台管理类 variant="admin"）', () => {
+  it('展开态渲染分组树形；点击叶子派发 node-click', async () => {
+    const wrapper = mount(Sidebar, {
+      props: { variant: 'admin', items: adminItems },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    expect(wrapper.text()).toContain('开发指南')
+    await wrapper.findAll('.senro-tree__label')[1].trigger('click')
+    expect(wrapper.emitted('node-click')?.[0]).toEqual([{ key: 'guide/overview', label: '中心简介' }])
+  })
+
+  it('收起态渲染 48px 图标列 + 骑缝切换钮；点击图标回抛首个叶子', async () => {
+    const wrapper = mount(Sidebar, {
+      props: { variant: 'admin', items: adminItems, collapsed: true },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    expect(wrapper.find('.senro-admin-sidebar__icons').exists()).toBe(true)
+    expect(wrapper.find('.senro-admin-sidebar__nav').exists()).toBe(false)
+    const buttons = wrapper.findAll('.senro-admin-sidebar__icon-btn')
+    await buttons[0].trigger('click')
+    expect(wrapper.emitted('node-click')?.[0]).toEqual([{ key: 'guide/overview', label: '中心简介' }])
+  })
+
+  it('骑缝切换钮切换 collapsed 并派发 update:collapsed', async () => {
+    const wrapper = mount(Sidebar, {
+      props: { variant: 'admin', items: adminItems, collapsed: false },
+      global: { stubs: { SeedDialog: DialogStub } },
+    })
+    await wrapper.find('.senro-admin-sidebar__toggle').trigger('click')
+    expect(wrapper.emitted('update:collapsed')?.[0]).toEqual([true])
+  })
+})
+
+describe('PageFooter-页脚', () => {  it('仅版权：水平垂直居中（无备案区）', () => {
     const wrapper = mount(PageFooter, { props: { copyright: '© 2026 普菲森德 · CODING-KIT' } })
     expect(wrapper.classes()).not.toContain('senro-page-footer--split')
     expect(wrapper.text()).toContain('© 2026 普菲森德 · CODING-KIT')
@@ -110,7 +205,7 @@ describe('Sidebar-侧边栏', () => {
     const wrapper = mount(Sidebar, { props: { items: records, collapsed: true } })
     expect(wrapper.classes()).toContain('senro-sidebar--collapsed')
     expect(wrapper.text()).not.toContain('[公司名称]年度颁奖晚会主持稿')
-    await wrapper.find('.senro-sidebar__rail-bottom .senro-sidebar__icon-btn').trigger('click')
+    await wrapper.find('.senro-sidebar__rail-bottom button').trigger('click')
     expect(wrapper.emitted('update:collapsed')?.[0]).toEqual([false])
   })
 
@@ -138,7 +233,7 @@ describe('Sidebar-侧边栏', () => {
 
   it('收起态悬停「历史」弹出浮层（搜索 + 卡片列表），移入浮层保持', async () => {
     const wrapper = mount(Sidebar, { props: { items: records, collapsed: true } })
-    const railBtns = wrapper.findAll('.senro-sidebar__rail-top .senro-sidebar__icon-btn')
+    const railBtns = wrapper.findAll('.senro-sidebar__rail-top button')
     const historyBtn = railBtns[railBtns.length - 1]
     await historyBtn.trigger('mouseenter')
     /* 浮层非 Teleport，随组件渲染在 wrapper 内 */

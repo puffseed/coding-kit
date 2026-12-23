@@ -73,13 +73,13 @@ import { useAppearance } from '@/coding-ui' // 根入口按需引用（外观组
 不想全量注册时，从**分类桶**只引实际用到的组件（`Seed*` 具名导出 + 该分类的组合式与类型）：
 
 ```ts
-import { SeedButton, SeedSectionTitle } from 'coding-kit/coding-ui/Basics'
-import { SeedTag, SeedTable } from 'coding-kit/coding-ui/Datas'
-import { SeedDialog } from 'coding-kit/coding-ui/Others' // 含 configureAppearance/useAppearance
-import { useToast } from 'coding-kit/coding-ui/Notices'
+import { SeedButton, SeedSectionTitle } from 'agents-agent-coding-kit/coding-ui/Basics'
+import { SeedTag, SeedTable } from 'agents-agent-coding-kit/coding-ui/Datas'
+import { SeedDialog } from 'agents-agent-coding-kit/coding-ui/Others' // 含 configureAppearance/useAppearance
+import { useToast } from 'agents-agent-coding-kit/coding-ui/Notices'
 ```
 
-分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `LayoutSuite` / `Navigations` / `Notices` / `Others`（npm 制品经 `coding-kit/coding-ui/<分类>` 子路径解析）。
+分类清单：`Animation` / `Basics` / `ConceptualEle` / `Datas` / `FilePreview` / `Forms` / `LargeModel` / `LayoutSuite` / `Navigations` / `Notices` / `Others`（npm 制品经 `agents-agent-coding-kit/coding-ui/<分类>` 子路径解析）。
 注意：按需引入不含五件套样式与外观初始化编排，需自行引 `coding-rules/ui-variables` 五件套 CSS（Nuxt 走 `css` 数组）；全量插件接入则无需关心。
 
 ---
@@ -91,15 +91,15 @@ coding-ui/
 ├── index.ts         ★ 根入口（Vue 插件：app.use 一步完成组件注册 + 五件套样式 + 外观初始化）
 ├── Basics/          基础元素（按钮 · 标题 · 图标原子件）
 ├── ConceptualEle/   概念元素（可配置 IP 装饰）
-├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · CodeBlock · Browser）
+├── Datas/           数据展示（卡片 · 标签 · 分页 · 进度 · 音视频播放器 · CodeBlock · Browser）
 ├── FilePreview/     文件预览（图片 · PDF · Office · 音视频 · 字体 · 文本）
 ├── Forms/           表单录入（一切带 v-model 的输入型组件）
 ├── Navigations/     导航类（Tabbar · Breadcrumb · SidebarMenu · NavMenu · BackButton · Dropdown）
-├── Notices/         反馈提示（浮层 · 加载 · Toast；Toast 组合式内联于 Toast/index.vue）
-├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场等；查看器归 FilePre）
+├── Notices/         反馈提示（浮层 · 加载 · Toast · DeviceHint 设备适配提示；Toast 组合式内联于 Toast/index.vue）
+├── Others/          组合交互件（弹窗 · 抽屉 · 幕布 · 验证码 · 开场 · SplitPane 分栏拖拽等；查看器归 FilePre）
 │   └── Appearances/ ★ 外观业务（主题弹窗 + useAppearance 共享状态；依赖 coding-rules/ui-variables 五件套）
 ├── LargeModel/      大模型对话（回答加载 · 提问条 · 点赞点踩 · 历史记录 · 模型管理）
-├── LayoutSuite/     布局套件（页头 · 页脚 · 侧边栏——开箱即用页面骨架）
+├── LayoutSuite/     布局套件（页头 · 页脚 · 侧边栏 · 设置壳——开箱即用页面骨架）
 ├── Animation/       过渡动画件（全屏模糊扫过等，行为型 play API）
 ├── COMPONENTS.md    ★ 组件库规则（唯一规则入口）
 └── README.md        本文件
@@ -149,7 +149,8 @@ coding-ui/
 | `SocialMedia` | 社交媒体图标组。默认微信 / CNB / UUMit / 小红书；`items` 自定义；图标：`#icon` 插槽 / `item.svg` / `item.icon`（阿里 iconfont）/ `item.path`（SVG path）；hover 品牌色升起 + Tooltip |
 | `Pagination/` | 分页目录。`type`：`default` 总数+翻页文案+每页档位 / `simple` 精简翻页一体框 / `background` 页码方块（当前页主色）；`hide-on-single-page` 仅一页隐藏 |
 | `Skeleton/` | 骨架屏。`type`：`table` 表格行条（缺省）/ `card` 卡片；`animated` 脉冲（默认开） |
-| `AudioPlayer/` | 紧凑音频播放器。播放/暂停 + 波形条 + 已播时长；`src`；`@play` / `@pause` / `@ended` |
+| `AudioPlayer/` | 音频播放器（两行胶囊）。上排 播放/暂停 + 波形条；下排 播放进度条（点击跳转）+ 时间（已播 / 总时长）；`src`；`@play` / `@pause` / `@ended` |
+| `VideoPlayer` | 视频播放器（自绘控制条）。播放 / 暂停、快进 / 快退（`seek-step` 缺省 ±10s）、进度条点击跳转、封面（`poster` 缺省取视频首帧）、静音切换、下载（`download` 可关，文件名 `download-name` 缺省取 `title` 或地址文件名）；`height` 控视频区高度（传 auto 按 16:9 自适应、视频完整无黑边）；含全屏按钮（Full screen API，Esc 退出）；`@play` / `@pause` / `@ended` |
 | `MusicPlayer` | 黑色播放卡音乐播放器（参考 Apple Music 风格）。渐变封面 + 曲名/歌手 + 跳动音量条 + m:ss 计时 + 渐变进度条；`title` / `artist` / `duration`；`v-model:playing` 播放态（暂停冻结动效与计时）；`@prev` / `@next` / `@radar` 业务接管；封面/强调渐变经组件 Token 换肤 |
 | `ProgressBar` | 进度条。`type`：line / circle / dashboard；线形支持外置百分比 / `text-inside` 内显、`striped`、`color`、`status` |
 | `Statistic/` | 数值统计目录。`type`：`basic` / `chart`；模块 Basic / Chart；图标 `icon` 或 `#icon`；`accent` / `tint`；插槽 `#label` / `#value` / `#hint` / `#chart` |
@@ -213,6 +214,7 @@ coding-ui/
 | `Toast` | 全局操作反馈吐司。位置类型 `position`：`top` / `bottom` / `top-left` / `top-right` / `bottom-left` / `bottom-right`（默认）/ `center`；`notify(文案, position?)` 可临时覆盖；组合式内联导出 `useToast` |
 | `Loading` | 加载层（`Notices/Loading/`）。默认 `type=brand`（站名 + 加载中…）；另有 dots / squares / wifi / bar / orbit / bike / heart / keyboard；`local` 铺满父容器；时效函数 `resolveLoadingTiming` 经 barrel 导出 |
 | `Message` | 页内静态消息提示条（成功 / 信息 / 警告 / 错误四类语义色；`closable` 可关闭，支持 `close-label` 文字关闭按钮） |
+| `DeviceHint` | 设备适配提示（页面进入移动端 / 平板端尺寸时全屏遮罩提示，参考 LocalOrator ViewportHint）。断点 `tablet-min`（缺省 768，< 为移动端「小屏设备」）与 `desktop-min`（缺省 1024，≥ 不提示）；matchMedia + resize rAF 实时监测，跨档位即时切换 / 撤下；文案 / 标题经 `mobile-title` / `tablet-title` / `mobile-text` / `tablet-text` 覆盖，`z-index` 缺省 9999，`force-show` 供预览测试强制展示；渐变底 + 漂浮光斑 + 图标呼吸光晕，prefers-reduced-motion 全静默；缺省不可关闭（遮罩语义）；`static-kind`（mobile / tablet）静态卡形态仅渲染提示卡片本身（预览 / 文档用，无遮罩、不参与档位判定） |
 
 ### 🔹 Others · 组合交互件
 
@@ -229,6 +231,7 @@ coding-ui/
 | `SkillItem` | 软件技能图标项。`icon` 支持阿里 iconfont 与 jpeg/png/webp/svg 地址；`#icon` 插槽传内联 SVG；内置 Tooltip 全名 |
 | `QrOverlay` | 二维码弹窗。自建 Teleport 壳；`src` / `tip` 由业务传入 |
 | `Clock` | 模拟时钟。刻度表盘 + 时 / 分 / 秒三针，JS 每秒走时；`size` 控制直径 |
+| `SplitPane` | 分栏拖拽（左右两栏 + 居中把手列，形态对齐 LocalOrator 工作台分栏）。拖动把手调整左栏宽度（`min-a` / `min-b` 双向最小宽约束），双击恢复均分；`v-model:locked` 锁定（把手隐藏、线体原位）；`storage-key` 组件内持久化左栏宽度与锁定态；列宽直写 DOM + rAF 节流（拖动不卡顿）；≤ `wide-min`（缺省 1024）单列堆叠；`lock-hotkey`（缺省 alt+l）快捷键切换锁定态（空串关闭，输入区不触发）；`#a` / `#b` 双插槽，`@pane-resize` 拖动中回抛右栏实时宽度 |
 | `Keyboard` | Mac 键盘概念元素（六行键位数据驱动渲染；`pressedCodes` 外部键位联动高亮） |
 | `Timeline` | 时间线。按时间戳排列 activity · completed/active/pending · 自定义节点色/尺寸/图标 · 时间戳侧旁或置顶 |
 | `Divider` | 分割线。水平/垂直 · 线上文案与左/中/右对齐 |
@@ -263,9 +266,10 @@ coding-ui/
 
 | 组件 | 说明 |
 |------|------|
-| `PageHeader` | 页眉（56px，形态对齐 LocalOrator AppHeader）。品牌区：Logo 精美动效（默认显示）+ 版本徽标（`version`，`@version-click`）+ `@brand-click`；中部 NavMenu 顶部导航（可选显示，`nav-items` / `nav-active` / `nav-shape`）；右侧动作区：主 CTA（`action-label`，`@action`）+ `#actions` 自定义功能小图标 + 外观主题入口（默认显示）；`sticky` 吸顶；`plain` 素净态 |
+| `PageHeader` | 页眉（56px，形态对齐 LocalOrator AppHeader）。品牌区：Logo 精美动效（默认显示）+ `@brand-click`；中部 NavMenu 顶部导航（可选显示，`nav-items` / `nav-active` / `nav-shape`）；右侧动作区：主 CTA（`action-label`，`@action`）+ `#actions` 自定义功能小图标 + 外观主题入口（默认显示）；`sticky` 吸顶；`plain` 素净态 |
 | `PageFooter` | 页脚（48px）。版权默认水平垂直居中；`show-beian` 开启后版权居左、备案居右（`beian` 缺省内置模拟备案号，项支持 `{ text, href }` 新窗口跳转）；`#beian` 插槽完全自定义备案区 |
-| `Sidebar` | 侧边栏（大模型问答形态，展开 256px / 收起 46px，高度充满父容器）。展开态：页签区（`tabs` / `v-model:tab`，可选；`#tabs` 插槽自定义）+ 新建（`create-label`，`@create`）+ `#actions` 自定义功能行（浏览器等，`actions` 数据收起态转图标）+ 历史记录标题行（右侧 SeedSearch 折叠展开式搜索，按标题内置过滤）+ HistoryRecords 卡片（事件全量透传）+ 底栏 `#bottom` 自定义（上传等）与展开 / 收起钮；置顶记录固定列表顶部；收起态悬停「历史」出浮层（搜索 + 卡片列表，可移入保持）；`v-model:collapsed` 切换收起态，持久化由业务 localStorage 承接 |
+| `Sidebar` | 侧边栏双类型分发壳（`variant`：`model` 模型应用类缺省 / `admin` 后台管理类），两类均支持展开 / 收起（`v-model:collapsed`），属性 / 事件 / 插槽全量透传。**model（模型应用类，大模型问答形态，展开 234px / 收起 46px）**：页签区（`tabs` / `v-model:tab`，可选；`tab-icons` 页签图标 label→组件（缺省内置 经典 / 演说 图标），图标+文字铺满侧栏宽；收起态顶部模式钮展示「将切往」模式图标、点击切换模式（保持收起态）；`#tabs` 插槽自定义）+ 新建（`create-label`，`@create`）+ `#actions` 自定义功能行（浏览器等，`actions` 数据收起态转图标）+ 历史记录搜索行（形态对齐 LocalOrator：「图标+文字」标签绝对定位常驻，SeedSearch 24×24 芯片常驻右侧，聚焦 / 有关键词时铺满整行、标签淡出让位；按标题内置过滤）+ HistoryRecords 卡片（事件全量透传）+ 底栏 `#bottom` 自定义（上传等）与展开 / 收起钮；置顶记录固定列表顶部；收起态悬停「历史」出浮层（搜索 + 卡片列表，可移入保持）。**admin（后台管理类，展开 234px / 收起 48px，形态对齐 coding-kit 文档侧栏）**：`items` 传 `AdminSidebarNode` 分组树（`{ key, label, icon?, tag?, children? }`，icon 内联 SVG 仅收起态图标列用）+ `current-key` 高亮 + `@node-click` 全量回抛；展开态 SeedTree 手风琴树形；收起态一级分类图标列，悬停弹出树形子菜单浮层（顶部与图标行对齐，树内滚动定位当前项）；`storage-key` 传入时收起态组件内 localStorage 持久化；右缘骑缝圆形切换钮 |
+| `SettingsShell` | 设置壳（聚合设置弹窗统一基座，形态对齐 LocalOrator SettingsDialog）。SeedDialog 宽幅弹窗（缺省 `min(860px, 100%)` / z-index 3200）+ 左侧分组导航（`panes` 缺省内置：基础「系统外观」、状态「资源监控 / 存储监控」、功能「接入密钥 / 离线模型」，项 `{ key, label, group?, icon? }`）+ 危险操作「清空缓存」贴底（`show-clear-cache` 可关，`@clear-cache` 业务接管二次确认）+ 右侧内容区 `#pane-<key>` 插槽优先承接业务面板，**缺省内置面板**——resource 资源监控（`resource-sample` 桌面采样回调（返回 SettingsResourceSample：系统 / 应用内存三段占比条 + CPU + 模块表）/ JS 堆降级采样，`resource-interval` 缺省 2s）· storage 存储监控（localStorage 占用 / 配额 / 条目统计 + `storage-prefix` / `storage-group-of` 分组柱状图 + 近 7 日趋势折线面积图，每日快照自动记录）· api-key 接入密钥（内嵌 SeedModelManager 密钥管理）· offline 离线模型（桌面能力引导，业务经插槽注入面板），插槽未传即渲染内置、已传则覆盖；`v-model` 显隐、`v-model:pane` 当前页签（打开直落）、`@pane-change` 切换回抛 key |
 
 ---
 
@@ -286,11 +290,11 @@ coding-ui/
 
 ## 🧪 自动化测试（Vitest + @vue/test-utils）
 
-- 运行：`npm run test`（单次）/ `npm run test:watch`（监听）；配置 `vitest.config.ts`（jsdom 环境，LargeModel 族 `~` 垫片与预览站同口径）
+- 运行：`pnpm test`（单次）/ `pnpm test:watch`（监听）；配置 `vitest.config.ts`（jsdom 环境，LargeModel 族 `~` 垫片与预览站同口径）
 - 用例目录 `tests/`：
   - `exports.test.ts` — 制品出口完整性：11 个分类桶 + 根入口全量导出可解析、`Seed*` 组件形态合法、全量插件 `install` 可安装
   - `basics.test.ts` — Button / Logo / Scrollbar / Checkbox
   - `datas.test.ts` — Badge / ClientDownload（平台图标 · 当前系统绶带 · download / disabled）
   - `large-model.test.ts` — LikeUnlike / HistoryRecords（菜单悬停 · 批量态勾选与删除二次确认 · 重命名 · 单条删除二次确认）
-  - `layouts.test.ts` — PageHeader（页眉）/ PageFooter / Sidebar（展开收起 · 搜索过滤 · 事件回抛）
+  - `layouts.test.ts` — PageHeader（页眉）/ PageFooter / Sidebar（展开收起 · 搜索过滤 · 事件回抛）/ SettingsShell（设置壳：分组导航 · 插槽页签 · 清空缓存）
 - 约定：Teleport 浮层（菜单 / 确认面板）断言走 `document.body`；新增 / 修改组件须同步补测试

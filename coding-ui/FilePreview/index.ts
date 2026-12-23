@@ -1,7 +1,7 @@
 /**
  * 业务说明：FilePreview 分类桶导出（element-plus 风格按需引入）
- * 用法：import { SeedFilePre } from 'coding-kit/coding-ui/FilePreview'
- * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
+ * 用法：import { SeedFilePre } from 'agent-coding-kit/coding-ui/FilePreview'
+ * 全量插件接入仍走根入口 agent-coding-kit/coding-ui（app.use）
  */
 export { default as SeedFilePre } from './FilePre/index.vue'
 export { default as SeedFontPre } from './FontPre/index.vue'

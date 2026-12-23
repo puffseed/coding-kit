@@ -32,9 +32,20 @@ export default defineConfig({
   },
   css: {
     preprocessorOptions: {
-      scss: { api: 'modern', silenceDeprecations: ['legacy-js-api'] },
+      /* vite 7 仅走 sass modern API（缺省），无需显式 api 选项 */
+      scss: { silenceDeprecations: ['legacy-js-api'] },
     },
   },
   /* host 显式绑 IPv4：Tauri devUrl 探测的是 127.0.0.1，默认 localhost 可能只听 ::1 导致 Tauri 一直等待 */
-  server: { host: '127.0.0.1', port: 8090, strictPort: true, open: false },
+  server: {
+    host: '127.0.0.1',
+    port: 8090,
+    strictPort: true,
+    open: false,
+    /* 浏览器正在写入的临时文件（如 .crdownload 下载中）被系统锁定，fs.watch 会抛 EBUSY
+       并使 dev server 整体崩溃——忽略下载临时文件与系统办公临时文件 */
+    watch: {
+      ignored: ['**/*.crdownload', '**/*.part', '**/*.tmp', '**/~$*'],
+    },
+  },
 })

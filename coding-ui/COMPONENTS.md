@@ -35,11 +35,11 @@
 | `Forms/` | 表单录入：一切带 v-model 的输入型组件 | 各组件目录化；**Switch/** / **Upload/** / **Form/** / **Datetime/** / **Counter/** / ColorPicker · ColorGroup |
 | `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Skeleton/** · **AudioPlayer/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`）· CodeBlock 等 |
 | `Navigations/` | 导航类：底部标签栏、下拉菜单、面包屑、侧栏菜单、分组导航、标签页、步骤条 | 各组件目录化（含 **Tabs/**） |
-| `Notices/` | 反馈提示：浮层提示、加载、轻切换 | 各组件目录化；**Loading/**（组件 + loadingTiming） |
-| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片等 | 各组件目录化；另 `Others/Appearances/` |
+| `Notices/` | 反馈提示：浮层提示、加载、轻切换、DeviceHint 设备适配提示（移动端 / 平板端全屏遮罩） | 各组件目录化；**Loading/**（组件 + loadingTiming） |
+| `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片、SplitPane 分栏拖拽、VideoPlayer 视频播放器等 | 各组件目录化；另 `Others/Appearances/` |
 | `FilePreview/` | 文件预览：图片 / PDF / Office / 音视频 / 字体 / 文本 / Markdown / 网页内嵌预览 | 各组件目录化 |
 | `ConceptualEle/` | 概念元素：**可选**装饰件 | Robot · Time · Background（目录化） |
-| `LayoutSuite/` | 布局套件：开箱即用页面骨架（复用既有组件内置组合，业务只接数据与事件） | PageHeader（页眉 56px：Logo 精美动效 + NavMenu 顶部导航（可选）+ 外观入口 + `#actions`）· PageFooter（页脚 48px：版权居中 / 开备案两端分布）· Sidebar（大模型问答侧边栏 256px↔46px：模式页签 / 新建 / `#actions` / 历史记录折叠搜索 + 卡片 / `#bottom` 上传 / 展开收起） |
+| `LayoutSuite/` | 布局套件：开箱即用页面骨架（复用既有组件内置组合，业务只接数据与事件） | PageHeader（页眉 56px：Logo 精美动效 + NavMenu 顶部导航（可选）+ 外观入口 + `#actions`）· PageFooter（页脚 48px：版权居中 / 开备案两端分布）· Sidebar（侧边栏双类型分发壳：`variant="model"` 模型应用类 234px↔46px 模式页签 / 新建 / `#actions` / 历史搜索行 + 卡片 / `#bottom` 上传 / 展开收起；`variant="admin"` 后台管理 234px↔48px 分组树形导航 / 图标列 + 悬停树形浮层 / 骑缝切换钮）· SettingsShell（设置壳：宽幅弹窗 + 左侧分组导航（缺省内置 系统外观 / 资源监控 / 存储监控 / 接入密钥 / 离线模型）+「清空缓存」贴底 + resource / storage / api-key / offline 内置缺省面板（resource-sample 采样 / storage-prefix 分组 / 内嵌 SeedModelManager，插槽可覆盖）+ `#pane-<key>` 内容插槽） |
 | `Forms/ColorPicker/` | 取色器 + 色值类型同目录 | `ColorPicker.vue` · `ColorPicker.scss` · `types.ts` · `index.ts` |
 | `Forms/ColorGroup/` | 方块/渐变面板（供 ColorPicker） | `ColorGroup.vue` · `ColorGroup.scss` · `types.ts` · `index.ts` |
 | `LargeModel/` | 大模型对话：回答加载指示、问答输入框、模型管理、点赞点踩、历史记录 | AnswerLoading · PromptBar（模型徽章快捷选择/模式开关（仅客户端）+ `#style-entry` 插槽）· ModelManager（目录化：密钥增删清/连接测试，宿主 `#offline` 插槽注入离线面板成双页签）· LikeUnlike（目录化）· HistoryRecords（历史记录卡片：置顶/重命名/删除/批量操作菜单，业务接管） |

@@ -2,304 +2,1034 @@
   "tag": {
     "title": "Tag-标签",
     "attributes": [
-      { "name": "value / v-model", "desc": "标签内容（可新增 / 编辑 / 删除）", "type": "string[]", "options": "—", "default": "[]" },
-      { "name": "disabled", "desc": "禁用编辑", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "value / v-model",
+        "desc": "标签内容（可新增 / 编辑 / 删除）",
+        "type": "string[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "disabled",
+        "desc": "禁用编辑",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "update:model-value", "desc": "标签集合变化（新增 / 编辑 / 删除）", "callback": "string[]" }
+      {
+        "name": "update:model-value",
+        "desc": "标签集合变化（新增 / 编辑 / 删除）",
+        "callback": "string[]"
+      }
     ]
   },
   "badge": {
     "title": "Badge-徽标",
     "attributes": [
-      { "name": "value", "desc": "徽标内容（数量 / 短文案）", "type": "string / number", "options": "—", "default": "—" },
-      { "name": "is-dot", "desc": "红点模式（不显示内容）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "type", "desc": "语义色", "type": "string", "options": "primary / success / warning / danger / info", "default": "primary" }
+      {
+        "name": "value",
+        "desc": "徽标内容（数量 / 短文案）",
+        "type": "string / number",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "is-dot",
+        "desc": "红点模式（不显示内容）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "type",
+        "desc": "语义色",
+        "type": "string",
+        "options": "primary / success / warning / danger / info",
+        "default": "primary"
+      }
     ],
     "events": []
   },
   "banner": {
     "title": "Banner-横幅",
     "attributes": [
-      { "name": "items", "desc": "轮播项（标题 + 可选描述 / 按钮 / 图标）", "type": "BannerItem[]", "options": "—", "default": "[]" },
-      { "name": "autoplay", "desc": "items≥2 自动轮播", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "items",
+        "desc": "轮播项（标题 + 可选描述 / 按钮 / 图标）",
+        "type": "BannerItem[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "autoplay",
+        "desc": "items≥2 自动轮播",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": [
-      { "name": "action", "desc": "点击轮播项按钮", "callback": "MouseEvent / item" }
+      {
+        "name": "action",
+        "desc": "点击轮播项按钮",
+        "callback": "MouseEvent / item"
+      }
     ]
   },
   "colorcard": {
     "title": "ColorCard-颜色卡",
     "attributes": [
-      { "name": "colors", "desc": "色块列表（横向预览条）", "type": "string[]", "options": "—", "default": "[]" }
+      {
+        "name": "colors",
+        "desc": "色块列表（横向预览条）",
+        "type": "string[]",
+        "options": "—",
+        "default": "[]"
+      }
     ],
     "events": [
-      { "name": "copy", "desc": "点击色块复制色值（成功 tip 显示 ✅Copy）", "callback": "string（色值）" }
+      {
+        "name": "copy",
+        "desc": "点击色块复制色值（成功 tip 显示 ✅Copy）",
+        "callback": "string（色值）"
+      }
     ]
   },
   "avatar": {
     "title": "Avatar-头像",
     "attributes": [
-      { "name": "src", "desc": "图片地址（失败回退字符头像）", "type": "string", "options": "—", "default": "—" },
-      { "name": "name", "desc": "字符头像（取首字符）", "type": "string", "options": "—", "default": "—" },
-      { "name": "size", "desc": "尺寸", "type": "string", "options": "default / large", "default": "default" },
-      { "name": "editable", "desc": "可上传 / 更换", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "closable", "desc": "可清除", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "src",
+        "desc": "图片地址（失败回退字符头像）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "name",
+        "desc": "字符头像（取首字符）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "size",
+        "desc": "尺寸",
+        "type": "string",
+        "options": "default / large",
+        "default": "default"
+      },
+      {
+        "name": "editable",
+        "desc": "可上传 / 更换",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "closable",
+        "desc": "可清除",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "change", "desc": "头像上传 / 更换", "callback": "string（资源地址）" },
-      { "name": "remove", "desc": "清除头像", "callback": "—" }
+      {
+        "name": "change",
+        "desc": "头像上传 / 更换",
+        "callback": "string（资源地址）"
+      },
+      {
+        "name": "remove",
+        "desc": "清除头像",
+        "callback": "—"
+      }
     ]
   },
   "progressbar": {
     "title": "ProgressBar-进度条",
     "attributes": [
-      { "name": "value / v-model", "desc": "进度值", "type": "number", "options": "0–100", "default": "0" },
-      { "name": "type", "desc": "形态", "type": "string", "options": "line（线形）/ circle（环形）/ dashboard（仪表盘）", "default": "line" },
-      { "name": "text-inside", "desc": "百分比内显", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "status", "desc": "状态色", "type": "string", "options": "success / warning / danger", "default": "—" },
-      { "name": "color", "desc": "自定义色", "type": "string", "options": "—", "default": "—" },
-      { "name": "striped", "desc": "条纹", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "value / v-model",
+        "desc": "进度值",
+        "type": "number",
+        "options": "0–100",
+        "default": "0"
+      },
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "line（线形）/ circle（环形）/ dashboard（仪表盘）",
+        "default": "line"
+      },
+      {
+        "name": "text-inside",
+        "desc": "百分比内显",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "status",
+        "desc": "状态色",
+        "type": "string",
+        "options": "success / warning / danger",
+        "default": "—"
+      },
+      {
+        "name": "color",
+        "desc": "自定义色",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "striped",
+        "desc": "条纹",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": []
   },
   "statistic": {
     "title": "Statistic-统计数值",
     "attributes": [
-      { "name": "label", "desc": "标题", "type": "string", "options": "—", "default": "—" },
-      { "name": "value", "desc": "数值", "type": "string / number", "options": "—", "default": "—" },
-      { "name": "hint", "desc": "辅助说明", "type": "string", "options": "—", "default": "—" },
-      { "name": "type", "desc": "形态", "type": "string", "options": "basic（数值）/ chart（精简 SVG 折线）", "default": "basic" },
-      { "name": "accent / tint", "desc": "业务语义染色", "type": "string", "options": "—", "default": "—" },
-      { "name": "icon", "desc": "图标（iconfont 类名）", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "label",
+        "desc": "标题",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "value",
+        "desc": "数值",
+        "type": "string / number",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "hint",
+        "desc": "辅助说明",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "basic（数值）/ chart（精简 SVG 折线）",
+        "default": "basic"
+      },
+      {
+        "name": "accent / tint",
+        "desc": "业务语义染色",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "icon",
+        "desc": "图标（iconfont 类名）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "empty": {
     "title": "Empty-空状态",
     "attributes": [
-      { "name": "type", "desc": "形态", "type": "string", "options": "default / compact（紧凑）/ loading（加载）", "default": "default" },
-      { "name": "text", "desc": "描述文案", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "default / compact（紧凑）/ loading（加载）",
+        "default": "default"
+      },
+      {
+        "name": "text",
+        "desc": "描述文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "cornermark": {
     "title": "CornerMark-角标",
     "attributes": [
-      { "name": "type", "desc": "形态", "type": "string", "options": "basic / ribbon（绶带）/ hang（悬挂）", "default": "basic" },
-      { "name": "corner", "desc": "角位", "type": "string", "options": "top-center 等", "default": "—" },
-      { "name": "text", "desc": "角标文案", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "basic / ribbon（绶带）/ hang（悬挂）",
+        "default": "basic"
+      },
+      {
+        "name": "corner",
+        "desc": "角位",
+        "type": "string",
+        "options": "top-center 等",
+        "default": "—"
+      },
+      {
+        "name": "text",
+        "desc": "角标文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "tree": {
     "title": "Tree-树形",
     "attributes": [
-      { "name": "data", "desc": "树数据", "type": "TreeNode[]", "options": "—", "default": "[]" },
-      { "name": "show-checkbox", "desc": "显示复选框", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "show-icon", "desc": "显示节点图标", "type": "boolean", "options": "—", "default": "true" },
-      { "name": "plain", "desc": "嵌入态（去边框 / 内边距，适合侧栏）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "accordion", "desc": "手风琴（同级仅展开一个）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "disabled", "desc": "整树禁用", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "default-expanded-keys", "desc": "默认展开", "type": "(string | number)[]", "options": "—", "default": "[]" },
-      { "name": "default-checked-keys", "desc": "默认勾选", "type": "(string | number)[]", "options": "—", "default": "[]" },
-      { "name": "current-key", "desc": "当前高亮节点", "type": "string / number", "options": "—", "default": "null" },
-      { "name": "expanded / checked", "desc": "展开 / 勾选受控（v-model）", "type": "(string | number)[]", "options": "—", "default": "—" }
+      {
+        "name": "data",
+        "desc": "树数据",
+        "type": "TreeNode[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "show-checkbox",
+        "desc": "显示复选框",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "show-icon",
+        "desc": "显示节点图标",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      },
+      {
+        "name": "plain",
+        "desc": "嵌入态（去边框 / 内边距，适合侧栏）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "accordion",
+        "desc": "手风琴（同级仅展开一个）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "desc": "整树禁用",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "default-expanded-keys",
+        "desc": "默认展开",
+        "type": "(string | number)[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "default-checked-keys",
+        "desc": "默认勾选",
+        "type": "(string | number)[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "current-key",
+        "desc": "当前高亮节点",
+        "type": "string / number",
+        "options": "—",
+        "default": "null"
+      },
+      {
+        "name": "expanded / checked",
+        "desc": "展开 / 勾选受控（v-model）",
+        "type": "(string | number)[]",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "node-click", "desc": "节点点击", "callback": "TreeNode" },
-      { "name": "check-change", "desc": "勾选变化", "callback": "keys, node, checked" },
-      { "name": "expand-change", "desc": "展开变化", "callback": "keys, node, expanded" }
+      {
+        "name": "node-click",
+        "desc": "节点点击",
+        "callback": "TreeNode"
+      },
+      {
+        "name": "check-change",
+        "desc": "勾选变化",
+        "callback": "keys, node, checked"
+      },
+      {
+        "name": "expand-change",
+        "desc": "展开变化",
+        "callback": "keys, node, expanded"
+      }
     ]
   },
   "cards": {
     "title": "Cards-卡片",
     "attributes": [
-      { "name": "type", "desc": "形态", "type": "string", "options": "text（文字）/ media（图文并茂）", "default": "text" },
-      { "name": "variant", "desc": "文字：article / go / icon（图标+文字）/ index（序号+文字）", "type": "string", "options": "—", "default": "—" },
-      { "name": "title", "desc": "标题", "type": "string", "options": "—", "default": "—" },
-      { "name": "description", "desc": "描述 / 摘要", "type": "string", "options": "—", "default": "—" },
-      { "name": "icon", "desc": "图标类名（text · icon：阿里 iconfont；#icon 插槽优先）", "type": "string", "options": "—", "default": "—" },
-      { "name": "index", "desc": "序号文案（text · index，如 01；#index 插槽优先）", "type": "string", "options": "—", "default": "—" },
-      { "name": "cover-image", "desc": "封面图（media）", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "text（文字）/ media（图文并茂）",
+        "default": "text"
+      },
+      {
+        "name": "variant",
+        "desc": "文字：article / go / icon（图标+文字）/ index（序号+文字）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "title",
+        "desc": "标题",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "description",
+        "desc": "描述 / 摘要",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "icon",
+        "desc": "图标类名（text · icon：阿里 iconfont；#icon 插槽优先）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "index",
+        "desc": "序号文案（text · index，如 01；#index 插槽优先）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "cover-image",
+        "desc": "封面图（media）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "action", "desc": "卡片点击（业务接管跳转 / 弹窗；icon / index 为展示型不派发）", "callback": "MouseEvent" }
+      {
+        "name": "action",
+        "desc": "卡片点击（业务接管跳转 / 弹窗；icon / index 为展示型不派发）",
+        "callback": "MouseEvent"
+      }
     ]
   },
   "pagination": {
     "title": "Pagination-分页",
     "attributes": [
-      { "name": "page / v-model:page", "desc": "当前页", "type": "number", "options": "—", "default": "1" },
-      { "name": "page-size / v-model:page-size", "desc": "每页条数", "type": "number", "options": "—", "default": "—" },
-      { "name": "total", "desc": "总条数", "type": "number", "options": "—", "default": "0" },
-      { "name": "type", "desc": "形态", "type": "string", "options": "default（总数+翻页文案+档位）/ simple（精简一体）/ background（页码方块）", "default": "default" },
-      { "name": "hide-on-single-page", "desc": "仅一页时隐藏", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "page / v-model:page",
+        "desc": "当前页",
+        "type": "number",
+        "options": "—",
+        "default": "1"
+      },
+      {
+        "name": "page-size / v-model:page-size",
+        "desc": "每页条数",
+        "type": "number",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "total",
+        "desc": "总条数",
+        "type": "number",
+        "options": "—",
+        "default": "0"
+      },
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "default（总数+翻页文案+档位）/ simple（精简一体）/ background（页码方块）",
+        "default": "default"
+      },
+      {
+        "name": "hide-on-single-page",
+        "desc": "仅一页时隐藏",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "update:page", "desc": "当前页变化（越界自动收敛）", "callback": "number" },
-      { "name": "update:page-size", "desc": "每页条数变化", "callback": "number" }
+      {
+        "name": "update:page",
+        "desc": "当前页变化（越界自动收敛）",
+        "callback": "number"
+      },
+      {
+        "name": "update:page-size",
+        "desc": "每页条数变化",
+        "callback": "number"
+      }
     ]
   },
   "skeleton": {
     "title": "Skeleton-骨架屏",
     "attributes": [
-      { "name": "type", "desc": "形态", "type": "string", "options": "table（表格行条，缺省）/ card（卡片）", "default": "table" },
-      { "name": "animated", "desc": "脉冲动画", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "table（表格行条，缺省）/ card（卡片）",
+        "default": "table"
+      },
+      {
+        "name": "animated",
+        "desc": "脉冲动画",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": []
   },
   "audioplayer": {
     "title": "AudioPlayer-音频播放器",
     "attributes": [
-      { "name": "src", "desc": "音频地址", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "src",
+        "desc": "音频地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "table": {
     "title": "Table-表格",
     "attributes": [
-      { "name": "columns", "desc": "列配置（key / label / width / wrap / align）", "type": "TableColumn[]", "options": "—", "default": "[]" },
-      { "name": "data", "desc": "行数据", "type": "Record<string, unknown>[]", "options": "—", "default": "[]" },
-      { "name": "type", "desc": "类型", "type": "string", "options": "bordered（带边框）/ zebra（斑马纹）", "default": "bordered" },
-      { "name": "selectable", "desc": "可选多选列", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "sortable", "desc": "行拖拽排序", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "row-key", "desc": "行主键字段", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "columns",
+        "desc": "列配置（key / label / width / wrap / align）",
+        "type": "TableColumn[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "data",
+        "desc": "行数据",
+        "type": "Record<string, unknown>[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "type",
+        "desc": "类型",
+        "type": "string",
+        "options": "bordered（带边框）/ zebra（斑马纹）",
+        "default": "bordered"
+      },
+      {
+        "name": "selectable",
+        "desc": "可选多选列",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "sortable",
+        "desc": "行拖拽排序",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "row-key",
+        "desc": "行主键字段",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "select-change", "desc": "勾选变化", "callback": "选中行集合" },
-      { "name": "sort-end", "desc": "拖拽排序落点（from / to 下标）", "callback": "from, to" }
+      {
+        "name": "select-change",
+        "desc": "勾选变化",
+        "callback": "选中行集合"
+      },
+      {
+        "name": "sort-end",
+        "desc": "拖拽排序落点（from / to 下标）",
+        "callback": "from, to"
+      }
     ]
   },
   "lazyload": {
     "title": "LazyLoad-懒加载",
     "attributes": [
-      { "name": "source", "desc": "数据源引用（变更重置批次）", "type": "unknown[]", "options": "—", "default": "[]" },
-      { "name": "batch", "desc": "每批渲染条数", "type": "number", "options": "—", "default": "—" }
+      {
+        "name": "source",
+        "desc": "数据源引用（变更重置批次）",
+        "type": "unknown[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "batch",
+        "desc": "每批渲染条数",
+        "type": "number",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "load-more", "desc": "触底续载 / 「加载更多」兜底", "callback": "—" }
+      {
+        "name": "load-more",
+        "desc": "触底续载 / 「加载更多」兜底",
+        "callback": "—"
+      }
     ]
   },
   "codeblock": {
     "title": "CodeBlock-代码块",
     "attributes": [
-      { "name": "code", "desc": "代码文本（语法高亮）", "type": "string", "options": "—", "default": "—" },
-      { "name": "title", "desc": "折叠标题栏文案", "type": "string", "options": "—", "default": "—" },
-      { "name": "mode", "desc": "preview 只读 / edit 全功能", "type": "string", "options": "preview / edit", "default": "preview" },
-      { "name": "disabled", "desc": "禁用复制等操作", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "code",
+        "desc": "代码文本（语法高亮）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "title",
+        "desc": "折叠标题栏文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "mode",
+        "desc": "preview 只读 / edit 全功能",
+        "type": "string",
+        "options": "preview / edit",
+        "default": "preview"
+      },
+      {
+        "name": "disabled",
+        "desc": "禁用复制等操作",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "copied", "desc": "复制结果", "callback": "boolean（success）" }
+      {
+        "name": "copied",
+        "desc": "复制结果",
+        "callback": "boolean（success）"
+      }
     ]
   },
   "marquee": {
     "title": "Marquee-滚动公告",
     "attributes": [
-      { "name": "type", "desc": "形态", "type": "string", "options": "bar（横向滚动公告屏）/ board（公告海报）", "default": "bar" },
-      { "name": "text", "desc": "公告文案", "type": "string", "options": "—", "default": "—" },
-      { "name": "closable", "desc": "当日关闭（配合 dismissKey）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "dismiss-key", "desc": "当日关闭存储键", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "type",
+        "desc": "形态",
+        "type": "string",
+        "options": "bar（横向滚动公告屏）/ board（公告海报）",
+        "default": "bar"
+      },
+      {
+        "name": "text",
+        "desc": "公告文案",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "closable",
+        "desc": "当日关闭（配合 dismissKey）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "dismiss-key",
+        "desc": "当日关闭存储键",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "musicplayer": {
     "title": "MusicPlayer-音乐播放卡",
     "attributes": [
-      { "name": "src", "desc": "音频地址", "type": "string", "options": "—", "default": "—" },
-      { "name": "title", "desc": "曲目信息", "type": "string", "options": "—", "default": "—" },
-      { "name": "playing / v-model:playing", "desc": "播放态", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "src",
+        "desc": "音频地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "title",
+        "desc": "曲目信息",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "playing / v-model:playing",
+        "desc": "播放态",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "prev / next", "desc": "上一首 / 下一首（业务接管）", "callback": "—" },
-      { "name": "radar", "desc": "雷达交互", "callback": "—" }
+      {
+        "name": "prev / next",
+        "desc": "上一首 / 下一首（业务接管）",
+        "callback": "—"
+      },
+      {
+        "name": "radar",
+        "desc": "雷达交互",
+        "callback": "—"
+      }
     ]
   },
   "layoutswitch": {
     "title": "LayoutSwitch-布局切换",
     "attributes": [
-      { "name": "v-model", "desc": "当前布局值", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "v-model",
+        "desc": "当前布局值",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "change", "desc": "布局切换（列表渲染由业务接管）", "callback": "string（布局值）" }
+      {
+        "name": "change",
+        "desc": "布局切换（列表渲染由业务接管）",
+        "callback": "string（布局值）"
+      }
     ]
   },
   "category": {
     "title": "Category-分类管理",
     "attributes": [
-      { "name": "trigger-only", "desc": "仅触发入口（派发 click，不弹内置 CRUD 弹窗）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "disabled", "desc": "禁用", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "trigger-only",
+        "desc": "仅触发入口（派发 click，不弹内置 CRUD 弹窗）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "disabled",
+        "desc": "禁用",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": [
-      { "name": "click", "desc": "点击入口（trigger-only）", "callback": "MouseEvent" },
-      { "name": "confirm", "desc": "内置 CRUD 弹窗确认", "callback": "分类数据" }
+      {
+        "name": "click",
+        "desc": "点击入口（trigger-only）",
+        "callback": "MouseEvent"
+      },
+      {
+        "name": "confirm",
+        "desc": "内置 CRUD 弹窗确认",
+        "callback": "分类数据"
+      }
     ]
   },
   "dragsort": {
     "title": "DragSort-拖拽排序",
     "attributes": [
-      { "name": "indicator", "desc": "是否显示插入线（表格行场景传 false）", "type": "boolean", "options": "—", "default": "true" }
+      {
+        "name": "indicator",
+        "desc": "是否显示插入线（表格行场景传 false）",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      }
     ],
     "events": [
-      { "name": "sort-end", "desc": "排序变更", "callback": "新顺序集合" }
+      {
+        "name": "sort-end",
+        "desc": "排序变更",
+        "callback": "新顺序集合"
+      }
     ]
   },
   "actionbar": {
     "title": "ActionBar-批量操作条",
     "attributes": [
-      { "name": "visible / v-model:visible", "desc": "显隐（Teleport 到 body 吸底）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "count", "desc": "已选数量", "type": "number", "options": "—", "default": "0" }
+      {
+        "name": "visible / v-model:visible",
+        "desc": "显隐（Teleport 到 body 吸底）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "count",
+        "desc": "已选数量",
+        "type": "number",
+        "options": "—",
+        "default": "0"
+      }
     ],
     "events": [
-      { "name": "select-all", "desc": "全选 / 取消全选", "callback": "boolean" }
+      {
+        "name": "select-all",
+        "desc": "全选 / 取消全选",
+        "callback": "boolean"
+      }
     ]
   },
   "terminal": {
     "title": "Terminal-终端",
     "attributes": [
-      { "name": "device", "desc": "设备形态", "type": "string", "options": "mobile（竖版）/ tablet（竖/横）/ web（横版）", "default": "—" },
-      { "name": "animate", "desc": "开合动画（网页端默认关）", "type": "boolean", "options": "—", "default": "false" }
+      {
+        "name": "device",
+        "desc": "设备形态",
+        "type": "string",
+        "options": "mobile（竖版）/ tablet（竖/横）/ web（横版）",
+        "default": "—"
+      },
+      {
+        "name": "animate",
+        "desc": "开合动画（网页端默认关）",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      }
     ],
     "events": []
   },
   "browser": {
     "title": "Browser-浏览器",
     "attributes": [
-      { "name": "url", "desc": "目标地址（另开浏览器标签）", "type": "string", "options": "—", "default": "—" }
+      {
+        "name": "url",
+        "desc": "目标地址（另开浏览器标签）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": []
   },
   "markdown": {
     "title": "Markdown-轻量编辑器",
     "attributes": [
-      { "name": "v-model", "desc": "Markdown 文本（双向绑定）", "type": "string", "options": "—", "default": "—" },
-      { "name": "mode", "desc": "编辑 / 对比 / 预览三态", "type": "string", "options": "edit / compare / preview", "default": "edit" }
+      {
+        "name": "v-model",
+        "desc": "Markdown 文本（双向绑定）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "mode",
+        "desc": "编辑 / 对比 / 预览三态",
+        "type": "string",
+        "options": "edit / compare / preview",
+        "default": "edit"
+      }
     ],
     "events": [
-      { "name": "update:model-value", "desc": "文本变化", "callback": "string" }
+      {
+        "name": "update:model-value",
+        "desc": "文本变化",
+        "callback": "string"
+      }
     ]
   },
   "socialmedia": {
     "title": "SocialMedia-社交图标",
     "attributes": [
-      { "name": "items", "desc": "社交项（默认微信 / CNB / UUMit / 小红书）", "type": "SocialItem[]", "options": "—", "default": "内置清单" },
-      { "name": "item.icon", "desc": "阿里 iconfont 类名", "type": "string", "options": "—", "default": "—" },
-      { "name": "item.path", "desc": "SVG path", "type": "string", "options": "—", "default": "—" },
-      { "name": "item.svg", "desc": "Vue SVG 组件", "type": "Component", "options": "—", "default": "—" }
+      {
+        "name": "items",
+        "desc": "社交项（默认微信 / CNB / UUMit / 小红书）",
+        "type": "SocialItem[]",
+        "options": "—",
+        "default": "内置清单"
+      },
+      {
+        "name": "item.icon",
+        "desc": "阿里 iconfont 类名",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "item.path",
+        "desc": "SVG path",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "item.svg",
+        "desc": "Vue SVG 组件",
+        "type": "Component",
+        "options": "—",
+        "default": "—"
+      }
     ],
     "events": [
-      { "name": "select", "desc": "点击社交项", "callback": "SocialItem" }
+      {
+        "name": "select",
+        "desc": "点击社交项",
+        "callback": "SocialItem"
+      }
     ]
   },
   "clientdownload": {
     "title": "ClientDownload-客户端下载",
     "attributes": [
-      { "name": "items", "desc": "下载卡单项集合（key / title / version / requirements / buttonLabel / platform / icon / href / disabled / loading）", "type": "ClientDownloadItem[]", "options": "—", "default": "[]" },
-      { "name": "current", "desc": "「当前系统」单项 key（主色描边 + 绶带 + 实色按钮）", "type": "string", "options": "—", "default": "—" },
-      { "name": "columns", "desc": "锁定列数（缺省 auto-fit 自适应）", "type": "number", "options": "—", "default": "0" }
+      {
+        "name": "items",
+        "desc": "下载卡单项集合（key / title / version / requirements / buttonLabel / platform / icon / href / disabled / loading）",
+        "type": "ClientDownloadItem[]",
+        "options": "—",
+        "default": "[]"
+      },
+      {
+        "name": "current",
+        "desc": "「当前系统」单项 key（主色描边 + 绶带 + 实色按钮）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "columns",
+        "desc": "锁定列数（缺省 auto-fit 自适应）",
+        "type": "number",
+        "options": "—",
+        "default": "0"
+      }
     ],
     "events": [
-      { "name": "download", "desc": "点击下载按钮（item.href 存在时组件已同步触发直链）", "callback": "ClientDownloadItem" }
+      {
+        "name": "download",
+        "desc": "点击下载按钮（item.href 存在时组件已同步触发直链）",
+        "callback": "ClientDownloadItem"
+      }
+    ]
+  },
+  "videoplayer": {
+    "title": "VideoPlayer-视频播放器",
+    "attributes": [
+      {
+        "name": "src",
+        "desc": "视频地址",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "poster",
+        "desc": "封面地址（缺省取视频首帧）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "title",
+        "desc": "播放器标题（下载文件名缺省取它）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "height",
+        "desc": "视频区高度",
+        "type": "string",
+        "options": "—",
+        "default": "420px"
+      },
+      {
+        "name": "—",
+        "desc": "height 传 auto 时舞台按 16:9 自适应（视频完整显示、无黑边）",
+        "type": "—",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "download",
+        "desc": "显示下载按钮",
+        "type": "boolean",
+        "options": "—",
+        "default": "true"
+      },
+      {
+        "name": "download-name",
+        "desc": "下载文件名",
+        "type": "string",
+        "options": "—",
+        "default": "title 或地址文件名"
+      },
+      {
+        "name": "seek-step",
+        "desc": "快进 / 快退步长秒数",
+        "type": "number",
+        "options": "—",
+        "default": "10"
+      }
+    ],
+    "events": [
+      {
+        "name": "play",
+        "desc": "开始播放",
+        "callback": "—"
+      },
+      {
+        "name": "pause",
+        "desc": "暂停",
+        "callback": "—"
+      },
+      {
+        "name": "ended",
+        "desc": "播放结束",
+        "callback": "—"
+      }
     ]
   }
 }

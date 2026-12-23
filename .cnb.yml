@@ -50,7 +50,7 @@ tag_push:
       - "https://cnb.cool/puffseed/secrets/-/blob/main/github-sync.yml"
 
 # 3、tag 推送发布 npm 制品（CNB 官方 tencentcom/npm 插件标准模式）
-# 制品：coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui，见 package.json files）
+# 制品：agent-coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui，见 package.json files）
 # 凭证：经密钥仓库 puffseed/secrets 的 npm-publish.yml 注入（NPM_TOKEN / NPM_TOKEN_USER_NAME，访问令牌非部署令牌）
   - name: publish-npm-artifact
     stages:

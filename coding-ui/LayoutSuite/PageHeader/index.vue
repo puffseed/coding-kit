@@ -1,13 +1,13 @@
 <!--
   业务说明：coding-ui · 布局套件【PageHeader】页头 / 页眉（高度 56px；形态对齐 LocalOrator AppHeader）
-  - 左侧品牌区（默认显示）：Logo 精美动效（mode=fancy）+ 可选版本徽标（version，点击派发 version-click 由业务接管）
+  - 左侧品牌区（默认显示）：Logo 精美动效（mode=fancy）
   - 中部导航菜单（可选显示）：NavMenu 顶部导航（pill 胶囊 / underline）；navItems 非空才渲染
   - 右侧动作区：主 CTA 按钮（action-label，如「开始体验」，@action 业务接管）+ #actions 自定义功能小图标插槽（设置 / 使用指南等）+ 外观主题入口（Appearances 弹窗，默认显示）
   - sticky 吸顶：top:0 + 层级 100（页头导航页常见形态）；plain 素净态去底色描边阴影
 
   ========== 使用示例 ==========
-  <SeedPageHeader sticky brand="CODING-KIT" version="0.4.14" :nav-items="nav" :nav-active="active" action-label="开始体验" @action="onAction" />
-  <SeedPageHeader brand="CODING-KIT" :show-appearance="false">
+  <SeedPageHeader sticky brand="AGENT-CODING-KIT" :nav-items="nav" :nav-active="active" action-label="开始体验" @action="onAction" />
+  <SeedPageHeader brand="AGENT-CODING-KIT" :show-appearance="false">
     <template #actions>…自定义小图标…</template>
   </SeedPageHeader>
 -->
@@ -37,8 +37,6 @@ const props = withDefaults(
     icon?: string
     /** 徽标边长（px） */
     size?: number
-    /** 版本徽标文案（如「0.4.14」；缺省不显示） */
-    version?: string
     /** 中部顶部导航项（可选显示；非空才渲染导航） */
     navItems?: NavMenuItem[]
     /** 当前激活导航 key */
@@ -60,7 +58,6 @@ const props = withDefaults(
     src: '',
     icon: '',
     size: 24,
-    version: '',
     navItems: () => [],
     navActive: '',
     navShape: 'pill',
@@ -71,8 +68,8 @@ const props = withDefaults(
   },
 )
 
-/** brand-click 点击品牌区 · version-click 点击版本徽标 · nav-select 选中导航 · action 点击主 CTA */
-const emit = defineEmits(['brand-click', 'version-click', 'nav-select', 'action'])
+/** brand-click 点击品牌区 · nav-select 选中导航 · action 点击主 CTA */
+const emit = defineEmits(['brand-click', 'nav-select', 'action'])
 
 const appearanceVisible = ref(false)
 </script>
@@ -88,15 +85,6 @@ const appearanceVisible = ref(false)
   >
     <div class="senro-page-header__brand" role="button" tabindex="0" @click="emit('brand-click')" @keydown.enter="emit('brand-click')">
       <SeedLogo mode="fancy" :text="brand" :logo-type="logoType" :src="src" :icon="icon" :size="size" />
-      <button
-        v-if="version"
-        type="button"
-        class="senro-page-header__version"
-        :aria-label="`当前版本 v${version}`"
-        @click.stop="emit('version-click')"
-      >
-        v{{ version }}
-      </button>
     </div>
 
     <nav v-if="navItems.length" class="senro-page-header__nav" aria-label="主导航">
@@ -124,22 +112,25 @@ const appearanceVisible = ref(false)
       <!-- 自定义功能小图标（设置 / 使用指南等） -->
       <slot name="actions" />
 
-      <!-- 外观主题入口（Appearances） -->
-      <button
+      <!-- 外观主题入口（Appearances）：Button 组件圆形按钮承载 -->
+      <SeedButton
         v-if="showAppearance"
-        type="button"
-        class="senro-page-header__icon"
+        category="rounded"
+        variant="plain"
+        size="small"
         aria-label="外观主题"
         @click="appearanceVisible = true"
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-        </svg>
-      </button>
+        <template #icon>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+        </template>
+      </SeedButton>
     </div>
 
     <SeedAppearanceThemeDialog v-model="appearanceVisible" />

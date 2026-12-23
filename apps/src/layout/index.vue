@@ -10,7 +10,7 @@
     <DesktopTitleBar />
     <header class="help-header">
       <div class="help-header__brand" role="link" tabindex="0" aria-label="返回首页" @click="goHome" @keydown.enter="goHome">
-        <SeedLogo mode="fancy" text="CODING-KIT" class="help-header__logo" />
+        <SeedLogo mode="fancy" text="AGENT-CODING-KIT" class="help-header__logo" />
       </div>
       <SeedButton
         class="help-header__appearance"
@@ -37,7 +37,7 @@
       <RouterView />
     </div>
     <footer class="help-footer">
-      <span class="help-footer__text">© {{ year }} 普菲森德 · CODING-KIT</span>
+      <span class="help-footer__text">© {{ year }} 普菲森德 · AGENT-CODING-KIT</span>
     </footer>
   </div>
 </template>

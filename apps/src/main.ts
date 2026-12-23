@@ -4,8 +4,8 @@
  * - 样式底座：coding-rules/ui-variables 五件套 + 外观初始化（语义等价 coding-ui 根入口）
  * - 路由：Web / dev 用 history 模式（URL 无 #），桌面打包 file:// 回落 hash；?doc= query 由 useHelpDoc 读写
  */
-import { createApp, type App as VueApp, type Component } from 'vue'
-import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
+import { createApp, defineComponent, h, type App as VueApp, type Component } from 'vue'
+import { createRouter, createWebHashHistory, createWebHistory, RouterView } from 'vue-router'
 import { configureAppearance, useAppearance } from '../../coding-ui/Others/Appearances'
 import HelpPage from './layout/index.vue'
 import Home from './views/Home.vue'
@@ -94,5 +94,12 @@ const codingUIPreview = {
 void (async () => {
   await installDesktopBridge()
 
-  createApp(HelpPage).use(router).use(codingUIPreview).mount('#app')
+  /* 根组件仅做 RouterView 出口：布局（HelpPage）作为 '/' 路由组件由 RouterView 渲染一次——
+     若直接 createApp(HelpPage)，首个 RouterView depth=0 会把 matched[0]（HelpPage 自身）再渲染一遍，外壳嵌套两层 */
+  const AppRoot = defineComponent({
+    name: 'AppRoot',
+    render: () => h(RouterView),
+  })
+
+  createApp(AppRoot).use(router).use(codingUIPreview).mount('#app')
 })()

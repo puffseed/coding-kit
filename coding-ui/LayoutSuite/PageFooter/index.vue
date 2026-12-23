@@ -8,7 +8,7 @@
   ========== 使用示例 ==========
   <SeedPageFooter />
   <SeedPageFooter show-beian />
-  <SeedPageFooter copyright="© 2026 普菲森德 · CODING-KIT" show-beian :beian="['京ICP备XXXXXXXX号-X']" />
+  <SeedPageFooter copyright="© 2026 普菲森德 · AGENT-CODING-KIT" show-beian :beian="['京ICP备XXXXXXXX号-X']" />
 -->
 <script lang="ts">
 /** 备案项：纯文本或带跳转链接 */
@@ -33,7 +33,7 @@ const props = withDefaults(
     beian?: Array<string | PageFooterBeianItem>
   }>(),
   {
-    copyright: '© 2026 普菲森德 · CODING-KIT',
+    copyright: '© 2026 普菲森德 · AGENT-CODING-KIT',
     showBeian: false,
     beian: () => [],
   },

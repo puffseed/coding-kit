@@ -1,12 +1,14 @@
 
 .senro-audio-player {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-12);
-  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8);
+  width: 100%;
+  min-width: 280px;
+  max-width: 480px;
   padding: var(--size-10) var(--size-12);
   border: var(--border-1) solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   background: var(--surface-secondary);
   color: var(--main-text);
   box-shadow: var(--shadow-sm);
@@ -14,6 +16,14 @@
     background var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
     box-shadow var(--dur-fast) ease;
+}
+
+/* 上排：播放钮 + 波形 */
+.senro-audio-player__row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+  min-width: 0;
 }
 
 .senro-audio-player__media {
@@ -111,14 +121,49 @@
 
 .senro-audio-player__time {
   flex-shrink: 0;
-  min-width: 2.5em;
-  padding-right: var(--size-4);
+  min-width: 4.5em;
   color: var(--secondary-text);
   font-size: var(--fs-12);
   line-height: var(--lh-20);
   font-variant-numeric: tabular-nums;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   text-align: right;
+}
+
+/* 下排：进度条（点击跳转）+ 时间（已播 / 总时长） */
+.senro-audio-player__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  min-width: 0;
+}
+
+.senro-audio-player__progress {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--secondary-text) 22%, transparent);
+  cursor: pointer;
+}
+
+.senro-audio-player__progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+
+.senro-audio-player__progress-thumb {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--surface-secondary);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

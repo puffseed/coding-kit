@@ -3,7 +3,6 @@
     "title": "PageHeader-页眉",
     "attributes": [
       { "name": "brand", "desc": "品牌文字（Logo 组件，精美动效）", "type": "string", "options": "—", "default": "普菲森德" },
-      { "name": "version", "desc": "版本徽标文案（如 0.4.14；点击 @version-click 业务接管）", "type": "string", "options": "—", "default": "—" },
       { "name": "logo-type", "desc": "徽标来源", "type": "string", "options": "default / svg / png / icon", "default": "default" },
       { "name": "src", "desc": "徽标资源地址（logo-type=svg / png）", "type": "string", "options": "—", "default": "—" },
       { "name": "icon", "desc": "阿里图标类名（logo-type=icon）", "type": "string", "options": "—", "default": "—" },
@@ -19,7 +18,6 @@
     ],
     "events": [
       { "name": "brand-click", "desc": "点击品牌区（业务接管路由）", "callback": "—" },
-      { "name": "version-click", "desc": "点击版本徽标（业务接管版本信息弹窗等）", "callback": "—" },
       { "name": "nav-select", "desc": "选中导航项", "callback": "key" },
       { "name": "action", "desc": "点击主 CTA 按钮", "callback": "—" }
     ]
@@ -27,7 +25,7 @@
   "pagefooter": {
     "title": "PageFooter-页脚",
     "attributes": [
-      { "name": "copyright", "desc": "版权文案", "type": "string", "options": "—", "default": "© 2026 普菲森德 · CODING-KIT" },
+      { "name": "copyright", "desc": "版权文案", "type": "string", "options": "—", "default": "© 2026 普菲森德 · AGENT-CODING-KIT" },
       { "name": "show-beian", "desc": "显示备案信息（版权居左、备案居右；关闭时版权居中）", "type": "boolean", "options": "—", "default": "false" },
       { "name": "beian", "desc": "备案项清单（缺省内置模拟备案号）；项支持 { text, href } 新窗口跳转", "type": "(string | PageFooterBeianItem)[]", "options": "—", "default": "[]" },
       { "name": "#beian", "desc": "插槽：完全自定义备案区", "type": "slot", "options": "—", "default": "—" }
@@ -37,24 +35,49 @@
   "sidebar": {
     "title": "Sidebar-侧边栏",
     "attributes": [
-      { "name": "items", "desc": "历史记录清单（HistoryRecords 数据）", "type": "HistoryRecordItem[]", "options": "—", "default": "[]" },
-      { "name": "current", "desc": "当前选中历史记录 id", "type": "string", "options": "—", "default": "—" },
-      { "name": "tabs", "desc": "模式页签（可选显示；空数组隐藏）", "type": "string[]", "options": "—", "default": "[]" },
-      { "name": "#tabs", "desc": "插槽：自定义页签区（提供后覆盖内置 SeedTabs 渲染；收起态显示器图标仍随 tabs 数据显示）", "type": "slot", "options": "—", "default": "—" },
-      { "name": "v-model:tab", "desc": "当前模式页签", "type": "string", "options": "—", "default": "—" },
-      { "name": "create-label", "desc": "新建按钮文案", "type": "string", "options": "—", "default": "新建" },
-      { "name": "actions", "desc": "自定义功能行（新建下方；收起态为图标栏项）", "type": "SidebarActionItem[]", "options": "—", "default": "[]" },
-      { "name": "history-label", "desc": "历史记录区标题", "type": "string", "options": "—", "default": "历史记录" },
-      { "name": "search-placeholder", "desc": "搜索占位文案（标题行右侧 SeedSearch 折叠展开式搜索，按标题内置过滤）", "type": "string", "options": "—", "default": "搜索" },
-      { "name": "v-model:collapsed", "desc": "收起态（46px 纵向图标栏；持久化由业务 localStorage 承接）", "type": "boolean", "options": "—", "default": "false" },
-      { "name": "#actions", "desc": "插槽：自定义功能行（浏览器等；覆盖 actions 数据渲染）", "type": "slot", "options": "—", "default": "—" },
-      { "name": "#bottom", "desc": "插槽：底栏左侧自定义功能（上传历史记录等；收起态同位展示）", "type": "slot", "options": "—", "default": "—" }
+      { "name": "variant", "desc": "侧边栏类型：model 模型应用类（缺省，大模型问答形态）/ admin 后台管理类（分组树形导航形态）", "type": "string", "options": "model / admin", "default": "model" },
+      { "name": "items", "desc": "model：历史记录清单（HistoryRecords 数据）；admin：分组导航树 AdminSidebarNode[]（{ key, label, icon?, tag?, children? }，icon 内联 SVG 仅收起态图标列用）", "type": "HistoryRecordItem[] / AdminSidebarNode[]", "options": "—", "default": "[]" },
+      { "name": "current", "desc": "model：当前选中历史记录 id", "type": "string", "options": "—", "default": "—" },
+      { "name": "current-key", "desc": "admin：当前高亮节点 key", "type": "string", "options": "—", "default": "—" },
+      { "name": "tabs", "desc": "model：模式页签（可选显示；空数组隐藏）", "type": "string[]", "options": "—", "default": "[]" },
+      { "name": "tab-icons", "desc": "model：页签图标 label→组件（缺省内置 经典 / 演说 图标）；页签为图标+文字、均分铺满侧栏宽；收起态顶部模式钮展示「将切往」模式图标，点击切换模式（保持收起态）", "type": "Record<string, Component>", "options": "—", "default": "内置 经典 / 演说" },
+      { "name": "#tabs", "desc": "model：插槽：自定义页签区（提供后覆盖内置 SeedTabs 渲染；收起态显示器图标仍随 tabs 数据显示）", "type": "slot", "options": "—", "default": "—" },
+      { "name": "v-model:tab", "desc": "model：当前模式页签", "type": "string", "options": "—", "default": "—" },
+      { "name": "create-label", "desc": "model：新建按钮文案", "type": "string", "options": "—", "default": "新建" },
+      { "name": "actions", "desc": "model：自定义功能行（新建下方；收起态为图标栏项）", "type": "SidebarActionItem[]", "options": "—", "default": "[]" },
+      { "name": "history-label", "desc": "model：历史记录区标题", "type": "string", "options": "—", "default": "历史记录" },
+      { "name": "search-placeholder", "desc": "model：搜索占位文案（SeedSearch 24×24 芯片常驻，聚焦 / 有关键词时铺满整行、标签淡出让位）", "type": "string", "options": "—", "default": "搜索" },
+      { "name": "v-model:collapsed", "desc": "收起态（model 46px 图标栏 / admin 48px 图标列；admin 传 storage-key 可组件内持久化）", "type": "boolean", "options": "—", "default": "false" },
+      { "name": "storage-key", "desc": "admin：收起态 localStorage 持久化键（缺省由业务自行承接）", "type": "string", "options": "—", "default": "—" },
+      { "name": "#actions", "desc": "model：插槽：自定义功能行（浏览器等；覆盖 actions 数据渲染）", "type": "slot", "options": "—", "default": "—" },
+      { "name": "#bottom", "desc": "model：插槽：底栏左侧自定义功能（上传历史记录等；收起态同位展示）", "type": "slot", "options": "—", "default": "—" }
     ],
     "events": [
-      { "name": "tab-change", "desc": "模式页签切换", "callback": "tab" },
-      { "name": "create", "desc": "点击新建", "callback": "—" },
-      { "name": "action", "desc": "点击自定义功能行", "callback": "key" },
-      { "name": "select / pin / rename / remove / batch-remove", "desc": "历史记录卡片事件（HistoryRecords 透传）", "callback": "见 HistoryRecords" }
+      { "name": "tab-change", "desc": "model：模式页签切换", "callback": "tab" },
+      { "name": "create", "desc": "model：点击新建", "callback": "—" },
+      { "name": "action", "desc": "model：点击自定义功能行", "callback": "key" },
+      { "name": "node-click", "desc": "admin：导航节点点击（展开树 / 收起浮层 / 图标列同源回抛）", "callback": "node" },
+      { "name": "select / pin / rename / remove / batch-remove", "desc": "model：历史记录卡片事件（HistoryRecords 透传）", "callback": "见 HistoryRecords" }
+    ]
+  },
+  "settingsshell": {
+    "title": "SettingsShell-设置壳",
+    "attributes": [
+      { "name": "title", "desc": "弹窗标题", "type": "string", "options": "—", "default": "设置" },
+      { "name": "width", "desc": "弹窗宽度（CSS 宽度值）", "type": "string", "options": "—", "default": "min(860px, 100%)" },
+      { "name": "z-index", "desc": "遮罩层级（叠层弹窗档位）", "type": "number", "options": "—", "default": "3200" },
+      { "name": "panes", "desc": "设置项清单（分组导航；缺省内置 系统外观 / 资源监控 / 存储监控 / 接入密钥 / 离线模型）", "type": "SettingsShellPane[]", "options": "—", "default": "内置五项" },
+      { "name": "v-model:pane", "desc": "当前激活页签 key（打开时直落该页签）", "type": "string", "options": "—", "default": "首个设置项" },
+      { "name": "show-clear-cache", "desc": "显示危险操作「清空缓存」（导航贴底）", "type": "boolean", "options": "—", "default": "true" },
+      { "name": "resource-sample", "desc": "资源监控采样回调（桌面端宿主经 preload 桥采样系统内存 / CPU / 模块分组，返回 SettingsResourceSample）；缺省降级网页 JS 堆采样", "type": "() => SettingsResourceSample | null", "options": "—", "default": "JS 堆降级" },
+      { "name": "resource-interval", "desc": "资源监控采样间隔毫秒", "type": "number", "options": "—", "default": "2000" },
+      { "name": "storage-prefix", "desc": "存储监控键前缀（分组与每日快照日志键前缀，如 my-app:）", "type": "string", "options": "—", "default": "—" },
+      { "name": "storage-group-of", "desc": "存储监控自定义分组（localStorage key → 分组名）；缺省 prefix 前缀 → 应用数据 / 其余 → 其他来源", "type": "(key: string) => string", "options": "—", "default": "前缀分组" },
+      { "name": "#pane-<key>", "desc": "插槽：右侧内容页签（按 panes 项 key 动态命名，如 #pane-appearance）", "type": "slot", "options": "—", "default": "—" }
+    ],
+    "events": [
+      { "name": "pane-change", "desc": "页签切换", "callback": "key" },
+      { "name": "clear-cache", "desc": "点击「清空缓存」（业务接管二次确认与清理）", "callback": "—" }
     ]
   }
 }

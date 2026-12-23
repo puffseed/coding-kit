@@ -1,9 +1,10 @@
 /**
  * 业务说明：Notices 分类桶导出（element-plus 风格按需引入）
- * 用法：import { SeedConfirmBox } from 'coding-kit/coding-ui/Notices'
- * 全量插件接入仍走根入口 coding-kit/coding-ui（app.use）
+ * 用法：import { SeedConfirmBox } from 'agent-coding-kit/coding-ui/Notices'
+ * 全量插件接入仍走根入口 agent-coding-kit/coding-ui（app.use）
  */
 export { default as SeedConfirmBox } from './ConfirmBox/index.vue'
+export { default as SeedDeviceHint } from './DeviceHint/index.vue'
 export { default as SeedLoading } from './Loading/Loading.vue'
 export { default as SeedMessage } from './Message/index.vue'
 export { default as SeedToast } from './Toast/index.vue'

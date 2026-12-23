@@ -1,9 +1,10 @@
-/* ===== Sidebar 侧边栏：大模型问答形态（展开 256px / 收起 46px；高度充满父容器） ===== */
+/* ===== Sidebar 侧边栏：大模型问答形态（展开 234px / 收起 46px；高度充满父容器） ===== */
 .senro-sidebar {
   box-sizing: border-box;
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: 256px;
+  width: 234px;
   height: 100%;
   flex-shrink: 0;
   padding: var(--size-12, 12px);
@@ -19,9 +20,33 @@
   }
 }
 
-/* 模式页签 */
+/* 模式页签：铺满侧栏宽（图标 + 文字，均分宽度；形态对齐 LocalOrator 模式切换） */
 .senro-sidebar__tabs {
   margin-bottom: var(--size-12, 12px);
+
+  :deep(.senro-tabs__nav) {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  :deep(.senro-tabs__tab) {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: var(--size-8, 8px);
+  }
+
+  /* 图标接入外观：未选中用主题色，选中跟滑块白字 */
+  :deep(.senro-tabs__tab:not(.is-active) .senro-tabs__icon) {
+    color: var(--primary);
+    opacity: 0.85;
+  }
+
+  :deep(.senro-tabs__tab.is-active .senro-tabs__icon) {
+    color: currentColor;
+    opacity: 1;
+  }
 }
 
 /* 新建 / 自定义功能行 */
@@ -55,39 +80,96 @@
   }
 }
 
-/* 历史记录标题行（右侧折叠搜索） */
-.senro-sidebar__history-head {
+/* 历史记录搜索行（对齐 LocalOrator search-row）：36px 导航项同高，上方分隔线拉开分区；
+   上下 8px 内边距 + 底部 8px 间距：搜索展开铺满整行时不与上方导航 / 下方卡片贴死 */
+.senro-sidebar__search-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--size-8, 8px);
-  min-height: 30px;
+  justify-content: flex-end;
+  min-height: var(--size-36, 36px);
+  padding: var(--size-8, 8px) 0;
+  margin-top: var(--size-8, 8px);
   margin-bottom: var(--size-8, 8px);
-  color: var(--title);
+  border-top: var(--border-1, 1px) solid var(--border);
+}
+
+/* 「历史记录」标签：图标 + 文案对齐导航项；绝对定位不抢搜索展开宽，激活时淡出让位 */
+.senro-sidebar__history-label {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--size-10, 10px);
+  transform: translateY(-50%);
+  color: var(--main-text);
   font-size: var(--fs-14, 14px);
   line-height: var(--lh-22, 22px);
+  pointer-events: none;
+  transition: opacity 0.18s ease;
 }
 
 .senro-sidebar__history-title {
   white-space: nowrap;
 }
 
-.senro-sidebar__history-flex {
-  flex: 1;
-  min-width: 0;
+.senro-sidebar__search-row--active {
+  .senro-sidebar__history-label {
+    opacity: 0;
+  }
+
+  .senro-sidebar__search {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
 }
 
-/* 折叠展开式搜索（SeedSearch）：折叠态主色芯片，展开铺满标题行剩余宽度 */
+/* 折叠展开式搜索（SeedSearch）：折叠态 24×24 主色芯片常驻右侧 */
 .senro-sidebar__search {
-  --senro-search-expand: 100%;
-  flex-shrink: 0;
+  --senro-box: var(--size-24, 24px);
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-width: var(--size-24, 24px);
 }
 
 /* 历史记录卡片列表：纵向滚动 */
+/* 历史记录卡片列表：纵向滚动；滚动条默认全隐形（含轨道），悬停历史记录区后仅滑块显形 */
 .senro-sidebar__list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding-right: var(--size-4, 4px);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &::-webkit-scrollbar {
+    width: var(--size-8, 8px);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill, 999px);
+    background-clip: content-box;
+  }
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--scrollbar-thumb, rgb(0 0 0 / 20%)) transparent;
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb, rgb(0 0 0 / 20%));
+      background-clip: content-box;
+    }
+  }
 }
 
 /* 底栏：#bottom 自定义（上传等） + 展开 / 收起 */
@@ -104,23 +186,17 @@
   flex: 1;
 }
 
-.senro-sidebar__icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: var(--border-1, 1px) solid var(--border);
-  border-radius: var(--radius-md, 8px);
-  background: transparent;
-  color: var(--secondary-text);
-  cursor: pointer;
-  transition: border-color var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+/* ===== 展开过渡防变形（丝滑切换）：宽度动画期间锁定展开态内容宽度并裁剪溢出，动画结束恢复 =====
+   收起方向因 v-if 立即切换为图标栏，不受影响；展开方向防止页签 / 搜索行 / 卡片在 46px 宽下被压扁回排 */
+.senro-sidebar--animating {
+  overflow: hidden;
 
-  &:hover {
-    border-color: var(--primary-border, var(--primary));
-    color: var(--primary);
+  .senro-sidebar__tabs,
+  .senro-sidebar__nav,
+  .senro-sidebar__search-row,
+  .senro-sidebar__list,
+  .senro-sidebar__bottom {
+    min-width: 210px; /* 234px 展开宽 − 左右 12px 内边距 */
   }
 }
 
@@ -145,10 +221,6 @@
   flex: 1;
 }
 
-.senro-sidebar__rail-icon {
-  color: var(--secondary-text);
-}
-
 /* ===== 收起态「历史」悬停浮层：样式对齐展开侧栏，绝对定位于图标栏右侧 ===== */
 .senro-sidebar__popper {
   box-sizing: border-box;
@@ -157,7 +229,7 @@
   left: calc(100% + var(--size-8, 8px));
   display: flex;
   flex-direction: column;
-  width: 256px;
+  width: 234px;
   height: 100%;
   padding: var(--size-12, 12px);
   border-radius: var(--radius-lg, 16px);
@@ -167,15 +239,10 @@
   z-index: 300;
 }
 
-.senro-sidebar__popper-head {
-  display: flex;
-  align-items: center;
-  gap: var(--size-8, 8px);
-  min-height: 30px;
-  margin-bottom: var(--size-8, 8px);
-  color: var(--title);
-  font-size: var(--fs-14, 14px);
-  line-height: var(--lh-22, 22px);
+/* 浮层内搜索行：无上方分隔线（浮层自身有边框，顶部不需要再画线） */
+.senro-sidebar__popper .senro-sidebar__search-row {
+  border-top: none;
+  margin-top: 0;
 }
 
 .senro-sidebar__popper-list {
@@ -183,4 +250,32 @@
   min-height: 0;
   overflow-y: auto;
   padding-right: var(--size-4, 4px);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  /* 滚动条同展开态列表：默认全隐形（含轨道），悬停列表区后滑块显形 */
+  &::-webkit-scrollbar {
+    width: var(--size-8, 8px);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill, 999px);
+    background-clip: content-box;
+  }
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--scrollbar-thumb, rgb(0 0 0 / 20%)) transparent;
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb, rgb(0 0 0 / 20%));
+      background-clip: content-box;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Tag from '@coding-ui/Datas/Tag/index.vue'
+import VideoPlayer from '@coding-ui/Datas/VideoPlayer/index.vue'
 import Badge from '@coding-ui/Datas/Badge/index.vue'
 import Banner from '@coding-ui/Datas/Banner/index.vue'
 import ColorCard from '@coding-ui/Datas/ColorCard/index.vue'
@@ -70,6 +71,16 @@ const clientDownloadCode = `<seed-client-download
   ]"
   current="windows"
   @download="onDownload"
+/>`
+
+/* 视频播放器示例代码 */
+const videoPlayerCode = `<seed-video-player
+  src="/demo.mp4"
+  poster="/cover.jpg"
+  title="视频标题"
+  download-name="视频标题"
+  height="420px"
+  @ended="onEnded"
 />`
 
 /** 增删改示例：可编辑标签列表 */
@@ -2056,10 +2067,38 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
         />
       </PreviewGroup>
     </PreviewSection>
+
+    <PreviewSection
+      title="VideoPlayer-视频播放器"
+      desc="自绘控制条：播放 / 暂停、快进（+10s）、快退（−10s）、进度条点击跳转、封面（poster 缺省取视频首帧）、静音切换、下载（download 可关，文件名 download-name 缺省取 title 或地址文件名）。"
+    >
+      <PreviewGroup
+        label="自绘控制条 · 封面 · 下载"
+        desc="播放 / 暂停、快进 / 快退、进度条跳转、静音与下载；height 控视频区高度。"
+        code-title="VideoPlayer · 基础"
+        :code="videoPlayerCode"
+        :code-tags="['src', 'poster', 'download']"
+        code-desc="@play / @pause / @ended 供业务接管。"
+      >
+        <div class="video-player-demo">
+          <VideoPlayer
+            src="/file-preview/非遗剪纸技艺视频介绍.mp4"
+            title="非遗剪纸技艺介绍"
+            download-name="非遗剪纸技艺介绍"
+            height="380px"
+          />
+        </div>
+      </PreviewGroup>
+    </PreviewSection>
   </div>
 </template>
 
 <style scoped>
+/* 视频播放器演示容器：限定高度，播放器铺满 */
+.video-player-demo {
+  display: flex;
+  flex-direction: column;
+}
 .marquee-board-wrap {
   position: relative;
   min-height: 200px;

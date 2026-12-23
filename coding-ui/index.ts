@@ -70,6 +70,7 @@ import SeedLayoutSwitch from './Datas/LayoutSwitch/index.vue'
 import SeedPageHeader from './LayoutSuite/PageHeader/index.vue'
 import SeedPageFooter from './LayoutSuite/PageFooter/index.vue'
 import SeedSidebar from './LayoutSuite/Sidebar/index.vue'
+import SeedSettingsShell from './LayoutSuite/SettingsShell/index.vue'
 import SeedLazyLoad from './Datas/LazyLoad/index.vue'
 import SeedLikeUnlike from './LargeModel/LikeUnlike/index.vue'
 import SeedLink from './Basics/Link/index.vue'
@@ -178,6 +179,7 @@ const components = {
   SeedPageHeader,
   SeedPageFooter,
   SeedSidebar,
+  SeedSettingsShell,
   SeedLazyLoad,
   SeedLikeUnlike,
   SeedLink,
@@ -316,6 +318,7 @@ export { default as SeedLayoutSwitch } from './Datas/LayoutSwitch/index.vue'
 export { default as SeedPageHeader } from './LayoutSuite/PageHeader/index.vue'
 export { default as SeedPageFooter } from './LayoutSuite/PageFooter/index.vue'
 export { default as SeedSidebar } from './LayoutSuite/Sidebar/index.vue'
+export { default as SeedSettingsShell } from './LayoutSuite/SettingsShell/index.vue'
 export { default as SeedLazyLoad } from './Datas/LazyLoad/index.vue'
 export { default as SeedLikeUnlike } from './LargeModel/LikeUnlike/index.vue'
 export { default as SeedLink } from './Basics/Link/index.vue'
