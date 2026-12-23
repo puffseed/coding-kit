@@ -1,6 +1,8 @@
 # 业务说明：网页自定义按钮（代码 → 分支 → 分支详情页展示）
-# - 「发布 npm 制品」按钮触发 main 分支的 web_trigger_publish 流水线（.cnb.yml 已配置）
+# - 「发布 npm 制品」按钮触发 web_trigger_publish 流水线（.cnb.yml 已配置）
 #   发布当前 package.json 版本到 CNB npm 制品库；凭据经密钥仓库 npm-publish.yml 注入，本地零令牌
+# - 「双发布到 npm」按钮触发 web_trigger_dual_publish（CNB 制品库 + npmjs 官方源一键同步双发）
+# - 「补发 npmjs 官方源」按钮触发 web_trigger_npmjs_retry（仅当 CNB 已发布、npmjs 半失败时补发，不重发 CNB）
 branch:
   - reg: ^main$
     buttons:
@@ -10,3 +12,28 @@ branch:
         groupName: 制品发布
         # 默认按钮：点击「执行」直接弹出本按钮的发布弹框（不经过下拉选择）
         isDefault: true
+
+      - name: 双发布到 npm
+        description: CNB 直发 + npmjs 暂存（Staged Publishing；输入版本号，与 package.json 一致；暂存后需在 npmjs 网页 2FA 审核转公开）
+        event: web_trigger_dual_publish
+        groupName: 制品发布
+        permissions:
+          roles: [master]
+        inputs:
+          version:
+            name: 版本号
+            type: input
+            required: true
+            default: "0.3.1"
+
+      - name: 补发 npmjs 官方源
+        description: 仅当 CNB 已发布成功、npmjs 暂存失败时补发（不重发 CNB）
+        event: web_trigger_npmjs_retry
+        groupName: 制品发布
+        permissions:
+          roles: [master]
+        inputs:
+          version:
+            name: 版本号
+            type: input
+            required: true

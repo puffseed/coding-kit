@@ -52,11 +52,13 @@ tag_push:
 # 3、tag 推送发布 npm 制品（CNB 官方 tencentcom/npm 插件标准模式）
 # 制品：agent-coding-kit（单包整仓：AGENTS.md + coding-rules + coding-ui，见 package.json files）
 # 凭证：经密钥仓库 puffseed/secrets 的 npm-publish.yml 注入（NPM_TOKEN / NPM_TOKEN_USER_NAME，访问令牌非部署令牌）
+# 双发主线：先 CNB（主仓库）后 npmjs 官方源——npmjs 失败可用「补发 npmjs 官方源」按钮补救，反向则不可
+# 注意：npm 官方源必须显式 registry（镜像内缺省 registry 可能指向 npmmirror）；Granular Token 须 skip_whoami: true
   - name: publish-npm-artifact
     stages:
       - name: 版本对齐 tag（不提交代码）
         script: npm version $CNB_BRANCH --no-git-tag-version
-      - name: 发布到 CNB npm 制品库
+      - name: 发布到 CNB npm 制品库（主仓库）
         image: tencentcom/npm
         settings:
           username: $NPM_TOKEN_USER_NAME
@@ -65,10 +67,20 @@ tag_push:
           registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
           folder: ./
           fail_on_version_conflict: true
+      - name: 暂存到 npm 官方源（Staged Publishing，网页 2FA 审核转公开）
+        script: |
+          # Staged Publishing：stage-only 令牌暂存新版本，维护者网页 2FA 审核转公开
+          npm install -g npm@latest
+          echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
+          npm stage publish --registry=https://registry.npmjs.org/
+          rm -f ~/.npmrc
     imports:
       # 凭据经密钥仓库注入（NPM_TOKEN / NPM_TOKEN_USER_NAME）：
       # 在 puffseed/secrets 仓根新增 npm-publish.yml（见 README「制品发布与消费」）后生效
       - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
+      # npm 官方源 stage-only Granular Access Token（Staged Publishing）（NPMJS_USER / NPMJS_TOKEN / NPMJS_EMAIL）：
+      # 在 puffseed/secrets 仓根新增 npmjs-token.yml 后生效（申请与轮换见 docs/npm官方源Bypass2FA令牌申请教程.md）
+      - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"
 
 # 4、网页手动触发发布 npm 制品（免打 tag · 免本地令牌）
 # 入口：CNB 仓库「代码 → 分支 → main 分支详情页」的自定义按钮「发布 npm 制品」（按钮定义见 .cnb/web_trigger.yml）
@@ -87,3 +99,49 @@ tag_push:
             fail_on_version_conflict: true
       imports:
         - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
+
+  # 网页按钮「双发布到 npm」：CNB 制品库 + npmjs 官方源一键同步双发（输入版本号；先 CNB 后 npmjs）
+  # 关键规则：插件 settings 内可用 $VAR 引用 imports 注入的变量；env / imports 声明的变量不会传进插件
+  web_trigger_dual_publish:
+    - name: 双发布制品
+      stages:
+        - name: 版本对齐（不提交代码）
+          script: npm version $version --no-git-tag-version
+        - name: 发布到 CNB npm 制品库（主仓库）
+          image: tencentcom/npm
+          settings:
+            username: $NPM_TOKEN_USER_NAME
+            token: $NPM_TOKEN
+            email: $CNB_COMMITTER_EMAIL
+            registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+            folder: ./
+            fail_on_version_conflict: true
+          imports:
+            - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
+        - name: 暂存到 npm 官方源（Staged Publishing，网页 2FA 审核转公开）
+          script: |
+            # Staged Publishing（官方合规）：stage-only 令牌不能 npm publish，只能 npm stage publish 暂存
+            # 维护者随后在 npmjs.com 包页 2FA 审核转公开（见 docs/CNB主仓与npm官方一键双发布教程.md 第四章）
+            npm install -g npm@latest
+            echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
+            npm whoami --registry=https://registry.npmjs.org/
+            npm stage publish --registry=https://registry.npmjs.org/
+            rm -f ~/.npmrc
+          imports:
+            - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"
+
+  # 网页按钮「补发 npmjs 官方源」：仅当 CNB 已发布成功、npmjs 失败时补发（不含 CNB stage，不重发 CNB）
+  web_trigger_npmjs_retry:
+    - name: 补发 npmjs
+      stages:
+        - name: 版本对齐（不提交代码）
+          script: npm version $version --no-git-tag-version
+        - name: 补发暂存到 npm 官方源
+          script: |
+            # 半失败补救：CNB 已直发成功，仅重跑 npm 暂存（stage-only 令牌 → npm stage publish）
+            npm install -g npm@latest
+            echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
+            npm stage publish --registry=https://registry.npmjs.org/
+            rm -f ~/.npmrc
+          imports:
+            - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"
