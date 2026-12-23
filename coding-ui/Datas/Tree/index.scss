@@ -113,6 +113,25 @@
     flex-shrink: 0;
   }
 
+  /* 内联 SVG 字符串图标（node.icon 传 <svg>）：16px 方盒 1:1 命中，line-height 1 + 垂直居中防基线偏移 */
+  :deep(.senro-tree__icon--svg) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    color: inherit;
+    flex-shrink: 0;
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
   :deep(.senro-tree__icon-slot .iconfont) {
     font-size: 16px;
     line-height: 1;

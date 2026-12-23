@@ -303,6 +303,20 @@
         "default": "[]"
       },
       {
+        "name": "data 内的 icon",
+        "desc": "节点图标：阿里 iconfont 类名 或 内联 SVG 字符串（<svg 开头自动按 SVG 渲染、16px 方盒垂直居中）；与 #icon 插槽二选一",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "data 内的 tag",
+        "desc": "节点右侧标签名称（可选且仅一级）；与 #tag 插槽二选一",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
         "name": "show-checkbox",
         "desc": "显示复选框",
         "type": "boolean",
@@ -526,9 +540,32 @@
         "type": "string",
         "options": "—",
         "default": "—"
+      },
+      {
+        "name": "aria-label",
+        "desc": "无障碍名称",
+        "type": "string",
+        "options": "—",
+        "default": "音频播放器"
       }
     ],
-    "events": []
+    "events": [
+      {
+        "name": "play",
+        "desc": "开始播放",
+        "callback": "—"
+      },
+      {
+        "name": "pause",
+        "desc": "暂停",
+        "callback": "—"
+      },
+      {
+        "name": "ended",
+        "desc": "播放结束（进度归零）",
+        "callback": "—"
+      }
+    ]
   },
   "table": {
     "title": "Table-表格",
@@ -980,17 +1017,10 @@
       },
       {
         "name": "height",
-        "desc": "视频区高度",
+        "desc": "视频区高度（传 auto 按 16:9 自适应：视频完整显示、无黑边）",
         "type": "string",
         "options": "—",
         "default": "420px"
-      },
-      {
-        "name": "—",
-        "desc": "height 传 auto 时舞台按 16:9 自适应（视频完整显示、无黑边）",
-        "type": "—",
-        "options": "—",
-        "default": "—"
       },
       {
         "name": "download",

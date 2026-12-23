@@ -42,11 +42,7 @@
               :current-key="flyoutCurrentKey"
               :default-expanded-keys="cat.allKeys"
               @node-click="onNavClick"
-            >
-              <template #icon="{ node, isLeaf }">
-                <span class="help-sidebar__node-icon" v-html="docIconOf(node, isLeaf)" />
-              </template>
-            </SeedTree>
+            />
           </div>
         </Transition>
       </div>
@@ -61,11 +57,7 @@
         v-model:expanded="expandedKeys"
         :current-key="treeCurrentKey"
         @node-click="onNavClick"
-      >
-        <template #icon="{ node, isLeaf }">
-          <span class="help-sidebar__node-icon" v-html="docIconOf(node, isLeaf)" />
-        </template>
-      </SeedTree>
+      />
     </nav>
 
     <!-- 右缘中部圆形按钮：展开 / 收起（定位由外层包裹层承载，避免与按钮按压态 transform 冲突跳动） -->
@@ -127,11 +119,9 @@ const DOC_ICONS: Record<string, string> = {
   'components/others': '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 1 2 2v2" /><path d="M3 13v5a2 2 0 0 0 2 2h5" /><path d="M14 21v-3a2 2 0 0 1 2-2h3a2 2 0 0 0 2-2v-1" /><path d="M3 8V5a2 2 0 0 1 2-2h3" /></svg>',
 }
 
-/** 树节点图标解析：分类定制图标 → 分支（文件夹）/ 叶子（文件）回退（形态对齐 Tree 内置） */
-const TREE_FILE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5z" /><path d="M14 3v5h5" /></svg>'
-
-function docIconOf(node: TreeNode, isLeaf: boolean): string {
-  return DOC_ICONS[String(node.key)] ?? (isLeaf ? TREE_FILE_ICON : FALLBACK_ICON)
+/** 树节点图标解析：分类定制 SVG → 缺省由 Tree 内置（文件夹 / 文件）承担 */
+function docIconOf(docKey: string): string | undefined {
+  return DOC_ICONS[docKey]
 }
 
 const route = useRoute()
@@ -151,13 +141,15 @@ function plainDocs(category: HelpCategory): HelpDocMeta[] {
   return category.docs.filter((doc) => doc.key !== overviewKey)
 }
 
-/** 文档叶子节点：组件分类挂静态分节子节点（Element 风格：点分节进入分节路由页） */
+/** 文档叶子节点：组件分类挂静态分节子节点（Element 风格：点分节进入分节路由页）；icon 传内联 SVG（Tree 自动识别渲染） */
 function docNode(doc: HelpDocMeta): TreeNode {
   const sections = componentSections(doc.key)
-  if (!sections.length) return { key: doc.key, label: stripEmojiPrefix(doc.title), isLeaf: true }
+  const icon = docIconOf(doc.key)
+  if (!sections.length) return { key: doc.key, label: stripEmojiPrefix(doc.title), icon, isLeaf: true }
   return {
     key: doc.key,
     label: stripEmojiPrefix(doc.title),
+    icon,
     children: sections.map((section) => ({
       key: `${ANCHOR_PREFIX}${section.id}`,
       label: stripEnglishPrefix(stripEmojiPrefix(section.title)),
@@ -183,7 +175,7 @@ function buildNavTree(categories: HelpCategory[]): TreeNode[] {
     const children: TreeNode[] = []
     const overview = overviewDoc(category)
     if (overview) {
-      children.push({ key: overview.key, label: stripEmojiPrefix(overview.title), isLeaf: true })
+      children.push({ key: overview.key, label: stripEmojiPrefix(overview.title), icon: docIconOf(overview.key), isLeaf: true })
     }
     if (category.groups?.length) {
       for (const group of category.groups) {
@@ -559,23 +551,6 @@ function onNavClick(node: TreeNode) {
 
     &--collapsed {
       width: 48px;
-    }
-  }
-
-  /* 树节点自定义图标：1:1 命中 16px 命中方盒（形态对齐 Tree 内置图标） */
-  .help-sidebar__node-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-
-    :deep(svg) {
-      display: block;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
     }
   }
 }

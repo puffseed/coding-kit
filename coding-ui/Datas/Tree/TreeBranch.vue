@@ -89,7 +89,7 @@ function isDisabled(node: TreeNode) {
           />
         </span>
 
-        <!-- 图标：#icon 优先 → node.icon（iconfont）→ 内置文件夹 / 文件 -->
+        <!-- 图标：#icon 优先 → node.icon（内联 SVG 字符串自动按 SVG 渲染 / iconfont 类名）→ 内置文件夹 / 文件 -->
         <span v-if="showIcon" class="senro-tree__icon-slot" aria-hidden="true">
           <slot
             name="icon"
@@ -97,7 +97,13 @@ function isDisabled(node: TreeNode) {
             :open="isOpen(node, expanded)"
             :is-leaf="!hasChildren(node)"
           >
-            <i v-if="node.icon" class="iconfont senro-tree__icon" :class="node.icon" />
+            <!-- 内联 SVG 图标：1:1 命中方盒（16×16 · flex 垂直居中 · line-height 1 防基线偏移） -->
+            <span
+              v-if="node.icon && node.icon.trim().toLowerCase().startsWith('<svg')"
+              class="senro-tree__icon senro-tree__icon--svg"
+              v-html="node.icon"
+            />
+            <i v-else-if="node.icon" class="iconfont senro-tree__icon" :class="node.icon" />
             <svg
               v-else-if="hasChildren(node) && isOpen(node, expanded)"
               class="senro-tree__icon senro-tree__icon--folder"

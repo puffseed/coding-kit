@@ -33,7 +33,7 @@
 |------|------|------|
 | `Basics/` | 基础元素：按钮、标题、分类选择、筛选、图标类原子件 | 各组件均为 `Component/index.vue`（+ 同名 `.scss`）；**SectionTitle/** 另含 `Exquisite.vue` |
 | `Forms/` | 表单录入：一切带 v-model 的输入型组件 | 各组件目录化；**Switch/** / **Upload/** / **Form/** / **Datetime/** / **Counter/** / ColorPicker · ColorGroup |
-| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Skeleton/** · **AudioPlayer/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`）· CodeBlock 等 |
+| `Datas/` | 数据展示：卡片、标签、分页、进度、表格、缺省页等数据承载件 | 各组件目录化；**Cards/** · **CornerMark/** · **Pagination/** · **Skeleton/** · **AudioPlayer/** · **Statistic/** · **Tree/**（含 `TreeBranch.vue`；`node.icon` 支持 iconfont 类名 / 内联 SVG 字符串自动识别渲染）· CodeBlock 等 |
 | `Navigations/` | 导航类：底部标签栏、下拉菜单、面包屑、侧栏菜单、分组导航、标签页、步骤条 | 各组件目录化（含 **Tabs/**） |
 | `Notices/` | 反馈提示：浮层提示、加载、轻切换、DeviceHint 设备适配提示（移动端 / 平板端全屏遮罩） | 各组件目录化；**Loading/**（组件 + loadingTiming） |
 | `Others/` | 组合交互件：弹窗、抽屉、幕布、验证码、外观、时间线、分割线、日历、图片、SplitPane 分栏拖拽、VideoPlayer 视频播放器等 | 各组件目录化；另 `Others/Appearances/` |
