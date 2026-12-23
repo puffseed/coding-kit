@@ -57,6 +57,7 @@ tag_push:
   - name: publish-npm-artifact
     stages:
       - name: 版本对齐 tag（不提交代码）
+        image: node:22-alpine
         script: npm version $CNB_BRANCH --no-git-tag-version
       - name: 发布到 CNB npm 制品库（主仓库）
         image: tencentcom/npm
@@ -68,6 +69,7 @@ tag_push:
           folder: ./
           fail_on_version_conflict: true
       - name: 暂存到 npm 官方源（Staged Publishing，网页 2FA 审核转公开）
+        image: node:22-alpine
         script: |
           # Staged Publishing：stage-only 令牌暂存新版本，维护者网页 2FA 审核转公开
           npm install -g npm@latest
@@ -106,6 +108,7 @@ tag_push:
     - name: 双发布制品
       stages:
         - name: 版本对齐（不提交代码）
+          image: node:22-alpine
           script: npm version $version --no-git-tag-version
         - name: 发布到 CNB npm 制品库（主仓库）
           image: tencentcom/npm
@@ -119,6 +122,7 @@ tag_push:
           imports:
             - "https://cnb.cool/puffseed/secrets/-/blob/main/npm-publish.yml"
         - name: 暂存到 npm 官方源（Staged Publishing，网页 2FA 审核转公开）
+          image: node:22-alpine
           script: |
             # Staged Publishing（官方合规）：stage-only 令牌不能 npm publish，只能 npm stage publish 暂存
             # 维护者随后在 npmjs.com 包页 2FA 审核转公开（见 docs/CNB主仓与npm官方一键双发布教程.md 第四章）
@@ -135,8 +139,10 @@ tag_push:
     - name: 补发 npmjs
       stages:
         - name: 版本对齐（不提交代码）
+          image: node:22-alpine
           script: npm version $version --no-git-tag-version
         - name: 补发暂存到 npm 官方源
+          image: node:22-alpine
           script: |
             # 半失败补救：CNB 已直发成功，仅重跑 npm 暂存（stage-only 令牌 → npm stage publish）
             npm install -g npm@latest
