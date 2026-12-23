@@ -24,7 +24,7 @@ branch:
             name: 版本号
             type: input
             required: true
-            default: "0.3.1"
+            default: "0.0.1"
 
       - name: 补发 npmjs 官方源
         description: 仅当 CNB 已发布成功、npmjs 暂存失败时补发（不重发 CNB）

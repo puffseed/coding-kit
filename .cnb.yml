@@ -109,7 +109,9 @@ tag_push:
       stages:
         - name: 版本对齐（不提交代码）
           image: node:22-alpine
-          script: npm version $version --no-git-tag-version
+          script: |
+            # 版本号与 package.json 一致时跳过对齐（npm version 对相同版本会报错 Version not changed）
+            [ "$(node -p "require('./package.json').version")" = "$version" ] || npm version $version --no-git-tag-version
         - name: 发布到 CNB npm 制品库（主仓库）
           image: tencentcom/npm
           settings:
@@ -140,7 +142,9 @@ tag_push:
       stages:
         - name: 版本对齐（不提交代码）
           image: node:22-alpine
-          script: npm version $version --no-git-tag-version
+          script: |
+            # 版本号与 package.json 一致时跳过对齐（npm version 对相同版本会报错 Version not changed）
+            [ "$(node -p "require('./package.json').version")" = "$version" ] || npm version $version --no-git-tag-version
         - name: 补发暂存到 npm 官方源
           image: node:22-alpine
           script: |
