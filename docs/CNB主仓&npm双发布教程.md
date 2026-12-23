@@ -23,6 +23,8 @@
 
 **日常发版节奏**：改版本号 → CI 双发（≈1 分钟）→ npmjs 网页审核转公开（≈10 秒）→ 完成。
 
+> 💡 **暂存占位版本（0.0.0-stage）**：npm 在包尚无公开版本时会自动创建一个 `0.0.0-stage` 占位版本（包页显示 Temporary Holding Version / awaiting a staged release）——它是暂存机制的一部分，审核通过后真实版本即取代其语义，无需手动删除。
+
 ---
 
 ## 二、从 0 到 1：前置准备（一次性）
@@ -97,15 +99,23 @@
 3. **看日志**：
    - 「发布到 CNB npm 制品库（主仓库）」Done → CNB 直发完成；
    - 「暂存到 npm 官方源」出现 `npm whoami`（你的用户名）与 stage publish 成功输出 → 版本进入 npm **暂存区**（此时公网 `npm view` 报 404 属正常）；
-4. **暂存审核转公开（首包必做）**：
-   - 浏览器登录 https://www.npmjs.com （2FA 验证）→ 包页 https://www.npmjs.com/package/agent-coding-kit ；
-   - 维护者视角可见横幅 **「This package has staged versions awaiting review」**（或包页 Staged versions 区块）；
-   - 点 **Review** → 核对 tarball 摘要（包名 / 版本 / 文件清单）→ **Approve & publish** → 弹出 2FA 输入验证器 6 位 OTP → 状态转 **Published**；
-   - 找不到入口的备选：头像 → Packages → `agent-coding-kit` → 版本列表带 **Staged** 标签的版本；或在 Settings → Staged versions；
+4. **暂存审核转公开（首包必做，实测 UI 路径）**：
+   - 浏览器登录 https://www.npmjs.com （2FA 验证）→ 包页 https://www.npmjs.com/package/agent-coding-kit → 打开 **「1 Versions」标签页**；
+   - Version History 上方可见提示 **「Staged: Maintainer approval is required. **Review it in Staged Packages**.」**——点击 **Review it in Staged Packages** 链接；
+   - 进入 **Staged Packages** 审核页（左侧导航 Staged Packages 亦可直达），卡片列出暂存的 `0.0.1`（含 SHA 与暂存时间）；可先点 **Inspect** 核对 tarball 摘要；
+   - 点绿色 **「✓ Approve」** → 弹出 **2FA 验证**（输入验证器 App 6 位 OTP）→ 版本转 **Published**；⚠️ 红色 **Reject** 是拒绝并丢弃暂存版本，勿误点；
+   - 回包页刷新：Current Tags 的 `latest` 应指向 `0.0.1`（占位 0.0.0-stage 不再是 latest）；
+   - 找不到入口的备选：头像 → **Staged Packages**（左侧导航）按包名过滤；或 Versions 标签页的 Review 链接；实在没有时走 Contact Us 工单（说明维护者身份与 npm stage publish 已暂存，请求协助转公开）；
 5. **验证双源**：
    - CNB：https://cnb.cool/puffseed/ai-coding-kit 出现 `agent-coding-kit@0.0.1`；
    - npmjs：`npm view agent-coding-kit@0.0.1 version --registry https://registry.npmjs.org/` 返回 `0.0.1`；
-6. **首包后收尾**：回 npmjs 令牌设置，把 stage-only 令牌的 Select Packages 从 All packages 收紧为 **Only select: agent-coding-kit**。
+6. **首包后收尾（令牌收紧）**：Select Packages 创建后不可编辑——收紧 = 重建 + 替换 + 删除：
+   1. Access Tokens → **Generate New Token** → Granular Access Token（name 如 `agent-coding-kit-stage-2`；Bypass 不勾；**stage only**；Select Packages = **Only select: agent-coding-kit**（此时已能搜到）；90 days）→ 复制新令牌；
+   2. 更新密钥仓库 `npmjs-token.yml` 的 `NPMJS_TOKEN` 为新令牌（提交）；
+   3. 回 Access Tokens → 勾选旧令牌 → **Delete Selected Tokens** 删除；
+   4. 验证：下次双发流水线「暂存」stage 出现 `npm whoami` + stage publish 成功即新令牌生效。
+
+✅ **至此 0 → 1 全流程完成**：两源均有 `0.0.1`，令牌合规且最小权限，后续发版按第四章 SOP 循环。
 
 ---
 
