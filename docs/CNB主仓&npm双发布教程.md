@@ -1,6 +1,6 @@
 # CNB 主仓 & npm 官方源双发布教程（从 0 到 1）
 
-> 目标：`agent-coding-kit` 以 **CNB 制品库为主仓库**（`https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/`），并通过 **main 分支详情页一个按钮**或**打 tag** 一键同步发布到 npm 官方源（`https://registry.npmjs.org`）。
+> 目标：`agent-coding-kit` 以 **CNB 制品库为主仓库**（`https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/`），并通过 **main 分支详情页一个按钮**或**打 tag** 一键同步发布到 npm 官方源（`https://registry.npmjs.org`）。
 > 本教程整合了从零配置到首次发布、日常发版的完整链路，并覆盖 npm 2026–2027 的 **Staged Publishing（暂存发布）合规要求**——旧的「Bypass 2FA 直发」令牌将于 2027-01 被官方强制吊销，**不可再使用**（本仓库 docs 下的旧 Bypass 教程已随本教程下线）。
 > 仓库配置（`.cnb.yml` / `.cnb/web_trigger.yml`）已按本教程落地；本文是操作与原理的唯一权威说明。
 
@@ -31,7 +31,7 @@
 
 ### 1. CNB 侧（本仓已完成 ✅）
 
-- npm 制品库 `puffseed/ai-coding-kit` 已创建；CNB 发布令牌存于密钥仓库 `puffseed/secrets` 根目录 `npm-publish.yml`（`NPM_TOKEN / NPM_TOKEN_USER_NAME`）。
+- npm 制品库 `puffseed/agent-coding-kit` 已创建；CNB 发布令牌存于密钥仓库 `puffseed/secrets` 根目录 `npm-publish.yml`（`NPM_TOKEN / NPM_TOKEN_USER_NAME`）。
 - 制品库地址**必须以 `/` 结尾**（`tencentcom/npm` 插件要求），且**不能**由 `$CNB_REPO_SLUG` 推导——npm 制品库名独立于 git 仓名。
 
 ### 2. npmjs 账号与 stage-only 令牌（关键，逐步操作）
@@ -107,7 +107,7 @@
    - 回包页刷新：Current Tags 的 `latest` 应指向 `0.0.1`（占位 0.0.0-stage 不再是 latest）；
    - 找不到入口的备选：头像 → **Staged Packages**（左侧导航）按包名过滤；或 Versions 标签页的 Review 链接；实在没有时走 Contact Us 工单（说明维护者身份与 npm stage publish 已暂存，请求协助转公开）；
 5. **验证双源**：
-   - CNB：https://cnb.cool/puffseed/ai-coding-kit 出现 `agent-coding-kit@0.0.1`；
+   - CNB：https://cnb.cool/puffseed/agent-coding-kit 出现 `agent-coding-kit@0.0.1`；
    - npmjs：`npm view agent-coding-kit@0.0.1 version --registry https://registry.npmjs.org/` 返回 `0.0.1`；
 6. **首包后收尾（令牌收紧）**：Select Packages 创建后不可编辑——收紧 = 重建 + 替换 + 删除：
    1. Access Tokens → **Generate New Token** → Granular Access Token（name 如 `agent-coding-kit-stage-2`；Bypass 不勾；**stage only**；Select Packages = **Only select: agent-coding-kit**（此时已能搜到）；90 days）→ 复制新令牌；

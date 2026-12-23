@@ -125,7 +125,7 @@
     }
   },
   "publishConfig": {
-    "registry": "https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/"
+    "registry": "https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.9.6",

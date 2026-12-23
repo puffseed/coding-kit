@@ -15,7 +15,7 @@
 
 - 品牌约定：`senro` / `coding-ui` / 普菲森德开源；协作语言 `zh-CN`。
 - 制品形态：**单包整仓发布**——`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整，不预编译 `.vue`；包名非作用域 `agent-coding-kit`（对齐 `npm i element-ui` 的使用习惯）。
-- 分发渠道：**当前发布至 CNB 制品库托管**（`npm.cnb.cool/puffseed/ai-coding-kit`），**规划后续发布 npm 官方源**——届时安装命令去掉 `--registry` 参数即可，消费代码零改动。
+- 分发渠道：**当前发布至 CNB 制品库托管**（`npm.cnb.cool/puffseed/agent-coding-kit`），**规划后续发布 npm 官方源**——届时安装命令去掉 `--registry` 参数即可，消费代码零改动。
 
 ---
 
@@ -23,14 +23,20 @@
 
 ### 1. 安装
 
+**npm 官方源（已上线，推荐）**：
+
+```bash
+npm i agent-coding-kit
+```
+
 **当前（CNB 制品库）**：
 
 ```bash
-npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
 ```
 
 > 非作用域包名无法按 scope 固定 registry：本地调试可在业务仓 `.npmrc` 写
-> `//npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<令牌>`（勿入库）；
+> `//npm.cnb.cool/puffseed/agent-coding-kit/-/packages/:_authToken=<令牌>`（勿入库）；
 > **npm 官方源发布后**（规划中）：`npm i agent-coding-kit`，无需任何 registry 参数。
 
 ### 2. 安装钩子自动接入 AI 规则入口
@@ -200,14 +206,14 @@ pnpm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite buil
 1. 确认根 `package.json` 的 `version`（按钮填一致版本号；一致则版本对齐自动跳过）；
 2. CNB 仓库 →「代码」→「分支」→ main 分支详情页 → 按钮 **「双发布到 npm」**（定义见 `.cnb/web_trigger.yml`，流水线 `web_trigger_dual_publish` 配置在 `.cnb.yml`）；半失败（仅 npmjs 暂存失败）用「**补发 npmjs 官方源**」按钮重跑；
 3. **npmjs 暂存审核转公开**：npmjs.com 包页对暂存版本 Review & approve（2FA）——详见教程第三章第 4 步；
-4. 验证双源：https://cnb.cool/puffseed/ai-coding-kit 与 `npm view agent-coding-kit@<版本> --registry https://registry.npmjs.org/`。
+4. 验证双源：https://cnb.cool/puffseed/agent-coding-kit 与 `npm view agent-coding-kit@<版本> --registry https://registry.npmjs.org/`。
 
 **常见问题**：详见教程 FAQ（`npm: command not found` → 脚本 stage 需 node 镜像；`Version not changed` → 版本一致自动跳过；401/403 → 令牌过期或包范围；版本冲突 → 递增版本）。令牌全程经密钥仓库注入 CI，不落本仓、不落本地。
 
 **升级业务仓**：
 
 ```bash
-npm up agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+npm up agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
 npx agent-coding-kit doctor    # 升级后校验薄桩 / peer 依赖 / 可解析性
 ```
 

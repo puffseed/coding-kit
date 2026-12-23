@@ -5,7 +5,7 @@
 ## 📦 安装制品（一条命令，装完即用）
 
 ```bash
-npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
 ```
 
 > ✅ **安装即接入**：包的 `postinstall` 钩子自动完成 AI 规则入口接入——业务仓根**无 `AGENTS.md`** 时生成薄桩；**已有开发者的 `AGENTS.md`** 时在文末追加 `SENRO-KIT:BEGIN/END` 标记小节，**绝不覆盖原有正文**（另生成 `.npmrc` 凭据模板，已存在则跳过）——无需再手动执行 init。
@@ -14,7 +14,7 @@ npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/
 >
 > ```bash
 > # 安装时直接精确锁定
-> npm i agent-coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+> npm i agent-coding-kit@0.1.0 --save-exact --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
 > # 或对已安装依赖收紧为精确版本（package.json 中去掉 ^ 前缀）
 > npm pkg set dependencies.agent-coding-kit=0.1.0
 > ```
@@ -24,7 +24,7 @@ npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/
 非作用域包名无法按 scope 固定 registry：安装命令带 `--registry=...` 即可；本地调试可在业务仓根 `.npmrc` 写 authToken（令牌勿入库）：
 
 ```ini
-//npm.cnb.cool/puffseed/ai-coding-kit/-/packages/:_authToken=<访问令牌>
+//npm.cnb.cool/puffseed/agent-coding-kit/-/packages/:_authToken=<访问令牌>
 ```
 
 ## 🧩 前置依赖（peer）

@@ -7,7 +7,7 @@
  * - doctor：校验消费方接入（包已安装 / 入口小节存在 / peer 依赖齐备 / 可解析性）
  *
  * 用法：
- *   npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/   # 一条命令安装 + 自动生成薄桩
+ *   npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/   # 一条命令安装 + 自动生成薄桩
  *   npx agent-coding-kit init [--force]
  *   npx agent-coding-kit doctor
  */
@@ -17,7 +17,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const PKG_NAME = 'agent-coding-kit'
-const REGISTRY = 'https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/'
+const REGISTRY = 'https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/'
 const MARK_BEGIN = '<!-- SENRO-KIT:BEGIN（agent-coding-kit 自动接入小节；请勿手改，升级包后重跑 npx agent-coding-kit init --force 刷新本节） -->'
 const MARK_END = '<!-- SENRO-KIT:END -->'
 
