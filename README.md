@@ -1,18 +1,6 @@
 # agent-coding-kit · 普菲森德 2+1 编码套件
 
-| 资产 | 说明 |
-|------|------|
-| `coding-rules/` | 编码规则与 ui-variables Token 底座（Vue3 / Nuxt / 设计变量 / CloudBase / AI 接入，四插槽） |
-| `coding-ui/` | Vue 3 / Nuxt + SCSS 组件库（根入口 `index.ts`，全量组件 + 文档速查） |
-| `AGENTS.md` | AI 编码唯一入口：任务场景 → 最小加载矩阵 |
-| `apps/` | 文档预览中心（网页端开发态 + 桌面客户端共用渲染层，随 `files` 发布配置排除） |
-| `src-tauri/` | Tauri 2 桌面客户端壳（Rust 1.82+ · SQLite 经 tauri-plugin-sql，仅仓内开发使用） |
-
-- 品牌约定：`senro` / `coding-ui` / 普菲森德开源；协作语言 `zh-CN`。
-- 制品形态：**单包整仓发布**——`files` 携带 `AGENTS.md + coding-rules + coding-ui`（含 `bin` CLI），保持源码形态与相对路径完整，不预编译 `.vue`；包名非作用域 `agent-coding-kit`（对齐 `npm i element-ui` 的使用习惯）。
-- 分发渠道：**当前发布至 CNB 制品库托管**（`npm.cnb.cool/puffseed/agent-coding-kit`），**规划后续发布 npm 官方源**——届时安装命令去掉 `--registry` 参数即可，消费代码零改动。
-
----
+> 普菲森德 AI 生态自研的编码套件制品：`coding-ui`（Vue 3 + TS + SCSS 组件库）+ `coding-rules`（编码规范与 Token 底座）+ `AGENTS.md`（AI 按需加载入口）。本 README 仅介绍开发者如何在业务仓中消费该制品。
 
 ## 🚀 快速开始（业务仓消费制品）
 
@@ -24,7 +12,7 @@
 npm i agent-coding-kit
 ```
 
-**当前（CNB 制品库）**：
+**CNB 制品库**：
 
 ```bash
 npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
@@ -34,19 +22,27 @@ npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit
 > `//npm.cnb.cool/puffseed/agent-coding-kit/-/packages/:_authToken=<令牌>`（勿入库）；
 > **npm 官方源发布后**（规划中）：`npm i agent-coding-kit`，无需任何 registry 参数。
 
-### 2. 安装钩子自动接入 AI 规则入口
+### 2. 安装钩子与 UI 自动接入
 
-postinstall 自动完成：
+postinstall 自动完成（pnpm 等阻断 install 脚本的环境拿不到提示，属尽力而为）：
 
 - 业务仓根**无 `AGENTS.md`** → 生成薄桩（指向制品内的调度表）；
 - **已有 `AGENTS.md`** → 文末追加 `SENRO-KIT:BEGIN/END` 标记小节，**绝不覆盖原有正文**；
-- 另生成 `.npmrc` 凭据模板（已存在则跳过）。
+- 另生成 `.npmrc` 凭据模板（已存在则跳过）；
+- 打印下一步提示 → 运行 `npx agent-coding-kit init` 完成 UI 组件接入。
 
-后续校验 / 修复：
+**UI 组件接入（`npx agent-coding-kit init`，交互选择方式 A / B）**：
+
+- 检测业务仓形态（Vue 3 / Nuxt）与入口文件 → 选择接入方式 → 自动接入；
+- **方式 A · 全量根入口**：入口文件已有则在 `SENRO-KIT:UI` 标记段内新增（原代码不覆盖），全新空仓则创建标准 `src/main.ts` + `src/App.vue`；Nuxt 创建 `plugins/coding-ui.client.ts` 并在 `nuxt.config` 的 `css` 数组追加聚合样式；
+- **方式 B · 按需组合根**：生成 `coding-ui.setup.example.ts` 参考模板（不参与构建），开发者按需 import 实际组件 + `configureAppearance`/`useAppearance` 手动编排；
+- 接入状态从代码标记段推导（单一事实源），幂等可重跑；已手动接入的仓自动跳过防双重注册；找不到安全插入锚点时降级为手动指引，绝不强插。
 
 ```bash
-npx agent-coding-kit init --force   # 重刷 AGENTS.md 中的 SENRO-KIT 小节（仅刷本节，不动其余正文）
-npx agent-coding-kit doctor         # 校验：包安装 / 薄桩 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
+npx agent-coding-kit init            # 交互选择方式 A / B 并自动接入
+npx agent-coding-kit init --mode=a   # CI / 无 TTY 直传方式
+npx agent-coding-kit init --force    # 仅重刷 AGENTS.md 中的 SENRO-KIT 小节（不动 UI 接入段）
+npx agent-coding-kit doctor          # 校验：包安装 / 薄桩 / UI 接入状态 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
 
 ### 3. UI 组件接入（Vue 3 + Vite）
@@ -94,27 +90,3 @@ Nuxt 可用插件 / `nuxt.config.ts` 的 `css` 数组等效接入 Token；组件
 - [ ] 已 `app.use(codingUI, { appearanceStorageKey })`（或 Nuxt 等效接入）
 - [ ] 改代码前先看 `AGENTS.md`，只加载 `Vue3.md` 或 `Nuxt.md`
 - [ ] 新开源能力优先复用 `coding-ui` 与仓内已有实现，不重复造轮子
-
----
-
-## 🖥️ 文档预览中心（apps/）
-
-本仓的文档预览中心：面向开发者提供 coding-ui 组件与编码规范的使用指南与实装预览，经 CNB 制品库分发、网页端 + 桌面客户端双端预览、支持下载客户端离线对照开发。完整说明见 [`docs/文档预览中心.md`](./docs/文档预览中心.md)。
-
----
-
-## 🦀 桌面客户端构建（Tauri 2）
-
-桌面壳位于 `src-tauri/`（Rust 1.82+ · Tauri 2），渲染层复用 `apps/` 的 Vite 构建产物。前置环境、开发打包、配置位置、桥接说明、SQLite 持久层等详见 [`docs/桌面客户端构建Tauri2.md`](./docs/桌面客户端构建Tauri2.md)。
-
----
-
-## 📦 制品发布（维护者）
-
-发布链路：**CNB 制品库（主仓库，直发）+ npm 官方源（Staged Publishing）**；tag 自动双发 / 网页按钮手动双发 / 补发 npmjs 三种触发方式与完整教程见 [`docs/CNB主仓&npm双发布教程.md`](./docs/CNB主仓&npm双发布教程.md)，发布操作与升级业务仓详见 [`docs/制品发布维护者.md`](./docs/制品发布维护者.md)。
-
----
-
-## 🔄 维护与同步（源仓 ↔ 业务仓）
-
-本仓为编码资产的独立维护源，业务仓内包内资产为唯一权威源；维护与同步约定详见 [`docs/维护与同步.md`](./docs/维护与同步.md)。

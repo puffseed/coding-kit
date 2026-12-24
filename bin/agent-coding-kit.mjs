@@ -1,132 +1,101 @@
 #!/usr/bin/env node
 /**
- * 业务说明：agent-coding-kit CLI（零依赖）
- * - init：在业务仓根接入 AI 编码规则入口——AGENTS.md 不存在则生成薄桩；已存在（开发者自有）则在文末追加
- *   标记小节（SENRO-KIT:BEGIN/END），绝不覆盖原正文；--force 仅重刷本工具自己的小节
- * - auto-init：postinstall 自动钩子（经 INIT_CWD 定位消费方仓根，静默接入；包自身仓根与 node_modules 内不落盘）
- * - doctor：校验消费方接入（包已安装 / 入口小节存在 / peer 依赖齐备 / 可解析性）
+ * 业务说明：agent-coding-kit CLI（零依赖）· 命令入口（参数解析 + 命令分发）
+ * 模块结构：lib/constants.mjs（文本资产）→ lib/utils.mjs（工具）→ lib/detect.mjs（形态检测）
+ *           → lib/agents-stub.mjs（AGENTS.md 薄桩）/ lib/ui-integrate.mjs（UI 接入）
+ * - init：业务仓接入总装入口——
+ *   ① AGENTS.md 薄桩（不存在则生成；已有则文末追加标记小节 SENRO-KIT:BEGIN/END，绝不覆盖原正文；--force 仅重刷本节）
+ *   ② UI 组件接入：检测业务仓形态（Nuxt / Vue3）与入口文件，交互选择方式 A（全量根入口）/ 方式 B（按需编排）
+ *      后自动接入——无相关文件则创建，已有文件只做「标记段内新增」，绝不覆盖原内容；
+ *      接入状态从代码标记段推导（单一事实源），幂等可重跑；--mode=a|b 供 CI / 无 TTY 直传
+ * - auto-init：postinstall 自动钩子（经 INIT_CWD 定位消费方仓根，静默生成薄桩 + 打印下一步提示；
+ *   pnpm 等阻断 install 脚本的环境拿不到提示，属尽力而为，接入以 npx agent-coding-kit init 为准）
+ * - doctor：校验消费方接入（包已安装 / 入口小节存在 / UI 接入状态（由代码推导）/ peer 依赖齐备 / 可解析性）
  *
  * 用法：
- *   npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/   # 一条命令安装 + 自动生成薄桩
- *   npx agent-coding-kit init [--force]
+ *   npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
+ *   npx agent-coding-kit init                # 交互选择方式 A / B 并自动接入
+ *   npx agent-coding-kit init --mode=a       # CI / 无 TTY 直传方式
+ *   npx agent-coding-kit init --force        # 仅重刷 AGENTS.md 中的 SENRO-KIT 小节
  *   npx agent-coding-kit doctor
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import readline from 'node:readline/promises'
+import { MARK_BEGIN, MANUAL_GUIDE_A, PKG_NAME, REGISTRY } from './lib/constants.mjs'
+import { initAt } from './lib/agents-stub.mjs'
+import { checkPeer, detectUiState, findVueEntry, resolvePkgRoot } from './lib/detect.mjs'
+import { integrateModeB, integrateNuxtModeA, integrateVueModeA } from './lib/ui-integrate.mjs'
+import { readJson } from './lib/utils.mjs'
 
-const PKG_NAME = 'agent-coding-kit'
-const REGISTRY = 'https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/'
-const MARK_BEGIN = '<!-- SENRO-KIT:BEGIN（agent-coding-kit 自动接入小节；请勿手改，升级包后重跑 npx agent-coding-kit init --force 刷新本节） -->'
-const MARK_END = '<!-- SENRO-KIT:END -->'
-
-const STUB_SECTION = `${MARK_BEGIN}
-# 🧩 AI 编码规则入口（coding-kit）
-
-本仓编码规则唯一入口：\`node_modules/${PKG_NAME}/AGENTS.md\`。
-- AI 工具先读本节，再按包内 AGENTS.md 的「场景 → 最小加载矩阵」加载规范；
-- 包内 AGENTS.md 中的相对链接（\`./coding-rules/...\`、\`coding-ui/...\`）一律解析到
-  \`node_modules/${PKG_NAME}/\` 包内同名路径；
-- 版本随 npm 包升级（\`npm up ${PKG_NAME}\`），业务仓不镜像资产正文。
-
-**运行时消费（v0.0.2+ 默认 dist 制品）**：
-- \`import codingUI from '${PKG_NAME}'\` 走预构建 dist（ESM），样式引
-  \`${PKG_NAME}/styles\`（聚合 CSS，含 ui-variables 五件套 + 组件样式）；
-- LargeModel 族宿主能力垫片：vite \`resolve.alias\` 将 \`~/config/vendors\` 等
-  \`~/*\` 路径指向宿主实现，或指向包内兜底桩 \`${PKG_NAME}/shims-host/*\`；
-- 外观主题存储键：\`app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })\`
-  （v0.0.2+ 外观单例挂 globalThis 注册表，对打包器模块复制免疫，无需 optimizeDeps.exclude）；
-- workspace 链接共研开发时 \`resolve.conditions\` 加 \`'development'\` 走源码直出（HMR）。
-${MARK_END}`
-
-const STUB_TEMPLATE = `${STUB_SECTION}
-`
-
-const NPMRC_HINT = [
-  `# ${PKG_NAME} 制品库（本地调试凭据；本文件请勿入库，访问令牌见 CNB 控制台）`,
-  `# 安装：npm i ${PKG_NAME} --registry=${REGISTRY}`,
-  `${REGISTRY}:_authToken=<访问令牌>`,
-].join('\n')
-
-/** 解析包安装根（本包内的 AGENTS.md 所在目录） */
-function resolvePkgRoot() {
+/** 方式 A / B 交互提问（非 TTY 返回 null，走 --mode 直传） */
+async function askModeInteractive() {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return null
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
   try {
-    const require = createRequire(resolve(process.cwd(), 'package.json'))
-    return dirname(require.resolve(`${PKG_NAME}/package.json`))
+    console.log('\n请选择 coding-ui 组件接入方式：')
+    console.log('  A · 全量根入口（推荐）——app.use 一步完成组件注册 + 五件套样式 + 外观初始化；样式另引一条聚合 CSS')
+    console.log('  B · 按需组合根 —— 只 import 实际组件 + configureAppearance/useAppearance 手动编排（生成参考模板）')
+    const answer = (await rl.question('方式 A / B？（默认 A，回车确认）：')).trim().toLowerCase()
+    return answer === 'b' ? 'b' : 'a'
   } catch {
     return null
+  } finally {
+    rl.close()
   }
 }
 
-function readJson(path) {
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'))
-  } catch {
-    return null
+async function cmdInit({ force, mode }) {
+  const rootDir = process.cwd()
+
+  // ① AGENTS.md 薄桩（pnpm 阻断 postinstall 时此处自愈补齐）
+  initAt(rootDir, { force })
+
+  // ② UI 组件接入（--force 语义仅限 AGENTS.md 小节，UI 段由幂等标记管理）
+  const uiState = detectUiState(rootDir)
+  if (uiState.integrated) {
+    console.log(`[agent-coding-kit] UI 组件已接入（${uiState.where ? relOf(uiState.where, rootDir) : uiState.framework.type}），跳过——如需更换接入方式，请移除对应 SENRO-KIT:UI 标记段后重跑 init`)
+    return
   }
-}
 
-/** 检测 vue / sass 是否可用（peer 依赖由消费方自备） */
-function checkPeer(name) {
-  try {
-    createRequire(resolve(process.cwd(), 'package.json')).resolve(name)
-    return true
-  } catch {
-    return false
+  let resolvedMode = mode
+  if (!resolvedMode) resolvedMode = await askModeInteractive()
+  if (!resolvedMode) {
+    console.log('[agent-coding-kit] 非交互环境未指定 --mode，本次跳过 UI 自动接入。')
+    console.log('  手动执行：npx agent-coding-kit init --mode=a（全量根入口）或 --mode=b（按需编排）')
+    return
   }
-}
 
-function initAt(rootDir, { force = false, quiet = false } = {}) {
-  const say = (msg) => { if (!quiet) console.log(msg) }
-  const target = resolve(rootDir, 'AGENTS.md')
-  const npmrc = resolve(rootDir, '.npmrc')
-  let touched = false
+  const { framework } = uiState
+  if (!framework.type) {
+    console.error('[agent-coding-kit] 未识别出业务仓技术栈（未检测到 vue 依赖 / nuxt.config），请先初始化项目或手动接入：')
+    console.log(MANUAL_GUIDE_A)
+    process.exitCode = 1
+    return
+  }
 
-  if (!existsSync(target)) {
-    // 情况一：无 AGENTS.md → 生成薄桩
-    writeFileSync(target, STUB_TEMPLATE, 'utf8')
-    say('[agent-coding-kit] 已生成薄桩 AGENTS.md')
-    touched = true
-  } else {
-    const content = readFileSync(target, 'utf8')
-    const hasSection = content.includes(MARK_BEGIN)
-    if (!hasSection) {
-      // 情况二：开发者自有 AGENTS.md → 文末追加小节，不覆盖原正文
-      const sep = content.endsWith('\n') ? '\n---\n\n' : '\n\n---\n\n'
-      writeFileSync(target, `${content}${sep}${STUB_SECTION}\n`, 'utf8')
-      say('[agent-coding-kit] 检测到已有 AGENTS.md：已在文末追加「AI 编码规则入口」小节（原正文未改动）')
-      touched = true
-    } else if (force) {
-      // 情况三：--force → 仅重刷本工具的小节，其余正文保持原样
-      const beginIdx = content.indexOf(MARK_BEGIN)
-      const endIdx = content.indexOf(MARK_END)
-      if (endIdx === -1) {
-        console.error('[agent-coding-kit] AGENTS.md 存在 SENRO-KIT:BEGIN 标记但缺少 END 标记，请人工检查该文件')
-        process.exitCode = 1
-        return false
-      }
-      const refreshed = content.slice(0, beginIdx) + STUB_SECTION + content.slice(endIdx + MARK_END.length)
-      writeFileSync(target, refreshed, 'utf8')
-      say('[agent-coding-kit] 已重刷 AGENTS.md 中的 SENRO-KIT 小节（--force，其余正文未改动）')
-      touched = true
+  let ok = false
+  if (resolvedMode === 'a') {
+    if (framework.type === 'nuxt') {
+      ok = integrateNuxtModeA(rootDir, framework.configPath, console.log)
     } else {
-      say('[agent-coding-kit] AGENTS.md 已含 coding-kit 接入小节，跳过（重刷请加 --force）')
+      ok = integrateVueModeA(rootDir, findVueEntry(rootDir), console.log)
     }
+  } else {
+    ok = integrateModeB(rootDir, framework, console.log)
   }
 
-  if (!existsSync(npmrc)) {
-    writeFileSync(npmrc, `${NPMRC_HINT}\n`, 'utf8')
-    say('[agent-coding-kit] 已生成 .npmrc 模板（请补 <访问令牌>，且勿入库）')
+  if (ok) {
+    console.log('\n[agent-coding-kit] UI 接入完成。建议运行 npx agent-coding-kit doctor 校验，并启动项目验证页面渲染。')
   }
-  return touched
 }
 
-function cmdInit(force) {
-  initAt(process.cwd(), { force })
+function relOf(absPath, rootDir) {
+  return absPath.replace(rootDir, '').replace(/^[\\/]/, '')
 }
 
-/** postinstall 钩子：安装即用（一条命令 npm i agent-coding-kit 完成装包 + 薄桩） */
+/** postinstall 钩子：安装即用（一条命令 npm i agent-coding-kit 完成装包 + 薄桩 + 下一步提示） */
 function cmdAutoInit() {
   const initCwd = process.env.INIT_CWD ? resolve(process.env.INIT_CWD) : null
   // 无 INIT_CWD（非 npm 生命周期）或落在包自身仓根 / node_modules 内 → 不落盘
@@ -135,8 +104,9 @@ function cmdAutoInit() {
   if (initCwd === resolve(pkgRoot, '..')) return
   if (initCwd.includes('node_modules')) return
   const created = initAt(initCwd, { quiet: false })
-  if (created) {
-    console.log('[agent-coding-kit] 安装完成：AI 编码规则入口已接入 AGENTS.md，可直接使用')
+  const ui = detectUiState(initCwd)
+  if (created || !ui.integrated) {
+    console.log('[agent-coding-kit] 下一步：npx agent-coding-kit init 选择 UI 接入方式（A · 全量根入口 / B · 按需编排）')
   }
 }
 
@@ -172,13 +142,23 @@ function cmdDoctor() {
     }
   }
 
-  // 4) peer 依赖（vue 必备 / sass 编译 scss 用）
+  // 4) UI 接入状态（由代码标记段推导，与代码永远一致）
+  const ui = detectUiState(process.cwd())
+  if (ui.framework.type === null) {
+    console.log('[agent-coding-kit] UI 接入状态：未识别技术栈（无 vue 依赖 / nuxt.config）')
+  } else if (ui.integrated) {
+    console.log(`[agent-coding-kit] UI 接入状态：已接入（${ui.where ? relOf(ui.where, process.cwd()) : ui.framework.type}）✓`)
+  } else {
+    console.log('[agent-coding-kit] UI 接入状态：未接入（执行 npx agent-coding-kit init 选择方式 A / B）')
+  }
+
+  // 5) peer 依赖（vue 必备 / sass 编译 scss 用）
   console.log(`[agent-coding-kit] vue ${checkPeer('vue') ? '✓' : '✗ 缺失（peer 依赖）'}`)
   if (!checkPeer('vue')) problems.push('peer 依赖 vue 缺失')
   console.log(`[agent-coding-kit] sass ${checkPeer('sass') ? '✓' : '✗ 缺失（编译 coding-ui scss 需要，锁 1.x）'}`)
   if (!checkPeer('sass')) problems.push('编译依赖 sass 缺失（需 1.x）')
 
-  // 5) 包内入口可解析（exports 映射）
+  // 6) 包内入口可解析（exports 映射）
   const pkg = readJson(join(resolvePkgRoot() || '.', 'package.json'))
   if (pkg?.exports?.['.']) {
     console.log(`[agent-coding-kit] exports["."] → ${pkg.exports['.']} ✓`)
@@ -194,9 +174,20 @@ function cmdDoctor() {
 }
 
 const [, , command, ...args] = process.argv
+
+/** 解析 --mode=a|b 或 --mode a|b */
+function parseMode(list) {
+  for (let i = 0; i < list.length; i++) {
+    const m = /^--mode[= ]?(a|b)$/i.exec(list[i])
+    if (m) return m[1].toLowerCase()
+    if (list[i] === '--mode' && /^(a|b)$/i.test(list[i + 1] || '')) return list[i + 1].toLowerCase()
+  }
+  return null
+}
+
 switch (command) {
   case 'init':
-    cmdInit(args.includes('--force'))
+    cmdInit({ force: args.includes('--force'), mode: parseMode(args) })
     break
   case 'auto-init':
     cmdAutoInit()
@@ -205,6 +196,10 @@ switch (command) {
     cmdDoctor()
     break
   default:
-    console.log('用法：coding-kit <init|auto-init|doctor> [--force]')
+    console.log('用法：coding-kit <init|auto-init|doctor> [--force] [--mode=a|b]')
+    console.log('  init          交互选择 UI 接入方式（A 全量根入口 / B 按需编排）并自动接入')
+    console.log('  init --mode=a CI / 无 TTY 直传方式')
+    console.log('  init --force  仅重刷 AGENTS.md 中的 SENRO-KIT 小节')
+    console.log('  doctor        校验包安装 / 薄桩 / UI 接入状态 / peer 依赖 / exports 可解析')
     process.exitCode = command ? 1 : 0
 }

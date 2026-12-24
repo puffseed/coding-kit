@@ -2,7 +2,8 @@
   业务说明：coding-ui · 全局【拼图滑块验证】组件（SlideCaptcha）
   - 用途：轻量人机校验场景（防刷 / 敏感入口验证），纯前端实现，不作为安全加密手段
   - 结构：画布舞台（底图 + 镂空缺口 + 可拖动拼图块）+ 滑块 + 换图操作
-  - 底图：默认尝试远程壁纸（可用 wallpaperUrl / remoteWallpaper 配置），失败回退程序化草丛底图
+  - 底图：缺省仅程序化草丛底图（离线可用、零外发请求）；`remote-wallpaper` / `wallpaper-url`
+    显式开启远程壁纸（注意：会向所配地址发出真实网络请求，泄露访问方 IP），失败回退程序化底图
   - 交互：按住滑块拖动 → 拼图块同步水平位移；松开后与缺口水平误差 ≤ 6px 即通过
   - 通过：拼图块吸附缺口、滑块转绿显示对勾，短暂停留后 emit('success')
   - 失败：舞台抖动提示，随后拼图块回弹并自动换图重试
@@ -12,7 +13,7 @@
 
   ========== 使用示例 ==========
   <SeedSlideCaptcha @success="onVerified" />
-  <SeedSlideCaptcha :remote-wallpaper="false" @success="onVerified" />
+  <SeedSlideCaptcha :remote-wallpaper="true" @success="onVerified" />
   <SeedSlideCaptcha wallpaper-url="https://cdn.example.com/captcha-bg.jpg" @success="onVerified" />
 -->
 <script setup lang="ts">
@@ -274,8 +275,10 @@ function drawImageCover(
 const props = withDefaults(
   defineProps<{
     /**
-     * 是否加载远程壁纸叠底（默认 true）
-     * - false：仅用程序化底图（离线 / 内网 / 禁外链场景）
+     * 是否加载远程壁纸叠底（默认 false · 隐私安全缺省）
+     * - true：向远程壁纸源发出真实网络请求（第三方源会获知访问方 IP）；
+     *   未配 wallpaperUrl 时使用内置随机壁纸源——内网 / 隐私敏感场景勿开
+     * - false（缺省）：仅用程序化底图（离线 / 内网 / 零外发请求）
      */
     remoteWallpaper?: boolean
     /**
@@ -285,7 +288,7 @@ const props = withDefaults(
     wallpaperUrl?: string
   }>(),
   {
-    remoteWallpaper: true,
+    remoteWallpaper: false,
     wallpaperUrl: '',
   },
 )
@@ -485,7 +488,7 @@ function rebuild(): boolean {
   /* 2) 舞台与拼图块：先以程序化底图合成，保证壁纸加载期间即可交互 */
   composeCaptcha(source, width, height, dpr, targetX, targetY)
 
-  /* 3) 异步叠加必应随机壁纸：加载成功后重绘同源底图，失败静默保留程序化兜底 */
+  /* 3) 异步叠加远程壁纸（仅业务显式开启 remote-wallpaper / wallpaper-url 时）：加载成功后重绘同源底图，失败静默保留程序化兜底 */
   sourceCanvas = source
   sourceMeta = { width, height, dpr, holeX: targetX, holeY: targetY }
   void applyBingWallpaper()

@@ -179,13 +179,13 @@ coding-ui/
 |------|------|
 | `FilePre` | 统一入口。按 `type` / 扩展名分发 PDF、Word 或 PPT；不支持类型走 Empty 缺省 |
 | `PdfPre` | PDF 内嵌预览（浏览器原生 iframe）。工具栏新窗口 / 下载；默认高度 `clamp(360px, 70dvh, 800px)`，平板 / 移动工具栏自适应 |
-| `WordPre` | Word / PPT / Excel 内嵌预览（Office Online embed）。**src 须公网 HTTPS**；工具栏新窗口 / 下载；三端响应式同 PdfPre |
+| `WordPre` | Word / PPT / Excel 内嵌预览（Office Online embed · **opt-in**：`office-viewer` 显式开启，文档 URL 会外发给微软服务器；缺省零外发，工具栏新窗口 / 下载走原始地址兜底）。**远程预览须 src 公网 HTTPS**；三端响应式同 PdfPre |
 | `ImagePre` | 图片查看器（全屏灯箱：上下张 / 比例裁剪 / 旋转 / 缩放 / 导出下载） |
 | `MediaPre` | 音频 / 视频预览（原生 audio / video，移动端手势与全屏原生支持）；失败缺省 + 新窗口兜底 |
 | `FontPre` | 字体预览（FontFace；默认中英文 pangram，可用 `sampleLines` 注入品牌样张）；失败缺省 |
 | `TextPre` | 文本预览（txt / csv / rtf 等宽换行展示；上限 2MB） |
 | `MarkdownPre` | Markdown 渲染预览（同源手写 renderMarkdown；深浅色跟随站点 CSS 变量；上限 5MB） |
-| `HtmlPre` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载，页内交互 / 锚点 / 重载可用；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
+| `HtmlPre` | HTML 网页在线预览（fetch 拉取 → 相对资源改写绝对地址 → Blob URL 经 iframe 加载；**沙箱安全缺省**不含 allow-same-origin，帧内脚本无法触碰宿主页存储 / DOM，可信内容经 `sandbox-same-origin` 显式开启；失败兜底新窗口在线打开，不触发下载；上限 5MB） |
 
 ```vue
 <ClientOnly>
@@ -224,7 +224,7 @@ coding-ui/
 | `AppearanceThemeDialog` | **全部主题选择弹窗**（`Others/Appearances/` 外观业务）。八档主题（浅色 / 深色 / 自动 / 森林 / 普菲森德开源 / 蝉鸣 / 枫叶 / 冰雪）卡片选择，右上角径向放大切换动效 + 温馨文案驻留；配套 `useAppearance`（`initFromStorage` 启动恢复 / `setMode` 切换 / `calibrate` auto 校准）与 `configureAppearance`（自定义 localStorage 存储键）；⚠️ 须与 coding-rules/ui-variables 五件套一同引入（特色主题 Token 在 AppearanceVariable.css） |
 | `Drawer` | 通用抽屉（侧滑 / 底滑）。`placement`：left 从左往右 / right 从右往左 / top 从上往下 / bottom 从下往上；页头 + 内容区 + footer 插槽；`v-model` 显隐，Teleport 挂 body；`size` 控宽/高；`zIndex` 对齐全站弹层档位 |
 | `CoverCurtain` | 封面幕布。壁纸 + 标题 + 进入；`syncFooter` + `useCoverCurtainVisible` 藏页脚（跨项目可关） |
-| `CaptchaDialog` + `SlideCaptcha` | 滑块验证码；`remoteWallpaper` / `wallpaperUrl` 可关远程底图或自定义图 |
+| `CaptchaDialog` + `SlideCaptcha` | 滑块验证码；底图**缺省程序化绘制（零外发请求）**，`remote-wallpaper` / `wallpaper-url` 显式开启远程底图（会向所配地址外发请求）或自定义图 |
 | `DeleteConfirm` | 删除确认气泡 |
 | `BackToTop` | 返回顶部。滚动超 300px 显示；`target` 监听滚动容器；`inline` 锚定容器内右下角（默认 Teleport 视口右下） |
 | `SiteIntro` | 进站开场。`logo` / `siteName` / `slogan` / `skip` / `routeName` / `skipRouteNames` 由业务注入（不强制 vue-router） |

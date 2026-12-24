@@ -4,9 +4,10 @@
   - 能力：fetch 拉取 HTML 文本 → 相对资源地址改写为绝对地址（锚点 #xxx 保持原样，
     页内 location.href='#id' 锚点导航不被带偏——勿用 <base>，base 会把锚点跳转解析成跨文档导航）→
     注入兼容垫片（存储 / history 访问异常时降级，恢复按钮等交互）→
-    Blob URL 经 iframe 加载（真实文档地址，页内锚点 / 重载 / 脚本导航等交互可用）；
-    sandbox 含 allow-same-origin（帧与 Blob 同源，自导航 / 锚点 / 存储可用；
-    无 allow-top-navigation，页内无法劫持顶页导航）；
+    Blob URL 经 iframe 加载（真实文档地址）；
+    sandbox 安全缺省不含 allow-same-origin（帧内脚本运行在 opaque 源，无法触碰宿主页 DOM / Cookie / 存储；
+    存储经内置垫片降级为内存实现；确信内容可信时经 sandboxSameOrigin prop 显式开启同源能力）；
+    加载 / 失败缺省；失败兜底 Blob URL 新窗口在线打开（不触发下载）
     加载 / 失败缺省；失败兜底 Blob URL 新窗口在线打开（不触发下载）
   - 约定：src 须允许跨域拉取（同源或 CORS 放行）；上限 5MB（防大文件卡顿）；不引入第三方解析库
 
@@ -41,6 +42,15 @@ const props = withDefaults(
     title?: string
     /** 预览区高度（CSS 值） */
     height?: string
+    /**
+     * iframe 沙箱是否授予 allow-same-origin（默认 false）
+     * - false（安全缺省）：帧内脚本运行在 opaque 源，无法访问宿主页 DOM / Cookie / 存储——
+     *   预览不可信来源 HTML（用户上传 / 外部 URL）时必须保持缺省；
+     *   帧内锚点自导航受限，存储经内置垫片降级为内存实现
+     * - true（显式信任）：帧与 Blob 同源，自导航 / 锚点 / 真实存储可用——
+     *   仅限确信内容可信（自家静态资产）时开启，等价于在宿主页内直接执行该 HTML 脚本
+     */
+    sandboxSameOrigin?: boolean
   }>(),
   {
     src: '',
@@ -48,7 +58,16 @@ const props = withDefaults(
     baseUrl: '',
     title: '',
     height: '',
+    sandboxSameOrigin: false,
   },
+)
+
+/** iframe 沙箱权限：默认不含 allow-same-origin（防帧内脚本访问宿主页存储 / DOM——
+ *  allow-scripts + allow-same-origin 组合等于无沙箱）；可信内容经 sandboxSameOrigin 显式开启 */
+const frameSandbox = computed(() =>
+  props.sandboxSameOrigin
+    ? 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals'
+    : 'allow-scripts allow-forms allow-popups allow-modals',
 )
 
 const emit = defineEmits<{
@@ -271,16 +290,16 @@ onBeforeUnmount(releaseBlob)
 </script>
 
 <template>
-  <div class="senro-html-preview" :style="{ height: boxHeight }">    <!-- 在线渲染：Blob URL 真实文档加载（页内锚点 / 重载 / 脚本导航交互可用）。
-         allow-same-origin 必须保留：Blob 属于站点源，opaque 沙箱下页内 location.href='blob:…#ch' /
-         reload 会被 Chrome 以「Not allowed to load local resource」拦截；加回后帧与 Blob 同源，
-         自导航 / 锚点 / 真实存储均可用（无 allow-top-navigation，页内仍无法劫持顶页导航） -->
+  <div class="senro-html-preview" :style="{ height: boxHeight }">    <!-- 在线渲染：Blob URL 真实文档加载。
+         安全缺省不含 allow-same-origin：帧内脚本运行在 opaque 源，无法触碰宿主页 DOM / Cookie / 存储
+         （存储经内置垫片降级为内存实现）；确信内容可信时经 sandboxSameOrigin 显式换回同源能力，
+         换回后自导航 / 锚点 / 真实存储可用（无 allow-top-navigation，页内仍无法劫持顶页导航） -->
     <iframe
       v-if="status === 'ok' && frameUrl"
       class="senro-html-preview__frame"
       :src="frameUrl"
       :title="resolvedTitle"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+      :sandbox="frameSandbox"
       @load="emit('load')"
     />
 
