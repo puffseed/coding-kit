@@ -75,7 +75,7 @@ tag_push:
           username: $NPM_TOKEN_USER_NAME
           token: $NPM_TOKEN
           email: $CNB_COMMITTER_EMAIL
-          registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+          registry: https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
           folder: ./
           fail_on_version_conflict: true
       - name: 暂存到 npm 官方源（Staged Publishing，网页 2FA 审核转公开）
@@ -115,7 +115,7 @@ tag_push:
             username: $NPM_TOKEN_USER_NAME
             token: $NPM_TOKEN
             email: $CNB_COMMITTER_EMAIL
-            registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+            registry: https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
             folder: ./
             fail_on_version_conflict: true
       imports:
@@ -146,7 +146,7 @@ tag_push:
             username: $NPM_TOKEN_USER_NAME
             token: $NPM_TOKEN
             email: $CNB_COMMITTER_EMAIL
-            registry: https://npm.cnb.cool/puffseed/ai-coding-kit/-/packages/
+            registry: https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
             folder: ./
             fail_on_version_conflict: true
           imports:
