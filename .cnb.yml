@@ -84,7 +84,7 @@ tag_push:
           # Staged Publishing：stage-only 令牌暂存新版本，维护者网页 2FA 审核转公开
           npm install -g npm@latest
           echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
-          npm stage publish --registry=https://registry.npmjs.org/
+          npm stage publish --tag latest --registry=https://registry.npmjs.org/
           rm -f ~/.npmrc
     imports:
       # 凭据经密钥仓库注入（NPM_TOKEN / NPM_TOKEN_USER_NAME）：
@@ -159,7 +159,7 @@ tag_push:
             npm install -g npm@latest
             echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
             npm whoami --registry=https://registry.npmjs.org/
-            npm stage publish --registry=https://registry.npmjs.org/
+            npm stage publish --tag latest --registry=https://registry.npmjs.org/
             rm -f ~/.npmrc
           imports:
             - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"
@@ -179,7 +179,7 @@ tag_push:
             # 半失败补救：CNB 已直发成功，仅重跑 npm 暂存（stage-only 令牌 → npm stage publish）
             npm install -g npm@latest
             echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
-            npm stage publish --registry=https://registry.npmjs.org/
+            npm stage publish --tag latest --registry=https://registry.npmjs.org/
             rm -f ~/.npmrc
           imports:
             - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"

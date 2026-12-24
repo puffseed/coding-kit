@@ -41,8 +41,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    minify: false,
-    sourcemap: true,
+    minify: 'esbuild',
+    sourcemap: false,
+    cssMinify: true,
     cssCodeSplit: false,
     lib: {
       entry: entries,

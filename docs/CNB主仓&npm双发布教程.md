@@ -74,7 +74,7 @@
     npm install -g npm@latest   # npm stage publish 是较新 CLI 能力，先升级
     echo "//registry.npmjs.org/:_authToken=${NPMJS_TOKEN}" >> ~/.npmrc
     npm whoami --registry=https://registry.npmjs.org/
-    npm stage publish --registry=https://registry.npmjs.org/
+    npm stage publish --tag latest --registry=https://registry.npmjs.org/
     rm -f ~/.npmrc              # 令牌用后即删，不落日志
   imports:
     - "https://cnb.cool/puffseed/secrets/-/blob/main/npmjs-token.yml"
