@@ -2,9 +2,7 @@
 
 > 普菲森德 AI 生态自研的编码套件制品：`coding-ui`（Vue 3 + TS + SCSS 组件库）+ `coding-rules`（编码规范与 Token 底座）+ `AGENTS.md`（AI 按需加载入口）。本 README 仅介绍开发者如何在业务仓中消费该制品。
 
-## 🚀 快速开始（业务仓消费制品）
-
-### 1. 安装
+## 1. 安装
 
 **npm 官方源（已上线，推荐）**：
 
@@ -22,7 +20,7 @@ npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit
 > `//npm.cnb.cool/puffseed/agent-coding-kit/-/packages/:_authToken=<令牌>`（勿入库）；
 > **npm 官方源发布后**（规划中）：`npm i agent-coding-kit`，无需任何 registry 参数。
 
-### 2. 安装钩子与 UI 自动接入
+## 2. 安装钩子与 UI 自动接入
 
 postinstall 自动完成（pnpm 等阻断 install 脚本的环境拿不到提示，属尽力而为）：
 
@@ -45,7 +43,7 @@ npx agent-coding-kit init --force    # 仅重刷 AGENTS.md 中的 SENRO-KIT 小�
 npx agent-coding-kit doctor          # 校验：包安装 / 薄桩 / UI 接入状态 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
 
-### 3. UI 组件接入（Vue 3 + Vite）
+## 3. UI 组件接入（Vue 3 + Vite）
 
 ```ts
 // 方式 A · 全量根入口（自动引入外观初始化；样式另引一条聚合 CSS）
@@ -65,7 +63,7 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 
 Nuxt 可用插件 / `nuxt.config.ts` 的 `css` 数组等效接入 Token；组件可走自动导入（见 [`coding-ui/README.md`](./coding-ui/README.md)）。
 
-### 4. 和 AI 一起写代码：按需加载（不要整库塞上下文）
+## 4. 和 AI 一起写代码：按需加载（不要整库塞上下文）
 
 ```
 定任务场景（Vue3 / Nuxt / CloudBase / UI …）
@@ -76,14 +74,14 @@ Nuxt 可用插件 / `nuxt.config.ts` 的 `css` 数组等效接入 Token；组件
 
 最常见起步组合：`AGENTS.md`（扫场景表）→ `code-rules/CodeConduct.md` → **Vue 3** 读 `Vue3.md` / **Nuxt** 读 `Nuxt.md` → 业务逻辑叠 `QualityBaseline.md` → 命中云能力叠 `cloudbase/CloudBase.md`。完整矩阵与禁载列表以 [`AGENTS.md`](./AGENTS.md) 为唯一权威入口。
 
-### 5. 第一条业务页建议路径
+## 5. 第一条业务页建议路径
 
 1. `app.use(codingUI, …)` 已接入。
 2. 页面使用 `<script setup lang="ts">` + `<style lang="scss" scoped>` + 已注册组件（见 `coding-ui/README.md` 速查表）。
 3. 样式只用 Token：`var(--*)`；`--fs-*` 配 `--lh-*`。
 4. 深浅色：运行时切换外观（`coding-ui` Appearances）验收。
 
-### 6. 新手自检清单
+## 6. 新手自检清单
 
 - [ ] 目标栈是 Vue 3 + TS + SCSS 或 Nuxt（可选 CloudBase）
 - [ ] 已按上面命令安装制品，`npx agent-coding-kit doctor` 通过
