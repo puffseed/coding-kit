@@ -11,7 +11,8 @@
 
 ```bash
 pnpm run tauri:dev     # 开发：先起 vite（127.0.0.1:8090，strictPort）再拉起桌面窗口；热更新与网页端一致
-pnpm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite build → apps/dist），再编译 Rust 并出安装包
+pnpm run tauri:build     # 打包：自动先执行 beforeBuildCommand（vite build → apps/dist），再编译 Rust 并出安装包（NSIS + MSI 双产物）
+pnpm run tauri:build:msi # 仅出 MSI 安装包（--bundles msi；免 WiX 安装步骤，Tauri 自动下载 WiX Toolset）
 ```
 
 产物路径：
@@ -19,7 +20,10 @@ pnpm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite buil
 | 平台 | 产物 |
 |------|------|
 | Windows | `src-tauri/target/release/bundle/nsis/*-setup.exe`（NSIS 简中向导） |
+| Windows | `src-tauri/target/release/bundle/msi/*.msi`（MSI 企业部署格式，可用 msiexec / 组策略静默分发） |
 | macOS | `src-tauri/target/release/bundle/dmg/*.dmg`（可加 `--target aarch64-apple-darwin` / `x86_64-apple-darwin` 分架构出包） |
+
+> MSI 仅 Windows 本机构建（WiX Toolset 需 Windows 环境）；MSI 版本号须为三段纯数字（当前 0.0.1 合规，升级版本保持 `x.y.z` 纯数字即可）。
 
 ## 常用配置位置
 
@@ -27,7 +31,7 @@ pnpm run tauri:build   # 打包：自动先执行 beforeBuildCommand（vite buil
 |------|------|
 | 窗口尺寸 / 标题 / 无框模式 / 背景色 | `src-tauri/tauri.conf.json` → `app.windows[0]` |
 | 版本号 / 产品名 / identifier | `tauri.conf.json` 与 `src-tauri/Cargo.toml`（保持一致） |
-| 安装包语言 / targets | `tauri.conf.json` → `bundle`（现为 `["nsis"]` + SimpChinese；mac 出 dmg 改 targets） |
+| 安装包语言 / targets | `tauri.conf.json` → `bundle`（现为 `["nsis", "msi"]` + SimpChinese；mac 出 dmg 改 targets） |
 | 应用图标 | `src-tauri/icons/` |
 | 窗口控制权限 | `src-tauri/capabilities/default.json`（core:window 最小集，勿随意放开） |
 | dev 端口 / 构建命令 | `tauri.conf.json` → `build`（devUrl 8090 与 `apps/vite.config.ts` 的 `server.port` 联动，改需同步） |

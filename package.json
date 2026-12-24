@@ -31,6 +31,7 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
+    "tauri:build:msi": "tauri build --bundles msi",
     "build:web": "vite build --config apps/vite.config.ts",
     "preview": "vite preview --config apps/vite.config.ts",
     "kit:init": "node bin/agent-coding-kit.mjs init",
