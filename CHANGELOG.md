@@ -4,6 +4,20 @@
 
 ## [未发布]
 
+### AI 规则入口自动同步（Fix · 根治「安装后 AI 不守规则 / 自定义主题变量」）
+
+- **根因**：包内 `AGENTS.md` 位于 `node_modules` 两跳之外，各 AI 工具自动加载的是自己的规则入口
+  （Cursor 读 `.cursor/rules/`、Claude Code 读 `CLAUDE.md`、Copilot 读 `.github/copilot-instructions.md`），
+  不会主动追读业务仓 AGENTS.md 指针 → 规则链路断裂，AI 手绘组件 / 自定义主题变量。
+- **薄桩升级为自足硬规则**：业务仓 `AGENTS.md` 的 SENRO-KIT 小节内联「硬规则摘要」
+  （组件选用铁律 / Token 铁律（禁自定义主题变量）/ 业务注入铁律 / 技术栈约定 / 加载调度），
+  不再是纯指针——AI 只读到业务仓根即可拿到铁律；
+- **多工具规则入口同步**：新增 `bin/lib/rules-sync.mjs`——init / postinstall 时幂等写入
+  `.cursor/rules/senro-kit.mdc`（alwaysApply 全托管）、`CLAUDE.md` / `.github/copilot-instructions.md`
+  （文末标记小节），已有内容只追加 / 重刷标记段绝不覆盖；硬规则摘要共用一份文本资产
+  （`constants.mjs` `HARD_RULES_MD`），改文案只动一处；
+- **doctor 增规则入口校验**：Cursor / CLAUDE.md / copilot-instructions.md 缺失或无标记段 → 报问题并指引重跑 init。
+
 ### init 自动宿主垫片（Fix · 根治新建仓 `Failed to resolve import "~/*"`）
 
 - **init 自动垫片**：新增 `bin/lib/shim.mjs`——init 时扫描包内组件全部 `~/xxx` 导入

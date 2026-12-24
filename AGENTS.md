@@ -26,7 +26,7 @@
 npm i agent-coding-kit
 ```
 
-**场景 A · 新项目搭建**：新仓 `npm i agent-coding-kit` 后，postinstall 自动在仓库根生成 `AGENTS.md` 薄桩（指向本文件）——随后运行 `npx agent-coding-kit init` 选择方式 A（全量根入口）/ 方式 B（按需编排）自动完成 coding-ui 组件接入，此后编码全程按本文件场景表加载规则、使用组件库搭建页面。
+**场景 A · 新项目搭建**：新仓 `npm i agent-coding-kit` 后，postinstall 自动在仓库根生成 `AGENTS.md` 薄桩（含自足硬规则摘要，并同步写入 Cursor / Claude Code / Copilot 各自的规则入口——AI 无需追读包内文件即可拿到铁律）——随后运行 `npx agent-coding-kit init` 选择方式 A（全量根入口）/ 方式 B（按需编排）自动完成 coding-ui 组件接入，此后编码全程按本文件场景表加载规则、使用组件库搭建页面。
 
 **场景 B · 其他既有 Vue 3 + TypeScript + SCSS / Nuxt 项目**：同样 `npm i agent-coding-kit` 接入组件库与规则（Vue 3 走 `app.use(codingUI)` 根入口，Nuxt 走插件 / `css` 数组等效接入）；**编码过程中的页面始终以 `coding-ui` 组件库和 `coding-rules` 相关规则为准**。
 

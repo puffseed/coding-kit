@@ -14,8 +14,9 @@ npm i agent-coding-kit
 
 postinstall 自动完成（pnpm 等阻断 install 脚本的环境拿不到提示，属尽力而为）：
 
-- 业务仓根**无 `AGENTS.md`** → 生成薄桩（指向制品内的调度表）；
+- 业务仓根**无 `AGENTS.md`** → 生成薄桩（含**自足硬规则摘要**：组件选用铁律 / Token 铁律（禁自定义主题变量）/ 业务注入铁律 / 加载调度——不再只是指针，AI 首回合即可拿到铁律）；
 - **已有 `AGENTS.md`** → 文末追加 `SENRO-KIT:BEGIN/END` 标记小节，**绝不覆盖原有正文**；
+- **AI 工具规则入口同步**：幂等写入 `.cursor/rules/senro-kit.mdc`（alwaysApply）、`CLAUDE.md`、`.github/copilot-instructions.md`——各 AI 工具真正自动加载的入口，确保规则链路不断裂；已有文件只追加 / 重刷标记段，不覆盖开发者正文；
 - 打印下一步提示 → 运行 `npx agent-coding-kit init` 完成 UI 组件接入。
 
 **UI 组件接入（`npx agent-coding-kit init`，交互选择方式 A / B）**：
@@ -28,8 +29,8 @@ postinstall 自动完成（pnpm 等阻断 install 脚本的环境拿不到提示
 ```bash
 npx agent-coding-kit init            # 交互选择方式 A / B 并自动接入
 npx agent-coding-kit init --mode=a   # CI / 无 TTY 直传方式
-npx agent-coding-kit init --force    # 仅重刷 AGENTS.md 中的 SENRO-KIT 小节（不动 UI 接入段）
-npx agent-coding-kit doctor          # 校验：包安装 / 薄桩 / UI 接入状态 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
+npx agent-coding-kit init --force    # 重刷 AGENTS.md 中的 SENRO-KIT 小节与各 AI 规则入口（不动 UI 接入段）
+npx agent-coding-kit doctor          # 校验：包安装 / 薄桩 / AI 规则入口同步 / UI 接入状态 / peer 依赖（vue；sass 锁 1.x）/ exports 可解析
 ```
 
 ## 3. UI 组件接入（Vue 3 + Vite）

@@ -5,7 +5,9 @@
  *           → lib/agents-stub.mjs（AGENTS.md 薄桩）/ lib/ui-integrate.mjs（UI 接入）
  * - init：业务仓接入总装入口——
  *   ① AGENTS.md 薄桩（不存在则生成；已有则文末追加标记小节 SENRO-KIT:BEGIN/END，绝不覆盖原正文；--force 仅重刷本节）
- *   ② UI 组件接入：检测业务仓形态（Nuxt / Vue3）与入口文件，交互选择方式 A（全量根入口）/ 方式 B（按需编排）
+ *   ② AI 工具规则入口同步（rules-sync：.cursor/rules/senro-kit.mdc / CLAUDE.md / copilot-instructions.md
+ *      幂等写入自足硬规则摘要——各 AI 工具真正自动加载的入口，根治「AI 不守规则 / 自定主题变量」）
+ *   ③ UI 组件接入：检测业务仓形态（Nuxt / Vue3）与入口文件，交互选择方式 A（全量根入口）/ 方式 B（按需编排）
  *      后自动接入——无相关文件则创建，已有文件只做「标记段内新增」，绝不覆盖原内容；
  *      接入状态从代码标记段推导（单一事实源），幂等可重跑；--mode=a|b 供 CI / 无 TTY 直传
  * - auto-init：postinstall 自动钩子（经 INIT_CWD 定位消费方仓根，静默生成薄桩 + 打印下一步提示；
@@ -26,6 +28,7 @@ import readline from 'node:readline/promises'
 import { MARK_BEGIN, MANUAL_GUIDE_A, PKG_NAME } from './lib/constants.mjs'
 import { initAt } from './lib/agents-stub.mjs'
 import { checkPeer, detectUiState, findVueEntry, resolvePkgRoot } from './lib/detect.mjs'
+import { collectRuleEntryPaths, syncAgentRuleEntries } from './lib/rules-sync.mjs'
 import { applyHostShims, collectHostShims, SHIM_MARK_BEGIN } from './lib/shim.mjs'
 import { integrateModeB, integrateNuxtModeA, integrateVueModeA } from './lib/ui-integrate.mjs'
 import { readJson } from './lib/utils.mjs'
@@ -50,8 +53,9 @@ async function askModeInteractive() {
 async function cmdInit({ force, mode }) {
   const rootDir = process.cwd()
 
-  // ① AGENTS.md 薄桩（pnpm 阻断 postinstall 时此处自愈补齐）
+  // ① AGENTS.md 薄桩 + AI 工具规则入口同步（pnpm 阻断 postinstall 时此处自愈补齐）
   initAt(rootDir, { force })
+  syncAgentRuleEntries(rootDir, { force })
 
   // ② UI 组件接入（--force 语义仅限 AGENTS.md 小节，UI 段由幂等标记管理）
   const uiState = detectUiState(rootDir)
@@ -111,6 +115,7 @@ function cmdAutoInit() {
   if (initCwd === resolve(pkgRoot, '..')) return
   if (initCwd.includes('node_modules')) return
   const created = initAt(initCwd, { quiet: false })
+  syncAgentRuleEntries(initCwd, {})
   const ui = detectUiState(initCwd)
   if (created || !ui.integrated) {
     console.log('[agent-coding-kit] 下一步：npx agent-coding-kit init 选择 UI 接入方式（A · 全量根入口 / B · 按需编排）')
@@ -146,6 +151,20 @@ function cmdDoctor() {
       }
     } else {
       problems.push('业务仓根 AGENTS.md 缺失（执行 npx agent-coding-kit init）')
+    }
+
+    // 3.5) AI 工具规则入口同步状态（Cursor / Claude / Copilot——各工具真正自动加载的文件）
+    const rulePaths = collectRuleEntryPaths(process.cwd())
+    const ruleLabels = { cursor: 'Cursor 规则（.cursor/rules/senro-kit.mdc）', claude: 'CLAUDE.md 规则小节', copilot: 'copilot-instructions.md 规则小节' }
+    for (const [key, label] of Object.entries(ruleLabels)) {
+      const p = rulePaths[key]
+      if (!existsSync(p)) {
+        problems.push(`${label} 缺失（执行 npx agent-coding-kit init 自动生成）`)
+      } else if (!readFileSync(p, 'utf8').includes(MARK_BEGIN)) {
+        problems.push(`${label} 存在但未含硬规则标记段（执行 npx agent-coding-kit init --force 补齐）`)
+      } else {
+        console.log(`[agent-coding-kit] ${label} ✓`)
+      }
     }
   }
 
