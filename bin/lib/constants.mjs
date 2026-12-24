@@ -1,10 +1,9 @@
 /**
  * 业务说明：CLI 文本与常量资产（纯文本，改文案只动本文件）
  * - 包名 / 制品库地址 / 三组标记常量（AGENTS.md 薄桩段、UI 接入段）
- * - AGENTS.md 薄桩小节模板、.npmrc 凭据模板、手动接入指引、方式 B 参考模板
+ * - AGENTS.md 薄桩小节模板、手动接入指引、方式 B 参考模板
  */
 export const PKG_NAME = 'agent-coding-kit'
-export const REGISTRY = 'https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/'
 export const MARK_BEGIN = '<!-- SENRO-KIT:BEGIN（agent-coding-kit 自动接入小节；请勿手改，升级包后重跑 npx agent-coding-kit init --force 刷新本节） -->'
 export const MARK_END = '<!-- SENRO-KIT:END -->'
 export const UI_MARK_BEGIN = '// SENRO-KIT:UI:BEGIN（agent-coding-kit 自动接入段，请勿手改；重跑 npx agent-coding-kit init 刷新）'
@@ -31,12 +30,6 @@ ${MARK_END}`
 
 export const STUB_TEMPLATE = `${STUB_SECTION}
 `
-
-export const NPMRC_HINT = [
-  `# ${PKG_NAME} 制品库（本地调试凭据；本文件请勿入库，访问令牌见 CNB 控制台）`,
-  `# 安装：npm i ${PKG_NAME} --registry=${REGISTRY}`,
-  `${REGISTRY}:_authToken=<访问令牌>`,
-].join('\n')
 
 export const MANUAL_GUIDE_A = [
   '  —— 手动接入指引（方式 A · 全量根入口）——',

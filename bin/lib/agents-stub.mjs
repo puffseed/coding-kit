@@ -5,12 +5,11 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { MARK_BEGIN, MARK_END, NPMRC_HINT, STUB_SECTION, STUB_TEMPLATE } from './constants.mjs'
+import { MARK_BEGIN, MARK_END, STUB_SECTION, STUB_TEMPLATE } from './constants.mjs'
 
 export function initAt(rootDir, { force = false, quiet = false } = {}) {
   const say = (msg) => { if (!quiet) console.log(msg) }
   const target = resolve(rootDir, 'AGENTS.md')
-  const npmrc = resolve(rootDir, '.npmrc')
   let touched = false
 
   if (!existsSync(target)) {
@@ -45,9 +44,5 @@ export function initAt(rootDir, { force = false, quiet = false } = {}) {
     }
   }
 
-  if (!existsSync(npmrc)) {
-    writeFileSync(npmrc, `${NPMRC_HINT}\n`, 'utf8')
-    say('[agent-coding-kit] 已生成 .npmrc 模板（请补 <访问令牌>，且勿入库）')
-  }
   return touched
 }

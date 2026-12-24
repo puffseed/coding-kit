@@ -4,21 +4,11 @@
 
 ## 1. 安装
 
-**npm 官方源（已上线，推荐）**：
-
 ```bash
 npm i agent-coding-kit
 ```
 
-**CNB 制品库**：
-
-```bash
-npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
-```
-
-> 非作用域包名无法按 scope 固定 registry：本地调试可在业务仓 `.npmrc` 写
-> `//npm.cnb.cool/puffseed/agent-coding-kit/-/packages/:_authToken=<令牌>`（勿入库）；
-> **npm 官方源发布后**（规划中）：`npm i agent-coding-kit`，无需任何 registry 参数。
+> 安装自 npm 官方源，无需任何 registry 参数或 `.npmrc` 凭据配置。
 
 ## 2. 安装钩子与 UI 自动接入
 
@@ -26,7 +16,6 @@ postinstall 自动完成（pnpm 等阻断 install 脚本的环境拿不到提示
 
 - 业务仓根**无 `AGENTS.md`** → 生成薄桩（指向制品内的调度表）；
 - **已有 `AGENTS.md`** → 文末追加 `SENRO-KIT:BEGIN/END` 标记小节，**绝不覆盖原有正文**；
-- 另生成 `.npmrc` 凭据模板（已存在则跳过）；
 - 打印下一步提示 → 运行 `npx agent-coding-kit init` 完成 UI 组件接入。
 
 **UI 组件接入（`npx agent-coding-kit init`，交互选择方式 A / B）**：

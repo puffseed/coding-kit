@@ -13,7 +13,7 @@
  * - doctor：校验消费方接入（包已安装 / 入口小节存在 / UI 接入状态（由代码推导）/ peer 依赖齐备 / 可解析性）
  *
  * 用法：
- *   npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/
+ *   npm i agent-coding-kit
  *   npx agent-coding-kit init                # 交互选择方式 A / B 并自动接入
  *   npx agent-coding-kit init --mode=a       # CI / 无 TTY 直传方式
  *   npx agent-coding-kit init --force        # 仅重刷 AGENTS.md 中的 SENRO-KIT 小节
@@ -23,7 +23,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import readline from 'node:readline/promises'
-import { MARK_BEGIN, MANUAL_GUIDE_A, PKG_NAME, REGISTRY } from './lib/constants.mjs'
+import { MARK_BEGIN, MANUAL_GUIDE_A, PKG_NAME } from './lib/constants.mjs'
 import { initAt } from './lib/agents-stub.mjs'
 import { checkPeer, detectUiState, findVueEntry, resolvePkgRoot } from './lib/detect.mjs'
 import { integrateModeB, integrateNuxtModeA, integrateVueModeA } from './lib/ui-integrate.mjs'
@@ -116,7 +116,7 @@ function cmdDoctor() {
   // 1) 包已安装
   const pkgRoot = resolvePkgRoot()
   if (!pkgRoot) {
-    problems.push(`依赖未安装：未找到 ${PKG_NAME}（先执行 npm i ${PKG_NAME} --registry=${REGISTRY}）`)
+    problems.push(`依赖未安装：未找到 ${PKG_NAME}（先执行 npm i ${PKG_NAME}）`)
   } else {
     console.log(`[agent-coding-kit] 包安装根：${pkgRoot}`)
 

@@ -20,11 +20,10 @@
 
 制品 `agent-coding-kit` 面向两种场景，安装方式相同：
 
-**安装（二选一）**：
+**安装**：
 
 ```bash
-npm i agent-coding-kit                                                                     # npm 官方源
-npm i agent-coding-kit --registry=https://npm.cnb.cool/puffseed/agent-coding-kit/-/packages/   # CNB 制品库
+npm i agent-coding-kit
 ```
 
 **场景 A · 新项目搭建**：新仓 `npm i agent-coding-kit` 后，postinstall 自动在仓库根生成 `AGENTS.md` 薄桩（指向本文件）——随后运行 `npx agent-coding-kit init` 选择方式 A（全量根入口）/ 方式 B（按需编排）自动完成 coding-ui 组件接入，此后编码全程按本文件场景表加载规则、使用组件库搭建页面。
