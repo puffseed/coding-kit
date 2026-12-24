@@ -54,9 +54,9 @@ export default defineConfig({
         entryFileNames(chunk) {
           return outputFileName(chunk.facadeModuleId, `${chunk.name}.js`)
         },
-        chunkFileNames(chunk) {
-          return outputFileName(chunk.facadeModuleId, `${chunk.name}.js`)
-        },
+        // 非入口 chunk（SFC script/style 虚拟子模块、共享 helper）统一收纳进 _chunks/，
+        // 保证 dist/ 根与 coding-ui/ 目录严格 1:1 镜像，不被中间产物污染
+        chunkFileNames: '_chunks/[name]-[hash].js',
         assetFileNames: 'agent-coding-kit.[ext]',
       },
     },
