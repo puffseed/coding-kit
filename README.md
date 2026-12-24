@@ -46,8 +46,13 @@ app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })
 > **v0.0.2+ 制品形态**：默认消费预构建 `dist/`（ESM，`coding-ui/**` 子路径 1:1 镜像源码目录，
 > `.vue` 子路径编译为 `*.vue.js`，`exports` 已配好通配映射，宿主零打包器专项配置）。
 > 外观单例挂 `globalThis` 注册表，对打包器模块复制免疫。
-> LargeModel 族宿主能力垫片：vite `resolve.alias` 将 `~/config/vendors` 等 `~/*` 路径指向宿主实现，
-> 或指向包内兜底桩 `agent-coding-kit/shims-host/*`。
+> LargeModel 族宿主能力垫片：组件内引用宿主实现路径 `~/*`，**权威清单共 5 条**
+> （`~/api/aiClient`、`~/composables/useLocalApiKey`、`~/config/offlineModels`、
+> `~/config/pendingSignals`、`~/config/vendors`）。
+> `npx agent-coding-kit init` 会自动扫描包内导入并把 alias 写入 vite/nuxt 配置的
+> `SENRO-KIT:SHIM` 标记段（幂等可重跑）；手动配置时 alias 一律指向真实磁盘路径
+> `node_modules/agent-coding-kit/apps/src/shims-host/<末段>`——**不可**用 exports 别名路径
+> `agent-coding-kit/shims-host/*`（Vite alias 替换后因无扩展名解析失败）。
 > workspace 链接共研开发时 `resolve.conditions` 加 `'development'` 走源码直出（HMR）。
 
 Nuxt 可用插件 / `nuxt.config.ts` 的 `css` 数组等效接入 Token；组件可走自动导入（见 [`coding-ui/README.md`](./coding-ui/README.md)）。

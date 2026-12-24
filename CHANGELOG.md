@@ -2,6 +2,22 @@
 
 本包遵循 [语义化版本](https://semver.org/lang/zh-CN/)。发布方式：CNB tag / 网页双发布按钮（流水线自动执行 typecheck → test → build:package → smoke 质量闸门，任一失败阻断发布）。破坏性变更（删类型 / 改 props / exports 调整）必须升 minor / major，不得以 patch 悄悄发布。
 
+## [未发布]
+
+### init 自动宿主垫片（Fix · 根治新建仓 `Failed to resolve import "~/*"`）
+
+- **init 自动垫片**：新增 `bin/lib/shim.mjs`——init 时扫描包内组件全部 `~/xxx` 导入
+  （权威清单 5 条：`~/api/aiClient`、`~/composables/useLocalApiKey`、`~/config/offlineModels`、
+  `~/config/pendingSignals`、`~/config/vendors`，随组件演进自动更新，不硬编码），
+  自动写入 vite.config / nuxt.config 的 `SENRO-KIT:SHIM` 标记段（幂等可重跑；锚点不安全时
+  降级手动指引，绝不强插）；全新 Vue 仓无构建配置时创建含垫片的标准 vite.config.ts；
+  已接入旧仓重跑 `npx agent-coding-kit init` 即可补齐；
+- **doctor 增垫片校验**：UI 已接入但构建配置缺 `SENRO-KIT:SHIM` 标记段 → doctor 报问题；
+- **文档权威清单**：README / AGENTS.md 薄桩文案将「`~/config/vendors` 等 `~/*` 路径」的
+  含糊表述替换为逐条清单，并明确 **alias 必须指向真实磁盘路径**
+  `node_modules/agent-coding-kit/apps/src/shims-host/<末段>`，exports 别名路径
+  `agent-coding-kit/shims-host/*` 经 Vite alias 替换后因无扩展名解析失败、不可用。
+
 ## [0.0.2] - 2026-12-23
 
 ### 制品形态（Breaking · 消费端默认改走 dist）

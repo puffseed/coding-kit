@@ -21,8 +21,12 @@ export const STUB_SECTION = `${MARK_BEGIN}
 **运行时消费（v0.0.2+ 默认 dist 制品）**：
 - \`import codingUI from '${PKG_NAME}'\` 走预构建 dist（ESM），样式引
   \`${PKG_NAME}/styles\`（聚合 CSS，含 ui-variables 五件套 + 组件样式）；
-- LargeModel 族宿主能力垫片：vite \`resolve.alias\` 将 \`~/config/vendors\` 等
-  \`~/*\` 路径指向宿主实现，或指向包内兜底桩 \`${PKG_NAME}/shims-host/*\`；
+- LargeModel 族宿主能力垫片：组件内引用宿主实现路径 \`~/*\`（权威清单共 5 条：
+  \`~/api/aiClient\`、\`~/composables/useLocalApiKey\`、\`~/config/offlineModels\`、
+  \`~/config/pendingSignals\`、\`~/config/vendors\`）。init 时自动扫描包内导入并写入
+  vite/nuxt 配置的 \`SENRO-KIT:SHIM\` 标记段；手动配置时 alias 一律指向真实磁盘路径
+  \`node_modules/${PKG_NAME}/apps/src/shims-host/<末段>\`——**不可**用 exports 别名路径
+  \`${PKG_NAME}/shims-host/*\`（Vite alias 替换后无扩展名解析失败）。
 - 外观主题存储键：\`app.use(codingUI, { appearanceStorageKey: 'senro:<project>:appearance-mode' })\`
   （v0.0.2+ 外观单例挂 globalThis 注册表，对打包器模块复制免疫，无需 optimizeDeps.exclude）；
 - workspace 链接共研开发时 \`resolve.conditions\` 加 \`'development'\` 走源码直出（HMR）。

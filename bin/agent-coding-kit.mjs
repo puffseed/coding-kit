@@ -26,6 +26,7 @@ import readline from 'node:readline/promises'
 import { MARK_BEGIN, MANUAL_GUIDE_A, PKG_NAME } from './lib/constants.mjs'
 import { initAt } from './lib/agents-stub.mjs'
 import { checkPeer, detectUiState, findVueEntry, resolvePkgRoot } from './lib/detect.mjs'
+import { applyHostShims, collectHostShims, SHIM_MARK_BEGIN } from './lib/shim.mjs'
 import { integrateModeB, integrateNuxtModeA, integrateVueModeA } from './lib/ui-integrate.mjs'
 import { readJson } from './lib/utils.mjs'
 
@@ -56,6 +57,9 @@ async function cmdInit({ force, mode }) {
   const uiState = detectUiState(rootDir)
   if (uiState.integrated) {
     console.log(`[agent-coding-kit] UI 组件已接入（${uiState.where ? relOf(uiState.where, rootDir) : uiState.framework.type}），跳过——如需更换接入方式，请移除对应 SENRO-KIT:UI 标记段后重跑 init`)
+    // 已接入旧仓升级路径：补齐宿主垫片（幂等）
+    const pkgRootExisting = resolvePkgRoot()
+    if (pkgRootExisting) applyHostShims(rootDir, pkgRootExisting, console.log)
     return
   }
 
@@ -87,6 +91,9 @@ async function cmdInit({ force, mode }) {
   }
 
   if (ok) {
+    // UI 接入落盘后再垫片（全新仓此时已有 src/main.ts，可自动创建 vite.config.ts）
+    const pkgRoot = resolvePkgRoot()
+    if (pkgRoot) applyHostShims(rootDir, pkgRoot, console.log)
     console.log('\n[agent-coding-kit] UI 接入完成。建议运行 npx agent-coding-kit doctor 校验，并启动项目验证页面渲染。')
   }
 }
@@ -162,6 +169,21 @@ function cmdDoctor() {
   const pkg = readJson(join(resolvePkgRoot() || '.', 'package.json'))
   if (pkg?.exports?.['.']) {
     console.log(`[agent-coding-kit] exports["."] → ${pkg.exports['.']} ✓`)
+  }
+
+  // 7) LargeModel 族宿主垫片（组件含 ~/* 导入时，构建配置须有 SENRO-KIT:SHIM 标记段）
+  const ui2 = detectUiState(process.cwd())
+  if (ui2.integrated && resolvePkgRoot()) {
+    const shims = collectHostShims(resolvePkgRoot())
+    const configs = ['vite.config.ts', 'vite.config.js', 'vite.config.mts', 'vite.config.mjs', 'nuxt.config.ts', 'nuxt.config.js', 'nuxt.config.mjs']
+      .map((f) => resolve(process.cwd(), f))
+      .filter((p) => existsSync(p))
+    const shimmed = configs.some((p) => readFileSync(p, 'utf8').includes(SHIM_MARK_BEGIN))
+    if (shims.length && !shimmed) {
+      problems.push(`构建配置缺宿主垫片（~/* 导入 ${shims.length} 条，执行 npx agent-coding-kit init 自动补齐；否则运行时报 Failed to resolve import "~/*"）`)
+    } else if (shims.length) {
+      console.log(`[agent-coding-kit] 宿主垫片（~/* → shims-host）✓（${shims.length} 条）`)
+    }
   }
 
   if (problems.length) {
