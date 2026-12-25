@@ -307,6 +307,20 @@
         "type": "string",
         "options": "—",
         "default": "—"
+      },
+      {
+        "name": "color",
+        "desc": "角标色（basic 缺省主色，ribbon / hang 缺省错误色）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "radius",
+        "desc": "basic 贴角外侧圆角（传宿主圆角同值适配圆角卡片，如 8px / var(--radius-md)；缺省直角贴齐方角卡片）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
       }
     ],
     "events": []

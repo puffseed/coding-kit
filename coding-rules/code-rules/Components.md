@@ -100,6 +100,7 @@
 | `Browser` | 另开窗口页 | 业务仓先 `configureBrowser({ routes })` |
 | `CodeBlock` | 代码 / JSON 展示与编辑（`Datas/CodeBlock/`） | `mode=edit\|preview`；预览标题只读、不可切语言、无「更多」；`maxRows=0` 随内容撑满 |
 | `ColorCard` | 色板预览 / 一键复制色值（含渐变色板） | `colors` 色值、渐变串（含 `gradient(` 自动识别）或 `{ color?, gradient?, label? }`（渐变项点击复制完整渐变串）；`copied-tip` 自定义复制成功 tip（缺省 ✅Copy，如 ✅设置成功）；悬停放大 · 点击复制 |
+| `CornerMark/` | 卡片角标（`type`：basic 贴角扁平标签 / ribbon 斜角绶带 / hang 顶挂折耳；`corner` 含 top-center） | 宿主 `position: relative`，ribbon / hang 宿主需 `overflow: visible`；basic 圆角卡片传 `radius`（宿主圆角同值，如 `var(--radius-md)`）使贴角外侧随圆角轮廓裁圆，避免直角标签超出圆角轮廓缺角；`color` 经 prop 注入 |
 | `Terminal` | 终端设备框（mobile / tablet / web） | mobile 仅竖版；tablet 竖/横；web 仅横版；默认插槽为屏幕内容；`animate` 控制笔记本开合（默认关） |
 | `DragSort` | 拖拽排序（handle / armed / gate）；默认插入线 | 表格行传 `:indicator="false"` 保留 contents；`indicator-target` 测内层卡片 |
 | `Category` | 分类管理入口 + CRUD 弹窗骨架（`Datas/Category/`） | 默认内置增删改排；`trigger-only` 仅 `@click`；落库由 `@save` / `v-model:categories` 接管 |

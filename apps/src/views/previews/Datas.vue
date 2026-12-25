@@ -459,7 +459,8 @@ const terminalWebCode = `<seed-terminal type="web">
 </seed-terminal>`
 
 const cornerBasicCode = `<seed-corner-mark type="basic" text="基础" />
-<seed-corner-mark type="basic" text="基础" corner="top-left" />`
+<seed-corner-mark type="basic" text="基础" corner="top-left" />
+<seed-corner-mark type="basic" text="圆角" corner="top-left" radius="8px" />`
 
 const cornerRibbonCode = `<seed-corner-mark type="ribbon" text="使用中" />
 <seed-corner-mark type="ribbon" text="上新" corner="top-left" />
@@ -1248,10 +1249,10 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
     >
       <PreviewGroup
         label="basic 基础角标"
-        desc="贴角扁平标签；corner 支持 top-right / top-left。"
+        desc="贴角扁平标签；corner 支持 top-right / top-left；radius 传宿主圆角同值时贴角外侧随圆角轮廓裁圆（圆角卡片缺角修复）。"
         code-title="CornerMark · basic"
         :code="cornerBasicCode"
-        :code-tags="['type', 'text', 'corner']"
+        :code-tags="['type', 'text', 'corner', 'radius']"
         code-desc="属性来定义基础角标。"
       >
         <div class="mark-box">
@@ -1261,6 +1262,10 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
         <div class="mark-box">
           <seed-corner-mark type="basic" text="基础" corner="top-left" />
           basic · 左上
+        </div>
+        <div class="mark-box">
+          <seed-corner-mark type="basic" text="圆角" corner="top-left" radius="8px" />
+          basic · radius
         </div>
       </PreviewGroup>
       <PreviewGroup

@@ -160,7 +160,7 @@ coding-ui/
 | `LazyLoad` | 数据懒加载。首批 batchSize（建议约一屏数量）+ 滚动触底自动续载（loadAhead 预载 / cooldown 节流 / delay 过渡态 / nextTick 复测定时续载）+「加载更多」兜底按钮与到底提示；数据源引用变更自动重置，卡片/列表经作用域插槽 `{ items }` 自渲染 |
 | `Browser` | 浏览器窗口（可复用）。`<Browser to>` 另开标签；业务仓 `configureBrowser({ routes })` 注入返回关标签路径。API：`openBrowser` / `closeBrowser` / `isBrowserRoute` / `handleBrowserBack` |
 | `CodeBlock` | 语雀风格代码块（`Datas/CodeBlock/`）。`mode=edit` 全功能 / `preview` 标题只读、不可切语言、无「更多」；语法高亮 + 行号；`maxRows=0` 随内容撑满 |
-| `CornerMark/` | 卡片角标目录。`type`：`basic` / `ribbon` / `hang`；模块 Basic / Ribbon / Hang；`color` / `corner` |
+| `CornerMark/` | 卡片角标目录。`type`：`basic` / `ribbon` / `hang`；模块 Basic / Ribbon / Hang；`color` / `corner`；basic 支持 `radius` 传宿主圆角同值（贴角外侧随圆角轮廓裁圆，修复圆角卡片缺角；缺省直角贴齐方角卡片） |
 | `Marquee` | 跑马灯双形态。`type=bar`（默认）横向滚动公告屏：版心 1024px、高 48px；消息自动轮播无缝循环（时长按内容宽度与 `speed` 动态计算）、悬停暂停；`type=board` 公告海报：多彩描边 + 活页纸 + 手绘眼睛装饰；`closable` 手动关闭后**当日不再显示**（localStorage 按日期归档，跨天自动恢复）；`prefers-reduced-motion` 降级静态；走字色 / 海报艺术色经组件 Token 接入外观换肤（特色主题已按主题色覆写） |
 | `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon`（阿里 iconfont 类名 或 内联 SVG 字符串——<svg 开头自动按 SVG 渲染、16px 方盒垂直居中）/ `#icon` 插槽；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |

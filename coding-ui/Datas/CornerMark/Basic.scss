@@ -42,9 +42,9 @@
 }
 
 .senro-corner-mark--basic.senro-corner-mark--top-right .senro-corner-mark__label {
-  border-radius: 0 0 0 var(--radius-sm);
+  border-radius: 0 var(--mark-radius, 0) 0 var(--radius-sm);
 }
 
 .senro-corner-mark--basic.senro-corner-mark--top-left .senro-corner-mark__label {
-  border-radius: 0 0 var(--radius-sm) 0;
+  border-radius: var(--mark-radius, 0) 0 var(--radius-sm) 0;
 }
