@@ -117,7 +117,7 @@ coding-ui/
 | `Link` | 文字链接。default/primary/success/warning/danger/info · 禁用 · 下划线悬停展开 · `#prefix` / `#suffix` 图标 |
 | `UsedFun` | 常用功能图标六合一（业务类型内置于组件）：`type=filter`（漏斗+下拉单选，`v-model`）/ `close` / `copy`（clipboard + 可选 Toast）/ `help` / `refresh` / `delete`——各类型支持对应业务逻辑；尺寸两档 default 30×30 / small 24×24 |
 | `SectionTitle/` | 章节标题目录。经典族（classic/ears/underline）在 `index.vue`；精美套件 `Exquisite.vue`；`level` 1/2/3；`align`；字号 20/16/14 |
-| `Logo` | 品牌标识。`mode=basic`（默认）/ `fancy`（悬停徽标连续旋转 + 文字渐变扫光）；徽标来源 `logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
+| `Logo` | 品牌标识。`mode=basic`（默认）/ `fancy`（悬停徽标连续旋转 + 文字渐变扫光）；徽标来源 `logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size`；`text-color` 自定义文字颜色（缺省 `var(--title)`，fancy 扫光同样生效） |
 | `Eyedropper` | 吸管取色图标（尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex） |
 | `ClickPop` | 核心价值观点击彩蛋件 |
 | `Scrollbar` | 浏览器滚动条。包裹内容区滚动，原生滚动条换肤为细圆角浅灰样式（webkit + Firefox 双通道）；`height` / `size` / `thumb` / `thumb-hover` / `track` 可覆盖 |

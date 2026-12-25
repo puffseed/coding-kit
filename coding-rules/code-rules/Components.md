@@ -58,7 +58,7 @@
 | `Button` | 一切按钮动作（页面 / 弹窗 / 卡片操作列） | 分类 rounded（默认）/ circle；风格 basic / pearl / plain；可选 `pulse` 外圈闪动；语义色 primary/secondary/danger 等 |
 | `UsedFun` | 常用功能图标六合一（业务类型内置于组件）：`type=filter\|close\|copy\|help\|refresh\|delete`，各类型支持对应业务逻辑——filter 漏斗+下拉单选（`v-model`，空串 = 全部）、copy 库内 clipboard（可选 `notify` 抛 Toast、`indicator` 指示器模式）、close/help/refresh/delete 派发 `click`；尺寸两档 default 30×30 / small 24×24；交互配色按类型（主色 / help 警告色 / delete 错误色） |
 | `SectionTitle/` | 章节标题目录（`type` classic/ears/underline/exquisite · `level` 1/2/3 · `align`） | 经典族在 `index.vue`；精美套件拆 `Exquisite.vue`（后续套件同目录扩展）；字号 20/16/14 |
-| `Logo` | 品牌标识（徽标 + 文字） | `mode=basic`（默认）/ `fancy`（悬停徽标连续旋转 + 文字渐变扫光）；`logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size` |
+| `Logo` | 品牌标识（徽标 + 文字） | `mode=basic`（默认）/ `fancy`（悬停徽标连续旋转 + 文字渐变扫光）；`logo-type=default`（内置 favicon）/ `svg` / `png`（`src`）/ `icon`（iconfont 类名）；`text` 默认「普菲森德」；`size` / `text-size`；`text-color` 自定义文字颜色（缺省 `var(--title)`，fancy 扫光同样生效） |
 | `Eyedropper` | 从屏幕取色（EyeDropper API） | 尺寸两档 default 30×30 / small 24×24；`@pick` 回抛 hex；不支持的浏览器自行降级 |
 | `ClickPop` | 首页彩蛋装饰 | 不承载业务语义 |
 | `Grid` | 卡片 / 列表响应式栅格 | `:mobile/:tablet/:desktop/:wide` 四档列数 |

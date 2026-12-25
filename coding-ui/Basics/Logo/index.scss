@@ -34,7 +34,7 @@
 /* 品牌文字 */
 .senro-logo__text {
   min-width: 0;
-  color: var(--title);
+  color: var(--senro-logo-text-color, var(--title));
   font-size: var(--senro-logo-text-size, var(--fs-14, 14px));
   font-weight: bold;
   line-height: var(--lh-22, 22px);
@@ -48,15 +48,16 @@
 .senro-logo--fancy {
   cursor: pointer;
 
-  /* 文字：主题色渐变底 + 扫光，悬停循环；缺省态呈现普通标题色 */
+  /* 文字：主题色渐变底 + 扫光，悬停循环；缺省态呈现标题色（或 textColor 自定义色） */
   .senro-logo__text {
+    --logo-text-base: var(--senro-logo-text-color, var(--title));
     background: linear-gradient(
       100deg,
-      var(--title) 0%,
-      var(--title) 38%,
+      var(--logo-text-base) 0%,
+      var(--logo-text-base) 38%,
       var(--primary) 50%,
-      var(--title) 62%,
-      var(--title) 100%
+      var(--logo-text-base) 62%,
+      var(--logo-text-base) 100%
     );
     background-size: 220% 100%;
     background-position: 120% 0;

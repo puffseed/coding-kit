@@ -2,7 +2,7 @@
   业务说明：coding-ui · 基础元素【Logo】品牌标识
   - 形态 mode：basic 基础（默认，徽标 + 文字静态呈现）/ fancy 精美动效（悬停徽标连续旋转 + 文字渐变扫光）
   - 徽标来源 logoType：default 组件内置 favicon（默认）/ svg / png（src 传资源地址）/ icon（icon 阿里图标类名，业务仓须已引入 iconfont 样式）
-  - 文字 text：默认「普菲森德」；size 控制徽标边长（px）
+  - 文字 text：默认「普菲森德」；size 控制徽标边长（px）；textColor 自定义文字颜色（CSS 色值 / Token，缺省标题色 var(--title)）
   - fancy 动效：悬停期间徽标持续匀速旋转、文字主题色渐变扫光，移出即复位；prefers-reduced-motion 下降级为无动画
   - 约定：不承载路由跳转（点击行为由业务在外层接管）；样式走站点 Token
 
@@ -37,6 +37,8 @@ const props = withDefaults(
     size?: number
     /** 品牌文字字号（CSS 值；缺省 14px） */
     textSize?: string
+    /** 品牌文字颜色（CSS 色值 / Token；缺省 var(--title)） */
+    textColor?: string
   }>(),
   {
     mode: 'basic',
@@ -46,6 +48,7 @@ const props = withDefaults(
     text: '普菲森德',
     size: 24,
     textSize: '',
+    textColor: '',
   },
 )
 </script>
@@ -61,6 +64,7 @@ const props = withDefaults(
     :style="{
       '--senro-logo-size': `${size}px`,
       ...(textSize ? { '--senro-logo-text-size': textSize } : {}),
+      ...(textColor ? { '--senro-logo-text-color': textColor } : {}),
     }"
   >
     <!-- 徽标：内置 favicon（默认）/ img 资源 / iconfont 类名 -->

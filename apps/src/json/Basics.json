@@ -48,7 +48,8 @@
       { "name": "icon", "desc": "阿里图标类名（logo-type=icon）", "type": "string", "options": "—", "default": "—" },
       { "name": "text", "desc": "品牌文字", "type": "string", "options": "—", "default": "普菲森德" },
       { "name": "size", "desc": "徽标边长（px）", "type": "number", "options": "—", "default": "24" },
-      { "name": "text-size", "desc": "文字字号（CSS 值）", "type": "string", "options": "—", "default": "14px" }
+      { "name": "text-size", "desc": "文字字号（CSS 值）", "type": "string", "options": "—", "default": "14px" },
+      { "name": "text-color", "desc": "品牌文字颜色（CSS 色值 / Token；fancy 扫光同样生效）", "type": "string", "options": "—", "default": "var(--title)" }
     ],
     "events": []
   },

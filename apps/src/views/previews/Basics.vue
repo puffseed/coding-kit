@@ -183,6 +183,10 @@ const autoCode_Basics_20_logo类型 = `<!-- default：组件内置 favicon（默
         <!-- icon：阿里图标类名（业务仓须已引入 iconfont 样式） -->
         <seed-logo logo-type="icon" icon="icon-logo" text="图标徽标" />`
 
+const autoCode_Basics_Logo文字颜色 = `<seed-logo text-color="#0ea5e9" text="天蓝文字" />
+        <seed-logo text-color="#e11d48" text="玫红文字" />
+        <seed-logo mode="fancy" text-color="#10b981" text="精美动效 · 自定义色" />`
+
 const autoCode_Basics_21_业务类型 = `<seed-used-fun
           type="filter"
           v-model="usedFunFilter"
@@ -495,6 +499,16 @@ const autoCode_Basics_24_点击类 = `<seed-used-fun type="close" label="关闭�
         code-desc="悬停本示例体验动效。"
       >
         <seed-logo mode="fancy" text="普菲森德开源 · coding-kit" :size="30" />
+      </PreviewGroup>
+      <PreviewGroup label="自定义文字颜色" desc="text-color 自定义品牌文字颜色（CSS 色值 / Token）；basic 与 fancy 扫光均生效。"
+        code-title="文字颜色"
+        :code="autoCode_Basics_Logo文字颜色"
+        :code-tags="['text-color']"
+        code-desc="text-color 自定义品牌文字颜色，缺省 var(--title)。"
+      >
+        <seed-logo text-color="#0ea5e9" text="天蓝文字" />
+        <seed-logo text-color="#e11d48" text="玫红文字" />
+        <seed-logo mode="fancy" text-color="#10b981" text="精美动效 · 自定义色" />
       </PreviewGroup>
       <PreviewGroup label="logo类型" desc="default 内置 favicon / svg / png（src）/ icon（iconfont 类名，业务仓须已引入样式）。"
         code-title="logo类型"
