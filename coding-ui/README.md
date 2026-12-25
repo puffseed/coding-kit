@@ -165,7 +165,7 @@ coding-ui/
 | `Tree` | 树形控件。展开折叠 · 复选 · `accordion` 手风琴（同级仅展开一个）；`disabled` 整树禁用 / `node.disabled` 单节点禁用；`plain` 嵌入态 / `showIcon` 控图标；图标：`node.icon`（阿里 iconfont 类名 或 内联 SVG 字符串——<svg 开头自动按 SVG 渲染、16px 方盒垂直居中）/ `#icon` 插槽；标签名称 `node.tag` / `#tag` 可选且仅一级（默认不展示）；递归见 `TreeBranch.vue` |
 | `Badge` | 标记。数字角标 · `max` 封顶 · 自定义 `content` · 小红点 `is-dot` · 可选 `pulse` |
 | `Banner` | 横幅。标题 + 可选描述 / 按钮 / 图标；`icon` 支持阿里 iconfont 或 png/jpeg/webp/svg；`icon-position` 默认 right；`items`（≥2）轮播（`autoplay` / `interval` / `show-dots` / `show-arrows` 悬停显隐 / `pause-on-hover` / `v-model:index`）；`#icon` / `#action` 插槽优先 |
-| `ColorCard` | 颜色卡预览。横向色块条 · 悬停放大（邻项联动）· 点击复制色值；`colors` 可传色值或 `{ color, label }` |
+| `ColorCard` | 颜色卡预览。横向色块条 · 悬停放大（邻项联动）· 点击复制色值；`colors` 可传色值、渐变串（含 `gradient(` 自动识别）或 `{ color, gradient, label }`；内置渐变色板常量 `SENRO_COLOR_CARD_GRADIENTS`（8 组双色渐变）随组件导出；`copied-tip` 自定义复制成功文案（缺省 ✅Copy） |
 | `Terminal` | 终端设备框。`type`：`mobile`（仅竖版）/ `tablet`（竖·横）/ `web`（仅横版）；`orientation` 控制平板方向；默认插槽为屏幕内容；网页端 `animate` 开合动画（默认关） |
 | `Avatar` | 头像。circle/square · size default(--size-30)/large(--size-100) · 图片/字符/图标 · 失败 fallback · `fit`；editable 上传/更换 · closable 清除 · `@change(File)`；预览含叠放头像组（+N） |
 | `Category` | 分类管理（`Datas/Category/`）。入口图标默认打开内置 CRUD 弹窗（增 / 改名称·可选标识 / 删确认 / 拖拽排序 / 保存）；`v-model:categories` + `@save` 落库；`trigger-only` 时仅派发 `@click` |

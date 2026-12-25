@@ -439,6 +439,16 @@ const colorCardCustomCode = `<seed-color-card
   ]"
 />`
 
+const colorCardGradientCode = `<seed-color-card
+  copied-tip="✅设置成功"
+  :colors="[
+    { gradient: 'linear-gradient(135deg, #f43f5e, #f97316)', label: 'Rose-Orange' },
+    { gradient: 'linear-gradient(135deg, #0ea5e9, #3b82f6)', label: 'Sky-Blue' },
+    { gradient: 'linear-gradient(135deg, #8b5cf6, #d946ef)', label: 'Violet-Fuchsia' },
+    'linear-gradient(135deg, #84cc16, #10b981)',
+  ]"
+/>`
+
 const terminalMobileCode = `<seed-terminal type="mobile" />`
 
 const terminalTabletCode = `<seed-terminal type="tablet" orientation="portrait" />
@@ -903,7 +913,7 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
 
     <PreviewSection
       title="ColorCard-颜色卡"
-      desc="横向色块预览条。悬停放大（邻项联动）；点击复制色值，成功 tip 显示 ✅Copy。"
+      desc="横向色块预览条。悬停放大（邻项联动）；点击复制色值，成功 tip 显示 ✅Copy。支持纯色与渐变色板。"
     >
       <PreviewGroup
         label="基础"
@@ -914,6 +924,27 @@ const socialCustomCode = `<!-- 阿里 iconfont（业务仓须已引入样式） 
         code-desc="属性来查看默认色板。"
       >
         <seed-color-card />
+      </PreviewGroup>
+      <PreviewGroup
+        label="渐变色板"
+        desc="colors 传 { gradient, label } 或含 gradient( 的字符串即渐变项；点击复制完整渐变串；copied-tip 自定义成功文案。"
+        code-title="ColorCard · 渐变色板"
+        :code="colorCardGradientCode"
+        :code-tags="['colors', 'gradient', 'copied-tip']"
+        code-desc="属性来定义渐变色板。"
+      >
+        <seed-color-card
+          copied-tip="✅设置成功"
+          :colors="[
+            { gradient: 'linear-gradient(135deg, #f43f5e, #f97316)', label: 'Rose-Orange' },
+            { gradient: 'linear-gradient(135deg, #f59e0b, #facc15)', label: 'Amber-Yellow' },
+            { gradient: 'linear-gradient(135deg, #84cc16, #10b981)', label: 'Lime-Emerald' },
+            { gradient: 'linear-gradient(135deg, #0ea5e9, #3b82f6)', label: 'Sky-Blue' },
+            { gradient: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', label: 'Blue-Violet' },
+            { gradient: 'linear-gradient(135deg, #8b5cf6, #d946ef)', label: 'Violet-Fuchsia' },
+            'linear-gradient(135deg, #ec4899, #f43f5e)',
+          ]"
+        />
       </PreviewGroup>
       <PreviewGroup
         label="自定义色板"

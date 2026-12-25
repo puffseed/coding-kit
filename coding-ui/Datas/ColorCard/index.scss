@@ -85,10 +85,16 @@
     outline-offset: 4px;
   }
 
+  /* 复制成功：tip 内容随 copied-tip（data-tip 已切换为成功文案） */
   &.is-copied::before {
-    content: '✅Copy';
     opacity: 1;
     visibility: visible;
+  }
+
+  /* 渐变色板项：渐变铺满色块 */
+  &.is-gradient::after {
+    background-image: var(--senro-cc-gradient);
+    background-size: 100% 100%;
   }
 }
 

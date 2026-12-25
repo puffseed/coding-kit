@@ -83,17 +83,36 @@
     "attributes": [
       {
         "name": "colors",
-        "desc": "色块列表（横向预览条）",
-        "type": "string[]",
-        "options": "—",
+        "desc": "色块列表：色值字符串、渐变串（含 gradient( 自动识别）或 { color?, gradient?, label? }；空则用内置 10 色板",
+        "type": "string[] / ColorCardItem[]",
+        "options": "纯色项 { color, label }；渐变项 { gradient, label }（点击复制完整渐变串）",
         "default": "[]"
+      },
+      {
+        "name": "disabled",
+        "desc": "整组禁用",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "copied-tip",
+        "desc": "复制成功 tip 文案（可自定义，如 ✅设置成功）",
+        "type": "string",
+        "options": "—",
+        "default": "✅Copy"
       }
     ],
     "events": [
       {
         "name": "copy",
-        "desc": "点击色块复制色值（成功 tip 显示 ✅Copy）",
-        "callback": "string（色值）"
+        "desc": "点击色块复制色值 / 渐变串（成功 tip 显示 copied-tip 文案）",
+        "callback": "color（string）, success（boolean）"
+      },
+      {
+        "name": "select",
+        "desc": "选中色块（无论复制成败）",
+        "callback": "color（string，色值或渐变串）"
       }
     ]
   },
