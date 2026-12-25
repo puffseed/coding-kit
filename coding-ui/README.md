@@ -237,6 +237,7 @@ coding-ui/
 | `Divider` | 分割线。水平/垂直 · 线上文案与左/中/右对齐 |
 | `Calendar` | 日历。月视图 · 今日/事件高亮 · 可折叠网格 · 底部事件摘要；`v-model` 选中日；艺术色经组件 Token 接入外观换肤 |
 | `Picture` | 图片。object-fit · 占位/失败插槽 · 懒加载 · 点击大图预览（多图切换） |
+| `ZoomSlider` | 缩放滑杆。「缩小 − / 滑杆 / 放大 +」三段一体（± 为 SeedButton pearl 玻璃圆形按钮 16×16px，按 `step` 步进，到边界自动禁用 + 进度填充轨道）；`v-model` 数值绑定，`min` / `max` / `step`，`show-value` + `unit` 可选展示当前值；适用于图片缩放 / 画布比例 / 视图调节，纯数值滑杆用 Forms `Slider` |
 
 ### 🔹 Animation · 过渡动画
 

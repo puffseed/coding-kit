@@ -492,5 +492,78 @@
         "callback": "boolean"
       }
     ]
+  },
+  "zoomslider": {
+    "title": "ZoomSlider-缩放滑杆",
+    "attributes": [
+      {
+        "name": "v-model",
+        "desc": "绑定值（当前缩放值）",
+        "type": "number",
+        "options": "—",
+        "default": "100"
+      },
+      {
+        "name": "min",
+        "desc": "最小值（缩小下限）",
+        "type": "number",
+        "options": "—",
+        "default": "0"
+      },
+      {
+        "name": "max",
+        "desc": "最大值（放大上限）",
+        "type": "number",
+        "options": "—",
+        "default": "100"
+      },
+      {
+        "name": "step",
+        "desc": "步长（± 按钮单次增减量）",
+        "type": "number",
+        "options": "—",
+        "default": "1"
+      },
+      {
+        "name": "show-value",
+        "desc": "是否展示当前值",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "unit",
+        "desc": "当前值单位（如 %）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      },
+      {
+        "name": "disabled",
+        "desc": "禁用",
+        "type": "boolean",
+        "options": "—",
+        "default": "false"
+      },
+      {
+        "name": "aria-label",
+        "desc": "无障碍标签（缺省「缩放」）",
+        "type": "string",
+        "options": "—",
+        "default": "—"
+      }
+    ],
+    "events": [
+      {
+        "name": "update:modelValue",
+        "desc": "v-model 双向绑定",
+        "callback": "number"
+      },
+      {
+        "name": "change",
+        "desc": "释放 / 变更（拖动结束或点击 ± 后触发）",
+        "callback": "value（number）"
+      }
+    ]
   }
 }

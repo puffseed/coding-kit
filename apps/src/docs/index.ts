@@ -87,7 +87,7 @@ const COMPONENT_DOCS: HelpDocMeta[] = [
       '| [布局套件](?doc=components/layoutsuite) | PageHeader / PageFooter / Sidebar |',
       '| [导航](?doc=components/navigations) | Tabs / Steps / Breadcrumb / Tabbar / Dropdown / NavMenu 等 |',
       '| [反馈提示](?doc=components/notices) | Tooltip / Message / ConfirmBox / Loading / Toast 等 |',
-      '| [组合交互](?doc=components/others) | Divider / Dialog / Drawer / Timeline / Calendar / Image 等 |',
+      '| [组合交互](?doc=components/others) | Divider / Dialog / Drawer / Timeline / Calendar / ZoomSlider 等 |',
       '',
       '## 使用约定',
       '',

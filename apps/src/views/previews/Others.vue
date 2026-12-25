@@ -19,6 +19,7 @@ import SiteIntro from '@coding-ui/Others/SiteIntro/index.vue'
 import Clock from '@coding-ui/Others/Clock/index.vue'
 import AppearanceThemeDialog from '@coding-ui/Others/Appearances/AppearanceThemeDialog.vue'
 import SplitPane from '@coding-ui/Others/SplitPane/index.vue'
+import ZoomSlider from '@coding-ui/Others/ZoomSlider/index.vue'
 import Button from '@coding-ui/Basics/Button/index.vue'
 import PreviewSection from './PreviewSection.vue'
 import PreviewGroup from './PreviewGroup.vue'
@@ -44,6 +45,10 @@ const playIntro = ref(false)
 const appearanceOpen = ref(false)
 const splitLocked = ref(false)
 const splitPreviewWidth = ref(0)
+const zoomScale = ref(120)
+
+/* 缩放滑杆示例代码 */
+const autoCode_Others_28_ZoomSlider = `<seed-zoom-slider v-model="scale" :min="25" :max="200" :step="5" show-value unit="%" />`
 
 /* 分栏拖拽示例代码 */
 const autoCode_Others_27_SplitPane = `<seed-split-pane
@@ -795,6 +800,22 @@ const autoCode_Others_26_AppearanceThemeDialog = `<seed-button size="small" @cli
         </div>
       </PreviewGroup>
     </PreviewSection>
+
+    <PreviewSection
+      title="ZoomSlider-缩放滑杆"
+      desc="缩放滑杆。「缩小 − / 滑杆 / 放大 +」三段一体：± 按钮按 step 步进（到边界自动禁用），拖动滑杆连续调节；适用于图片缩放 / 画布比例 / 视图调节。"
+    >
+      <PreviewGroup label="基础缩放" desc="v-model 数值绑定；min / max / step 控制范围与步长，show-value + unit 展示当前值。"
+        code-title="ZoomSlider · 缩放滑杆"
+        :code="autoCode_Others_28_ZoomSlider"
+        :code-tags="['v-model', 'min', 'max', 'step']"
+        code-desc="属性来查看本示例写法。"
+      >
+        <div class="zoom-slider-demo">
+          <ZoomSlider v-model="zoomScale" :min="25" :max="200" :step="5" show-value unit="%" />
+        </div>
+      </PreviewGroup>
+    </PreviewSection>
   </div>
 </template>
 
@@ -879,5 +900,10 @@ const autoCode_Others_26_AppearanceThemeDialog = `<seed-button size="small" @cli
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.zoom-slider-demo {
+  width: 100%;
+  max-width: 420px;
 }
 </style>

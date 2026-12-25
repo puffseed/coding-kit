@@ -1,0 +1,106 @@
+
+.senro-zoom-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+  width: 100%;
+  min-width: 0;
+}
+
+/* ===== ± 步进按钮（复用 SeedButton pearl 玻璃圆形按钮，约束 16×16px） ===== */
+.senro-zoom-slider .senro-zoom-slider__btn {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+  min-width: var(--size-16);
+  max-width: var(--size-16);
+  padding: 0;
+  border-radius: 50%;
+
+  svg {
+    width: var(--size-12);
+    height: var(--size-12);
+  }
+}
+
+/* ===== 轨道（进度填充 + 圆形拇指，与 Slider 同构） ===== */
+.senro-zoom-slider__range {
+  flex: 1;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: var(--size-6);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--primary) 0%,
+    var(--primary) var(--fill-pct, 50%),
+    var(--fill) var(--fill-pct, 50%),
+    var(--fill) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.senro-zoom-slider__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--size-14);
+  height: var(--size-14);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.senro-zoom-slider__range:hover::-webkit-slider-thumb,
+.senro-zoom-slider__range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+
+.senro-zoom-slider__range::-moz-range-thumb {
+  width: var(--size-14);
+  height: var(--size-14);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.senro-zoom-slider__range::-moz-range-track {
+  height: var(--size-6);
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.senro-zoom-slider__range:focus-visible {
+  box-shadow: 0 0 0 3px var(--primary-bg);
+}
+
+.senro-zoom-slider__value {
+  flex-shrink: 0;
+  min-width: var(--size-40);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.senro-zoom-slider--disabled {
+  opacity: 0.55;
+}
+
+.senro-zoom-slider--disabled .senro-zoom-slider__range {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .senro-zoom-slider__range::-webkit-slider-thumb {
+    transition: none;
+  }
+}

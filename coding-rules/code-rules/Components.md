@@ -155,6 +155,7 @@
 | `QrOverlay` | 二维码弹窗 | 自建 Teleport 壳 |
 | `VisitNotice` | 外链访问提示缺省页（跳转第三方链接前的安全提示层） | 整页缺省态；`targetUrl` 仅放行 http(s)，非法时按钮禁用；`continue` 事件由宿主页决定跳转方式 |
 | `Clock` / `Keyboard` | 概念装饰元素 | 不承载业务语义 |
+| `ZoomSlider` | 缩放滑杆（「缩小 − / 滑杆 / 放大 +」三段一体）：图片缩放、画布比例、视图层级调节等 | `v-model` 数值绑定；`min` / `max` / `step`；± 为 SeedButton pearl 玻璃圆形按钮（16×16px），到边界自动禁用；`show-value` + `unit` 可选展示当前值；与 Forms `Slider`（纯数值滑杆）二选一，带缩放按钮语义时用本组件 |
 
 ### 🔹 ConceptualEle · 概念元素
 

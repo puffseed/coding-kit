@@ -124,6 +124,7 @@ import SeedTree from './Datas/Tree/index.vue'
 import SeedUpload from './Forms/Upload/index.vue'
 import SeedVisitNotice from './Others/VisitNotice/index.vue'
 import SeedWordPre from './FilePreview/WordPre/index.vue'
+import SeedZoomSlider from './Others/ZoomSlider/index.vue'
 
 const components = {
   SeedActionBar,
@@ -233,6 +234,7 @@ const components = {
   SeedUpload,
   SeedVisitNotice,
   SeedWordPre,
+  SeedZoomSlider,
 } as const
 
 export interface CodingUIPluginOptions {
@@ -372,6 +374,7 @@ export { default as SeedTree } from './Datas/Tree/index.vue'
 export { default as SeedUpload } from './Forms/Upload/index.vue'
 export { default as SeedVisitNotice } from './Others/VisitNotice/index.vue'
 export { default as SeedWordPre } from './FilePreview/WordPre/index.vue'
+export { default as SeedZoomSlider } from './Others/ZoomSlider/index.vue'
 
 export { configureAppearance, useAppearance }
 export type { Appearance, AppearanceMode } from './Others/Appearances'
